@@ -384,16 +384,23 @@ def _narrow_portrait_base(src_im, fgw, fgh):
     """Композит «фон размытый+затемнённый, поверх кадр по центру» — то же,
     что ffmpeg split+scale+boxblur+eq+overlay, но одним PIL-проходом,
     СТАТИЧНЫЙ кадр (зум накладывается поверх уже этого композита, как и
-    раньше поверх [base] у zoompan)."""
-    from PIL import Image, ImageFilter
-    import numpy as np
+    раньше поверх [base] у zoompan).
+
+    ЧИСТЫЙ PIL, БЕЗ NUMPY (29.11.2026, живой блокер в бою): в облаке шаг
+    «Set up tools» ставит pillow+numpy ПОСЛЕДНЕЙ командой перед 6-минутным
+    таймаутом (НА-РАСКАТКУ/workflow, строка ~897) — если кэш ffmpeg
+    промахнулся и установка ушла дольше, pip install numpy тихо не успевает,
+    и ролик падает `ModuleNotFoundError: No module named 'numpy'` на КАЖДОЙ
+    narrow/portrait фото-сцене (живой случай: ПЛАНЕТА/«Союзники против»,
+    труба pyat, прогон упал через 4 минуты после утверждения). Pillow в
+    этом же окружении ставится НАДЁЖНО (используется везде, в т.ч. этой же
+    функцией раньше) — поэтому считаем без numpy вовсе, а не чиним гонку
+    установки пакета."""
+    from PIL import Image, ImageFilter, ImageEnhance, ImageChops
     bg = _cover_resize(src_im, W, H).convert("RGB")
     bg = bg.filter(ImageFilter.GaussianBlur(24))
-    arr = np.asarray(bg, dtype=np.float32)
-    gray = (arr[..., 0] * 0.299 + arr[..., 1] * 0.587 + arr[..., 2] * 0.114)[..., None]
-    arr = gray + (arr - gray) * 0.65          # saturation=0.65
-    arr = arr - 0.12 * 255.0                  # brightness=-0.12
-    bg = Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
+    bg = ImageEnhance.Color(bg).enhance(0.65)                       # saturation=0.65
+    bg = ImageChops.subtract(bg, Image.new("RGB", bg.size, (31, 31, 31)))  # brightness=-0.12
     fw, fh = src_im.size
     k = min(fgw / float(fw), fgh / float(fh))
     nw, nh = max(1, round(fw * k)), max(1, round(fh * k))
