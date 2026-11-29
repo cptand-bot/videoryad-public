@@ -1,16 +1,101 @@
 [
  {
-  "scene": 45,
-  "view": "cinematic.depth_of_field",
-  "dur": 11.84,
-  "anim": 11.84,
-  "tail_zoom": 0.0,
-  "watermark": "ПЛАНЕТА",
-  "channel": "ПЛАНЕТА",
+  "scene": 2,
+  "view": "bullets",
+  "dur": 14.5,
+  "anim": 14.5,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
   "kwargs": {
-   "photo": "cards/photo/card_045.jpg",
-   "watermark": "ПЛАНЕТА"
-  },
-  "mode": "frame"
+   "kick": "УВЕРЕННОСТЬ БЕЗ ПРОВЕРКИ",
+   "watermark": "5 МИНУТ",
+   "items": [
+    "Расписали будущее России",
+    "В своей правоте не сомневаются",
+    "С действительностью давно не сверялись"
+   ]
+  }
+ },
+ {
+  "scene": 13,
+  "view": "charts.pie",
+  "dur": 8.0,
+  "anim": 8.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Украина: границы 1991",
+     "value": 25.0
+    },
+    {
+     "label": "Россия: репарации",
+     "value": 25.0
+    },
+    {
+     "label": "Народ: покаяние",
+     "value": 25.0
+    },
+    {
+     "label": "Итог: распад России",
+     "value": 25.0
+    }
+   ],
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "charts.cartogram",
+  "dur": 13.4,
+  "anim": 13.4,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Беларусь",
+    "Литва",
+    "НАТО"
+   ],
+   "mode": "bubble",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "charts.cartogram",
+  "dur": 16.9,
+  "anim": 16.9,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Гродненская область"
+   ],
+   "level": "region",
+   "admin": "Беларусь",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "quote",
+  "dur": 10.49,
+  "anim": 2.0,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Кто получает право назначать цену этой войны и почему платить её снова должны те, кто этих условий не придумывал",
+   "accent": "цену этой войны",
+   "watermark": "5 МИНУТ",
+   "seed": 17
+  }
  }
 ]

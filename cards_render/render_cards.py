@@ -294,6 +294,16 @@ def _registry():
     except Exception as exc:
         print(f"  карточки «Ольги» недоступны: {type(exc).__name__}: {exc}",
               file=sys.stderr, flush=True)
+    # ВИДЕО-ОКНО (29.11.2026): маленькое видео из георадара (ниже порога
+    # сцены 800 px) в своей рамке, рядом факты — та же техника, что у
+    # карточек «Ольги» (`olga_core.py`), плюс класс чтения кадров видео.
+    # Импорт мягкий по тому же принципу: падение одного вида не должно
+    # ронять весь шард ролика.
+    try:
+        reg["video_okno"] = __import__("video_okno")
+    except Exception as exc:
+        print(f"  вид «video_okno» недоступен: {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
     return reg
 
 
