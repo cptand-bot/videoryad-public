@@ -161,7 +161,18 @@ def main():
     for sc in scenes:
         sid = int(sc["id"])
         dur = float(sc["duration_sec"])
-        a, b = t, t + dur
+        # ОТСЧЁТ ОТ `start_sec` СЦЕНЫ, НЕ ОТ ПОЗИЦИИ В СПИСКЕ (29.11.2026,
+        # живой баг, usuario-8d). На ПОЛНОМ scenes.json это совпадает (сцены
+        # идут подряд без зазоров), но точечная врезка ОДНОЙ сцены (гоча
+        # 14.10) передаёт json с единственным элементом — накопление с t=0.0
+        # давало окно [0, dur] вместо настоящей позиции сцены в ролике, и
+        # вытаскивало субтитр ЧУЖОЙ сцены. `start_sec` уже лежит в каждой
+        # сцене (`scenes_from_srt.py`) — считать заново незачем.
+        if "start_sec" in sc:
+            a = float(sc["start_sec"])
+        else:
+            a = t
+        b = a + dur
         t = b
         lines = []
         for ln in events:
