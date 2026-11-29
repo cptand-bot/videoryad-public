@@ -262,7 +262,7 @@ jobs:
 
       - name: Set up python deps for classify/shard
         if: steps.pick.outputs.have == 'true'
-        run: python3 -m pip install --quiet pillow
+        run: python3 -m pip install --quiet pillow numpy
 
       - name: Claude Code — split + classify (only if a token is configured)
         if: steps.pick.outputs.have == 'true' && steps.cls.outputs.classified == 'no' && steps.facts.outputs.has_token == 'yes'
@@ -599,7 +599,7 @@ jobs:
             fi
           done
           echo "инструменты на месте: $(ffmpeg -version 2>/dev/null | head -1)"
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow numpy
 
       - name: Ключи из Secrets (в репозиторий они не попадают никогда)
         env:
@@ -894,7 +894,7 @@ jobs:
             fi
           done
           echo "инструменты на месте: $(ffmpeg -version 2>/dev/null | head -1)"
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow numpy
 
       # No clip cache on the parallel path: a rebuild re-renders every clip
       # (80 scenes / 12 shards ≈ 3-5 min wall) — faster than the old single-runner
@@ -1180,7 +1180,7 @@ jobs:
             fi
           done
           echo "инструменты на месте: $(ffmpeg -version 2>/dev/null | head -1)"
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow numpy
 
       - name: Prepare per-scene captions (burned LAST, above pop-ups)
         id: caps
@@ -1566,7 +1566,7 @@ jobs:
             fi
           done
           echo "инструменты на месте: $(ffmpeg -version 2>/dev/null | head -1)"
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow numpy
 
       - name: Ключи из Secrets (в репозиторий они не попадают никогда)
         env:
@@ -1683,7 +1683,7 @@ jobs:
           if [ -z "$sc" ] || [ ! -d "$proj/images" ]; then
             echo "листы не собираю: нет файла сцен или папки кадров"; exit 0
           fi
-          python3 -m pip install --quiet pillow 2>/dev/null || true
+          python3 -m pip install --quiet pillow numpy 2>/dev/null || true
           python3 assembler/template/contact_sheet.py "$sc" "$proj/images" "$proj/thumbs" \
             || echo "contact_sheet не отработал — листов не будет, сборку не роняю"
           n=$(ls "$proj"/thumbs/sheet_*.jpg 2>/dev/null | wc -l)

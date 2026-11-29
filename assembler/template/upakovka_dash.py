@@ -229,15 +229,22 @@ function makeIt(){
 // чтобы оно уже пришло с моим выбором, вот в этом свёрнутом варианте»).
 // Пишем КАЖДОЕ действие сразу, а не в конце: вкладку он закрывает когда
 // захочет, и «конца работы» у дашборда нет — он пересобирается весь день.
-function sost(item, patch){
+// КАНАЛ И ТЕМА ЕДУТ С КАЖДЫМ ЗАПИСЫВАЮЩИМ КЛИКОМ (29.11, тот же класс
+// мины, что в `_svoya_kartochka` 19.11 — там это починили для /make,
+// /kartinki, /more, /metka, здесь для /sostoyanie не было сделано вообще:
+// «скрыть» писало только номер карточки, а номер плывёт при пересборке
+// списка тем. Его слово: «если скрыто, оно должно быть свернуто всё» —
+// то есть после пересборки тоже, не только до неё).
+function sost(item, patch, ch, tema){
   try{ fetch('/sostoyanie', {method:'POST',
        headers:{'Content-Type':'application/json'},
-       body: JSON.stringify({item:item, patch:patch})}); }catch(e){}
+       body: JSON.stringify({item:item, patch:patch,
+                             ch:ch||'', tema:tema||''})}); }catch(e){}
 }
 // СВЕРНУТЬ / РАЗВЕРНУТЬ ВСЮ КАРТОЧКУ. Прячутся ДЕВЯТЬ отвергнутых
 // вариантов и сетка превью; его выбор и описание с кнопкой «копировать»
 // остаются на виду — «мне только осталось скопировать описание».
-function cardFold(item){
+function cardFold(item, ch, tema){
   var v = document.getElementById('vars-' + item);
   var b = document.getElementById('foldbtn-' + item);
   if(!v){ return; }
@@ -245,7 +252,7 @@ function cardFold(item){
   v.style.display = hide ? 'none' : 'block';
   if(b){ b.textContent = hide ? 'развернуть варианты'
                               : 'свернуть — с этим закончил'; }
-  sost(item, {'свёрнута': hide});
+  sost(item, {'свёрнута': hide}, ch, tema);
   foldRemember(v, hide);
 }
 // ПАМЯТЬ БРАУЗЕРА НА ВИД КАРТОЧКИ (10.11). Состояние на диске ключуется
@@ -280,7 +287,7 @@ document.addEventListener('DOMContentLoaded', foldRestore);
 // понимал, что это я уже сделал, это будет мне сигналом»). Карточка
 // остаётся, но описание прячется и помечается галочкой — видно с одного
 // взгляда, что по этому ролику описание уже ушло на YouTube.
-function copy(txt,el,descId,item){
+function copy(txt,el,descId,item,ch,tema){
   navigator.clipboard.writeText(txt).then(function(){
     el.textContent='скопировано';
     el.classList.add('done');
@@ -292,7 +299,7 @@ function copy(txt,el,descId,item){
         if(m){ m.style.display='block'; }
         el.textContent='описание скопировано ✓';
       }
-      if(item!==undefined){ sost(item, {'описание_скопировано': true}); }
+      if(item!==undefined){ sost(item, {'описание_скопировано': true}, ch, tema); }
     } else {
       setTimeout(function(){el.textContent='копировать';el.classList.remove('done')},1200);
     }
@@ -302,19 +309,19 @@ function copy(txt,el,descId,item){
 // описанием: «чтобы тоже мне не мешало, чтобы я понимал, что с этим я
 // уже закончил»). Блок сворачивается в узкую строку с галочкой, клик по
 // ней разворачивает обратно.
-function fold(id, item, kind){
+function fold(id, item, kind, ch, tema){
   var b=document.getElementById(id);
   var m=document.getElementById(id+'-mark');
   if(b){ b.style.display='none'; }
   if(m){ m.style.display='block'; }
-  if(kind){ var p={}; p['скрыто_'+kind]=true; sost(item, p); }
+  if(kind){ var p={}; p['скрыто_'+kind]=true; sost(item, p, ch, tema); }
 }
-function unfoldBlock(id, item, kind){
+function unfoldBlock(id, item, kind, ch, tema){
   var b=document.getElementById(id);
   var m=document.getElementById(id+'-mark');
   if(b){ b.style.display='block'; }
   if(m){ m.style.display='none'; }
-  if(kind){ var p={}; p['скрыто_'+kind]=false; sost(item, p); }
+  if(kind){ var p={}; p['скрыто_'+kind]=false; sost(item, p, ch, tema); }
 }
 // ЕЩЁ ДЕСЯТЬ ВАРИАНТОВ (07.11). Агент думает около минуты — пишем об
 // этом прямо, чтобы кнопка не выглядела залипшей.
@@ -409,27 +416,28 @@ function pvGolos(item){
   btn.textContent = 'стоп';
   hint.textContent = 'говори — текст появится в поле; «стоп» закончит';
 }
-function unfold(descId,btnId,item){
+function unfold(descId,btnId,item,ch,tema){
   var d=document.getElementById(descId);
   var m=document.getElementById(descId+'-mark');
   var b=document.getElementById(btnId);
   if(d){ d.style.display='block'; }
   if(m){ m.style.display='none'; }
   if(b){ b.textContent='копировать описание'; b.classList.remove('done'); }
-  if(item!==undefined){ sost(item, {'описание_скопировано': false}); }
+  if(item!==undefined){ sost(item, {'описание_скопировано': false}, ch, tema); }
 }
 // СВОЙ ВАРИАНТ ЗАГОЛОВКА (08.11, его просьба: «чтобы было поле, не
 // обязательное, куда бы я мог вставить свой вариант, который я взял и сделал
 // для этой статьи. Чтобы ты понимал, что я беру, что я сделал сам»).
 // Это самый ценный материал для обучения: не выбор из наших десяти, а то,
 // что он написал сам, когда ни один не подошёл.
-function svoy(item, kind, id, btn){
+function svoy(item, kind, id, btn, ch, tema){
   var el = document.getElementById(id);
   var t = (el && el.value || '').trim();
   if(!t){ el && el.focus(); return; }
   btn.disabled = true; var was = btn.textContent; btn.textContent = '…';
   fetch('/zhurnal', {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({kind:'свой_'+kind, text:t, item:item})})
+        body: JSON.stringify({kind:'свой_'+kind, text:t, item:item,
+                              ch:ch||'', tema:tema||''})})
    .then(function(){ btn.textContent = 'записано ✓'; btn.classList.add('done');
                      el.readOnly = true; })
    .catch(function(){ btn.disabled = false; btn.textContent = was; });
@@ -438,23 +446,24 @@ function svoy(item, kind, id, btn){
 // заголовка не записан»). Раньше текст уходил только по кнопке «записать
 // мой вариант»: вписал, обновил страницу — и труд пропал. Теперь поле
 // сохраняется само, как только он ушёл из него или перестал печатать.
-function svoyAuto(el, item, kind){
+function svoyAuto(el, item, kind, ch, tema){
   var t = (el && el.value || '').trim();
   if(!t || t === (el.dataset.saved || '')){ return; }
   el.dataset.saved = t;
   try{ fetch('/zhurnal', {method:'POST',
        headers:{'Content-Type':'application/json'},
-       body: JSON.stringify({kind:'свой_'+kind, text:t, item:item})}); }
+       body: JSON.stringify({kind:'свой_'+kind, text:t, item:item,
+                             ch:ch||'', tema:tema||''})}); }
   catch(e){}
   var h = el.parentNode && el.parentNode.querySelector('button');
   if(h && !h.classList.contains('done')){ h.textContent = 'записано само ✓'; }
 }
-function svoyWatch(el, item, kind){
+function svoyWatch(el, item, kind, ch, tema){
   var t = null;
-  el.addEventListener('blur', function(){ svoyAuto(el, item, kind); });
+  el.addEventListener('blur', function(){ svoyAuto(el, item, kind, ch, tema); });
   el.addEventListener('input', function(){
     clearTimeout(t);
-    t = setTimeout(function(){ svoyAuto(el, item, kind); }, 1200);
+    t = setTimeout(function(){ svoyAuto(el, item, kind, ch, tema); }, 1200);
   });
 }
 // ПРАВКА ПРИМЕНЁННОГО ЗАГОЛОВКА (28.11, его слово: «применил заголовок,
@@ -464,16 +473,16 @@ function svoyWatch(el, item, kind){
 // в поле и снимает замок, чтобы записать исправление поверх (из_журнала
 // в upakovka_dash.py берёт ПОСЛЕДНЮЮ запись — исправление станет новым
 // выбором само, без отдельного «режима редактирования» на сервере).
-function fixTitle(item, current){
+function fixTitle(item, current, ch, tema){
   var vars = document.getElementById('vars-' + item);
   if(vars && vars.style.display === 'none'){
     vars.style.display = 'block';
     foldRemember(vars, false);
-    sost(item, {'свёрнута': false});
+    sost(item, {'свёрнута': false}, ch, tema);
     var fb = document.getElementById('foldbtn-' + item);
     if(fb){ fb.textContent = 'свернуть — с этим закончил'; }
   }
-  unfoldBlock('t' + item, item, 'заголовки');
+  unfoldBlock('t' + item, item, 'заголовки', ch, tema);
   var inp = document.getElementById('own-заголовки-' + item);
   if(!inp){ return; }
   inp.readOnly = false;
@@ -780,10 +789,11 @@ def page(items, day):
                 P.append('<div class="row" style="margin:0 0 9px">'
                          '<button onclick=\'copy(%s,this)\'>копировать '
                          'заголовок</button>'
-                         '<button onclick=\'fixTitle(%d,%s)\'>исправить '
+                         '<button onclick=\'fixTitle(%d,%s,%s,%s)\'>исправить '
                          'заголовок</button></div>'
                          % (json.dumps(_zag, ensure_ascii=False), _i,
-                            json.dumps(_zag, ensure_ascii=False)))
+                            json.dumps(_zag, ensure_ascii=False),
+                            _ch_js, _tema_js))
             if _nad_t or _nad_b:
                 P.append('<div class="hint" style="margin-bottom:8px">'
                          'надписи на превью: <b style="color:%s">%s</b></div>'
@@ -843,15 +853,19 @@ def page(items, day):
                     html.escape(desc)))
         P.append('<div id="%s-mark" style="display:%s;padding:10px 12px;'
                  'border:1px dashed %s;border-radius:7px;color:%s;'
-                 'font-size:13px;cursor:pointer" onclick="unfold(\'%s\',\'%s\',%d)">'
+                 'font-size:13px;cursor:pointer" '
+                 'onclick="unfold(\'%s\',\'%s\',%d,\'%s\',\'%s\')">'
                  '✓ описание скопировано — нажми, чтобы раскрыть</div>'
                  % (_did, "block" if _desc_hid else "none", _accent, _accent,
-                    _did, _bid, _i))
+                    _did, _bid, _i,
+                    html.escape(it.get("канал", ""), quote=True),
+                    html.escape(it.get("тема", ""), quote=True)))
         P.append('<div class="row"><button id="%s"%s '
-                 'onclick=\'copy(%s,this,"%s",%d)\'>%s</button>'
+                 'onclick=\'copy(%s,this,"%s",%d,%s,%s)\'>%s</button>'
                  '<span class="hint">%d знаков</span></div>'
                  % (_bid, ' class="done"' if _desc_hid else '',
                     json.dumps(desc, ensure_ascii=False), _did, _i,
+                    _ch_js, _tema_js,
                     "описание скопировано ✓" if _desc_hid
                     else "копировать описание", len(desc)))
         # ── ДЕСЯТЬ ВАРИАНТОВ И СЕТКА ПРЕВЬЮ — ЭТО И ЕСТЬ СВОРАЧИВАЕМАЯ
@@ -876,10 +890,12 @@ def page(items, day):
             P.append('<div id="%s-mark" style="display:%s;padding:9px 12px;'
                      'margin-top:14px;border:1px dashed %s;border-radius:7px;'
                      'color:%s;font-size:13px;cursor:pointer" '
-                     'onclick="unfoldBlock(\'%s\',%d,\'%s\')">✓ %s — скрыто, '
-                     'нажми чтобы раскрыть</div>'
+                     'onclick="unfoldBlock(\'%s\',%d,\'%s\',\'%s\',\'%s\')">'
+                     '✓ %s — скрыто, нажми чтобы раскрыть</div>'
                      % (_bid, "block" if _скрыт else "none", _accent, _accent,
-                        _bid, _i, key, lab))
+                        _bid, _i, key,
+                        html.escape(it.get("канал", ""), quote=True),
+                        html.escape(it.get("тема", ""), quote=True), lab))
             P.append('<div id="%s"%s>'
                      % (_bid, ' style="display:none"' if _скрыт else ''))
             P.append('<div class="lab">%s</div><ol>' % lab)
@@ -931,22 +947,27 @@ def page(items, day):
                      'style="flex:1;min-width:280px;padding:8px 10px;'
                      'border:1px solid var(--line);border-radius:6px;'
                      'background:#101014;color:inherit;font-size:13px">'
-                     '<button%s onclick=\'svoy(%d,"%s","%s",this)\'>'
+                     '<button%s onclick=\'svoy(%d,"%s","%s",this,%s,%s)\'>'
                      '%s</button></div>'
                      % (_sid, "заголовок", html.escape(_свой, quote=True),
                         " readonly" if _свой else "",
                         ' class="done"' if _свой else "", _i, key, _sid,
+                        _ch_js, _tema_js,
                         "записано ✓" if _свой else "записать мой вариант"))
               # поле сохраняется само (10.11) — кнопка остаётся как была
               P.append('<script>svoyWatch(document.getElementById("%s"),'
-                       '%d,"%s");</script>' % (_sid, _i, key))
+                       '%d,"%s",%s,%s);</script>'
+                       % (_sid, _i, key, _ch_js, _tema_js))
             P.append('<div class="row">'
-                     '<button onclick="fold(\'%s\',%d,\'%s\')">скрыть — с этим '
-                     'закончил</button>'
+                     '<button onclick="fold(\'%s\',%d,\'%s\',\'%s\',\'%s\')">'
+                     'скрыть — с этим закончил</button>'
                      '<button onclick=\'more(%d,"%s","%s",this,%s,%s)\'>'
                      'ещё 10 вариантов</button>'
                      '<span class="hint" id="%s-hint"></span></div>'
-                     % (_bid, _i, key, _i, key, _bid, _ch_js, _tema_js, _bid))
+                     % (_bid, _i, key,
+                        html.escape(it.get("канал", ""), quote=True),
+                        html.escape(it.get("тема", ""), quote=True),
+                        _i, key, _bid, _ch_js, _tema_js, _bid))
             P.append('</div>')
         # ПРЕВЬЮ — САМИ КАРТИНКИ, А НЕ ПРОМПТ (07.11). Файлы лежат в папке
         # темы как ПРЕВЬЮ-N.png; на страницу они отдаются по короткой ссылке
@@ -1017,10 +1038,14 @@ def page(items, day):
         P.append('</div>')          # конец vars-N
         # КНОПКА СВОРАЧИВАНИЯ КАРТОЧКИ — И ЕЁ ПАМЯТЬ (09.11)
         P.append('<div class="row" style="margin-top:12px">'
-                 '<button id="foldbtn-%d" onclick="cardFold(%d)">%s</button>'
+                 '<button id="foldbtn-%d" onclick="cardFold(%d,\'%s\',\'%s\')">'
+                 '%s</button>'
                  '<span class="hint">этот вид запомнится — следующая сборка '
                  'придёт такой же</span></div>'
-                 % (_i, _i, "развернуть варианты" if _сверн
+                 % (_i, _i,
+                    html.escape(it.get("канал", ""), quote=True),
+                    html.escape(it.get("тема", ""), quote=True),
+                    "развернуть варианты" if _сверн
                     else "свернуть — с этим закончил"))
         P.append('</div>')
     P.append('</div>')
@@ -1440,19 +1465,41 @@ def main():
 
         def do_sostoyanie(self):
             """ВИД КАРТОЧКИ РУКАМИ (09.11): свернул, развернул, скопировал
-            описание. Журнал этого не знает — он про ВЫБОР, а это про то,
-            что он уже закрыл. Пишем сразу, на каждое действие."""
+            описание, скрыл блок заголовков/надписей. Журнал этого не
+            знает — он про ВЫБОР, а это про то, что он уже закрыл. Пишем
+            сразу, на каждое действие.
+
+            НОМЕР КАРТОЧКИ ПРОВЕРЯЕМ КАНАЛОМ И ТЕМОЙ (29.11 — тот же класс
+            мины, что в `_svoya_kartochka` 19.11, но для этого маршрута его
+            не делали вообще: «скрыть»/«свернуть» писали состояние по
+            номеру карточки, а номер плывёт при каждой пересборке `items`
+            (новая тема дня появилась — позиции сдвинулись). Итог — его
+            прямое слово 29.11: «если скрыто, оно должно быть свернуто
+            всё», а оно не оставалось, потому что писалось не в ту
+            карточку. Молчаливый except ниже ТОЖЕ был частью беды: даже
+            несовпадение канала/темы проглатывалось и отвечало "ok" —
+            теперь мисматч виден в ответе, как у всех остальных
+            обработчиков."""
             try:
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n).decode("utf-8"))
-                it = items[int(req.get("item", 0))]
+                idx = int(req.get("item", 0))
+                it = items[idx]
+                _svoya_kartochka(it, req, idx)
                 писать_состояние(
                     ключ_карточки(it.get("канал", ""), it.get("тема", ""),
                                   it.get("день") or a.day),
                     req.get("patch") or {})
-            except Exception:
-                pass
-            return self._ok()
+                body = {"ok": True}
+            except Exception as exc:
+                body = {"ok": False,
+                        "error": "%s: %s" % (type(exc).__name__, exc)}
+            out = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
 
         def do_zhurnal(self):
             """Клик по строке = выбор. Пишем, что именно он скопировал."""
