@@ -29,7 +29,6 @@ sluzhebnoe = _sl.sluzhebnoe
 
 import os
 import re
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -582,11 +581,17 @@ def parse(ans):
     return out
 
 
-def do_one(folder):
+def контекст_задания(folder):
+    """Собирает весь контекст (текст статьи + его вкус + банк фраз), чтобы
+    САМ Claude Code написал описание/заголовки/надписи — внешний агент
+    (Codex/ChatGPT) в упаковщике ТОЛЬКО картинки, текст НЕ зовёт (его слово
+    24.11, повтор 29.11: «через кодекс текст не идёт, через тебя, через
+    клауд-код»). Возвращает готовый текст задания — тот же, что раньше
+    уходил в codex_ask.sh — чтобы писать по нему, не выдумывая правила
+    заново на каждый заход."""
     src = find_text(folder)
     if not src:
-        print("  ✗ нет текста статьи: %s" % folder)
-        return False
+        return None, None, None
     ch = channel_of(folder)
     title = os.path.basename(folder)
     text = read_text(src)
@@ -602,19 +607,22 @@ def do_one(folder):
         avtorskoe=_avtorskoe_блок(ch or ""),
         geo_opyt=_geo_opyt_блок(ch or "", title),
         bank=lib_text("bank.txt"))
+    return ch, title, task
 
-    tmp = os.path.join(folder, "ЗАДАНИЕ-УПАКОВКА.txt")
-    open(tmp, "w", encoding="utf-8").write(task)
-    print("  %s / %s — спрашиваю агента (%d знаков)…" % (ch, title, len(text)))
-    r = subprocess.run(["bash", os.path.join(HERE, "codex_ask.sh"), tmp],
-                       capture_output=True, text=True, timeout=1800)
-    ans_path = tmp[:-4] + ".ОТВЕТ.txt"
-    if not os.path.exists(ans_path):
-        print("  ✗ агент не ответил: %s" % (r.stderr or "")[:160])
+
+def do_one(folder, from_text=None):
+    ch = channel_of(folder)
+    title = os.path.basename(folder)
+    if not from_text:
+        print("  ✗ текст упаковки пишет Claude Code, не внешний агент "
+              "(его слово 24.11, повтор 29.11) — codex_ask.sh здесь больше "
+              "не зовётся. Сначала: --контекст, затем --from-text <файл с "
+              "готовым ===ОПИСАНИЕ===/===ЗАГОЛОВКИ===/===НАДПИСИ===/"
+              "===ПАТТЕРН===>")
         return False
-    data = parse(read_text(ans_path))
+    data = parse(read_text(from_text))
     if not data["описание"]:
-        print("  ✗ в ответе нет блока ОПИСАНИЕ — формат не соблюдён")
+        print("  ✗ в тексте нет блока ОПИСАНИЕ — формат не соблюдён")
         return False
     data["канал"], data["тема"], data["папка"] = ch, title, folder
 
@@ -677,16 +685,41 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--all", action="store_true", help="все темы внутри папки")
+    ap.add_argument("--контекст", action="store_true",
+                     help="напечатать задание (текст+вкус+банк), чтобы по "
+                          "нему текст написал сам Claude Code — агента НЕ "
+                          "зовёт")
+    ap.add_argument("--from-text",
+                     help="записать уже готовый (написанный Claude Code) "
+                          "ответ в формате ===ОПИСАНИЕ===/===ЗАГОЛОВКИ===/"
+                          "===НАДПИСИ===/===ПАТТЕРН=== — один файл, только "
+                          "без --all")
     a = ap.parse_args()
     root = os.path.abspath(a.folder)
+    if a.контекст:
+        if a.all:
+            print("--контекст только на одну тему, не на --all")
+            return 1
+        ch, title, task = контекст_задания(root)
+        if task is None:
+            print("  ✗ нет текста статьи: %s" % root)
+            return 1
+        print(task)
+        return 0
     if a.all:
         targets = [os.path.join(root, d) for d in sorted(os.listdir(root))
                    if os.path.isdir(os.path.join(root, d))]
-        targets = [t for t in targets if find_text(t)]
-    else:
-        targets = [root]
+        targets = [t for t in targets if find_text(t)
+                   and not os.path.exists(os.path.join(t, "УПАКОВКА.json"))]
+        print("УПАКОВКА: %d тем без УПАКОВКА.json — текст на каждую пишет "
+              "Claude Code сам (--контекст на тему, затем --from-text), "
+              "здесь никакой агент не зовётся:" % len(targets))
+        for t in targets:
+            print("  ·", t)
+        return 0
+    targets = [root]
     print("УПАКОВКА: %d тем" % len(targets))
-    ok = sum(1 for t in targets if do_one(t))
+    ok = sum(1 for t in targets if do_one(t, from_text=a.from_text))
     print("готово: %d из %d" % (ok, len(targets)))
     return 0 if ok == len(targets) else 1
 
