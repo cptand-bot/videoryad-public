@@ -287,6 +287,121 @@ def _img_wh(ffprobe, src):
 NARROW_W, NARROW_H = 1600, 900
 
 
+# ─────────────────────────── ЗУМ БЕЗ ДРОЖИ (29.11.2026) ────────────────────
+# Было: `zoompan` считал зум фильтром ffmpeg — он двигает окно ЦЕЛЫМИ
+# пикселями, и на медленном наезде/отъезде это видно дрожью (его прямое
+# слово 29.11: «не было у нас такого», поймал на сданном ролике). Это не
+# новая поломка — код с зумом не менялся с 04.11, просто сейчас заметили.
+# Ровно тот же диагноз уже ставили 03.11 для эффекта «врезка+радар»
+# (fx_inset.py, читай его шапку): разброс движения между соседними кадрами
+# у `zoompan` 0,13×…3,75× от среднего, у покадрового кропа с ДРОБНЫМИ
+# координатами — 0,88×…1,10×. Но починку 03.11 занесли только во врезку
+# (максимум 3 сцены на ролик, только ПЛАНЕТА) — обычный Кен-Бёрнс всех
+# остальных фото-сцен (большинство кадров любого ролика, любой канал) так и
+# остался на `zoompan`. Здесь — та же техника (PIL `resize(box=…)` с
+# дробными координатами), но формула z(t) СВОЯ под каждую ветку, закрытой
+# формой повторяющая то, что раньше ZOOMPAN копил кадр за кадром (та же
+# скорость и тот же предел — меняется только точность позиционирования,
+# не темп и не диапазон наезда).
+def _zoom_workers():
+    v = os.environ.get("VIDEORYAD_FX_WORKERS")
+    if v:
+        return max(1, int(v))
+    n = os.cpu_count() or 2
+    return max(1, n if os.environ.get("GITHUB_ACTIONS") else min(2, n))
+
+
+def _zoom_z_at(i, kind, direction):
+    """z на кадре i — та же формула, что раньше копилась внутри zoompan."""
+    if kind == "narrow":
+        return min(1.0 + 0.00025 * i, 1.06)
+    if kind == "portrait":
+        if direction == "in":
+            return min(1.0 + 0.00035 * i, 1.08)
+        return max(1.08 - 0.00035 * i, 1.0)
+    if direction == "in":
+        return min(1.0 + 0.0006 * i, 1.18)
+    return max(1.18 - 0.0006 * i, 1.0)
+
+
+_ZOOM_BASE = None
+_ZOOM_KIND = None
+_ZOOM_DIR = None
+
+
+def _zoom_one(arg):
+    from PIL import Image
+    i, out_dir = arg
+    base = _ZOOM_BASE
+    bw, bh = base.size
+    z = _zoom_z_at(i, _ZOOM_KIND, _ZOOM_DIR)
+    cw, ch = bw / z, bh / z
+    l, t = (bw - cw) / 2.0, (bh - ch) / 2.0
+    base.resize((W, H), Image.BICUBIC, box=(l, t, l + cw, t + ch)).save(
+        os.path.join(out_dir, "z_%04d.jpg" % i), quality=95)
+    return i
+
+
+def _zoom_init(base, kind, direction):
+    global _ZOOM_BASE, _ZOOM_KIND, _ZOOM_DIR
+    _ZOOM_BASE, _ZOOM_KIND, _ZOOM_DIR = base, kind, direction
+
+
+def _zoom_frames(base_im, frames, kind, direction, out_dir):
+    """Пишет frames кадров z_%04d.jpg в out_dir из base_im (уже нужного
+    базового размера — см. вызовы ниже: 2560x1440 для обычной ветки,
+    1920x1080 для узкой/портретной, где это уже готовый композит)."""
+    os.makedirs(out_dir, exist_ok=True)
+    args = [(i, out_dir) for i in range(frames)]
+    n = min(_zoom_workers(), 8)
+    if n > 1 and frames > 30:
+        import multiprocessing as mp
+        try:
+            with mp.get_context("fork").Pool(n, _zoom_init, (base_im, kind, direction)) as pool:
+                for _ in pool.imap_unordered(_zoom_one, args, chunksize=8):
+                    pass
+            return
+        except Exception as e:
+            print("  зум в один поток (%s)" % e, file=sys.stderr)
+    _zoom_init(base_im, kind, direction)
+    for a in args:
+        _zoom_one(a)
+
+
+def _cover_resize(im, tw, th):
+    """Покрыть tw×th целиком (центрированный кроп), как ffmpeg
+    scale=...:force_original_aspect_ratio=increase,crop=tw:th."""
+    from PIL import Image
+    sw, sh = im.size
+    k = max(tw / float(sw), th / float(sh))
+    nw, nh = max(1, round(sw * k)), max(1, round(sh * k))
+    im2 = im.resize((nw, nh), Image.LANCZOS)
+    l, t = (nw - tw) // 2, (nh - th) // 2
+    return im2.crop((l, t, l + tw, t + th))
+
+
+def _narrow_portrait_base(src_im, fgw, fgh):
+    """Композит «фон размытый+затемнённый, поверх кадр по центру» — то же,
+    что ffmpeg split+scale+boxblur+eq+overlay, но одним PIL-проходом,
+    СТАТИЧНЫЙ кадр (зум накладывается поверх уже этого композита, как и
+    раньше поверх [base] у zoompan)."""
+    from PIL import Image, ImageFilter
+    import numpy as np
+    bg = _cover_resize(src_im, W, H).convert("RGB")
+    bg = bg.filter(ImageFilter.GaussianBlur(24))
+    arr = np.asarray(bg, dtype=np.float32)
+    gray = (arr[..., 0] * 0.299 + arr[..., 1] * 0.587 + arr[..., 2] * 0.114)[..., None]
+    arr = gray + (arr - gray) * 0.65          # saturation=0.65
+    arr = arr - 0.12 * 255.0                  # brightness=-0.12
+    bg = Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
+    fw, fh = src_im.size
+    k = min(fgw / float(fw), fgh / float(fh))
+    nw, nh = max(1, round(fw * k)), max(1, round(fh * k))
+    fg = src_im.convert("RGB").resize((nw, nh), Image.LANCZOS)
+    bg.paste(fg, ((W - nw) // 2, (H - nh) // 2))
+    return bg
+
+
 def build_image_clip(ffmpeg, src, out_path, duration, ffprobe="ffprobe"):
     frames = int(duration * FPS)
     w, h = _img_wh(ffprobe, src)
@@ -322,54 +437,53 @@ def build_image_clip(ffmpeg, src, out_path, duration, ffprobe="ffprobe"):
     fx_in, fx_steps, fx_out = _fx_layers(sid, duration)  # блик/пылинки/дымка
     tail = (("," + fxc) if fxc else "")
 
+    from PIL import Image
+    import tempfile
+    import shutil as _shutil
+    src_im = Image.open(src).convert("RGB")
+
     if portrait or narrow:
         # blurred-fill: whole image visible (fit by the frame), sides filled
         # with a darkened, blurred, zoomed copy of the same image. Gentle push
         # on the composite so no edge is ever revealed. Faces never get cut.
         if narrow:
-            # Наезд ТОЛЬКО внутрь и мягкий.
-            z = "min(zoom+0.00025,1.06)"
+            kind, direction = "narrow", "in"
             # Коробка переднего плана — вписанная в рамку, не родной размер:
-            # см. `_fit_box` выше. Пропорции сохраняет сам ffmpeg (decrease).
+            # см. `_fit_box` выше. Пропорции сохраняет LANCZOS (decrease).
             fgw, fgh = _fit_box(w, h, W, H)
             print("  узкий кадр %dx%d → %dx%d (%.2f× рамки по ширине), "
                   "поля — размытая копия" % (w, h, fgw, fgh, fgw / float(W)),
                   flush=True)
         else:
-            z = ("min(zoom+0.00035,1.08)" if random.random() < 0.5
-                 else "if(eq(on,0),1.08,max(zoom-0.00035,1.0))")
+            kind = "portrait"
+            direction = "in" if random.random() < 0.5 else "out"
             fgw, fgh = W, H
-        core = (
-            f"[0:v]split=2[bg][fg];"
-            f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-            f"boxblur=24:2,eq=brightness=-0.12:saturation=0.65[bgb];"
-            f"[fg]scale={fgw}:{fgh}:force_original_aspect_ratio=decrease[fgs];"
-            f"[bgb][fgs]overlay=(W-w)/2:(H-h)/2[base];"
-            f"[base]zoompan=z='{z}':x='{_ZX}':y='{_ZY}':"
-            f"d={frames}:s={W}x{H}:fps={FPS}{tail}"
-        )
+        base_im = _narrow_portrait_base(src_im, fgw, fgh)
     else:
-        zoom_dir = random.choice(["in", "out"])
-        zexpr = ("min(zoom+0.0006,1.18)" if zoom_dir == "in"
-                 else "if(eq(on,0),1.18,max(zoom-0.0006,1.0))")
-        core = (
-            f"[0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
-            f"zoompan=z='{zexpr}':x='{_ZX}':y='{_ZY}':"
-            f"d={frames}:s={W}x{H}:fps={FPS}{tail}"
-        )
+        kind, direction = "general", random.choice(["in", "out"])
+        base_im = _cover_resize(src_im, 2560, 1440)
 
-    # Субтитры всегда идут ПОСЛЕДНИМИ — поверх эффектов, иначе виньетка
-    # притемняет их край, а блик проезжает по тексту.
-    if fx_steps:
-        vf = f"{core}[vfx];{fx_steps};[{fx_out}]format=yuv420p{_caps(out_path)}[final]"
-    else:
-        vf = f"{core},format=yuv420p{_caps(out_path)}[final]"
-    out_map = ["-map", "[final]"]
+    tmp_frames = tempfile.mkdtemp(prefix="zoom_")
+    try:
+        _zoom_frames(base_im, frames, kind, direction, tmp_frames)
 
-    cmd = [ffmpeg, "-y", *_threads_args(), "-loop", "1", "-i", src, *fx_in,
-           "-filter_complex", vf, *out_map, "-t", str(duration),
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("VIDEORYAD_CRF", "16"), "-pix_fmt", "yuv420p", out_path]
-    subprocess.run(cmd, check=True, capture_output=True)
+        # Субтитры всегда идут ПОСЛЕДНИМИ — поверх эффектов, иначе виньетка
+        # притемняет их край, а блик проезжает по тексту. Зум уже «впечён» в
+        # кадры на диске — здесь остаётся только fxc (виньетка/дыхание/зерно).
+        core = f"[0:v]{fxc}" if fxc else "[0:v]null"
+        if fx_steps:
+            vf = f"{core}[vfx];{fx_steps};[{fx_out}]format=yuv420p{_caps(out_path)}[final]"
+        else:
+            vf = f"{core},format=yuv420p{_caps(out_path)}[final]"
+        out_map = ["-map", "[final]"]
+
+        cmd = [ffmpeg, "-y", *_threads_args(), "-framerate", str(FPS),
+               "-i", os.path.join(tmp_frames, "z_%04d.jpg"), *fx_in,
+               "-filter_complex", vf, *out_map, "-t", str(duration),
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("VIDEORYAD_CRF", "16"), "-pix_fmt", "yuv420p", out_path]
+        subprocess.run(cmd, check=True, capture_output=True)
+    finally:
+        _shutil.rmtree(tmp_frames, ignore_errors=True)
 
 
 _FX = None
@@ -417,12 +531,11 @@ def _fx_dir():
 
 # ЗУМ ИДЁТ ИЗ ЦЕНТРА, А НЕ ОТ УГЛА (28.10, прямое наблюдение пользователя:
 # «какой-то странный зум, тянет всё вправо, не по центру зумит… особенно видно
-# на цитатах»). У фильтра `zoompan` координаты по умолчанию x=0, y=0 — то есть
-# окно зума прижато к ЛЕВОМУ ВЕРХНЕМУ УГЛУ, и кадр на глазах уезжает в
-# сторону. Центр надо задавать руками. На карточках-цитатах это било сильнее
-# всего: уезжающий текст виден сразу, в отличие от фотографии.
-_ZX = "iw/2-(iw/zoom/2)"
-_ZY = "ih/2-(ih/zoom/2)"
+# на цитатах»). Раньше это держали координаты `_ZX`/`_ZY` фильтра `zoompan`
+# (его x=0,y=0 по умолчанию прижимает окно к левому верхнему углу). С
+# 29.11 зум — покадровый PIL-кроп (см. `_zoom_one` выше), центрирование в
+# нём встроено арифметикой (`l,t = (bw-cw)/2, (bh-ch)/2`) — отдельные
+# константы координат больше не нужны, убраны вместе с `zoompan`.
 
 
 def _fx_chain(sid):
