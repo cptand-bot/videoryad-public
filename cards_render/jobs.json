@@ -1,0 +1,16 @@
+[
+ {
+  "scene": 45,
+  "view": "cinematic.depth_of_field",
+  "dur": 11.84,
+  "anim": 11.84,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_045.jpg",
+   "watermark": "ПЛАНЕТА"
+  },
+  "mode": "frame"
+ }
+]
