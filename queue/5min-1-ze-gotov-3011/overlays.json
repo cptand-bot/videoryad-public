@@ -1,0 +1,109 @@
+{
+  "anchor": "top",
+  "2": {
+    "text": {
+      "words": "ЗЕЛЕНСКИЙ",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 3.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "13": {
+    "text": {
+      "words": "ТРАМП",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "ding",
+      "at": 2.8,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "18": {
+    "text": {
+      "words": "РЮТТЕ",
+      "color": "red",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 3.2,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "26": {
+    "text": {
+      "words": "ИНФРАСТРУКТУРА",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 3.5,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "31": {
+    "text": {
+      "words": "КАБМИН",
+      "color": "green",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 2.9,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "37": {
+    "text": {
+      "words": "ЦЕНЗУРА",
+      "color": "red",
+      "pos": "tl",
+      "at": 2.7,
+      "scale": 1.0,
+      "sound": "mashinka"
+    }
+  },
+  "42": {
+    "text": {
+      "words": "СИРОТЮК",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "ding",
+      "at": 3.1,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "51": {
+    "text": {
+      "words": "НАТО",
+      "color": "white",
+      "pos": "mc",
+      "font": "default",
+      "sound": "pop",
+      "at": 3.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "55": {
+    "text": {
+      "words": "КУШНЕР",
+      "color": "green",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 2.8,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
