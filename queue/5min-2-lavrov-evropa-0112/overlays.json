@@ -1,0 +1,103 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "ЗЕЛЕНСКИЙ",
+      "pos": "tl",
+      "at": 2.8,
+      "sound": "pop",
+      "scale": 1.0,
+      "color": "yellow"
+    }
+  },
+  "4": {
+    "text": {
+      "words": "ТРАМП",
+      "pos": "tl",
+      "at": 2.8,
+      "sound": "ding",
+      "scale": 1.0,
+      "color": "white"
+    }
+  },
+  "15": {
+    "text": {
+      "words": "ДОНБАСС",
+      "pos": "mc",
+      "at": 3.0,
+      "sound": "zatvor",
+      "scale": 1.0,
+      "color": "red"
+    }
+  },
+  "16": {
+    "text": {
+      "words": "КОМПРОМИСС",
+      "pos": "tr",
+      "at": 2.7,
+      "sound": "ding",
+      "scale": 1.0,
+      "color": "orange"
+    }
+  },
+  "25": {
+    "text": {
+      "words": "ПУТИН",
+      "pos": "ml",
+      "at": 2.8,
+      "sound": "ding",
+      "scale": 1.0,
+      "color": "green"
+    }
+  },
+  "30": {
+    "text": {
+      "words": "АГРЕССОР",
+      "pos": "tl",
+      "at": 2.9,
+      "sound": "zatvor",
+      "scale": 1.0,
+      "color": "yellow"
+    }
+  },
+  "33": {
+    "text": {
+      "words": "Г8",
+      "pos": "tc",
+      "at": 3.0,
+      "sound": "pop",
+      "scale": 1.0,
+      "color": "white"
+    }
+  },
+  "41": {
+    "text": {
+      "words": "ЛИНИЯ ФРОНТА",
+      "pos": "tl",
+      "at": 2.8,
+      "sound": "zatvor",
+      "scale": 1.0,
+      "color": "red"
+    }
+  },
+  "44": {
+    "text": {
+      "words": "ВАЛДАЙ",
+      "pos": "mc",
+      "at": 3.0,
+      "sound": "pop",
+      "scale": 1.0,
+      "color": "orange"
+    }
+  },
+  "52": {
+    "text": {
+      "words": "ЦЕНА МИРА",
+      "pos": "tr",
+      "at": 2.8,
+      "sound": "zatvor",
+      "scale": 1.0,
+      "color": "green"
+    }
+  }
+}
