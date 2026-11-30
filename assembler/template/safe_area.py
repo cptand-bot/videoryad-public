@@ -232,7 +232,10 @@ def _sobrat(пути):
     файлы = []
     for p in пути:
         if os.path.isdir(p):
-            for корень, _, имена in os.walk(p):
+            for корень, папки, имена in os.walk(p):
+                # .trash/ и прочие скрытые папки — не кадры ролика, а архив
+                # снесённых рефетчем файлов; обход должен их не трогать.
+                папки[:] = [d for d in папки if not d.startswith(".")]
                 for и in sorted(имена):
                     if os.path.splitext(и)[1].lower() in ВИДЕО + КАДРЫ:
                         файлы.append(os.path.join(корень, и))
