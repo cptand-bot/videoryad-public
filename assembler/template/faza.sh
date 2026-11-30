@@ -604,11 +604,11 @@ print(1 if any(str(s.get('source','')) == 'local_donor' for s in sc) else 0)
     # obyazatelno.py для propuski.json/отметки.
     _UTV=".utverzhdeno.json"
     if [ ! -f "$_UTV" ]; then
-        _UTV_ДРУГАЯ="$PWD-cloud"
-        [[ "$PWD" == *-cloud ]] && _UTV_ДРУГАЯ="${PWD%-cloud}"
-        if [ -f "$_UTV_ДРУГАЯ/.utverzhdeno.json" ]; then
-            cp "$_UTV_ДРУГАЯ/.utverzhdeno.json" "$_UTV"
-            echo "[ОК]    .utverzhdeno.json найден в $_UTV_ДРУГАЯ, скопирован сюда"
+        _UTV_OTHER="$PWD-cloud"
+        [[ "$PWD" == *-cloud ]] && _UTV_OTHER="${PWD%-cloud}"
+        if [ -f "$_UTV_OTHER/.utverzhdeno.json" ]; then
+            cp "$_UTV_OTHER/.utverzhdeno.json" "$_UTV"
+            echo "[ОК]    .utverzhdeno.json найден в $_UTV_OTHER, скопирован сюда"
         fi
     fi
     if [ ! -f "$_UTV" ] && [ "$_KLON" != "1" ] && [ "${VIDEORYAD_SDACHA_BEZ_UTVERZHDENIYA:-0}" != "1" ]; then
