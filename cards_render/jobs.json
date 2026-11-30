@@ -1,101 +1,887 @@
 [
  {
-  "scene": 2,
-  "view": "bullets",
-  "dur": 14.5,
-  "anim": 14.5,
-  "tail_zoom": 0.06,
-  "watermark": "5 МИНУТ",
-  "channel": "5 МИНУТ",
-  "kwargs": {
-   "kick": "УВЕРЕННОСТЬ БЕЗ ПРОВЕРКИ",
-   "watermark": "5 МИНУТ",
-   "items": [
-    "Расписали будущее России",
-    "В своей правоте не сомневаются",
-    "С действительностью давно не сверялись"
-   ]
-  }
- },
- {
-  "scene": 13,
-  "view": "charts.pie",
-  "dur": 8.0,
-  "anim": 8.0,
+  "scene": 4,
+  "view": "zal_slova",
+  "dur": 8.7,
+  "anim": 2.6,
   "tail_zoom": 0.045,
   "watermark": "5 МИНУТ",
   "channel": "5 МИНУТ",
   "kwargs": {
-   "segments": [
-    {
-     "label": "Украина: границы 1991",
-     "value": 25.0
-    },
-    {
-     "label": "Россия: репарации",
-     "value": 25.0
-    },
-    {
-     "label": "Народ: покаяние",
-     "value": 25.0
-    },
-    {
-     "label": "Итог: распад России",
-     "value": 25.0
-    }
-   ],
-   "sobytiya": true,
+   "channel": "5 МИНУТ",
+   "dur": 8.7,
+   "sheets": [],
+   "text": "БЮДЖЕТ ГЕРМАНИИ 2027",
+   "na_polu": "210,4 МЛРД ЕВРО",
    "watermark": "5 МИНУТ"
   }
  },
  {
-  "scene": 44,
+  "scene": 5,
+  "view": "krupnoe_chislo",
+  "dur": 8.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 8.1,
+   "value": "210,4 МЛРД ЕВРО",
+   "kick": "госзаимствования Германии, бюджет 2027",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 7,
+  "view": "sceny.pechat",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.8,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "pechat",
+   "seconds": 7.8,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "опустился до двенадцати процентов",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 7.8,
+    "stamp": "утверждено"
+   }
+  },
+  "kwargs": {
+   "text": "опустился до двенадцати процентов",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 7.8,
+   "stamp": "утверждено"
+  }
+ },
+ {
+  "scene": 11,
+  "view": "kalendar",
+  "dur": 9.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.2,
+   "accent": "НОЯБРЬ 2026",
+   "value": "11",
+   "kick": "вопрос француза: против кого эта сила?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.3,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 13.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Военные приготовления на дорогах Германии",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.3,
+    "sobytiya": [
+     "Колонны НАТО на автобанах",
+     "Автобаны закрывают для гражданских",
+     "Железные дороги — приоритет военным"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Военные приготовления на дорогах Германии",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.3,
+   "sobytiya": [
+    "Колонны НАТО на автобанах",
+    "Автобаны закрывают для гражданских",
+    "Железные дороги — приоритет военным"
+   ]
+  }
+ },
+ {
+  "scene": 21,
   "view": "charts.cartogram",
-  "dur": 13.4,
-  "anim": 13.4,
+  "dur": 12.3,
+  "anim": 12.3,
   "tail_zoom": 0.045,
   "watermark": "5 МИНУТ",
   "channel": "5 МИНУТ",
   "kwargs": {
    "data": [
-    "Беларусь",
-    "Литва",
-    "НАТО"
+    "Польша",
+    "Германия"
    ],
    "mode": "bubble",
    "watermark": "5 МИНУТ"
   }
  },
  {
-  "scene": 50,
+  "scene": 22,
+  "view": "paper_typed",
+  "dur": 16.3,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "В Польше насчитали двадцать девять инцидентов, в шестнадцати случаях исполнителей арестовали",
+   "accent": "Польше",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "duel",
+  "dur": 12.7,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "Варшава",
+    "text": "Диверсии опасны для железных дорог",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "Москва",
+    "text": "Обвинения в причастности отвергает",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "pull",
+  "dur": 14.1,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "А британский генерал Ник Картер предлагает",
+   "accent": "Картер",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "marker_serif",
+  "dur": 15.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "превратить страны Балтии в военного дикобраза",
+   "accent": "Балтии",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "paper_hand",
+  "dur": 10.0,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Всё больше оружия, всё больше военных задач, всё больше укреплений",
+   "accent": "укреплений",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.1,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "В Швейцарию её явно не превращают",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.1,
+    "pary": [
+     "Россией — Швейцарию",
+     "Швейцарию — Литва"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "В Швейцарию её явно не превращают",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.1,
+   "pary": [
+    "Россией — Швейцарию",
+    "Швейцарию — Литва"
+   ]
+  }
+ },
+ {
+  "scene": 29,
   "view": "charts.cartogram",
-  "dur": 16.9,
-  "anim": 16.9,
+  "dur": 11.8,
+  "anim": 11.8,
   "tail_zoom": 0.045,
   "watermark": "5 МИНУТ",
   "channel": "5 МИНУТ",
   "kwargs": {
    "data": [
-    "Гродненская область"
+    "Латвия",
+    "Эстония"
    ],
-   "level": "region",
-   "admin": "Беларусь",
+   "title": "Латвия, Эстония понимают, что если всё",
+   "accent": [
+    "Латвия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "film.film_strip",
+  "dur": 11.5,
+  "anim": 11.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "shots": [
+    "cards/photo/card_030.jpg",
+    "cards/photo/card_030_2.jpg",
+    "cards/photo/card_030_3.jpg",
+    "cards/photo/card_030_4.jpg"
+   ],
+   "title": "НЕСОИЗМЕРИМО",
+   "captions": [
+    "Дизельный-Генерато",
+    "Дизельный-Генерато",
+    "Дизельный-Генерато",
+    "Дизельный-Генерато"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "polosy",
+  "dur": 12.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.3,
+   "items": [
+    "Было=31",
+    "Сейчас=9"
+   ],
+   "kick": "подводный флот Британии",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 12.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Собственными иголками надо бы разобраться",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.0,
+    "role": "британский эксперт по обороне"
+   }
+  },
+  "kwargs": {
+   "text": "Собственными иголками надо бы разобраться",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.0,
+   "role": "британский эксперт по обороне"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "chertezh",
+  "dur": 11.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.0,
+   "accent": "ОПЕРАТИВНЫЙ ПЛАН ГЕРМАНИИ",
+   "items": [
+    "Транзит войск НАТО",
+    "Маршруты снабжения",
+    "Дозаправка техники"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "charts.network",
+  "dur": 11.1,
+  "anim": 11.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Ракеты",
+     "label": "Ракеты",
+     "weight": 1.0
+    },
+    {
+     "id": "Транспортные артерии",
+     "label": "Транспортные артерии",
+     "weight": 3.0
+    },
+    {
+     "id": "Беспилотники",
+     "label": "Беспилотники",
+     "weight": 1.0
+    },
+    {
+     "id": "Спецназ",
+     "label": "Спецназ",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Ракеты",
+     "to": "Транспортные артерии",
+     "weight": 1.0
+    },
+    {
+     "from": "Беспилотники",
+     "to": "Транспортные артерии",
+     "weight": 1.0
+    },
+    {
+     "from": "Спецназ",
+     "to": "Транспортные артерии",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "sortirovka",
+  "dur": 9.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.3,
+   "left": "Готовы",
+   "right": "Отстают",
+   "items": [
+    "Польша",
+    "Финляндия",
+    "Швеция",
+    "Германия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.2,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 12.2,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Война касается и обычного человека",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.2,
+    "tezisy": [
+     "Дорогу перекроют",
+     "Поезд перенаправят",
+     "Резервистов посчитают на работе"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Война касается и обычного человека",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.2,
+   "tezisy": [
+    "Дорогу перекроют",
+    "Поезд перенаправят",
+    "Резервистов посчитают на работе"
+   ]
+  }
+ },
+ {
+  "scene": 42,
+  "view": "vyrezka.gazeta",
+  "dur": 11.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_042.jpg",
+   "author": "Лавров",
+   "title": "электричество и тепло включат в военный",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "zal",
+  "dur": 11.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Конфликт с Россией возможен через три-пять лет",
+   "words": [
+    "СКОРО"
+   ],
+   "sheets": [
+    "Генералы размечают автобаны",
+    "НАТО смотрит под землю"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 11.8,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "torn_split.torn_split",
+  "dur": 12.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "a_path": "cards/photo/card_045.jpg",
+   "b_path": "cards/photo/card_045_2.jpg",
+   "title": "плацдарм. Страны Балтии, по словам",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "zal_makety",
+  "dur": 10.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.8,
+   "sheets": [],
+   "text": "ПЕРЕБОИ С ЭЛЕКТРИЧЕСТВОМ",
+   "makety": [
+    "больница=БОЛЬНИЦЫ",
+    "лэп=ЭНЕРГОСЕТИ"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "kartoteka",
+  "dur": 11.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.9,
+   "accent": "Кая Каллас",
+   "kick": "советует заниматься своими делами",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "vyrezka.figura",
+  "dur": 13.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_048.jpg",
+   "author": "Песков",
+   "title": "но представителей Евросоюза Москва",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "tape",
+  "dur": 10.6,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Но сами европейцы то отказываются ехать в Москву, то объясняют, что от таких консультаций отказываться нельзя",
+   "accent": "Москву",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "otbivka",
+  "dur": 12.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.7,
+   "accent": "НАТО СМОТРИТ ПОД ЗЕМЛЮ",
+   "kick": "подземная война",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "pismo",
+  "dur": 10.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.5,
+   "text": "Тоннели, шахты, подземные сооружения хотят использовать для штабов и укрытия военных от беспилотников и спутникового",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "shtamp_lestnica",
+  "dur": 13.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.6,
+   "kick": "подземная оборона НАТО",
+   "items": [
+    "Нет опыта подземной войны",
+    "Нет специализированной системы"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "zal_pol",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.0,
+   "sheets": [
+    "Теперь опыт Украины заставляет",
+    "И под землю тоже лезут"
+   ],
+   "text": "На земле, в космосе, на Луне, под землёй",
+   "na_polu": "УКРАИНЫ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "zal_g01",
+  "dur": 12.7,
+  "anim": 12.7,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.7,
+   "sheets": [],
+   "text": "КНИГА О ЯДЕРНОЙ КАТАСТРОФЕ",
    "watermark": "5 МИНУТ"
   }
  },
  {
   "scene": 57,
-  "view": "quote",
-  "dur": 10.49,
-  "anim": 2.0,
-  "tail_zoom": 0.06,
+  "view": "cheklist",
+  "dur": 10.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
   "watermark": "5 МИНУТ",
   "channel": "5 МИНУТ",
   "kwargs": {
-   "text": "Кто получает право назначать цену этой войны и почему платить её снова должны те, кто этих условий не придумывал",
-   "accent": "цену этой войны",
+   "channel": "5 МИНУТ",
+   "dur": 10.6,
+   "items": [
+    "+собрать тревожный чемоданчик",
+    "+обеззаразить воду и продукты",
+    "?жить в бомбоубежище"
+   ],
+   "kick": "инструкция на случай ядерной атаки",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "strike",
+  "dur": 11.7,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Это должно успокоить человека",
+   "struck": "успокоить",
+   "fix": "испугать",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "zastavka",
+  "dur": 9.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.2,
+   "accent": "5 МИНУТ",
+   "kick": "итоги недели",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "zal_g18",
+  "dur": 14.3,
+  "anim": 14.3,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.3,
+   "sheets": [],
+   "text": "СПУТНИКИ НАД ЛУНОЙ",
+   "value": "5",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "pereskaz",
+  "dur": 13.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.8,
+   "items": [
+    "Контроль подлунного пространства",
+    "Диктует ход будущей войны"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 64,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 10.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 10.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "готово. Китай",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 10.0,
+    "region": "Китай"
+   }
+  },
+  "kwargs": {
+   "text": "готово. Китай",
+   "channel": "5 МИНУТ",
    "watermark": "5 МИНУТ",
-   "seed": 17
+   "dur": 10.0,
+   "region": "Китай"
+  }
+ },
+ {
+  "scene": 65,
+  "view": "doc",
+  "dur": 10.7,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Он запрещает создавать военные базы и испытывать оружие на небесных телах",
+   "mark": "ЗАПРЕЩАЕТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 67,
+  "view": "stroki_faktov",
+  "dur": 12.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.3,
+   "items": [
+    "Договор о космосе=1967 год",
+    "Запрет=военные базы на небесных телах"
+   ],
+   "kick": "правовые рамки",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "dok_word",
+  "dur": 10.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Мозг человеческих правителей будто заточен только на войну",
+   "accent": "человеческих",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 69,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.5,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 13.5,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Куда заведёт эта логика?",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.5,
+    "soobshcheniya": [
+     "Напишите в комментариях своё мнение",
+     "Подпишитесь на канал"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Куда заведёт эта логика?",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.5,
+   "soobshcheniya": [
+    "Напишите в комментариях своё мнение",
+    "Подпишитесь на канал"
+   ]
+  }
+ },
+ {
+  "scene": 70,
+  "view": "quote",
+  "dur": 10.82,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Напишите в комментариях, где, по вашему, заканчивается эта логика",
+   "accent": "комментариях",
+   "watermark": "5 МИНУТ"
   }
  }
 ]
