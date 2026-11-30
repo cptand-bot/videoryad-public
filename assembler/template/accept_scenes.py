@@ -311,6 +311,30 @@ def main():
                           % (_before, len(scenes)))
 
     bad, warn = [], []
+    # ПУСТОЙ overlays.json НА ПЛАНЕТЕ ПРИ ГОТОВЫХ СЦЕНАХ — ОТКАЗ, НЕ
+    # ПРЕДУПРЕЖДЕНИЕ (30.11.2026, улов usuario-70). `codex_brief.py`
+    # упоминает mask_plate-всплывашки в задании, но не требует их жёстко
+    # и не проверяет пустой ответ — Codex вернул 0 overlays на
+    # обязательном для ПЛАНЕТЫ элементе (N-текст, SKILL.md), заметили
+    # только по его прямому замечанию «ноль всплывашек». Порог — тот же
+    # менюшный принцип (не все mask_plate обязаны лечь), но ПОЛНЫЙ ноль
+    # на готовой раскадровке — это не выбор раскадровки, а недоделанный
+    # запрос к Codex.
+    if a.channel.strip().upper().replace("Ё", "Е") == "ПЛАНЕТА" and len(scenes) >= 10:
+        _ov_path = os.path.join(os.path.dirname(os.path.abspath(a.src)),
+                                 "overlays.json")
+        _ov_n = 0
+        if os.path.isfile(_ov_path):
+            try:
+                _ov_d = json.load(open(_ov_path, encoding="utf-8"))
+                _ov_n = sum(1 for k in _ov_d if str(k).isdigit())
+            except Exception:
+                pass
+        if _ov_n == 0:
+            bad.append("overlays.json пуст (0 всплывашек) на ПЛАНЕТЕ при "
+                        "%d готовых сценах — попроси Codex расставить "
+                        "mask_plate-всплывашки (N-текст, SKILL.md), это не "
+                        "может быть законным нулём" % len(scenes))
     # --- поля ---
     for i, sc in enumerate(scenes, 1):
         for f in ("id", "text", "start_sec", "duration_sec", "source"):
