@@ -1282,6 +1282,28 @@ def fetch_web_search(query, out_path, env=None):
               f"или перепиши запрос.", flush=True)
     # --- ВОЗРАСТ ВЫБРАННОГО КАДРА: ЖУРНАЛ, А НЕ ТОЛЬКО ПЕЧАТЬ (31.10) ---
     _ym_best = _url_ym(best_url)
+    # EXIF КАК ПОСЛЕДНИЙ РУБЕЖ, КОГДА АДРЕС ДАТЫ НЕ НЁС (30.11.2026, улов:
+    # сцена с фото 2009 года тихо прошла в «Киев ждёт пиздец» — в адресе
+    # кадра года не было, группа «дата неизвестна» эпоху не проверяет
+    # вообще. Сюда попадают только НЕАРХИВНЫЕ сцены (want_year не задан) с
+    # неизвестной по URL датой — если сам файл несёт старый EXIF, это та
+    # же «не та эпоха», просто узнанная на шаг позже. Порог вдвое мягче
+    # «полугода» (2 года), чтобы не рубить здания/пейзажи без причины —
+    # EXIF ненадёжен для B-roll без лиц, а рубить нужно явный архив.
+    if _ym_best is None and _want_year is None and best_era != 2:
+        try:
+            from PIL import Image as _ImgExif
+            import datetime as _dt
+            with _ImgExif.open(out_path) as _imx:
+                _exif = _imx.getexif()
+                _raw = _exif.get(306) or _exif.get(36867)
+            if _raw:
+                _y = int(str(_raw)[:4])
+                if 1990 < _y <= _dt.date.today().year and (_dt.date.today().year - _y) > 2:
+                    best_era = 2
+                    _ym_best = (_y, None)
+        except Exception:
+            pass
     if best_era == 2 or (_want_year is not None and best_era != 0):
         _was = ("%04d-%02d" % _ym_best) if (_ym_best and _ym_best[1]) else (
             str(_ym_best[0]) if _ym_best else "дата неизвестна")
