@@ -21,6 +21,7 @@
 смотрит только он.
 """
 import argparse
+import ast
 import glob
 import json
 import io
@@ -30,6 +31,73 @@ import shutil
 import sys
 
 CARD = "card:"
+
+
+def _подсказки_карточек():
+    """вид → человекочитаемая подсказка «что рисует + какими --ключами
+    наполнять», построенная ПРЯМО ИЗ `fullcycle/card_put.py` (30.11.2026).
+
+    ПОВОД: codex_brief.py --stage cards просил Codex наполнить карточку
+    голым текстом сцены («сцена 22, вид «lenta»: …») — ни одного имени
+    поля/ключа, вид угадывался по названию. Замер: из 77 запрошенных
+    полей только 15 легли с первого раза, 42 Codex не вывел вовсе
+    (НА-РАСКАТКУ п.202.1). Вместо того чтобы переписывать от руки подсказку
+    на ~45 видов (и рассинхронизировать её с кодом при первой же правке
+    card_put.py), читаем САМ card_put.py через `ast` — не импортируем
+    (нулевой риск побочных эффектов рендера), просто разбираем исходник:
+    словарь `VIEWS = {"вид": (["поле1","поле2"], минимум, "описание")}`
+    уже несёт и описание, и список нужных полей; `ap.add_argument(...)`
+    даёт перевод «поле» → настоящий `--ключ`. Сверка 30.11: 75 видов в
+    VIEWS, 61 флаг, ПОЛЕЙ БЕЗ ИЗВЕСТНОГО ФЛАГА — НОЛЬ (все поля в VIEWS
+    совпадают с `dest` в argparse дословно). Если card_put.py не нашёлся
+    или не разобрался — просто без подсказки, как раньше (мягкий отказ).
+    """
+    путь = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "fullcycle", "card_put.py")
+    try:
+        дерево = ast.parse(open(путь, encoding="utf-8").read())
+    except Exception:
+        return {}
+    dest2flag, views = {}, {}
+    for узел in ast.walk(дерево):
+        if (isinstance(узел, ast.Call) and isinstance(узел.func, ast.Attribute)
+                and узел.func.attr == "add_argument"):
+            имена = [a.value for a in узел.args
+                     if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+            флаги = [n for n in имена if n.startswith("-")]
+            dest = None
+            for kw in узел.keywords:
+                if kw.arg == "dest":
+                    try:
+                        dest = ast.literal_eval(kw.value)
+                    except Exception:
+                        pass
+            if флаги and dest is None:
+                dest = флаги[0].lstrip("-").replace("-", "_")
+            if флаги and dest:
+                dest2flag.setdefault(dest, флаги[0])
+        if (isinstance(узел, ast.Assign) and len(узел.targets) == 1
+                and isinstance(узел.targets[0], ast.Name)
+                and узел.targets[0].id == "VIEWS"
+                and isinstance(узел.value, ast.Dict)):
+            for k, v in zip(узел.value.keys, узел.value.values):
+                try:
+                    вид = ast.literal_eval(k)
+                except Exception:
+                    continue
+                if isinstance(v, ast.Tuple) and len(v.elts) == 3:
+                    try:
+                        поля = ast.literal_eval(v.elts[0])
+                        описание = ast.literal_eval(v.elts[2])
+                    except Exception:
+                        continue
+                    views[вид] = (поля, описание)
+    подсказки = {}
+    for вид, (поля, описание) in views.items():
+        флаги = [dest2flag[п] for п in поля if п in dest2flag]
+        подсказки[вид] = ("%s [ключи: %s]" % (описание, ", ".join(флаги))
+                          if флаги else описание)
+    return подсказки
 
 
 def win(path):
@@ -1110,8 +1178,15 @@ def main():
                    '[{"id": 22, "view": "lenta", "args": {"--text": "…", '
                    '"--soobshchenie": ["…", "…"]}}]', "",
                    "Карточки по сценам:"]
+        _подсказ_c = _подсказки_карточек()
         for _ном_c, _вид_c, _т_c in _ждут:
-            _строки.append("  сцена %d, вид «%s»: %s" % (_ном_c, _вид_c, _т_c))
+            _хинт_c = _подсказ_c.get(_вид_c)
+            if _хинт_c:
+                _строки.append("  сцена %d, вид «%s» (%s): %s"
+                               % (_ном_c, _вид_c, _хинт_c, _т_c))
+            else:
+                _строки.append("  сцена %d, вид «%s»: %s"
+                               % (_ном_c, _вид_c, _т_c))
         _путь_c = os.path.join(a.dest, _dest_file or "ЗАДАНИЕ-КАРТОЧКИ.txt")
         with open(_путь_c, "w", encoding="utf-8") as _fh:
             _fh.write("\n".join(_строки) + "\n")
