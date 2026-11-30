@@ -689,7 +689,7 @@ def main():
         print("  [ОТКАЗ] сцена %-3d %-16s %s" % (ном, вид, беда))
     if a.otpravit and поставлено:
         print("\nотправляю рисовку в облако:")
-        subprocess.run([sys.executable, CARDS_CLOUD], cwd=корень)
+        subprocess.run([sys.executable, CARDS_CLOUD, a.scenes], cwd=корень)
     return 0 if not отказы and not самоотводы else 1
 
 
