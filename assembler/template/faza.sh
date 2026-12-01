@@ -93,8 +93,21 @@ step() {
 # брошенным. Освобождает `faza.sh sdacha` или `free_pipe`.
 LOCKS="$SK/base/truby"
 pick_pipe() {
-    local proj="$1" pp st
+    # ИМЕНА ТОЛЬКО ЛАТИНИЦЕЙ (строка ~19-20 этого файла, поймано 09.11) —
+    # кириллица в `local` бьёт с «not a valid identifier», поймано здесь же
+    # 01.12 при тесте перед раскаткой.
+    local proj="$1" prefer="${2:-}" pp st
     mkdir -p "$LOCKS"
+    # ПРЕДПОЧТЁННАЯ ТРУБА — ПЕРВОЙ В ПОРЯДКЕ ПЕРЕБОРА (01.12.2026). Если она
+    # занята/не готова — обычный порядок ниже даёт то же самое, что и
+    # раньше, просто без нулевой попытки сначала.
+    local PIPE_ORDER="cptand-pub andiv-pub olga-pub pyat shest rezerv"
+    if [ -n "$prefer" ]; then
+        PIPE_ORDER="$prefer"
+        for pp in cptand-pub andiv-pub olga-pub pyat shest rezerv; do
+            [ "$pp" = "$prefer" ] || PIPE_ORDER="$PIPE_ORDER $pp"
+        done
+    fi
     # СВОЙ СОБСТВЕННЫЙ ЗАМОК — ЭТО НЕ ЗАНЯТАЯ ТРУБА (13.11, улов
     # `usuario-c9`, БЛОКЕР: 40 минут молчаливого ожидания). Вкладка заняла
     # `pyat` фазой подготовки, затем позвала `fetch` БЕЗ имени трубы — и
@@ -102,7 +115,7 @@ pick_pipe() {
     # проект. Шесть труб заняты шестью роликами, свободной не появится
     # никогда, и `wait_pipe` ждал до таймаута 2400 с. Со стороны это
     # неотличимо от работающего фетча: в логе пусто, процесс живой.
-    for pp in cptand-pub andiv-pub olga-pub pyat shest rezerv; do
+    for pp in $PIPE_ORDER; do
         if [ -d "$LOCKS/$pp" ]; then
             # СВЕРЯЕМ ПО ИМЕНИ ПРОЕКТА, А НЕ ПО СТРОКЕ ПУТИ (15.11, улов
             # `usuario-27`). Внутри фазы `$proj` — полный путь
@@ -894,12 +907,20 @@ start)
     # Лаврова лёг на диск позже. Подпись окна код не видел вовсе.
     WANT_TEMA="${VIDEORYAD_TEMA:-}"
     LYUBAYA_TEMA=0
+    # ТРУБА, НАЗВАННАЯ КООРДИНАТОРОМ ЗАРАНЕЕ (01.12.2026, улов usuario-2e):
+    # `fetch`/`sdacha` труба принимают позиционным параметром, а `start` —
+    # нет вовсе; pick_pipe всегда шёл по жёсткому порядку, и andiv-pub
+    # занималась самовольно вместо названной olga-pub. `--truba <имя>`
+    # просто ставит её ПЕРВОЙ в порядке перебора — если она занята/не
+    # готова, pick_pipe падает на обычный порядок, ничего не падает.
+    WANT_PIPE="${VIDEORYAD_PIPE:-}"
     while [ $# -gt 0 ]; do
         case "${1:-}" in
             --wait) WAITMIN="${2:-45}"; shift 2 || true ;;
             --lyuboy-kanal) WANT_CH="ЛЮБОЙ"; shift ;;
             --lyuboy-tema) LYUBAYA_TEMA=1; shift ;;
             --tema) WANT_TEMA="${2:-}"; shift 2 || true ;;
+            --truba) WANT_PIPE="${2:-}"; shift 2 || true ;;
             "") shift ;;
             *) if [ -z "$WANT_CH" ]; then WANT_CH="$1"; elif [ -z "$WANT_TEMA" ]; then WANT_TEMA="$1"; fi; shift ;;
         esac
@@ -1119,7 +1140,7 @@ PYEOF
     done
     echo "$KEY" > "$PRJ/.geo_key"
     echo "$CHANNEL" > "$PRJ/.channel"
-    PIPE_FREE="$(pick_pipe "$PRJ" || true)"
+    PIPE_FREE="$(pick_pipe "$PRJ" "${WANT_PIPE:-}" || true)"
     [ -n "$PIPE_FREE" ] || echo "[СМОТРИ] все шесть труб заняты — фаза fetch дождётся свободной сама"
     # ВТОРАЯ СТАТЬЯ, УПАКОВКА И ПРЕВЬЮ ЗАПУСКАЮТСЯ ЗДЕСЬ ЖЕ И В ФОНЕ.
     # Его вопрос 09.11: «как будет приходить написание второго варианта статьи
