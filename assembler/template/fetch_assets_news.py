@@ -33,6 +33,7 @@ Usage:
 """
 import glob
 import json
+import mimetypes
 import os
 import re
 import shutil
@@ -2909,6 +2910,30 @@ def _direct_split(query):
     return out
 
 
+def _direct_local_files(query):
+    """\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0443\u0442\u0438 (\u043a\u0430\u043a \u0443 `dossier/\u0444\u0430\u0439\u043b.jpg`), \u0430 \u043d\u0435 http-\u0430\u0434\u0440\u0435\u0441 (01.12.2026,
+    \u041f-0674-\u0439 \u043a\u043b\u0430\u0441\u0441: source_query = \u043f\u0443\u0442\u044c \u0432 dossier/ \u043d\u0435 \u0440\u0430\u0441\u043f\u043e\u0437\u043d\u0430\u0432\u0430\u043b\u0441\u044f \u0432\u043e\u0432\u0441\u0435 \u2014
+    \u0441\u043a\u0430\u0447\u0430\u043d\u043d\u043e\u0435 \u0438\u0437 \u0433\u0435\u043e\u0440\u0430\u0434\u0430\u0440\u0430 \u043c\u043e\u043b\u0447\u0430 \u043d\u0435 \u0434\u043e\u0435\u0437\u0436\u0430\u043b\u043e \u0434\u043e \u0441\u0446\u0435\u043d\u044b, \u0444\u0435\u0442\u0447 \u0442\u0438\u0445\u043e \u0441\u043a\u0430\u0442\u044b\u0432\u0430\u043b\u0441\u044f
+    \u043d\u0430 \u043e\u0431\u044b\u0447\u043d\u044b\u0439 \u043f\u043e\u0438\u0441\u043a."""
+    out = []
+    for chunk in (query or "").replace("|", " ").replace(",", " ").split():
+        c = chunk.strip().strip("<>\u00ab\u00bb\"'")
+        if c.startswith(("http://", "https://")):
+            continue
+        if os.path.isfile(c):
+            out.append(c)
+    return out
+
+
+def _direct_read_local(path):
+    """\u0427\u0438\u0442\u0430\u0435\u0442 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0444\u0430\u0439\u043b \u043a\u0430\u043a blob+ctype \u2014 \u0442\u043e\u0442 \u0436\u0435 \u0438\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441, \u0447\u0442\u043e \u0443
+    `_direct_download`, \u0434\u0430\u043b\u044c\u0448\u0435 \u0438\u0434\u0451\u0442 \u043f\u043e \u0442\u043e\u043c\u0443 \u0436\u0435 \u043f\u0443\u0442\u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043e\u043a."""
+    with open(path, "rb") as f:
+        blob = f.read()
+    ctype = mimetypes.guess_type(path)[0] or ""
+    return blob, ctype
+
+
 def _direct_download(url):
     """Качает адрес целиком в память с потолком. Возвращает (blob, ctype)."""
     host = url.split("/")
@@ -3254,14 +3279,18 @@ def fetch_direct_url(query, out_base, ffmpeg="ffmpeg", for_overlay=False,
     промах здесь должен быть видно в логе, чтобы сцену переписали руками.
     """
     urls = _direct_split(query)
-    if not urls:
-        print("  [direct_url] в source_query нет http-адреса", flush=True)
+    local_files = _direct_local_files(query)
+    if not urls and not local_files:
+        print("  [direct_url] в source_query нет http-адреса и нет "
+              "существующего локального файла", flush=True)
         return ""
-    for url in urls:
+    for url, _is_local in [(u, False) for u in urls] + [(p, True) for p in local_files]:
         try:
-            blob, ctype = _direct_download(url)
+            blob, ctype = (_direct_read_local(url) if _is_local
+                           else _direct_download(url))
         except Exception as e:
-            print(f"  [direct_url] не скачалось ({e}): {url[:110]}", flush=True)
+            print(f"  [direct_url] не {'прочиталось' if _is_local else 'скачалось'} "
+                  f"({e}): {url[:110]}", flush=True)
             continue
         kind = _direct_kind(blob, ctype)
         if not kind:
