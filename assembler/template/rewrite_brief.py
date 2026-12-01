@@ -172,6 +172,16 @@ def _svericha_imya(folder, text_path):
     («2-ПУТИН-уступок не будет» → «ПУТИН-уступок не будет 5 минут.txt»).
     """
     тема = _znachimye(os.path.basename(os.path.abspath(folder)))
+    # take_folder.py переименовывает папку темы в транслит-слаг
+    # (evropa-gotovy), а исходное кириллическое имя («Европа готовы на
+    # все») остаётся только в .source_dir. Слаг и кириллица не пересекутся
+    # НИКОГДА при посимвольном сравнении — проверка иначе валит любую тему
+    # с таким именем папки. Добираем значимые слова и оттуда.
+    try:
+        with open(os.path.join(folder, ".source_dir"), encoding="utf-8") as f:
+            тема |= _znachimye(os.path.basename(f.read().strip()))
+    except OSError:
+        pass
     if not тема:
         return
     имя = _znachimye(os.path.basename(text_path))

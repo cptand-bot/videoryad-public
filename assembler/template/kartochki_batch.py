@@ -70,6 +70,39 @@ SRAZU = os.path.join(SKILL, "template", "kartochki_srazu.py")
 # цифры… не надо какие-то точности, нам наглядно надо показать».
 ДОП_КЛЮЧИ = {
     "sobytiya": {"relsy", "line", "slope", "pie", "waterfall", "network"},
+    # Расширено 01.12.2026 по факту — 484 живых отказа из
+    # kartochki_chuzhie_klyuchi.tsv (26.11-01.12), не по догадке. Его
+    # прямое слово: «быстро это сделать сейчас же и раскатать».
+    "soobshcheniya": {
+        "bubbles", "device", "doc", "dok_mosaic", "dok_title", "dok_wall",
+        "dok_word", "dossier", "duel", "film_frame", "globus_map",
+        "karta_brifing", "kreslo", "lenta_foto", "line", "map", "map_dist",
+        "map_regions", "marker_serif", "mehanizm", "network", "paper_hand",
+        "paper_typed", "pechat", "perematka", "pereskaz", "pie", "prohod",
+        "prolog", "pull", "quote", "radar", "relsy", "repliki",
+        "shtamp_lestnica", "slope", "sortirovka", "split", "strike",
+        "tape", "torn", "tribuna", "vyrezka", "vyrezka_kontur", "waterfall",
+        "zal", "zal_efir", "zal_ekran", "zal_g01", "zal_g18", "zal_g44",
+        "zal_g48", "zal_kub", "zal_makety", "zal_pol", "zal_schetchik",
+        "zal_shkala", "zal_slova", "zastavka",
+    },
+    "items": {
+        "bubbles", "chertezh", "device", "dok_mosaic", "dok_wall",
+        "dossier", "film", "karta_brifing", "kartoteka", "kompas",
+        "line", "map_dist", "network", "otschet_dney", "paper_hand",
+        "paper_typed", "pechat", "relsy", "repliki", "slope", "strike",
+        "waterfall", "zal", "zal_g18", "zal_g44", "zal_makety", "zal_pol",
+        "zal_slova",
+    },
+    "left": {"chertezh", "duel", "map_regions", "relsy", "slope", "split",
+              "torn"},
+    "right": {"chertezh", "duel", "map_regions", "relsy", "slope", "split",
+               "torn"},
+    "value": {"map_regions", "otbivka", "pie"},
+    "kadry": {"film"},
+    "points": {"map", "zal_shkala"},
+    "repliki": {"split"},
+    "region": {"map_regions"},
 }
 
 # ЖУРНАЛ ЧУЖИХ КЛЮЧЕЙ — ЧТОБЫ ДАННЫЕ НЕ ТЕРЯЛИСЬ (26.11.2026). Улов
