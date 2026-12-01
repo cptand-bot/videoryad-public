@@ -1274,9 +1274,28 @@ def resolved_asset(images_dir, sid):
             # карточки — 47 КБ). Такой файл не кадр: пропускаем его и ищем
             # дальше, иначе «ждём кадр» сменится чёрным квадратом.
             _рз = os.path.getsize(p)
-            if _рз > 0 and not (_рз < 40000 and os.path.basename(
+            _подозрение = (_рз > 0 and _рз < 40000 and os.path.basename(
                     os.path.dirname(p)) == "images" and p.lower().endswith(
-                    (".jpg", ".jpeg", ".png"))):
+                    (".jpg", ".jpeg", ".png")))
+            # НО НЕ ЛЮБОЙ МАЛЕНЬКИЙ JPG — НАСТОЯЩЕЕ ТЁМНОЕ ФОТО ТОЖЕ ВЕСИТ
+            # МАЛО (01.12, живой случай ПЛАНЕТА-3-0212, его прямой доклад
+            # «сцена 10, нету кадра»): ночной пожар/дым сжался до 38 КБ и
+            # размер-порог спрятал настоящий кадр с дашборда, показывая
+            # «нет кадра» вместо фото. Заглушка облака — РОВНАЯ заливка
+            # (разброс яркости < 10 из 255); у живого тёмного кадра разброс
+            # куда выше даже при малом размере файла. Проверяем разброс
+            # ТОЛЬКО когда порог по размеру уже сработал — не трогаем путь
+            # для обычных файлов.
+            if _подозрение:
+                try:
+                    from PIL import Image, ImageStat
+                    with Image.open(p) as _im:
+                        _sd = ImageStat.Stat(_im.convert("L")).stddev[0]
+                    if _sd >= 10.0:
+                        _подозрение = False
+                except Exception:
+                    pass
+            if _рз > 0 and not _подозрение:
                 hits.append(p)
         except OSError:
             continue          # transient temp file vanished mid-glob
