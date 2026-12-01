@@ -505,6 +505,29 @@ def otmetitsya_myagko(kanal, tema, den, kto="", rabota="досье", proekt=""):
     return None, out
 
 
+def snyat(kanal, tema, den, rabota="видеоряд"):
+    """Снять запись «в работе» БЕЗ отметки о сдаче — для честно брошенной
+    работы (01.12.2026, его слово: уборка мусора реестра концом смены).
+    Не трогает «сдано»-записи вовсе (их снимать незачем и некорректно —
+    это история), только текущую «в работе». Возвращает (снято_ли, строки).
+    """
+    d, warn = load()
+    out = [warn] if warn else []
+    k = kluch(kanal, tema, den, rabota)
+    зап = (d.get("записи") or {}).get(k)
+    if not зап:
+        out.append("нет такой записи «в работе»: %s" % k)
+        return False, out
+    d["записи"].pop(k, None)
+    err = save(d)
+    if err:
+        out.append(err)
+        return False, out
+    out.append("снято как брошенное: %s · %s · %s · %s (%s)"
+                % (kanal, tema, den, rabota, _vozrast_slovami(_vozrast(зап))))
+    return True, out
+
+
 def sdat(kanal, tema, den, kto="", rabota="видеоряд", proekt=""):
     rabota = (rabota or "видеоряд").strip()
     kto = kto or kto_ya(proekt)
@@ -624,6 +647,9 @@ def main():
                                  description="реестр занятых тем")
     ap.add_argument("--vzyat", action="store_true")
     ap.add_argument("--sdat", action="store_true")
+    ap.add_argument("--snyat", action="store_true",
+                    help="снять запись «в работе» без отметки о сдаче — "
+                         "для брошенной работы, уборка мусора реестра")
     ap.add_argument("--spisok", action="store_true")
     ap.add_argument("--vse", action="store_true",
                     help="--spisok: показать и сданные целиком")
@@ -651,7 +677,7 @@ def main():
     if a.reestr:
         _drugoy_reestr(a.reestr)
 
-    if a.spisok or not (a.vzyat or a.sdat):
+    if a.spisok or not (a.vzyat or a.sdat or a.snyat):
         for ln in spisok(a.vse):
             print(ln)
         return 0
@@ -679,6 +705,12 @@ def main():
     if _norm(a.rabota) not in [_norm(x) for x in RABOTY]:
         print("  (вид работы «%s» не из списка %s — пишу как есть)"
               % (a.rabota, ", ".join(RABOTY)))
+
+    if a.snyat:
+        ok, out = snyat(kanal, tema, den, a.rabota)
+        for ln in out:
+            print(ln, file=(sys.stdout if ok else sys.stderr))
+        return 0 if ok else 1
 
     if a.sdat:
         # ГЕЙТ 11.11: «сдано» пишем только когда готовый файл ЛЕЖИТ НА ДИСКЕ.
