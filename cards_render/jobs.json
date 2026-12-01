@@ -1,0 +1,109 @@
+[
+ {
+  "scene": 11,
+  "view": "bars",
+  "dur": 13.0,
+  "anim": 13.0,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "Санкции против России",
+   "caption": "",
+   "seconds": 13.0,
+   "bars": [
+    {
+     "label": "РОССИЯ 1904",
+     "value": 1.0,
+     "color": "EABD23"
+    },
+    {
+     "label": "ИРАН 532",
+     "value": 0.28,
+     "color": "B92526"
+    },
+    {
+     "label": "БЕЛАРУСЬ 317",
+     "value": 0.17,
+     "color": "84848A"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 28,
+  "view": "charts.waterfall",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "start": {
+    "label": "Пенсионные субсидии",
+    "value": 3.0
+   },
+   "steps": [
+    {
+     "label": "Обслуживание госдолга 2027",
+     "value": 41.4
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "quote",
+  "dur": 11.9,
+  "anim": 2.0,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Новое лицо, та же стратегия. Такое ощущение, будто Орбан вообще не выходил из комнаты.",
+   "accent": "та же стратегия",
+   "watermark": "5 МИНУТ",
+   "seed": 17
+  }
+ },
+ {
+  "scene": 65,
+  "view": "charts.cartogram",
+  "dur": 11.6,
+  "anim": 11.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Украина"
+   ],
+   "accent": [
+    "Украина"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 75,
+  "view": "kompas",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.7,
+   "value": "С",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
