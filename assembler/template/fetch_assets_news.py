@@ -813,14 +813,28 @@ def _ocr_words(image_path):
     return real_words, (blob + " " + corner_blob).strip()
 
 
-def has_heavy_text_overlay(image_path, word_threshold=8):
+def has_heavy_text_overlay(image_path, word_threshold=5):
     """OCR pre-filter, not a substitute for actually looking at the image.
     A webpage screenshot or a graphic-design article header has dozens of
     real, high-confidence words; a real press photo's occasional background
-    sign/logo does not. word_threshold=8 leaves comfortable margin either
-    side (0 real words on a clean night skyline, 70+ on an actual
-    article-screenshot). Returns False ("looks fine") if tesseract is
-    missing rather than blocking the pipeline."""
+    sign/logo does not.
+
+    ПОРОГ СНИЖЕН 8 -> 5 (01.12.2026, его прямое слово: «охотники за
+    привидениями в теме о политике... как сделать, чтобы он никогда больше
+    не вылезал»). Живой случай: Internet Archive по латинскому запросу
+    «Пентагон Вашингтон фасад 2026» отдал фэнтези-постановочное фото
+    (косплей + CG-демон) с ПОЛНЫМ ПРЕДЛОЖЕНИЕМ-ПОДПИСЬЮ внизу кадра
+    («Ferocity and Susan Savage out front of the Hilton Cincinnati
+    Netherland Plaza, watching a portal open as...») — 10 слов локальным
+    tesseract, но меньше порога 8 на облачном раннере (другая сборка
+    tesseract, другая уверенность распознавания одних и тех же мелких
+    белых букв на тёмном фоне). Порог 8 был рассчитан на разрыв
+    «0 слов у чистого кадра / 70+ у скриншота статьи» и не держал
+    пограничную фразу-подпись ровно под ним. На 5 запас для фоновой
+    вывески/логотипа (1-3 реальных слова) остаётся, а постановочная
+    подпись-предложение (5+ слов) ловится при любой версии tesseract.
+    word_threshold=5 даёт этот запас. Returns False ("looks fine") if
+    tesseract is missing rather than blocking the pipeline."""
     return _ocr_words(image_path)[0] > word_threshold
 
 
@@ -853,7 +867,7 @@ def _accept(ok, out_path):
             pass
         return False
     words, blob = _ocr_words(out_path)
-    bad = words > 8 or any(w in blob for w in _STOCK_WATERMARKS)
+    bad = words > 5 or any(w in blob for w in _STOCK_WATERMARKS)
     if bad:
         try:
             os.remove(out_path)
