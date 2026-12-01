@@ -908,6 +908,11 @@ def _download_as_jpeg(url, out_path, timeout=20):
     if not is_img:
         return False
     tmp = out_path + ".raw"
+    # Папка назначения может ещё не существовать (01.12.2026, улов
+    # usuario-2e: `cards/photo/` без mkdir ронял _press_waterfall молча на
+    # ВСЕХ пяти источниках сразу — `except Exception: continue` глотал
+    # FileNotFoundError без единой строки лога).
+    os.makedirs(os.path.dirname(tmp) or ".", exist_ok=True)
     with open(tmp, "wb") as f:
         f.write(blob)
     try:
