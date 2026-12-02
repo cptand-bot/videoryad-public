@@ -1,0 +1,120 @@
+{
+  "anchor": "top",
+  "5": {
+    "text": {
+      "words": "ВЫВОДЯТ В ПУБЛИКУ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "pop"
+  },
+  "12": {
+    "text": {
+      "words": "ШИРЕ УКРАИНЫ",
+      "color": "red",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pshik",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "mashinka"
+  },
+  "19": {
+    "text": {
+      "words": "БУДАНОВ ВПЕРЕДИ",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "pshik"
+  },
+  "26": {
+    "text": {
+      "words": "ПЫТАЮТСЯ СЛИТЬ",
+      "color": "yellow",
+      "pos": "mc",
+      "font": "default",
+      "sound": "mashinka",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "zatvor"
+  },
+  "33": {
+    "text": {
+      "words": "НАСТОЯЩАЯ ПОЛИТИКА",
+      "color": "green",
+      "pos": "tc",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "whoosh"
+  },
+  "40": {
+    "text": {
+      "words": "НЕ ТОЛЬКО ЗАЛУЖНЫЙ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "pop"
+  },
+  "47": {
+    "text": {
+      "words": "КТО ПРИДЁТ ПОТОМ",
+      "color": "red",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pshik",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "mashinka"
+  },
+  "54": {
+    "text": {
+      "words": "БОЛЬШИЕ ДЕНЬГИ",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "pshik"
+  },
+  "61": {
+    "text": {
+      "words": "ФАМИЛИЯ РЕШАЕТ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "mashinka",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    },
+    "sound": "zatvor"
+  }
+}
