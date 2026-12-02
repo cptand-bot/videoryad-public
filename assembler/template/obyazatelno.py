@@ -1884,6 +1884,46 @@ def _abstraktnaya_v_poiske(scenes, scenes_path):
             % (len(found), lst)]
 
 
+def _melkiy_ne_ispolzovan(scenes_path):
+    """МЕЛКИЙ МАТЕРИАЛ ГЕОРАДАРА ОБЯЗАН ПОПАСТЬ В ВИДЕОРЯД (02.12.2026) —
+    второй рубеж, на случай прямой правки scenes.json в обход
+    `accept_scenes.py` (главный рубеж). Его слово про гарантию: «не
+    подсказка в выводе, а гейт»."""
+    if not scenes_path:
+        return []
+    try:
+        import importlib.util as _dilu
+        корень = os.path.dirname(os.path.abspath(scenes_path)) or "."
+        _tg = os.path.join(корень, "tg.json")
+        if not os.path.isfile(_tg):
+            return []
+        _dsp = _dilu.spec_from_file_location(
+            "dossier_otbor", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                          "dossier_otbor.py"))
+        _dm = _dilu.module_from_spec(_dsp)
+        _dsp.loader.exec_module(_dm)
+        _откл, _, _ = _dm.разобрать(_tg)
+        _мелкий = _dm.мелкий_материал(_откл)
+    except Exception:
+        return []
+    if not _мелкий:
+        return []
+    try:
+        import json as _j
+        _scenes = _j.load(open(scenes_path, encoding="utf-8"))
+        _scenes = _scenes.get("scenes", _scenes) if isinstance(_scenes, dict) else _scenes
+    except Exception:
+        return []
+    _есть = any(str(s.get("source", "")) == "card:video_okno"
+                for s in (_scenes or []) if isinstance(s, dict))
+    if _есть:
+        return []
+    return ["МЕЛКИЙ МАТЕРИАЛ ГЕОРАДАРА (%d вложений) НЕ ИСПОЛЬЗОВАН — ни "
+            "одной сцены card:video_okno. `dossier_otbor.py tg.json` "
+            "печатает готовые команды. Выбрасывать настоящий материал темы "
+            "общим поиском запрещено (02.12)." % len(_мелкий)]
+
+
 def check(scenes, channel="", gate="dashboard", scenes_path=""):
     """Чего не хватает. Возвращает список строк отказа (пустой — всё стоит)."""
     n_scenes = len(scenes or [])
@@ -2169,6 +2209,7 @@ def check(scenes, channel="", gate="dashboard", scenes_path=""):
                    ", ".join(str(x) for x in _куда),
                    "\n".join(_строки)))
     bad.extend(_abstraktnaya_v_poiske(scenes, scenes_path))
+    bad.extend(_melkiy_ne_ispolzovan(scenes_path))
     return bad
 
 
