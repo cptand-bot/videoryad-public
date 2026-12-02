@@ -1833,9 +1833,65 @@ def _zamena_vida(scenes_path, вид):
     return None
 
 
+def _nomer_sceny(s, por):
+    for k in ("sid", "id", "номер"):
+        v = s.get(k)
+        if isinstance(v, int):
+            return v
+    return por
+
+
+def _abstraktnaya_v_poiske(scenes, scenes_path):
+    """АБСТРАКТНАЯ РЕПЛИКА С ПОИСКОВЫМ ИСТОЧНИКОМ — зеркало проверки
+    `accept_scenes.py` «конкретика без найденного кадра», тот же
+    `konkretika.py`. Живёт ЗДЕСЬ ВТОРЫМ РУБЕЖОМ (02.12.2026): основной
+    рубеж — в `accept_scenes.py` при приёмке раскадровки, до фетча; этот —
+    на случай прямой правки `scenes.json` в обход приёмки.
+    Автоматика по тексту, без поля «причина» — его прямое слово: «мне не
+    нужны оправдания и отмазки... мне нужно решение проблемы, чтобы этого
+    не произошло» (живой случай: 37→1 карточка «на глаз», без проверки
+    текста каждой сцены).
+    """
+    if not scenes:
+        return []
+    try:
+        import importlib.util as _iluk
+        _ksp = _iluk.spec_from_file_location(
+            "konkretika", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       "konkretika.py"))
+        _km = _iluk.module_from_spec(_ksp)
+        _ksp.loader.exec_module(_km)
+    except Exception:
+        return []
+    found = []
+    for i, s in enumerate(scenes, 1):
+        if not isinstance(s, dict):
+            continue
+        t = s.get("text") or s.get("текст") or ""
+        da, _ = _km.konkretnaya(t)
+        if da:
+            continue
+        src = s.get("source")
+        if not _km.poiskovyy(src):
+            continue
+        found.append((_nomer_sceny(s, i), str(src or "?")))
+    if not found:
+        return []
+    lst = "; ".join("%s (%s)" % (n, s) for n, s in found[:10])
+    return ["АБСТРАКТНАЯ РЕПЛИКА С ПОИСКОВЫМ ИСТОЧНИКОМ — %d сцен: %s. В "
+            "тексте нет предмета+события/места — источник обязан быть "
+            "карточкой/нашим элементом, не press_photo/web_search/direct_url."
+            % (len(found), lst)]
+
+
 def check(scenes, channel="", gate="dashboard", scenes_path=""):
     """Чего не хватает. Возвращает список строк отказа (пустой — всё стоит)."""
     n_scenes = len(scenes or [])
+    # ВРЕЗКА (fx:inset) ЗАПРЕЩЕНА НАВСЕГДА НА НОВЫЕ ПОСТАНОВКИ (02.12.2026,
+    # fx_put.py отбивает новую попытку) — но НЕ РЕТРОАКТИВНО: его прямое
+    # слово про уже идущие ролики «не трогай, пускай сдаются, как сдаётся».
+    # Поэтому здесь НЕТ проверки на уже стоящий fx:inset — гейт его не
+    # трогает, это сознательно.
     # НОРМА НАЛОЖЕНИЙ СЧИТАЕТСЯ ТОЛЬКО ПО ОБЫЧНЫМ СЦЕНАМ (09.11, его правило:
     # «на наших элементах не должны быть ни надписей, ни всплывашек»). На
     # рисованный кадр надпись запрещена и её снимает гейт, поэтому карточки в
@@ -2112,6 +2168,7 @@ def check(scenes, channel="", gate="dashboard", scenes_path=""):
                    ", ".join(_свободны[:14]) or "нет", _g,
                    ", ".join(str(x) for x in _куда),
                    "\n".join(_строки)))
+    bad.extend(_abstraktnaya_v_poiske(scenes, scenes_path))
     return bad
 
 
@@ -2188,18 +2245,6 @@ def main():
             print("  - " + b)
         return 1
     print("✅ обязательные элементы на месте (%s)" % a.gate)
-
-    # ВРЕЗКА+РАДАР — СЧЁТ НА ДАШБОРДЕ, НЕ ТОЛЬКО В ЛОГЕ ОДНОГО СКРИПТА
-    # (22.11, его прямой вопрос по готовому ролику: «увидел только один,
-    # где остальные»). fx_put.py --auto предупреждает только при НУЛЕ
-    # штук, молчит при 1-2 — а норма «главный эффект канала» (04.11) не
-    # про «не ноль», а про заметное число до потолка 3. Печатаем здесь,
-    # на гейте, который видят перед КАЖДЫМ дашбордом, не только когда кто-то
-    # вручную прогнал --auto.
-    if _channel(meta, a.scenes).strip().upper() == "ПЛАНЕТА":
-        _inset_n = sum(1 for s in scenes if str(s.get("fx") or "") == "inset")
-        print("   врезка+радар (главный эффект ПЛАНЕТЫ, потолок 3): %d шт"
-              % _inset_n)
 
     # СВОИ ВИДЫ СВЕРХ СПИСКА. Сам ОТКАЗ живёт в `check()` (гейт дашборда),
     # сюда он уже приехал через `bad` — здесь только картина по ролику.
