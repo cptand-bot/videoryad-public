@@ -149,6 +149,8 @@ template/kartochki_srazu.py
 template/kino_dok_text.py
 template/kino_dok_mosaic.py
 template/kino_dok_wall.py
+template/kino_dok_tv.py
+template/kino_dok_timeline.py
 template/kluchi.py
 template/konkretika.py
 template/latinka.py

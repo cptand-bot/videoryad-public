@@ -215,6 +215,9 @@ CARDS_CLOUD = os.path.join(SKILL, "fullcycle", "cards_cloud.py")
     "cheklist":        ("items",),
     "karta_koltso":    ("accent",),
     "polosy":          ("items",),
+    # O18/O24 (03.12.2026, его вопрос) — та же причина, тот же класс.
+    "hronologiya":     ("items",),
+    "tezisy_nomer":    ("items",),
 }
 
 # Служебные слова в кадр не ставим: «ПОТОМУ», «КОТОРЫЙ» объёмной строкой на

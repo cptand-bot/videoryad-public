@@ -56,6 +56,11 @@ TEKSTOVYE = {
     # полосы), а не заливка кадра.
     "otbivka", "zastavka", "stroki_faktov", "krupnoe_chislo",
     "schetchik_let", "cheklist", "polosy",
+    # O18/O24 (03.12.2026, его вопрос) — та же причина, тот же класс.
+    "hronologiya", "tezisy_nomer",
+    # D16 ИЗ KINO-DOK (03.12.2026) — та же причина: ось и вехи дискретны,
+    # фон просторный и тёмный.
+    "shkala_vremeni",
     # DOK_WORD/DOK_TITLE ИЗ KINO-DOK (пункт 188, найдено 26.11, закрыто
     # 28.11 — забыли добавить при переносе из фильма). Крупное светлое
     # слово на графитовом фоне — та же причина: по «чернилам» это почти
@@ -73,6 +78,9 @@ PAVILONY = {
     "prohod", "kreslo", "tribuna", "mehanizm", "relsy", "globus_map",
     "film", "film_frame", "wall", "photo", "vyrezka", "vyrezka_kontur",
     "dof", "poster", "pechat", "device",
+    # D1 ИЗ KINO-DOK (03.12.2026) — та же причина: содержание несёт сам
+    # материал на экране телевизора, не текст вокруг.
+    "tv_v_komnate",
 }
 
 
@@ -91,7 +99,9 @@ KARTY = {"map", "map_dist", "map_regions", "bubbles", "cartogram",
          # karta_koltso — O21 «Ольги» (27.11.2026): та же причина, тёмная
          # контурная карта с мелкоконтрастной подсветкой страны, метрикой
          # не судится (живой случай ниже).
-         "karta_koltso"}
+         "karta_koltso",
+         # D17/D18 ИЗ KINO-DOK (03.12.2026) — та же карта, тот же класс.
+         "karta_region_krupno", "zona_svechenie"}
 PORG_KONTRAST_KARTA = 0.0015
 
 
