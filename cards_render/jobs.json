@@ -1,0 +1,25 @@
+[
+ {
+  "scene": 24,
+  "view": "video_okno.video_okno",
+  "dur": 9.76,
+  "anim": 9.76,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_024.jpg",
+   "rows": [
+    "Генштаб=Веслав Кукула",
+    "Концепция=Теория победы"
+   ],
+   "kick": "Варшава, ноябрь 2026",
+   "title": "ПОЛЬША",
+   "caption": "Начальник Генштаба Польши: Теория победы",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.76,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
