@@ -54,6 +54,21 @@ MIN_W_OVERLAY = 800
 # 30.10), и ширина перестаёт быть поводом для замены.
 FILL_W = 1000
 
+# РИСУНОК/ПЛАКАТ/ИИ-КАРТИНКА, НЕ ТОЛЬКО КВАДРАТНЫЙ ХОЛСТ (03.12.2026,
+# его прямое «да» на строительство — живой случай: ИИ-плакат дошёл до
+# сданного файла, а он был НЕ квадратным, так что проверка «ровный
+# квадрат» ниже его не поймала бы). Признак: доля байт-в-байт ОДНОТОННЫХ
+# блоков 8x8 по серому. У настоящего снимка сенсорный шум и JPEG-дрожание
+# держат хоть какой-то разброс почти везде; у плоской закраски (вектор,
+# плакат, 3D-рендер) таких блоков много. Калибровка 03.12 на 300 кадрах
+# базы (без служебных листов): p90=0.052, p95=0.105, p99=0.315 — порог
+# ниже ставим не стал, у настоящих фото с большим ровным небом/стеклом
+# (аэропорт, стеклянный Бундестаг) доля доходит до 0.47. Это подозрение,
+# не приговор, как и соседние числа — открывает и решает вкладка.
+RISUNOK_FLAT = 0.30
+_RISUNOK_BLOCK = 8
+_RISUNOK_FLAT_EPS = 1.5    # разброс внутри блока меньше — считаем плоским
+
 
 def _scene_sources(images_dir, scenes_path=None):
     """{id сцены: (источник, путь-запрос)} — из scenes.json рядом с папкой.
@@ -139,6 +154,35 @@ def detail_ratio(path):
         return s1 / s2 if s2 > 0 else 0.0
     except Exception:
         return 0.0
+
+
+def flat_block_ratio(path):
+    """Доля байт-в-байт однотонных блоков 8x8 — см. RISUNOK_FLAT выше.
+    0.0 — измерить не удалось (сигнал молчит, не ломает проверку)."""
+    try:
+        import numpy as np
+        from PIL import Image
+    except Exception:
+        return 0.0
+    try:
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+            im.thumbnail((512, 512))
+            a = np.asarray(im, dtype="int16").mean(axis=2)
+    except Exception:
+        return 0.0
+    h, w = a.shape
+    if h < 16 or w < 16:
+        return 0.0
+    bs = _RISUNOK_BLOCK
+    flat = total = 0
+    for y in range(0, h - bs, bs):
+        for x in range(0, w - bs, bs):
+            blk = a[y:y + bs, x:x + bs]
+            total += 1
+            if blk.max() - blk.min() < _RISUNOK_FLAT_EPS:
+                flat += 1
+    return flat / total if total else 0.0
 
 
 def main():
@@ -239,6 +283,12 @@ def main():
                 and not (is_map or is_lib) and not (ratio >= 4.0)):
             why.append(f"ровный квадрат {w}x{h} — типичный холст AI-генератора "
                        "или каталожного снимка на белом")
+        # НЕ ТОЛЬКО КВАДРАТ (03.12) — см. RISUNOK_FLAT выше.
+        if not (is_map or is_lib):
+            flat = flat_block_ratio(f)
+            if flat > RISUNOK_FLAT:
+                why.append(f"однотонных блоков {flat:.0%} — похоже на рисунок/"
+                           "плакат/рендер, не фото")
         if why:
             (lib_bad if is_lib else bad).append((f, w, h, "; ".join(why)))
 
