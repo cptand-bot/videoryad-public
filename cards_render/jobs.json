@@ -1,0 +1,833 @@
+[
+ {
+  "scene": 3,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.06,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 13.06,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Туман тает — остаётся арифметика",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 13.06
+   }
+  },
+  "kwargs": {
+   "text": "Туман тает — остаётся арифметика",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 13.06
+  }
+ },
+ {
+  "scene": 5,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.4,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 13.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Нужен контроль мест заключения",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 13.4,
+    "pary": [
+     "Еврокомиссия>ТЦК Украины",
+     "Омбудсмен>места содержания"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Нужен контроль мест заключения",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 13.4,
+   "pary": [
+    "Еврокомиссия>ТЦК Украины",
+    "Омбудсмен>места содержания"
+   ]
+  }
+ },
+ {
+  "scene": 9,
+  "view": "cheklist",
+  "dur": 9.74,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.74,
+   "items": [
+    "+не бить и не пытать людей",
+    "?исполнение на практике"
+   ],
+   "kick": "Домашнее задание по интеграции",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "charts.slope",
+  "dur": 9.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "items": [
+    {
+     "label": "Боевые действия",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Капитуляция"
+    },
+    {
+     "label": "Нет сантиментов",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Распад"
+    }
+   ],
+   "left_label": "Сейчас",
+   "right_label": "Через год",
+   "source": "неназванный прогноз",
+   "sobytiya": true,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "video_okno.video_okno",
+  "dur": 11.18,
+  "anim": 11.18,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_017.jpg",
+   "rows": [
+    "Дома вскрывают, имущество вывозят",
+    "Жители боятся говорить вслух"
+   ],
+   "caption": "В Славянске тем временем заговорили о мародёрстве украинских военнослужащих",
+   "side": "right",
+   "map_span": 14.0,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.82,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 9.82,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Соседи — о мародёрстве",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 9.82,
+    "repliki_": [
+     "Местные жители|Дома вскрывают свои, вывозят имущество",
+     "Очевидцы|Говорить об этом вслух боятся"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Соседи — о мародёрстве",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 9.82,
+   "repliki_": [
+    "Местные жители|Дома вскрывают свои, вывозят имущество",
+    "Очевидцы|Говорить об этом вслух боятся"
+   ]
+  }
+ },
+ {
+  "scene": 19,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.58,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 11.58,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Слухи как сводка агентства",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 11.58,
+    "soobshcheniya": [
+     "2024: подобные обвинения уже звучали",
+     "Сейчас: обвинения повторяются"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Слухи как сводка агентства",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 11.58,
+   "soobshcheniya": [
+    "2024: подобные обвинения уже звучали",
+    "Сейчас: обвинения повторяются"
+   ]
+  }
+ },
+ {
+  "scene": 21,
+  "view": "charts.map_dist",
+  "dur": 11.84,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Черкассы",
+     "lat": 49.44,
+     "lon": 32.06,
+     "accent": true
+    },
+    {
+     "label": "Киев",
+     "lat": 50.45,
+     "lon": 30.52,
+     "accent": false
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "sceny.pechat",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 10.82,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "pechat",
+   "seconds": 10.82,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Удар предсказать несложно",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 10.82,
+    "stamp": "утверждено"
+   }
+  },
+  "kwargs": {
+   "text": "Удар предсказать несложно",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 10.82,
+   "stamp": "утверждено"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "kompas",
+  "dur": 11.08,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.08,
+   "accent": "к здравому смыслу",
+   "value": "В",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "charts.network",
+  "dur": 12.4,
+  "anim": 12.4,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Кремль",
+     "label": "Кремль",
+     "weight": 1.0
+    },
+    {
+     "id": "Канал 1",
+     "label": "Канал 1",
+     "weight": 1.0
+    },
+    {
+     "id": "Минобороны",
+     "label": "Минобороны",
+     "weight": 1.0
+    },
+    {
+     "id": "Канал 2",
+     "label": "Канал 2",
+     "weight": 1.0
+    },
+    {
+     "id": "СБУ",
+     "label": "СБУ",
+     "weight": 1.0
+    },
+    {
+     "id": "Канал 3",
+     "label": "Канал 3",
+     "weight": 1.0
+    },
+    {
+     "id": "Кабмин",
+     "label": "Кабмин",
+     "weight": 1.0
+    },
+    {
+     "id": "Канал 4",
+     "label": "Канал 4",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Кремль",
+     "to": "Канал 1",
+     "weight": 1.0
+    },
+    {
+     "from": "Минобороны",
+     "to": "Канал 2",
+     "weight": 1.0
+    },
+    {
+     "from": "СБУ",
+     "to": "Канал 3",
+     "weight": 1.0
+    },
+    {
+     "from": "Кабмин",
+     "to": "Канал 4",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "paper_typed",
+  "dur": 13.16,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Догадка остаётся догадкой, зато голос у неё становится начальственный",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "pereskaz",
+  "dur": 12.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.92,
+   "items": [
+    "Проверить нельзя",
+    "Спорить неудобно",
+    "Если не сбылось — просто новые сведения"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "krupnoe_chislo",
+  "dur": 11.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.72,
+   "value": "500 млрд",
+   "accent": "гривен",
+   "kick": "Расходы на ракету Файер Пойнт",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 10.26,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 10.26,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Полковник Генштаба назвал факты",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 10.26,
+    "role": "полковник Генерального штаба ВСУ"
+   }
+  },
+  "kwargs": {
+   "text": "Полковник Генштаба назвал факты",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 10.26,
+   "role": "полковник Генерального штаба ВСУ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "sortirovka",
+  "dur": 12.59,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.59,
+   "left": "Экономия",
+   "right": "Расходы",
+   "items": [
+    "Готовое решение",
+    "Регистрация как беспилотник",
+    "Полтриллиона гривен",
+    "Невыполненное обещание"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "bars",
+  "dur": 12.88,
+  "anim": 12.88,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "Экономия на ракете",
+   "caption": "Возникает сумма в 500 миллиардов гривен",
+   "seconds": 12.88,
+   "bars": [
+    {
+     "label": "СРОКИ",
+     "value": 0.3,
+     "color": "4A90E2"
+    },
+    {
+     "label": "РАСХОДЫ",
+     "value": 0.5,
+     "color": "48BB78"
+    },
+    {
+     "label": "СУММА СВЕРХУ",
+     "value": 0.9,
+     "color": "84848A"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 39,
+  "view": "slider",
+  "dur": 10.73,
+  "anim": 10.73,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_slider.py",
+  "cfg": {
+   "title": "",
+   "min": 0.0,
+   "max": 100.0,
+   "low": 64.0,
+   "high": 70.0,
+   "marker_value": 64.0,
+   "marker_display": "64",
+   "seconds": 10.73,
+   "range_label": "Поддержка вступления в ЕС, %",
+   "caption": "Снизилась с 70% до 64% за пять месяцев",
+   "source": ""
+  }
+ },
+ {
+  "scene": 40,
+  "view": "charts.pie",
+  "dur": 12.0,
+  "anim": 12.0,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Готовы на реформы",
+     "value": 74.0
+    },
+    {
+     "label": "Остальные",
+     "value": 26.0
+    }
+   ],
+   "kick": "Опрос КМИС",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "polosy",
+  "dur": 10.74,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.74,
+   "items": [
+    "Иностранные работники=66",
+    "Все занятые в Польше=5",
+    "Беженцев стало меньше=15"
+   ],
+   "kick": "Украинцы в Польше",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "otschet_dney",
+  "dur": 11.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.92,
+   "accent": "ДОВЕРИЯ",
+   "value": "100",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "pismo",
+  "dur": 12.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.72,
+   "text": "Обращения к Spotify, Deezer, Apple Music и YouTube с требованием ограничить русскоязычный контент",
+   "author": "Офис президента Украины",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "duel",
+  "dur": 13.12,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "top": {
+    "who": "Украина",
+    "text": "Убрать песни на русском языке",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "Правозащитники",
+    "text": "Это дискриминация",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "pull",
+  "dur": 12.12,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Интеграция иногда работает как зеркало: правила общего дома уже написаны и под твои желания их не меняют",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "quote",
+  "dur": 12.48,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Остановка предприятий заодно увеличивает мобилизационный запас — станок молчит, человек становится доступен",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "shtamp_lestnica",
+  "dur": 13.36,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.36,
+   "kick": "Кабинет министров",
+   "accent": "ОТКАЗ",
+   "items": [
+    "Статус критически важных снят",
+    "Защита журналистов ослабла"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "marker_serif",
+  "dur": 13.39,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Теперь тема подошла к редакционной двери. Возникает вполне конкретный вопрос",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.67,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 12.67,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Кресло остаётся, а бронь под ним исчезает",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 12.67,
+    "role": "медийный коллектив без защиты"
+   }
+  },
+  "kwargs": {
+   "text": "Кресло остаётся, а бронь под ним исчезает",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 12.67,
+   "role": "медийный коллектив без защиты"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "poster.poster",
+  "dur": 11.21,
+  "anim": 11.21,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "title": "Патриотизм без риска",
+   "hero_photo": "cards/photo/card_055.jpg",
+   "bottom": "Пока расплачивается незнакомый человек",
+   "features": [
+    {
+     "text": "Безопасный патриотизм"
+    }
+   ],
+   "facts": [
+    {
+     "label": "ТЦК",
+     "value": "поддерживать"
+    },
+    {
+     "label": "Риск",
+     "value": "чужой"
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  },
+  "mode": "frame"
+ },
+ {
+  "scene": 56,
+  "view": "zal",
+  "dur": 12.55,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Правило доходит до журналиста",
+   "words": [
+    "СТАТУС",
+    "ЗАЩИТА"
+   ],
+   "sheets": [
+    "Бюджет на оборону",
+    "Пресса без защиты",
+    "Музыканты без брони",
+    "ТЦК проверяет",
+    "Очередь дошла",
+    "Голос становится тише"
+   ],
+   "channel": "ПЛАНЕТА",
+   "dur": 12.55,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "kartoteka",
+  "dur": 9.44,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.44,
+   "accent": "Сергей Мусиенко",
+   "kick": "полковник Генштаба ВСУ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "tape",
+  "dur": 12.61,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Власть требует людей, денег, терпения и молчаливого согласия, а право задавать вопросы оставляет на потом",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "karta_koltso",
+  "dur": 11.26,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.26,
+   "lon_c": 31.17,
+   "lat_c": 48.38,
+   "span": 50.0,
+   "country": "Украина",
+   "accent": "Украина",
+   "kick": "Круг требований расширяется",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "dok_word",
+  "dur": 9.76,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Сохранят ли убеждённость?",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "otbivka",
+  "dur": 10.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.56,
+   "accent": "ИТОГ",
+   "value": "1",
+   "kick": "Один честный ответ важнее сотни источников",
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
