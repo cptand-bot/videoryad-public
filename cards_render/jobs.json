@@ -1,0 +1,48 @@
+[
+ {
+  "scene": 20,
+  "view": "zal_slova",
+  "dur": 15.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 15.9,
+   "sheets": [],
+   "text": "Министр обороны сдержаннее гостя",
+   "na_polu": "ПОЛЬШЕ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.2,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 13.2,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Союзники расходятся во мнениях",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 13.2,
+    "role": "страны НАТО"
+   }
+  },
+  "kwargs": {
+   "text": "Союзники расходятся во мнениях",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 13.2,
+   "role": "страны НАТО"
+  }
+ }
+]
