@@ -781,6 +781,45 @@ else:
                     "~/.claude/skills/news-video/template/captions_from_srt.py "
                     "<srt-файл> --channel \"<КАНАЛ>\". Осознанно без них: "
                     "VIDEORYAD_NO_CAPTIONS=1.")
+    # ПОКРЫТИЕ captions.ass ПО СЦЕНАМ — ПРОВЕРКА ДО ОБЛАКА, НЕ ПОСЛЕ
+    # (03.12.2026, живой случай usuario-af). captions.ass генерится ОДИН раз
+    # по SRT, а дальше раскадровка правится часами — и, если `.ass` не
+    # перегенерировать, нарезка по сценам (`captions_shard.py`, та же логика,
+    # что в облаке) может совпасть лишь с горсткой сцен. Раньше это
+    # обнаруживалось ТОЛЬКО внутри полной сборки (~15 мин в облаке, готовый
+    # файл с подписями на 6 сценах из 60, QA-гейт сдачи его забраковал) — тот
+    # же дешёвый прогон делаем здесь, локально, текстом, без ffmpeg.
+    if os.environ.get("VIDEORYAD_NO_CAPTIONS") != "1" and os.path.isfile("captions.ass"):
+        try:
+            import re as _re_caps
+            import tempfile as _tf
+            with _tf.TemporaryDirectory() as _capdir_probe:
+                _r_caps = subprocess.run(
+                    [sys.executable,
+                     os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "captions_shard.py"),
+                     scenes_path, "captions.ass", _capdir_probe],
+                    capture_output=True, text=True)
+                _m_caps = _re_caps.search(r"кусков субтитров — (\d+) из (\d+) сцен",
+                                     (_r_caps.stdout or "") + (_r_caps.stderr or ""))
+                if _m_caps:
+                    _made, _total = int(_m_caps.group(1)), int(_m_caps.group(2))
+                    if _total and _made < _total * 0.9:
+                        FAIL.append(
+                            "СУБТИТРЫ НЕ ПОКРЫВАЮТ РОЛИК: нарезка captions_shard.py "
+                            "дала %d кусков из %d сцен — похоже, captions.ass "
+                            "устарел относительно текущей раскадровки (сцены "
+                            "правились ПОСЛЕ его сборки). Пересобери: python3 "
+                            "~/.claude/skills/news-video/template/captions_from_srt.py "
+                            "<srt-файл> --channel \"<КАНАЛ>\" и проверь снова — "
+                            "это дешевле, чем узнать то же самое после 15 минут "
+                            "в облаке на готовом файле." % (_made, _total))
+                elif _r_caps.returncode != 0:
+                    WARN.append("не проверить покрытие captions.ass (captions_shard.py "
+                                "вернул код %d) — посмотри глазами: %s"
+                                % (_r_caps.returncode, (_r_caps.stderr or "")[-200:]))
+        except Exception as _e_caps:
+            WARN.append("не проверить покрытие captions.ass: %r" % _e_caps)
     ch = (meta.get("channel") or "").upper()
     # КАНАЛ ПО ИМЕНИ ПАПКИ, ЕСЛИ В ШАПКЕ ЕГО НЕТ. Поле `channel` ставит не
     # каждая вкладка (вчера его не было ни в одном живом проекте), а проверки

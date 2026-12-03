@@ -201,8 +201,17 @@ mem_check() {
 # готовом файле. Свежесть решает mtime: правили сцены, слои, субтитры или кадры
 # ПОСЛЕ сборки — собирать заново; не правили — файл тот самый, идём к доставке.
 # Принудительно пересобрать: VIDEORYAD_SDACHA_REBUILD=1.
+#
+# ДЛИТЕЛЬНОСТЬ — ВТОРАЯ ПРОВЕРКА, НЕ ТОЛЬКО mtime (03.12.2026, живой случай
+# usuario-af: `zabrat_iz_zabora` перенёс в проект ПОСТОРОННИЙ .mp4 (застрявший
+# в «-cloud» от более раннего/другого захода), и этот файл ОКАЗАЛСЯ СВЕЖЕЕ
+# свежепересобранных субтитров по mtime — "готов" принял чужой файл без
+# музыки, доставка ушла битым хэшем, сдача встала). mtime не видит подмену
+# файла — видит только часы. Если рядом лежит `narration.mp3`, сверяем
+# длительность кандидата с ней (допуск 5 с на хвост тишины/остаток кадра);
+# разошлось сильнее — это не наш файл, гоним пересборку, а не доставку чужого.
 gotovyy_mp4() {
-    local d="$1" mp4 t_mp4 t_src t f
+    local d="$1" mp4 t_mp4 t_src t f dur_mp4 dur_src diff
     mp4="$(ls -S "$d"/*.mp4 2>/dev/null | head -1)"
     [ -n "$mp4" ] || return 1
     t_mp4="$(stat -c %Y "$mp4" 2>/dev/null || echo 0)"
@@ -214,6 +223,17 @@ gotovyy_mp4() {
         [ "$t" -gt "$t_src" ] && t_src="$t"
     done
     [ "$t_mp4" -ge "$t_src" ] || return 1
+    if [ -f "$d/narration.mp3" ] && command -v ffprobe >/dev/null 2>&1; then
+        dur_mp4="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$mp4" 2>/dev/null)"
+        dur_src="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/narration.mp3" 2>/dev/null)"
+        if [ -n "$dur_mp4" ] && [ -n "$dur_src" ]; then
+            diff="$(awk -v a="$dur_mp4" -v b="$dur_src" 'BEGIN{d=a-b; if(d<0)d=-d; print d}')"
+            if awk -v d="$diff" 'BEGIN{exit !(d>5)}'; then
+                echo "[СМОТРИ] готовый .mp4 найден ($mp4), но длительность $dur_mp4с не похожа на озвучку ${dur_src}с (разница ${diff}с >5) — это, похоже, чужой/старый файл, игнорирую и иду в пересборку" >&2
+                return 1
+            fi
+        fi
+    fi
     echo "$mp4"
 }
 
