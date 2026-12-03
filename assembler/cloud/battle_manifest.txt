@@ -52,6 +52,7 @@ cloud/ozvuchka_job.py
 cloud/preflight.sh
 cloud/run.sh
 cloud/setup_rezerv.sh
+cloud/raskatat_vse.sh
 cloud/shard_scenes.py
 cloud/ship.sh
 cloud/switch_account.sh
