@@ -638,14 +638,21 @@ def step_stretch(proj, scenes_json):
 
 
 def step_sfx(proj, scenes_json):
+    # ОЗВУЧКА ОБЯЗАНА ВМЕШИВАТЬСЯ ВСЕГДА, НЕЗАВИСИМО ОТ ВСПЛЫВАШЕК (03.12,
+    # живой случай — ролик без единой всплывашки уехал на D: ПОЛНОСТЬЮ
+    # НЕМЫМ: отсутствие overlays.json раньше означало "копируем немое видео
+    # как финал", и голос из narration.mp3 никогда не подмешивался. Теперь
+    # overlays.json нужен do_sfx только ради щелчков; его отсутствие даёт
+    # пустой `{}`, а голос мешается в любом случае — это делает сама
+    # build_overlays.do_sfx (ищет narration.mp3 в папке ролика).
     silent = os.path.join(proj, "_silent.mp4")
     final = os.path.join(proj, _final_name(proj, scenes_json))
     ov = os.path.join(proj, "overlays.json")
-    if os.path.isfile(ov):
-        run(["python3", os.path.join(TPL, "build_overlays.py"), "sfx",
-             scenes_json, ov, os.path.join(proj, "sfx"), silent, final, "1.0"], cwd=proj)
-    else:
-        shutil.copy(silent, final)
+    if not os.path.isfile(ov):
+        with open(ov, "w", encoding="utf-8") as f:
+            f.write("{}")
+    run(["python3", os.path.join(TPL, "build_overlays.py"), "sfx",
+         scenes_json, ov, os.path.join(proj, "sfx"), silent, final, "1.0"], cwd=proj)
 
 
 def step_deliver(proj, scenes_json):
