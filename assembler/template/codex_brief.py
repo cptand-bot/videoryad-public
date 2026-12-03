@@ -1159,7 +1159,11 @@ def main():
                     except FileExistsError:
                         pass
                     if not _claimed_here:
-                        _deadline = time.time() + 45 * 60
+                        # 30 МИН, НЕ 45 (03.12.2026) — норматив из codex_ask.sh
+                        # самого (`_lock_wait_max=1800`, «два полных вызова по
+                        # 900 с с запасом»), не придуманное число: раскадровка
+                        # сама занимает 10-15 мин, два захода с запасом — 30.
+                        _deadline = time.time() + 30 * 60
                         _said = False
                         while True:
                             try:
