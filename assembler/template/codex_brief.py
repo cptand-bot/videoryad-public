@@ -1105,6 +1105,53 @@ def main():
                              os.path.dirname(os.path.abspath(a.scenes))
                              if a.scenes else "",
                              os.getcwd()) or "."
+
+        # БЛОКИРОВКА «СВОЯ РАСКАДРОВКА НА ВТОРОЙ КАНАЛ» (03.12.2026, его
+        # прямое слово, навсегда: «бить им по рукам», канал ждёт готовую
+        # раскадровку и забирает её, Codex по второму разу не зовёт).
+        # Живой случай 03.12: три пары каналов (Европа/Украина/Польша)
+        # заказали раскадровку ПО ДВА РАЗА на тему — лишний расход лимита
+        # Codex, потому что ничего не проверяло, не готова ли она уже на
+        # другом канале по тому же ключу георадара. Срабатывает ТОЛЬКО на
+        # ПЕРВЫЙ заказ (своего codex.scenes.json у этого проекта ещё нет) —
+        # повторные/правочные заходы на уже раскадрованный проект не трогает.
+        # ПАПКА ПРОЕКТА ДЛЯ `.geo_key` — НЕ `_proj` (03.12.2026). `_proj`
+        # резолвится через `_dossier_dir()`, которая ищет `tg*.json` и при
+        # их отсутствии честно отдаёт "" → falls back на `.` (cwd) — для
+        # досье это нормально (повод для поиска просто не ставится), но
+        # `.geo_key` от этого лежит не там, где искали, и блок молча не
+        # срабатывал бы на темах без телеграм-вложений. Берём отдельно, по
+        # тем же кандидатам, но без требования tg*.json.
+        _ключ_папка = next((d for d in (a.dest,
+                                        os.path.dirname(os.path.abspath(a.srt)) if a.srt else "",
+                                        os.path.dirname(os.path.abspath(a.scenes)) if a.scenes else "",
+                                        os.getcwd())
+                            if d and os.path.isdir(d)), ".")
+        _already = os.path.isfile(os.path.join(_ключ_папка, "codex.scenes.json"))
+        if not _already:
+            _kf = os.path.join(_ключ_папка, ".geo_key")
+            if os.path.isfile(_kf):
+                _key = open(_kf, encoding="utf-8").read().strip()
+                _reg_f = os.path.join(
+                    os.path.dirname(os.path.abspath(__file__)),
+                    "..", "base", "raskadrovka_gotovo", _key + ".json")
+                if _key and os.path.isfile(_reg_f):
+                    try:
+                        _don = json.load(open(_reg_f, encoding="utf-8"))
+                    except Exception:
+                        _don = {}
+                    _don_ch = str(_don.get("channel") or "")
+                    if _don_ch and _don_ch.strip().upper() != a.channel.strip().upper():
+                        sys.exit(
+                            "ОТКАЗ: раскадровка на ключ %s уже готова на канале "
+                            "«%s» (%s) — Codex по второму разу на этот ключ "
+                            "НЕ зовём, навсегда. Забери готовую:\n"
+                            "    python3 %s/unikalizaciya.py \"%s\" \"%s\"\n"
+                            "а свой текст/оформление/карточки наложи поверх неё."
+                            % (_key, _don_ch, _don.get("project_dir") or "?",
+                               os.path.dirname(os.path.abspath(__file__)),
+                               _don.get("project_dir") or "<папка-донор>", _ключ_папка))
+
         path, want, total = write_scenes_task(
             a.dest, a.srt, a.channel,
             _dest_file or "ЗАДАНИЕ-РАСКАДРОВКА.txt", project=_proj)

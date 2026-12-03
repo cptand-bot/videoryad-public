@@ -1721,6 +1721,34 @@ def main():
                       ensure_ascii=False, indent=1)
             print("пропуски видов (%d) записаны → %s: %s"
                   % (len(_пр), _pf, ", ".join(sorted(_пр))))
+
+    # РЕЕСТР «РАСКАДРОВКА ГОТОВА НА ЭТОТ КЛЮЧ» (03.12.2026, его прямое
+    # слово, навсегда: второй канал никогда сам не заказывает раскадровку —
+    # ждёт и забирает готовую). Пишем при каждой чистой приёмке: следующий
+    # канал по тому же ключу должен найти её здесь и взять через
+    # unikalizaciya.py, а не звать Codex заново. Живой случай 03.12: все
+    # три пары (Европа/Украина/Польша) заказали раскадровку ДВАЖДЫ —
+    # лишний расход лимита Codex, потому что реестра не было вовсе.
+    try:
+        _proj_dir = os.path.dirname(os.path.abspath(a.out))
+        _kf = os.path.join(_proj_dir, ".geo_key")
+        _chf = os.path.join(_proj_dir, ".channel")
+        if os.path.isfile(_kf):
+            _key = open(_kf, encoding="utf-8").read().strip()
+            _chan = (open(_chf, encoding="utf-8").read().strip()
+                     if os.path.isfile(_chf) else (a.channel or ""))
+            if _key:
+                _reg_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        "..", "base", "raskadrovka_gotovo")
+                os.makedirs(_reg_dir, exist_ok=True)
+                _reg_f = os.path.join(_reg_dir, _key + ".json")
+                json.dump({"channel": _chan, "project_dir": _proj_dir,
+                          "scenes_file": os.path.abspath(a.out)},
+                         open(_reg_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as _e4:
+        print("  !! реестр «раскадровка готова» не записан (%s: %s) — "
+              "второй канал этого не увидит, второй круг Codex не исключён"
+              % (type(_e4).__name__, _e4))
     return 0
 
 
