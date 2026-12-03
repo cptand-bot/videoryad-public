@@ -1,0 +1,9 @@
+{
+  "5": {"text": {"words": "ТЦК", "sub": "проверки под давлением Европы", "style": "mask_plate", "pos": "ml", "at": 0.5}},
+  "13": {"text": {"words": "МОБИЛИЗАЦИЯ", "sub": "прогноз без сантиментов", "style": "mask_plate", "pos": "tc", "at": 0.5}},
+  "21": {"text": {"words": "МОСТЫ", "sub": "переправы вместо ремонта", "style": "mask_plate", "pos": "mr", "at": 0.5}},
+  "31": {"text": {"words": "РАКЕТА", "sub": "Файер Пойнт — полтриллиона", "style": "mask_plate", "pos": "tl", "at": 0.5}},
+  "39": {"text": {"words": "ЕВРОСОЮЗ", "sub": "поддержка тает", "style": "mask_plate", "pos": "tc", "at": 0.5}},
+  "45": {"text": {"words": "ЦЕНЗУРА", "sub": "спор вокруг музыки", "style": "mask_plate", "pos": "mr", "at": 0.5}},
+  "51": {"text": {"words": "БРОНЬ", "sub": "очередь дошла до медиа", "style": "mask_plate", "pos": "ml", "at": 0.5}}
+}
