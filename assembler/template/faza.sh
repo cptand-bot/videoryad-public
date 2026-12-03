@@ -1525,6 +1525,24 @@ posle_fetcha)
     PIPE="${1:-}"
     [ -n "$SCENES" ] || { echo "ОШИБКА: не нашёл <проект>.scenes.json"; exit 1; }
     cd "$PROJ" || exit 1
+    # СУБТИТРЫ ДО ДАШБОРДА, НЕ ПОСЛЕ УТВЕРЖДЕНИЯ (03.12.2026, живой случай
+    # 5min-1-evropa-protiv-0412, аудит дня его словом). До этой правки
+    # `captions.ass` не проверялся НИГДЕ до `cloud/ship.sh` — тема доехала
+    # до его «УТВЕРЖДАЮ», дашборд прошёл, и только финальная сборка
+    # отказала «СУБТИТРОВ НЕТ», потребовав снимать его заморозку (его слово
+    # нужно на каждое снятие) дважды подряд в один вечер. Создаём здесь,
+    # до карточек и до дашборда — идемпотентно, не трогает уже существующий
+    # файл (правки стиля надписей руками остаются).
+    if [ ! -s "$PROJ/captions.ass" ]; then
+        _SRT="$(ls "$PROJ"/*.srt 2>/dev/null | head -1)"
+        _CH="$(cat "$PROJ/.channel" 2>/dev/null)"
+        if [ -n "$_SRT" ] && [ -n "$_CH" ]; then
+            step "субтитры (captions.ass)" python3 "$T/captions_from_srt.py" "$_SRT" --channel "$_CH" --out "$PROJ/captions.ass"
+        else
+            echo "[СМОТРИ] captions.ass не создан автоматически — не нашёл srt и/или .channel (srt=«$_SRT» канал=«$_CH»), сделай руками до дашборда"
+            NOTES=$((NOTES+1))
+        fi
+    fi
     if [ -n "$PIPE" ]; then
         step "карточки облаком" bash "$SK/cloud/va.sh" "$PIPE" python3 "$SK/fullcycle/cards_cloud.py" "$SCENES"
         # ТА ЖЕ ДЫРА, ЧТО У ФЕТЧА, НО ДЛЯ КАРТОЧЕК (17.11, улов usuario-e1):

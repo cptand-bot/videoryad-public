@@ -175,6 +175,10 @@ def _local_only_gate(scenes_path, images_dir):
 
 
 def run(scenes_path, images_dir, env_path, k):
+    # АБСОЛЮТНЫЙ ПУТЬ СРАЗУ (03.12.2026) — см. тот же урок в
+    # fetch_assets_news.py: относительный `images_dir`, запущенный не из
+    # папки проекта, писал кадры не туда молча.
+    images_dir = os.path.abspath(images_dir)
     scenes_path = _local_only_gate(scenes_path, images_dir)
     if not scenes_path:
         return 0
