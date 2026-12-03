@@ -359,10 +359,16 @@ def step_clips(proj, scenes_json):
 
 
 def step_overlays(proj, scenes_json):
+    # СУБТИТРЫ ЖИВУТ В ЭТОМ ЖЕ ШАГЕ (burn_caps внутри build_overlays.py) —
+    # РАНЬШЕ ОТСУТСТВИЕ overlays.json СНОСИЛО ВЕСЬ ШАГ ЦЕЛИКОМ, И РОЛИК БЕЗ
+    # НИ ОДНОЙ ВСПЛЫВАШКИ УЕЗЖАЛ БЕЗ СУБТИТРОВ, МОЛЧА (03.12, живой случай —
+    # то же семейство багов, что у немой озвучки в step_sfx). Нет
+    # всплывашек — не значит «нечего делать»: ниже по функции стоит вся
+    # логика `_need_caps`, которая и должна решить, жечь ли субтитры.
     ovp = os.path.join(proj, "overlays.json")
     if not os.path.isfile(ovp):
-        log("no overlays.json — skipping pop-ups")
-        return
+        with open(ovp, "w", encoding="utf-8") as f:
+            f.write("{}")
     ov = json.load(open(ovp))
     clips = os.path.join(proj, "clips")
     anchor = ov.get("anchor", "bottom")
