@@ -224,6 +224,78 @@ def dok_title(out=None, t=None, text="", accent="", channel="", watermark="",
     return rgb
 
 
+def _cover(im, size):
+    w, h = size
+    iw, ih = im.size
+    s = max(w / iw, h / ih)
+    nw, nh = int(iw * s) + 1, int(ih * s) + 1
+    big = im.resize((nw, nh), Image.LANCZOS)
+    x0, y0 = (nw - w) // 2, (nh - h) // 2
+    return big.crop((x0, y0, x0 + w, y0 + h))
+
+
+def tezisy_kartinka(out=None, t=None, items=None, channel="", watermark="",
+                     dur=5.0, sfx=None, **_):
+    """D10 (03.12.2026, перенесена, его вопрос «почему не положить»).
+    Источник — `~/kino-kissinger/engine/hook2.py:num_tag` (номер+черта),
+    картинка на тезис добавлена по описанию каталога («у каждого тезиса
+    своя картинка»). --item «текст=путь.jpg» (повторить 2-5 раз) —
+    порядок и картинка жёстко привязаны к пункту, не автоматически."""
+    rows = []
+    for it in (items or [])[:5]:
+        if isinstance(it, dict):
+            txt, photo = str(it.get("text") or ""), str(it.get("photo") or "")
+        else:
+            s = str(it)
+            txt, photo = (s.split("=", 1) + [""])[:2] if "=" in s else (s, "")
+        rows.append((txt.strip(), photo.strip()))
+    if not rows:
+        rows = [("ТЕЗИС", "")]
+    n = len(rows)
+    step = 0.6
+    window = max(1.4, n * step + 0.6)
+    tt = (window - 0.3) if t is None else max(0.0, t)
+    k = min(1.0, tt / window)
+
+    img = _fon().convert("RGBA")
+    y0 = int(H / 2 - n * 150 / 2)
+    bw, bh = 150, 110
+    f_num = font(64 * SS)
+    f_txt = font(36 * SS)
+    for i, (txt, photo) in enumerate(rows):
+        ki = clamp((k * window - i * step) / 0.5)
+        if ki <= 0:
+            break
+        a = int(255 * clamp(ki * 2))
+        y = y0 + i * 150 + int((1 - out_cubic(ki)) * 24)
+        has_photo = bool(photo) and os.path.isfile(photo)
+
+        lay = layer()
+        d = ImageDraw.Draw(lay)
+        tracked(d, SAFE_X * SS, (y + 50) * SS, "%02d" % (i + 1), f_num, RED + (a,))
+        d.rectangle([(SAFE_X + 100) * SS, (y + 8) * SS,
+                     (SAFE_X + 103) * SS, (y + 56) * SS], fill=WHITE + (a,))
+        tx = SAFE_X + 124 + (bw + 24 if has_photo else 0)
+        tracked(d, tx * SS, (y + 44) * SS, txt[:48], f_txt, WHITE + (a,), 0.01)
+        img = Image.alpha_composite(img, done(lay))
+
+        if has_photo:
+            try:
+                ph = _cover(Image.open(photo).convert("RGB"), (bw, bh))
+            except Exception:
+                ph = None
+            if ph is not None:
+                card = Image.new("RGBA", (bw + 4, bh + 4), (60, 60, 66, 255))
+                card.paste(ph, (2, 2))
+                card.putalpha(card.split()[3].point(lambda v: int(v * clamp(ki * 2))))
+                img.alpha_composite(card, (SAFE_X + 124, y - 2))
+    rgb = img.convert("RGB")
+    if out:
+        rgb.save(out, quality=92)
+        return out
+    return rgb
+
+
 if __name__ == "__main__":
     import sys
     cmd = sys.argv[1] if len(sys.argv) > 1 else "word"

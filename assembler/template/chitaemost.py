@@ -51,6 +51,8 @@ TEKSTOVYE = {
     "kalendar", "kartoteka", "oscillo", "pismo", "schyot_palochek",
     "liniya_zhizni", "pereskaz", "otschet_dney", "shtamp_lestnica",
     "sortirovka", "kompas", "chertezh",
+    # P16/P17 (03.12.2026, его вопрос «почему не положить») — та же причина.
+    "pustaya_shkala", "shtamp_kaskad",
     # ВОСЕМЬ КАРТОЧЕК ИЗ «ОЛЬГИ» (27.11.2026). Та же причина: фон студии
     # просторный и тёмный, сообщение несёт дискретный HUD (число/строки/
     # полосы), а не заливка кадра.
@@ -81,6 +83,9 @@ PAVILONY = {
     # D1 ИЗ KINO-DOK (03.12.2026) — та же причина: содержание несёт сам
     # материал на экране телевизора, не текст вокруг.
     "tv_v_komnate",
+    # D21 ИЗ KINO-DOK (03.12.2026, его вопрос) — та же причина, что у
+    # tribuna/kreslo: рисованная сцена-картинка, не текстовый HUD.
+    "nochnoy_dom",
 }
 
 
