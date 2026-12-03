@@ -4,9 +4,20 @@
 
     python3 tg_media.py <ссылка на пост> [ещё ссылки ...]
     python3 tg_media.py --json out.json <ссылки ...>   # машинно, для scenes.json
+    python3 tg_media.py --json out.json --download dossier <ссылки ...>
 
 Печатает по каждому посту: что в нём лежит (фото/видео), ПОЛНЫЙ адрес файла,
-размер кадра и длительность. Ничего не качает (кроме заголовков видео).
+размер кадра и длительность. Сам по себе ничего не качает (кроме заголовков
+видео) — адреса `cdn4.telesco.pe/...` живут токеном около часа.
+
+`--download <папка>` (03.12.2026, его строжайшее правило «скачать НЕМЕДЛЕННО,
+тут же, к себе, в папку проекта» — до этого флага каждая вкладка писала
+скачивание руками с нуля, отдельным скриптом поверх этого инструмента, что и
+само по себе лишняя работа, и легко забывается под давлением времени до
+протухания токена). Качает КАЖДОЕ найденное фото и видео из ВСЕХ постов сразу
+после разбора, в ту же папку, именем `<канал>_<id>_photoN.jpg` /
+`_videoN.mp4`. Не смотрит на пороги размера (это дело `fetch_assets_news.py`
+и карточек дальше) — только сохраняет байты, пока адрес жив.
 
 ЗАЧЕМ ОТДЕЛЬНЫЙ ИНСТРУМЕНТ. Вкладки разбирали разметку поста руками, каждая
 по-своему, и за один день 26.10 это дало ТРИ разных способа потерять кадр:
@@ -29,6 +40,7 @@ mp4 в веб-превью вовсе — в разметке стоит `not_su
 """
 import html as html_mod
 import json
+import os
 import re
 import subprocess
 import sys
@@ -42,6 +54,48 @@ def _get(url, referer=None):
                                                **({"Referer": referer} if referer else {})})
     with urllib.request.urlopen(req, timeout=25) as r:
         return r.read().decode("utf-8", errors="ignore")
+
+
+def _get_bytes(url, referer=None, timeout=30):
+    """Как `_get`, но байты как есть — для `--download` (03.12.2026)."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                               **({"Referer": referer} if referer else {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def download_all(all_res, куда):
+    """Скачивает ВСЕ фото/видео из уже разобранных постов в `куда` СРАЗУ,
+    пока адреса живы (--download). Возвращает список (локальный_путь, url)."""
+    os.makedirs(куда, exist_ok=True)
+    сохранено = []
+    for r in all_res:
+        if r.get("error"):
+            continue
+        chan_id = "%s_%s" % (str(r.get("channel") or "post").strip() or "post",
+                             str(r.get("id") or "0"))
+        chan_id = "".join(c if c.isalnum() or c in "_-" else "_" for c in chan_id)
+        for j, p in enumerate(r.get("photos") or []):
+            out_path = os.path.join(куда, "%s_photo%d.jpg" % (chan_id, j))
+            try:
+                data = _get_bytes(p, referer=r.get("url"))
+                with open(out_path, "wb") as f:
+                    f.write(data)
+                сохранено.append((out_path, p))
+                print("   скачано: %s (%d байт)" % (out_path, len(data)))
+            except Exception as e:
+                print("   НЕ СКАЧАЛОСЬ (фото %d, %s): %s" % (j, r.get("url"), e))
+        for j, v in enumerate(r.get("videos") or []):
+            out_path = os.path.join(куда, "%s_vid%d.mp4" % (chan_id, j))
+            try:
+                data = _get_bytes(v, referer=r.get("url"))
+                with open(out_path, "wb") as f:
+                    f.write(data)
+                сохранено.append((out_path, v))
+                print("   скачано: %s (%d байт)" % (out_path, len(data)))
+            except Exception as e:
+                print("   НЕ СКАЧАЛОСЬ (видео %d, %s): %s" % (j, r.get("url"), e))
+    return сохранено
 
 
 def _block(html, chan, mid):
@@ -272,6 +326,9 @@ def main():
     out = ""
     if args and args[0] == "--json":
         out, args = args[1], args[2:]
+    скачать_в = ""
+    if args and args[0] == "--download":
+        скачать_в, args = args[1], args[2:]
     if not args:
         sys.exit(__doc__)
 
@@ -365,6 +422,15 @@ def main():
                   ensure_ascii=False, indent=1)
         print("\nадреса записаны целиком: %s" % out)
         print("в scenes.json ставить source=direct_url и адрес ОТТУДА, не из печати")
+
+    if скачать_в:
+        print("\nСКАЧИВАЮ В %s (адреса телеграма живут около часа — делаем "
+              "это сейчас же, не откладывая):" % скачать_в)
+        сохранено = download_all(all_res, скачать_в)
+        print("скачано файлов: %d" % len(сохранено))
+        print("в scenes.json ставить source=direct_url и ЛОКАЛЬНЫЙ путь "
+              "(например «%s/<файл>»), не живой адрес cdn4.telesco.pe"
+              % скачать_в)
 
 
 if __name__ == "__main__":
