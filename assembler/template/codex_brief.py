@@ -29,6 +29,7 @@ import os
 import re
 import shutil
 import sys
+import time
 
 CARD = "card:"
 
@@ -1132,25 +1133,64 @@ def main():
             _kf = os.path.join(_ключ_папка, ".geo_key")
             if os.path.isfile(_kf):
                 _key = open(_kf, encoding="utf-8").read().strip()
-                _reg_f = os.path.join(
-                    os.path.dirname(os.path.abspath(__file__)),
-                    "..", "base", "raskadrovka_gotovo", _key + ".json")
-                if _key and os.path.isfile(_reg_f):
+                if _key:
+                    _reg_dir = os.path.join(
+                        os.path.dirname(os.path.abspath(__file__)),
+                        "..", "base", "raskadrovka_gotovo")
+                    os.makedirs(_reg_dir, exist_ok=True)
+                    _reg_f = os.path.join(_reg_dir, _key + ".json")
+                    # ЛОВУШКА ВРЕМЕНИ ЗАКРЫТА (03.12.2026, его прямое слово:
+                    # «а если не готова, он просится делать сам»). Раньше
+                    # запись в реестр шла ТОЛЬКО по готовой раскадровке —
+                    # канал, попросивший РАНЬШЕ донора, не находил записи и
+                    # спокойно заказывал свою. Теперь заявка пишется В
+                    # МОМЕНТ ЗАПРОСА, атомарно (`O_CREAT|O_EXCL` — кто первый
+                    # создал файл, тот и забрал ключ), а не в момент успеха:
+                    # второй канал видит чужую заявку, даже если донор ещё
+                    # не закончил, и не проскальзывает в щель по времени.
+                    _claimed_here = False
                     try:
-                        _don = json.load(open(_reg_f, encoding="utf-8"))
-                    except Exception:
-                        _don = {}
-                    _don_ch = str(_don.get("channel") or "")
-                    if _don_ch and _don_ch.strip().upper() != a.channel.strip().upper():
-                        sys.exit(
-                            "ОТКАЗ: раскадровка на ключ %s уже готова на канале "
-                            "«%s» (%s) — Codex по второму разу на этот ключ "
-                            "НЕ зовём, навсегда. Забери готовую:\n"
-                            "    python3 %s/unikalizaciya.py \"%s\" \"%s\"\n"
-                            "а свой текст/оформление/карточки наложи поверх неё."
-                            % (_key, _don_ch, _don.get("project_dir") or "?",
-                               os.path.dirname(os.path.abspath(__file__)),
-                               _don.get("project_dir") or "<папка-донор>", _ключ_папка))
+                        _fd = os.open(_reg_f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                        with os.fdopen(_fd, "w", encoding="utf-8") as _f:
+                            json.dump({"channel": a.channel, "status": "в_работе",
+                                      "project_dir": _ключ_папка},
+                                     _f, ensure_ascii=False, indent=1)
+                        _claimed_here = True
+                    except FileExistsError:
+                        pass
+                    if not _claimed_here:
+                        _deadline = time.time() + 45 * 60
+                        _said = False
+                        while True:
+                            try:
+                                _don = json.load(open(_reg_f, encoding="utf-8"))
+                            except Exception:
+                                _don = {}
+                            _don_ch = str(_don.get("channel") or "")
+                            if _don_ch.strip().upper() == a.channel.strip().upper():
+                                break   # заявка наша же (повтор/перезапуск) — идём дальше
+                            if str(_don.get("status") or "") == "готово":
+                                sys.exit(
+                                    "ОТКАЗ: раскадровка на ключ %s уже готова на канале "
+                                    "«%s» (%s) — Codex по второму разу на этот ключ "
+                                    "НЕ зовём, навсегда. Забери готовую:\n"
+                                    "    python3 %s/unikalizaciya.py \"%s\" \"%s\"\n"
+                                    "а своё оформление/карточки наложи поверх неё."
+                                    % (_key, _don_ch, _don.get("project_dir") or "?",
+                                       os.path.dirname(os.path.abspath(__file__)),
+                                       _don.get("project_dir") or "<папка-донор>", _ключ_папка))
+                            if time.time() >= _deadline:
+                                sys.exit(
+                                    "ОТКАЗ: ключ %s занят каналом «%s» 45 минут, раскадровка "
+                                    "так и не готова — Codex по второму разу всё равно НЕ "
+                                    "зовём. Проверь канал «%s» глазами, не заказывай свою."
+                                    % (_key, _don_ch, _don_ch))
+                            if not _said:
+                                print("ключ %s занят каналом «%s» (раскадровка в работе) — "
+                                      "жду готовую, проверяю каждые 30 с, Codex сам не зову"
+                                      % (_key, _don_ch))
+                                _said = True
+                            time.sleep(30)
 
         path, want, total = write_scenes_task(
             a.dest, a.srt, a.channel,

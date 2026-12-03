@@ -1742,7 +1742,10 @@ def main():
                                         "..", "base", "raskadrovka_gotovo")
                 os.makedirs(_reg_dir, exist_ok=True)
                 _reg_f = os.path.join(_reg_dir, _key + ".json")
-                json.dump({"channel": _chan, "project_dir": _proj_dir,
+                # Статус "готово" (03.12) — файл заявки СОЗДАН ещё при заказе
+                # раскадровки (codex_brief.py --stage scenes, атомарно), здесь
+                # он ПЕРЕЗАПИСЫВАЕТСЯ готовым статусом, а не создаётся с нуля.
+                json.dump({"channel": _chan, "status": "готово", "project_dir": _proj_dir,
                           "scenes_file": os.path.abspath(a.out)},
                          open(_reg_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as _e4:
