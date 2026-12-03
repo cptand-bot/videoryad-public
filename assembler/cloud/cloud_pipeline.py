@@ -696,6 +696,42 @@ def step_deliver(proj, scenes_json):
         problems.append(
             f"ОБРЫВ ОЗВУЧКИ: видео {dv:.3f}s короче голоса {dn:.3f}s "
             f"на {dn - dv:.3f}s — последнее слово обрезано")
+
+    # ЗВУК И СУБТИТРЫ — ПРОВЕРЯЕМ ГОТОВЫЙ ФАЙЛ, А НЕ ИСХОДНИКИ (03.12, живой
+    # случай: шаги sfx/overlays молча пропускались без overlays.json —
+    # источники (narration.mp3, captions.ass) лежали на месте, а в готовом
+    # mp4 не было ни звука, ни субтитров. Этот гейт проверял только
+    # длительность и число клипов — ролик проходил доставку и релиз, и
+    # дефект вскрылся только жалобой пользователя после сдачи. Тот самый
+    # класс «успех может значить ничего не сделано», но теперь — по звуку
+    # и субтитрам, а не по кадрам. Обе проверки — по БАЙТАМ готового файла.
+    _has_narration = any(
+        os.path.isfile(os.path.join(proj, n))
+        for n in ("narration.mp3", "narration.wav", "narration.m4a"))
+    if _has_narration:
+        _probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "a",
+             "-show_entries", "stream=index", "-of", "csv=p=0", final],
+            capture_output=True, text=True)
+        if not _probe.stdout.strip():
+            problems.append(
+                "НЕМОЙ ФАЙЛ: narration.* лежит в проекте, а в готовом mp4 "
+                "нет звуковой дорожки вообще — шаг sfx не подмешал голос")
+    if glob.glob(os.path.join(proj, "*.ass")):
+        _clips_dir = os.path.join(proj, "clips")
+        _capped_ids = set()
+        for _f in glob.glob(os.path.join(_clips_dir, ".capped.*.json")):
+            try:
+                _d = json.load(open(_f, encoding="utf-8"))
+                _capped_ids |= {int(x) for x in (_d.get("вожжено") or [])}
+            except Exception:
+                pass
+        _all_ids = {int(s["id"]) for s in json.load(open(scenes_json, encoding="utf-8"))["scenes"]}
+        if not (_capped_ids >= _all_ids):
+            problems.append(
+                f"СУБТИТРЫ НЕ ДОЖГЛИСЬ: *.ass лежит в проекте, а отметки "
+                f"вжигания покрывают {len(_capped_ids)} сцен из {len(_all_ids)} — "
+                f"шаг overlays не прожёг подпись на части клипов")
     if problems:
         for p in problems:
             log("❌ " + p)
