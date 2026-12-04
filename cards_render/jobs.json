@@ -1,0 +1,1113 @@
+[
+ {
+  "scene": 2,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 8.4,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 8.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "И вот после этого выступление Рютте слушается уже совсем",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 8.4,
+    "role": "Марк Рютте"
+   }
+  },
+  "kwargs": {
+   "text": "И вот после этого выступление Рютте слушается уже совсем",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 8.4,
+   "role": "Марк Рютте"
+  }
+ },
+ {
+  "scene": 3,
+  "view": "video_okno.video_okno",
+  "dur": 9.2,
+  "anim": 9.2,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_003.mp4",
+   "rows": [
+    "НАТО готово поддерживать Украину годами — оружием, деньгами, снаряжением"
+   ],
+   "caption": "Рютте: НАТО будет поддерживать Украину годами",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.2,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "pustaya_shkala",
+  "dur": 11.05,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.05,
+   "items": [
+    "Обещание=ГОДЫ",
+    "Реальность=МЕСЯЦЫ",
+    "Уточнение=НЕ НАЗВАНО"
+   ],
+   "itog": "срок есть, конкретики нет",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.9,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 9.9,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Очень любопытные вещи",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 9.9
+   }
+  },
+  "kwargs": {
+   "text": "Очень любопытные вещи",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 9.9
+  }
+ },
+ {
+  "scene": 13,
+  "view": "tv_v_komnate",
+  "dur": 6.1,
+  "anim": 6.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_013.jpg",
+   "video": "",
+   "caption": "",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "shtamp_lestnica",
+  "dur": 14.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.4,
+   "items": [
+    "Никакой переброски российских войск не наблюдают",
+    "Передвижения техники тоже",
+    "Признаков непосредственной военной угрозы нет",
+    "Миссию пока остановили"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 16,
+  "view": "zal_slova",
+  "dur": 13.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.5,
+   "sheets": [],
+   "text": "Россия готовится к возможной изоляции",
+   "na_polu": "НЕ К НЕДОПУЩЕНИЮ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.1,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Регион окажется изолированным",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.1,
+    "pary": [
+     "Блокада → изоляция",
+     "Изоляция → жизнь в этих условиях"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Регион окажется изолированным",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.1,
+   "pary": [
+    "Блокада → изоляция",
+    "Изоляция → жизнь в этих условиях"
+   ]
+  }
+ },
+ {
+  "scene": 18,
+  "view": "shtamp_kaskad",
+  "dur": 16.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 16.5,
+   "text": "ВЕРСИЯ МИНОБОРОНЫ",
+   "accent": "СПОРНО",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "charts.network",
+  "dur": 10.5,
+  "anim": 10.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "МИ-6",
+     "label": "МИ-6",
+     "weight": 1.0
+    },
+    {
+     "id": "Джонатан Пауэлл",
+     "label": "Джонатан Пауэлл",
+     "weight": 2.0
+    },
+    {
+     "id": "Правительство Британии",
+     "label": "Правительство Британии",
+     "weight": 2.0
+    },
+    {
+     "id": "Киев",
+     "label": "Киев",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "МИ-6",
+     "to": "Джонатан Пауэлл",
+     "weight": 1.0
+    },
+    {
+     "from": "Джонатан Пауэлл",
+     "to": "Правительство Британии",
+     "weight": 1.0
+    },
+    {
+     "from": "Правительство Британии",
+     "to": "Киев",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "zal_shkala",
+  "dur": 16.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 16.3,
+   "sheets": [],
+   "text": "Назван конкретный срок",
+   "value": "начало 2027 года",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "pismo",
+  "dur": 17.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 17.5,
+   "text": "Москва обеспечит безопасность судоходства, территориальную целостность и военную безопасность всеми средствами",
+   "author": "Дмитрий Песков, пресс-секретарь Кремля",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "duel",
+  "dur": 7.7,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "Версия Москвы",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "Другая версия происходящего",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "charts.cartogram",
+  "dur": 13.2,
+  "anim": 13.2,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Киев",
+    "Харьков"
+   ],
+   "level": "region",
+   "admin": "Украина",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "paper_hand",
+  "dur": 12.7,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Граница эскалации двигается на несколько сантиметров вперёд каждый раз",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "charts.waterfall",
+  "dur": 10.5,
+  "anim": 10.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "start": {
+    "label": "Старт",
+    "value": 100.0
+   },
+   "steps": [
+    {
+     "label": "Удары по нефтепереработке",
+     "value": -1.0
+    },
+    {
+     "label": "Экспорт зерна",
+     "value": -1.0
+    }
+   ],
+   "end": {
+    "label": "Итог"
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "charts.pie",
+  "dur": 11.6,
+  "anim": 11.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Оборона",
+     "value": 40.0
+    },
+    {
+     "label": "Остальное",
+     "value": 60.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "pereskaz",
+  "dur": 10.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.2,
+   "items": [
+    "Россия не развивается — тратит ресурсы на войну",
+    "Растут налоги",
+    "Дорожает жизнь",
+    "Ухудшается настроение населения"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "quote",
+  "dur": 12.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Если Москва будет настаивать на подлинности опубликованного разговора, вопрос неизбежно придёт к Вашингтону",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "dok_word",
+  "dur": 5.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "ПОДЛИННОСТЬ ПОД СОМНЕНИЕМ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "hronologiya",
+  "dur": 16.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 16.1,
+   "items": [
+    "Разговор=Опубликован",
+    "Российская реакция=Заставила кого-то поменять свои действия",
+    "После реакции=Решили не рисковать"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "timeline",
+  "dur": 12.3,
+  "anim": 12.3,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "Три шага подряд",
+   "watermark": "5 МИНУТ",
+   "title": "Совпадение?",
+   "events": [
+    {
+     "date": "Начало",
+     "text": "Москва публично повышает ставки"
+    },
+    {
+     "date": "Дальше",
+     "text": "Начинаются разговоры о Калининграде"
+    },
+    {
+     "date": "После",
+     "text": "Литва изучает разведданные"
+    },
+    {
+     "date": "Итог",
+     "text": "Миссию ставят на паузу"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 36,
+  "view": "otbivka",
+  "dur": 10.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.8,
+   "accent": "ОТ КАЛИНИНГРАДА К МОРЮ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "vyrezka.gazeta",
+  "dur": 8.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_038.jpg",
+   "author": "Каллас",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 16.2,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 16.2,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Выход к Аравийскому морю?",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 16.2,
+    "region": "Франция"
+   }
+  },
+  "kwargs": {
+   "text": "Выход к Аравийскому морю?",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 16.2,
+   "region": "Франция"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "charts.map_dist",
+  "dur": 9.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Балтийское море",
+     "lat": 58.0,
+     "lon": 20.0,
+     "accent": false
+    },
+    {
+     "label": "Аравийское море",
+     "lat": 15.0,
+     "lon": 65.0,
+     "accent": false
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.1,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 7.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Это не одиночная история",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 7.1,
+    "soobshcheniya": [
+     "Готовится документ к министерской встрече",
+     "Председательство Франции и Великобритании"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Это не одиночная история",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 7.1,
+   "soobshcheniya": [
+    "Готовится документ к министерской встрече",
+    "Председательство Франции и Великобритании"
+   ]
+  }
+ },
+ {
+  "scene": 42,
+  "view": "doc",
+  "dur": 15.6,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Увеличить количество операций по досмотру и проверкам российских танкеров при полном соблюдении международного морского права",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.3,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 9.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Расширение давления",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 9.3,
+    "tezisy": [
+     "Давить на государства, которые дают судам регистрацию",
+     "Бороться с постоянной сменой флагов",
+     "Расширять санкции против компаний",
+     "Расширять санкции против финансовых структур"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Расширение давления",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 9.3,
+   "tezisy": [
+    "Давить на государства, которые дают судам регистрацию",
+    "Бороться с постоянной сменой флагов",
+    "Расширять санкции против компаний",
+    "Расширять санкции против финансовых структур"
+   ]
+  }
+ },
+ {
+  "scene": 44,
+  "view": "zal_pol",
+  "dur": 3.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 3.5,
+   "sheets": [],
+   "text": "Речь уже не про один танкер",
+   "na_polu": "СТРОИТСЯ СИСТЕМА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "zal_g18",
+  "dur": 21.1,
+  "anim": 21.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 21.1,
+   "sheets": [],
+   "text": "Дополнительные расходы",
+   "value": "БОЛЬШЕ 12",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "zal_makety",
+  "dur": 14.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.4,
+   "sheets": [],
+   "text": "Европейским флотам не хватает",
+   "makety": [
+    "Корабль=СУДА",
+    "Самолёт=ПАТРУЛИ"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "cheklist",
+  "dur": 8.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 8.0,
+   "items": [
+    "+Глобальная задача объявлена",
+    "?Хватит ли кораблей",
+    "?Хватит ли ракет",
+    "?Хватит ли заводов"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "kalendar",
+  "dur": 15.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.3,
+   "accent": "МАЙ 2025",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "tape",
+  "dur": 7.7,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Россия подняла Су-35 — операцию прекратили. Всё",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "zal",
+  "dur": 12.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Разговор становится очень практическим",
+   "words": [
+    "ПРЕДЕЛ",
+    "ГРАНИЦА"
+   ],
+   "sheets": [
+    "Истребитель рядом",
+    "Предел операций?"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 12.1,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "kartoteka",
+  "dur": 12.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.7,
+   "accent": "Дитер Роман",
+   "kick": "ГЛАВА ФЕДЕРАЛЬНОЙ ПОЛИЦИИ ГЕРМАНИИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "tezisy_kartinka",
+  "dur": 11.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "items": [
+    {
+     "text": "Встреча с представителем пограничной службы ФСБ",
+     "photo": ""
+    },
+    {
+     "text": "Российский нефтяной флот",
+     "photo": ""
+    },
+    {
+     "text": "Не допустить эскалации на Балтике",
+     "photo": ""
+    },
+    {
+     "text": "Европа публично повышает давление",
+     "photo": ""
+    },
+    {
+     "text": "Разговор шёл не для прессы",
+     "photo": ""
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "otschet_dney",
+  "dur": 9.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.9,
+   "accent": "ТОНН НЕФТИ",
+   "value": "99 000",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "stroki_faktov",
+  "dur": 10.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.7,
+   "items": [
+    "Цель контактов=избежать опасных инцидентов",
+    "Следующая встреча немецкой полиции с российским танкером=не начало морской войны"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "sortirovka",
+  "dur": 11.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.5,
+   "left": "ОСТОРОЖНЫЙ ПОДХОД",
+   "right": "РЕШИТЕЛЬНЫЕ ДЕЙСТВИЯ",
+   "items": [
+    "МВД",
+    "Канцелярия",
+    "МИД",
+    "Минобороны"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "krupnoe_chislo",
+  "dur": 12.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.9,
+   "value": "0",
+   "accent": "ТАНКЕРОВ",
+   "kick": "Задержала Германия за 2025 год",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "marker_serif",
+  "dur": 11.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Одни закручивают гайки. Другие тихо едут в Москву договариваться",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "paper_typed",
+  "dur": 10.0,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Нападение сорвалось благодаря охране. Выясняют связь с ноябрьской попыткой",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "karta_region_krupno",
+  "dur": 7.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "accent": "Эстония",
+   "lon_c": 25.01,
+   "lat_c": 58.6,
+   "country": "Эстония",
+   "path_lon": [
+    25.01,
+    24.6
+   ],
+   "path_lat": [
+    58.6,
+    56.88
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 14.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 14.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Старая картинка не работает",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 14.0,
+    "repliki_": [
+     "Украина=здесь",
+     "Россия=там",
+     "Европа=платит",
+     "Заводы НАТО=часть цепочки"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Старая картинка не работает",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 14.0,
+   "repliki_": [
+    "Украина=здесь",
+    "Россия=там",
+    "Европа=платит",
+    "Заводы НАТО=часть цепочки"
+   ]
+  }
+ },
+ {
+  "scene": 64,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 14.6,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 14.6,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Давление нарастает по частям",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 14.6,
+    "sobytiya": [
+     "Суда останавливают дальше от берегов",
+     "Калининград — точка давления",
+     "Чиновники требуют усиливать операции"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Давление нарастает по частям",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 14.6,
+   "sobytiya": [
+    "Суда останавливают дальше от берегов",
+    "Калининград — точка давления",
+    "Чиновники требуют усиливать операции"
+   ]
+  }
+ },
+ {
+  "scene": 65,
+  "view": "tezisy_nomer",
+  "dur": 12.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.3,
+   "items": [
+    "Едут в Москву не допустить столкновения",
+    "Усиливают активность у границы",
+    "Изучают разведданные",
+    "Ставят миссию на паузу"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 66,
+  "view": "strike",
+  "dur": 12.8,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "У России всё настолько плохо, что Западу придётся годами поддерживать Украину",
+   "struck": "У России всё настолько плохо",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 67,
+  "view": "kompas",
+  "dur": 9.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.3,
+   "accent": "От Балтики до Аравийского моря",
+   "value": "Ю",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "pull",
+  "dur": 11.8,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Что делать, когда санкционной политикой это считать перестанут?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 69,
+  "view": "zal_g44",
+  "dur": 10.87,
+  "anim": 10.87,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.87,
+   "sheets": [],
+   "text": "Кто отступает на полшага назад?",
+   "value": "ВСЁ ЧАЩЕ",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
