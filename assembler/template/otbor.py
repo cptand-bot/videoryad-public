@@ -169,8 +169,27 @@ def cmd_skachat(a):
     os.makedirs(os.path.join(a.проект, "dossier"), exist_ok=True)
     tgjson = os.path.join(a.проект, "tg.json")
     if not os.path.isfile(tgjson):
-        sys.exit("ОШИБКА: tg.json нет — сперва tg_media.py --json tg.json "
-                  "<ссылки постов>")
+        if a.net_dosye:
+            # ТУПИК, ЗАКРЫТ 04.12.2026 (его прямое слово: «нигде не застрянет
+            # эта самопроверка... не заблочится, что вообще дальше не
+            # пойдёт никогда»). Без этой двери тема без georadар-записи
+            # вообще не могла пройти шаг 2 — tg.json неоткуда взять, если
+            # ссылок на вложения нет вовсе. `--net-dosye` — ОСОЗНАННОЕ
+            # «нечего качать», а не тихий обход: причина обязательна и
+            # пишется в отметку, видна в самопроверке.
+            json.dump({"фото": 0, "видео": 0, "неудач": 0,
+                       "осознанно_пусто": a.net_dosye},
+                      open(os.path.join(a.проект, ".отбор-2-досье.json"), "w",
+                           encoding="utf-8"), ensure_ascii=False, indent=1)
+            print("ШАГ 2 ГОТОВ (осознанно пусто): %s" % a.net_dosye)
+            return
+        sys.exit(
+            "ОШИБКА: tg.json нет — сперва tg_media.py --json tg.json "
+            "<ссылки постов>.\n"
+            "  Если у этой темы в георадаре ДЕЙСТВИТЕЛЬНО нет ни одного "
+            "вложения (проверено по всем листам, не просто не искал) — "
+            "это не тупик: python3 otbor.py <проект> --skachat-dosye "
+            "--net-dosye \"причина\"")
     d = json.load(open(tgjson, encoding="utf-8"))
     ok_photo = ok_video = fail = 0
     for it in d:
@@ -300,10 +319,12 @@ def самопроверка(проект, вывод=True):
             совпало = (факт_фото >= д2.get("фото", 0)
                        and факт_видео >= д2.get("видео", 0))
             ok2 = ok2 and совпало
+            _пусто = д2.get("осознанно_пусто")
             line(ok2, "шаг 2 — забор досье: отметка фото=%d видео=%d, "
-                 "на диске фото=%d видео=%d %s"
+                 "на диске фото=%d видео=%d%s%s"
                  % (д2.get("фото", 0), д2.get("видео", 0), факт_фото,
-                    факт_видео, "" if совпало else "— РАСХОЖДЕНИЕ, файлы пропали"))
+                    факт_видео, "" if совпало else " — РАСХОЖДЕНИЕ, файлы пропали",
+                    (" (осознанно пусто: %s)" % _пусто) if _пусто else ""))
         except Exception as e:
             ok2 = False
             line(False, "шаг 2 — файл отметки битый: %s" % e)
@@ -378,6 +399,9 @@ def main():
     g.add_argument("--sopostav")
     g.add_argument("--status", action="store_true")
     ap.add_argument("--канал", default="")
+    ap.add_argument("--net-dosye", default="",
+                    help="закрыть шаг 2 без tg.json — у темы ДЕЙСТВИТЕЛЬНО "
+                         "нет вложений в георадаре; причина обязательна")
     a = ap.parse_args()
     if a.каталог:
         return cmd_katalog(a)
