@@ -1,0 +1,111 @@
+{
+  "anchor": "top",
+  "6": {
+    "text": {
+      "words": "ДАВИТЬ СИЛЬНЕЕ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "10": {
+    "text": {
+      "words": "БЕЗ АДРЕСА",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.2,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "25": {
+    "text": {
+      "words": "НЕ ОДИН ЧЕЛОВЕК",
+      "color": "white",
+      "pos": "tr",
+      "font": "default",
+      "sound": "ding",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "44": {
+    "text": {
+      "words": "ОТКАЗ ОТ ГАЗА РФ",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "55": {
+    "text": {
+      "words": "УЧИЛ РУССКИЙ",
+      "color": "white",
+      "pos": "ml",
+      "font": "default",
+      "sound": "ding",
+      "at": 1.5,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "56": {
+    "text": {
+      "words": "ЧЕРЕЗ ЭКРАН",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "57": {
+    "text": {
+      "words": "НОТА ПРОТЕСТА",
+      "color": "red",
+      "pos": "tr",
+      "font": "default",
+      "sound": "ding",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "58": {
+    "text": {
+      "words": "РОССИЯ — СОСЕД",
+      "color": "green",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.2,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "62": {
+    "text": {
+      "words": "ГЛАВНЫЙ ВОПРОС",
+      "color": "red",
+      "pos": "tc",
+      "font": "default",
+      "sound": "ding",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
