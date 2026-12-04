@@ -15,6 +15,7 @@
 Возвращает RGB-кадр 1920×1080 (ждёт `render_cards`/`style_cards.render_anim`,
 режим "frame" — функция сама не пишет mp4, за неё это делает рендерер).
 """
+import math
 import os
 import re
 import subprocess
@@ -350,6 +351,168 @@ def video_okno(out=None, t=None, video="", photo="", rows=None, kick="", title="
                     WHITE + (int(240 * ai),), 0.0)
         ty += 10 + 38 * len(oc.wrap(str(row), "head_r", 32, 560)[:3]) + 22
     im = over(im, done(lay))
+    return _finish(im.convert("RGB"), out, real_t, dur)
+
+
+def video_okno_dannye(out=None, t=None, video="", photo="", rows=None, kick="", title="",
+                       caption="", channel="", watermark="", dur=7.0, side="right",
+                       counter_total=None, counter_unit="", counter_kick="",
+                       sfx=None, **_):
+    """ВИДЕО-ОКНО + ДАННЫЕ (03.12.2026) — насыщенный стиль арсенальной
+    «Дата-карты» (A1, `datamap.py`: пульс-кольца на точке, крупный
+    акцентный счётчик с накоплением, датированная лента, тонкая красная
+    пульс-волна по низу), но с тем, чего у A1 физически нет — своим окном
+    видео/фото из георадара. Его прямое слово 03.12: «если оно не годится,
+    как ты говоришь, физически нечем, значит сделать на её основе то, что
+    физически есть чем. Положить его туда и сделать отдельным видом
+    карточек».
+
+    --video путь.mp4 ИЛИ --photo путь.jpg (как у video_okno, ровно одно)
+    · --row «ДАТА|текст» (повторять, до 5) — датированная лента; без «|» —
+      просто текст без плашки-даты
+    · --counter-total N (+ --counter-unit, --counter-kick) — крупный
+      акцентный счётчик; НЕТ настоящего числа — ключ не задавай, счётчик
+      тогда просто не рисуется (правило A1: нет чисел — нет счётчика)
+    · --kick/--title — заголовок колонки · --caption — подпись под окном
+    · --side right|left."""
+    real_t = max(1.5, dur - 0.6) if t is None else t
+    appear = smoother(seg(real_t, 0.1, 0.7))
+    acc = _acc(channel)
+    im = oc.studio_bg(real_t)
+
+    box_w, box_h = 760, 520
+    gap = 64
+    if side == "left":
+        vx = gap
+        tx = gap + box_w + gap
+    else:
+        vx = W - gap - box_w
+        tx = gap
+    vy = (H - box_h) // 2
+
+    if photo:
+        frame = _photo_frame(photo, (box_w, box_h))
+        is_video = False
+    else:
+        v = _video_for(video, (box_w, box_h), dur=dur, fps=30)
+        frame = v.at(real_t)
+        is_video = True
+    win = framed(frame, (vx, vy, box_w, box_h), k=appear, accent=acc, label=caption, live=is_video)
+    if win is not None:
+        im = over(im, win)
+
+    # ПУЛЬС-КОЛЬЦА НА УГЛУ ОКНА — приём A1 (events_list на точке события):
+    # три тающих кольца + плотная точка держат внимание на живом материале,
+    # вместо того чтобы окно стояло просто статичной рамкой.
+    corner_x = vx if side == "left" else vx + box_w
+    corner_y = vy
+    ring = layer()
+    rd = ImageDraw.Draw(ring)
+    for j in range(3):
+        ph = (real_t * 0.5 + j * 0.33) % 1.0
+        r = (10 + 42 * ph) * SS
+        al = int(180 * (1 - ph) * appear)
+        rd.ellipse([corner_x * SS - r, corner_y * SS - r,
+                    corner_x * SS + r, corner_y * SS + r],
+                   outline=acc + (al,), width=2 * SS)
+    r0 = 7 * SS
+    rd.ellipse([corner_x * SS - r0, corner_y * SS - r0,
+                corner_x * SS + r0, corner_y * SS + r0],
+               fill=acc + (int(255 * appear),))
+    rd.ellipse([corner_x * SS - 3 * SS, corner_y * SS - 3 * SS,
+                corner_x * SS + 3 * SS, corner_y * SS + 3 * SS],
+               fill=WHITE + (int(255 * appear),))
+    im = over(im, done(ring))
+
+    lay = layer()
+    d = ImageDraw.Draw(lay)
+    ty = SAFE_Y + 40
+    if kick:
+        a0 = smoother(seg(real_t, 0.05, 0.4))
+        if a0 > 0:
+            d.rectangle([tx * SS, ty * SS, (tx + 10) * SS, (ty + 10) * SS], fill=acc + (int(255 * a0),))
+            tracked(d, (tx + 24) * SS, (ty + 9) * SS, kick.upper(), oc.font("head_r", 24 * SS),
+                    GREY + (int(230 * a0),), 0.18)
+        ty += 40
+    if title:
+        a1 = smoother(seg(real_t, 0.15, 0.55))
+        if a1 > 0:
+            tlines = oc.wrap(title, "head", 38, 540)[:2]
+            for i, ln in enumerate(tlines):
+                tracked(d, tx * SS, (ty + i * 48 + 38) * SS, ln, oc.font("head", 38 * SS),
+                        WHITE + (int(255 * a1),), 0.01)
+            ty += 48 * len(tlines) + 14
+        ty += 10
+
+    # АКЦЕНТНЫЙ СЧЁТЧИК — приём A1: нет настоящего числа — не рисуем его
+    # вообще (правило системы, см. комментарий в datamap.py про `counters`).
+    if counter_total is not None and str(counter_total).strip():
+        try:
+            total = float(str(counter_total).replace(" ", "").replace(",", "."))
+        except ValueError:
+            total = None
+        if total is not None:
+            a2 = smoother(seg(real_t, 0.2, 0.45))
+            kf = out_expo(seg(real_t, 0.25, 1.4))
+            cur = total * kf
+            shown = "{:,.0f}".format(cur).replace(",", " ")
+            if counter_kick:
+                fk = oc.font("head_r", 22 * SS)
+                tracked(d, tx * SS, (ty + 10) * SS, counter_kick.upper(), fk,
+                        GREY + (int(230 * a2),), 0.18)
+            fn = oc.font("head", 86 * SS)
+            tracked(d, tx * SS, (ty + 80) * SS, shown, fn, acc + (int(255 * a2),), 0.0)
+            nw = text_w(d, shown, fn, 0.0)
+            if counter_unit:
+                fu = oc.font("head_l", 30 * SS)
+                tracked(d, tx * SS + nw + 14 * SS, (ty + 80) * SS, counter_unit, fu,
+                        WHITE + (int(255 * a2),), 0.1)
+            ty += 130
+
+    # ДАТИРОВАННАЯ ЛЕНТА — «ДАТА|текст» построчно; без «|» — просто текст,
+    # та же логика появления по одной, что у обычного `video_okno`.
+    for i, row in enumerate(list(rows or [])[:5]):
+        ai = smoother(seg(real_t, 0.45 + 0.18 * i, 0.85 + 0.18 * i))
+        if ai <= 0:
+            continue
+        dx = int((1 - out_expo(ai)) * 26)
+        s = str(row)
+        if "|" in s:
+            date_s, text_s = s.split("|", 1)
+        else:
+            date_s, text_s = "", s
+        yy = ty
+        if date_s.strip():
+            fd = oc.font("head_r", 23 * SS)
+            tracked(d, (tx + dx) * SS, (yy + 6) * SS, date_s.strip(), fd,
+                    acc + (int(235 * ai),), 0.14)
+            yy += 32
+        d.rectangle([(tx + dx) * SS, (yy + 6) * SS, (tx + dx + 26) * SS, (yy + 12) * SS],
+                    fill=acc + (int(255 * ai),))
+        tlines = oc.wrap(text_s.strip(), "head_r", 30, 560)[:2]
+        for k, ln in enumerate(tlines):
+            tracked(d, (tx + dx + 40) * SS, (yy + 10 + k * 36) * SS, ln, oc.font("head_r", 30 * SS),
+                    WHITE + (int(240 * ai),), 0.0)
+        ty = yy + 10 + 36 * len(tlines) + 20
+
+    im = over(im, done(lay))
+
+    # КРАСНАЯ ПУЛЬС-ВОЛНА ПО НИЖНЕМУ КРАЮ — декоративная, приём A1 (нижний
+    # график area+line); не изображает данных, просто держит низ кадра живым.
+    wave = layer()
+    wd = ImageDraw.Draw(wave)
+    gy = int(H * 0.92)
+    pts = []
+    n = 48
+    for i in range(n + 1):
+        x = i / n * W
+        ph2 = x / 140.0 - real_t * 1.3
+        yy2 = gy + math.sin(ph2) * 10 * appear
+        pts.append((x * SS, yy2 * SS))
+    if len(pts) > 1:
+        wd.line(pts, fill=acc + (int(110 * appear),), width=2 * SS)
+    im = over(im, done(wave))
+
     return _finish(im.convert("RGB"), out, real_t, dur)
 
 

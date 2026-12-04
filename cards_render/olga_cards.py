@@ -72,6 +72,41 @@ def text_layer(text, kind, px, color, x, y, anchor="ls", track=0.0, a=1.0):
     return done(im)
 
 
+# ОКНО ГЕОРАДАРА — НЕОБЯЗАТЕЛЬНЫЙ ВТОРОЙ КОНТЕЙНЕР (03.12.2026, его вопрос
+# про O14/O19/O21/O23): без --video/--photo карточка рисуется как раньше,
+# один в один. Рамка та же `video_okno.framed()`/`_photo_frame()`/
+# `_video_for()` — не копируем код заново. Импорт ЛЕНИВЫЙ (внутри функции):
+# `video_okno.py` сам опционально тянет `_finish`/`_accent` из этого же
+# файла — на верхнем уровне вышел бы цикл импорта.
+# ПРАВИЛО ВЫСОТЫ — 886 px (safe_area.py, POLOSA=0.18, НЕ «на глаз», живой
+# случай usuario-af 03.12 на этом же файле, см. karta_koltso ниже).
+GEORADAR_OKNO_BOX = (1920 - 64 - 480, 390, 480, 300)
+
+
+def _georadar_okno(img, channel, video="", photo="", t=0.0, dur=0.0,
+                    box=None, caption=""):
+    """img — RGBA холст WxH, правится на месте. Вызывать ПОСЛЕ своей
+    анимации, но ДО `.convert("RGB")`, иначе альфа потеряется."""
+    if not video and not photo:
+        return
+    import video_okno as vo
+    acc = _accent(channel)
+    box = box or GEORADAR_OKNO_BOX
+    k = smoother(seg(float(t), 0.3, 1.0))
+    if k <= 0:
+        return
+    if photo:
+        frame = vo._photo_frame(photo, box[2:])
+        is_video = False
+    else:
+        v = vo._video_for(video, box[2:], dur=float(dur or 7.0), fps=30)
+        frame = v.at(float(t))
+        is_video = True
+    win = vo.framed(frame, box, k=k, accent=acc, label=caption or "георадар", live=is_video)
+    if win is not None:
+        img.alpha_composite(win)
+
+
 def _settle(t, window, dur):
     """см. verica_cards._settle — тот же живой баг (постер в зоне fade-out
     у финишной функции давал чёрный кадр), то же лечение: постеру давать
@@ -225,7 +260,7 @@ def zastavka(out=None, t=None, accent="", kick="", channel="",
 # акцента.
 # ===========================================================================
 def stroki_faktov(out=None, t=None, items=None, kick="", channel="",
-                   watermark="", dur=5.0, sfx=None, **_):
+                   watermark="", dur=5.0, sfx=None, video="", photo="", **_):
     """O14. --item (повторить 2-5 раз) в формате «Подпись=Значение»,
     --kick — общий заголовок панели."""
     items = items or []
@@ -262,7 +297,9 @@ def stroki_faktov(out=None, t=None, items=None, kick="", channel="",
         vpx = fit_px(val, "head", 44, 1000)
         tracked(d, x * SS + 24 * SS + dx, yy + 86 * SS, val, oc.font("head", vpx * SS), WHITE + (a,), 0.01)
         yy += 150 * SS
-    img = Image.alpha_composite(img, done(ov)).convert("RGB")
+    img = Image.alpha_composite(img, done(ov))
+    _georadar_okno(img, channel, video=video, photo=photo, t=real_t, dur=dur)
+    img = img.convert("RGB")
     img = _kicker(img, kick or "СТРОКИ ФАКТОВ", channel, color=acc)
     return _finish(img, out, real_t, dur)
 
@@ -361,7 +398,7 @@ def schetchik_let(out=None, t=None, value="", accent="", kick="", channel="",
 # (не шрифтом), зачёркивание у отрицательных пунктов.
 # ===========================================================================
 def cheklist(out=None, t=None, items=None, kick="", channel="",
-             watermark="", dur=5.0, sfx=None, **_):
+             watermark="", dur=5.0, sfx=None, video="", photo="", **_):
     """O19. --item (повторить 2-5 раз): префикс «+» — сделано (галочка),
     «-» — нет (крест, зачёркнуто), «?» — неизвестно; без префикса — «+»."""
     items = items or []
@@ -405,7 +442,9 @@ def cheklist(out=None, t=None, items=None, kick="", channel="",
         tw = tracked(d, bx + 70 * SS, yy + 14 * SS, txt, f, (RED if ok is None else WHITE) + (a,), 0.02)
         if ok is False and km > 0:
             d.line([bx + 70 * SS, yy, bx + 70 * SS + tw * km, yy], fill=RED + (a,), width=4 * SS)
-    img = Image.alpha_composite(img, done(ov)).convert("RGB")
+    img = Image.alpha_composite(img, done(ov))
+    _georadar_okno(img, channel, video=video, photo=photo, t=real_t, dur=dur)
+    img = img.convert("RGB")
     img = _kicker(img, kick or "ЧЕК-ЛИСТ", channel)
     return _finish(img, out, real_t, dur)
 
@@ -416,7 +455,7 @@ def cheklist(out=None, t=None, items=None, kick="", channel="",
 # подпись слева, значение справа; полоса цвета акцента канала.
 # ===========================================================================
 def polosy(out=None, t=None, items=None, kick="", channel="",
-           watermark="", dur=5.0, sfx=None, **_):
+           watermark="", dur=5.0, sfx=None, video="", photo="", **_):
     """O23. --item (повторить 2-5 раз) в формате «Подпись=Число[=Текст]»;
     текст значения — по умолчанию само число."""
     items = items or []
@@ -441,7 +480,12 @@ def polosy(out=None, t=None, items=None, kick="", channel="",
     img = oc.studio_bg(real_t, 0.2).convert("RGBA")
     ov = layer()
     d = ImageDraw.Draw(ov)
-    w = W - SAFE_X * 2
+    # ПОЛОСЫ СЖИМАЮТСЯ, КОГДА РЯДОМ ВСТАЁТ ОКНО ГЕОРАДАРА (03.12.2026,
+    # его вопрос про O23): без этого полоса и подпись значения под правым
+    # краем кадра легли бы прямо под окно материала — полный размах нужен
+    # только когда окна нет.
+    _ок_w = GEORADAR_OKNO_BOX[2] if (video or photo) else 0
+    w = (W - SAFE_X * 2 - _ок_w - 40) if _ок_w else (W - SAFE_X * 2)
     x, y = SAFE_X, int(H * 0.5 - (len(rows) * 96) / 2)
     mv = max(v for _, v, _ in rows) or 1
     fl = oc.font("head_r", 22 * SS)
@@ -458,7 +502,9 @@ def polosy(out=None, t=None, items=None, kick="", channel="",
         if bw > 2:
             d.rounded_rectangle([x * SS, yy + 34 * SS, x * SS + max(bw, 12 * SS), yy + 62 * SS], radius=6 * SS, fill=acc + (a,))
         tracked(d, (x + w) * SS, yy + 62 * SS, vtxt, fv, WHITE + (a,), 0.0, "rs")
-    img = Image.alpha_composite(img, done(ov)).convert("RGB")
+    img = Image.alpha_composite(img, done(ov))
+    _georadar_okno(img, channel, video=video, photo=photo, t=real_t, dur=dur)
+    img = img.convert("RGB")
     img = _kicker(img, kick or "ПОЛОСЫ СРАВНЕНИЯ", channel, color=acc)
     return _finish(img, out, real_t, dur)
 
@@ -474,7 +520,7 @@ def polosy(out=None, t=None, items=None, kick="", channel="",
 def karta_koltso(out=None, t=None, lon_c=0.0, lat_c=0.0, span=14.0,
                   point_lon=None, point_lat=None, country="", accent="",
                   kick="", title="", channel="", watermark="", dur=5.0,
-                  sfx=None, **_):
+                  sfx=None, video="", photo="", **_):
     """O21. Координаты и русское имя страны (`country`, для подсветки
     полигона) резолвит дверь по --accent (страна/город) через свои
     справочники ГОРОДА/СТРАНЫ/СТОЛИЦЫ — не халлюцинация числами (его
@@ -484,8 +530,15 @@ def karta_koltso(out=None, t=None, lon_c=0.0, lat_c=0.0, span=14.0,
     tt, real_t = _settle(t, window, dur)
     acc = _accent(channel)
     k = real_t
-    w, h = 1400, 820
-    bx, by = int(W / 2 - w / 2), int(H / 2 - h / 2)
+    # КАРТА СДВИГАЕТСЯ ВЛЕВО, КОГДА РЯДОМ ВСТАЁТ ОКНО ГЕОРАДАРА (03.12.2026,
+    # его вопрос про O21): по центру карта 1400 px почти упирается в оба
+    # края (margin 260 px), места под окно материала справа нет —
+    # уменьшаем карту и прижимаем влево, окно встаёт в освободившийся
+    # правый край.
+    _есть_окно = bool(video or photo)
+    w, h = (1180, 700) if _есть_окно else (1400, 820)
+    bx = SAFE_X if _есть_окно else int(W / 2 - w / 2)
+    by = int(H / 2 - h / 2)
 
     cosl = max(0.2, math.cos(math.radians(lat_c)))
     dlon = span / 2
@@ -547,6 +600,10 @@ def karta_koltso(out=None, t=None, lon_c=0.0, lat_c=0.0, span=14.0,
         img.alpha_composite(pic_a, (xx, yy))
     dd = ImageDraw.Draw(img)
     dd.rounded_rectangle([xx, yy, xx + ww - 1, yy + hh - 1], radius=10, outline=LINE + (255,), width=2)
+    if _есть_окно:
+        _okno_box = (bx + w + 40, by + (h - 300) // 2, 460, 300)
+        _georadar_okno(img, channel, video=video, photo=photo, t=real_t,
+                       dur=dur, box=_okno_box)
     img = img.convert("RGB")
     img = _panel_title(img, title or "КАРТА", bx, by, acc)
     # Y БЫЛ H-50 (03.12.2026, живой случай usuario-af): это глубоко в полосе
@@ -556,6 +613,111 @@ def karta_koltso(out=None, t=None, lon_c=0.0, lat_c=0.0, span=14.0,
     # держит от верхнего края (SAFE_Y+50), а не от края кадра.
     img = _kicker(img, "КАРТА С КОЛЬЦОМ", channel, color=acc,
                   y=int(H * (1 - 0.18)) - (SAFE_Y + 50))
+    return _finish(img, out, real_t, dur)
+
+
+# ===========================================================================
+# O18 · hronologiya — ХРОНОЛОГИЯ (перенесена 03.12.2026, его вопрос)
+# источник: studio.timeline — точки по горизонтали, линия растёт между
+# ними, подписи времени/текста появляются по очереди. Перенесена по тому
+# же правилу, что и остальные семь: техника один в один
+# (`~/olga-digest/engine/studio.py:timeline`), фон свой — `studio_bg()`
+# вместо реальной записи Ольги.
+# ===========================================================================
+def hronologiya(out=None, t=None, items=None, kick="", channel="",
+                 watermark="", dur=5.0, sfx=None, video="", photo="", **_):
+    """O18. --item (повторить 3-6 раз) в формате «Время=Текст»."""
+    items = items or []
+    steps = []
+    for it in items[:6]:
+        if "=" in it:
+            when, txt = it.split("=", 1)
+        else:
+            when, txt = "", it
+        steps.append((when.strip() or "—", txt.strip()))
+    if len(steps) < 2:
+        steps = steps + [("—", "—")] * (2 - len(steps))
+    n = len(steps)
+    step = 0.9 / n
+    window = max(1.4, n * step + 0.6)
+    tt, real_t = _settle(t, window, dur)
+    acc = _accent(channel)
+    k = real_t
+
+    img = oc.studio_bg(real_t, 0.2).convert("RGBA")
+    # ЛИНИЯ СЖИМАЕТСЯ, КОГДА РЯДОМ ВСТАЁТ ОКНО (та же причина, что у
+    # `polosy`/`sortirovka` — точки у правого края иначе легли бы под окно).
+    _есть_окно = bool(video or photo)
+    _box_w = GEORADAR_OKNO_BOX[2] if _есть_окно else 0
+    bw = (W - SAFE_X * 2 - _box_w - 40) if _есть_окно else (W - SAFE_X * 2)
+    box = (SAFE_X, int(H * 0.5), bw, 1)
+    kk = smoother(seg(k, 0, 0.9))
+    ov = None
+    x, y, w, _h = box
+    xs = [x + w * (i + 0.5) / n for i in range(n)]
+    lay = layer()
+    d = ImageDraw.Draw(lay)
+    d.rectangle([xs[0] * SS, y * SS - 2 * SS,
+                 (xs[0] + (xs[-1] - xs[0]) * kk) * SS, y * SS + 2 * SS], fill=LINE + (255,))
+    for i, (when, txt) in enumerate(steps):
+        ki = smoother(seg(k, i * step, i * step + 0.35))
+        if ki <= 0:
+            continue
+        a = int(255 * ki)
+        cx = xs[i] * SS
+        r = 14 * SS * (0.6 + 0.4 * ki)
+        d.ellipse([cx - r, y * SS - r, cx + r, y * SS + r], fill=acc + (a,))
+        d.ellipse([cx - 6 * SS, y * SS - 6 * SS, cx + 6 * SS, y * SS + 6 * SS], fill=WHITE + (a,))
+        fw = oc.font("head", 30 * SS)
+        tracked(d, cx, (y - 30) * SS, when.upper(), fw, WHITE + (a,), 0.08, "ms")
+        ft = oc.font("head_r", 24 * SS)
+        for j, ln in enumerate(wrap(txt, "head_r", 24, w / n - 30)[:3]):
+            tracked(d, cx, (y + 48 + j * 30) * SS, ln, ft, GREY + (a,), 0.0, "ms")
+    img = Image.alpha_composite(img, done(lay))
+    _georadar_okno(img, channel, video=video, photo=photo, t=real_t, dur=dur)
+    img = img.convert("RGB")
+    img = _kicker(img, kick or "ХРОНОЛОГИЯ", channel, color=acc)
+    return _finish(img, out, real_t, dur)
+
+
+# ===========================================================================
+# O24 · tezisy_nomer — НУМЕРОВАННЫЕ ТЕЗИСЫ (перенесена 03.12.2026, его
+# вопрос) источник: studio.num_list — крупный номер красным, текст белым,
+# по одному сверху вниз.
+# ===========================================================================
+def tezisy_nomer(out=None, t=None, items=None, kick="", channel="",
+                  watermark="", dur=5.0, sfx=None, video="", photo="", **_):
+    """O24. --item (повторить 2-5 раз) — нумеруются 01, 02, 03… сами."""
+    items = [str(x).strip() for x in (items or []) if str(x).strip()][:5]
+    if not items:
+        items = ["ТЕЗИС"]
+    step = 0.6
+    window = max(1.2, len(items) * step + 0.5)
+    tt, real_t = _settle(t, window, dur)
+    k = real_t
+
+    img = oc.studio_bg(real_t, 0.2).convert("RGBA")
+    lay = layer()
+    d = ImageDraw.Draw(lay)
+    x, y = SAFE_X + 10, int(H * 0.5 - (len(items) * 110) / 2)
+    fn = oc.font("head", 64 * SS)
+    ft = oc.font("head_m", 36 * SS)
+    for i, txt in enumerate(items):
+        ki = seg(k, i * step, i * step + 0.5)
+        if ki <= 0:
+            break
+        a = int(255 * smoother(ki))
+        dy = (1 - out_expo(ki)) * 24 * SS
+        yy = (y + i * 110) * SS + dy
+        tracked(d, x * SS, yy + 50 * SS, "%02d" % (i + 1), fn, RED + (a,), 0.0)
+        d.rectangle([(x + 100) * SS, yy + 8 * SS, (x + 103) * SS, yy + 56 * SS], fill=LINE + (a,))
+        lines = wrap(txt, "head_m", 36, 860)
+        for j, ln in enumerate(lines[:2]):
+            tracked(d, (x + 124) * SS, yy + (38 + j * 42) * SS, ln, ft, WHITE + (a,), 0.01)
+    img = Image.alpha_composite(img, done(lay))
+    _georadar_okno(img, channel, video=video, photo=photo, t=real_t, dur=dur)
+    img = img.convert("RGB")
+    img = _kicker(img, kick or "ТЕЗИСЫ", channel)
     return _finish(img, out, real_t, dur)
 
 
@@ -668,3 +830,155 @@ def _map_base(size, lon, lat, focus=None, accent=None):
     im = im.resize((w, h), Image.LANCZOS)
     _MAP_CACHE[key] = im
     return im.copy()
+
+
+# ===========================================================================
+# D17 · karta_region_krupno — КАРТА РЕГИОНА КРУПНО (перенесена 03.12.2026,
+# его вопрос) источник: фильм «Последний прогноз Киссинджера»
+# (`~/kino-kissinger/engine/karta.py`), линия границы/контроля рисуется на
+# глазах зрителя. Карта та же, что у `karta_koltso` (`_map_base`,
+# «координаты дверь берёт из справочника, не придумывает»), только крупнее
+# и с линией вместо точки. Подпись карты честная — его слово из каталога:
+# «линии приблизительные».
+# ===========================================================================
+def karta_region_krupno(out=None, t=None, lon_c=0.0, lat_c=0.0, span=16.0,
+                         country="", path_lon=None, path_lat=None,
+                         kick="", title="", channel="", watermark="",
+                         dur=5.0, sfx=None, **_):
+    """D17. Координаты резолвит дверь (--accent страна/город, --point
+    «место» повторять — линия через точки), как у `karta_koltso`."""
+    window = 1.8
+    tt, real_t = _settle(t, window, dur)
+    acc = _accent(channel)
+    k = real_t
+    w, h = 1600, 900
+    bx, by = int(W / 2 - w / 2), int(H / 2 - h / 2)
+
+    cosl = max(0.2, math.cos(math.radians(lat_c)))
+    dlon = span / 2
+    dlat = span * (h / w) * cosl / 2
+    lon = (lon_c - dlon, lon_c + dlon)
+    lat = (lat_c - dlat, lat_c + dlat)
+
+    base = _map_base((w, h), lon, lat, focus=country or None, accent=acc)
+
+    def xy(lo, la):
+        u = (lo - lon[0]) / (lon[1] - lon[0])
+        v = 1 - (la - lat[0]) / (lat[1] - lat[0])
+        return (u * w * SS, v * h * SS)
+
+    ov = layer(w, h)
+    d = ImageDraw.Draw(ov)
+    pts_world = list(zip(path_lon or [], path_lat or []))
+    if len(pts_world) >= 2:
+        pts = [xy(lo, la) for lo, la in pts_world]
+        kk = out_expo(seg(k, 0.3, 1.3))
+        total = max(1, len(pts) - 1)
+        drawn = kk * total
+        for i in range(int(drawn)):
+            d.line([pts[i], pts[i + 1]], fill=acc + (235,), width=5 * SS)
+        if drawn - int(drawn) > 0 and int(drawn) < total:
+            i = int(drawn)
+            frac = drawn - i
+            mx = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * frac
+            my = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * frac
+            d.line([pts[i], (mx, my)], fill=acc + (235,), width=5 * SS)
+        for px_, py_ in pts:
+            r = 7 * SS
+            d.ellipse([px_ - r, py_ - r, px_ + r, py_ + r], fill=acc + (int(255 * smoother(seg(k, 0.3, 0.6))),))
+    ov = done(ov, w, h)
+    pic = Image.alpha_composite(base.convert("RGBA"), ov)
+
+    img = oc.studio_bg(real_t, 0.2).convert("RGBA")
+    kf = seg(k, 0, 0.5)
+    sc = 0.92 + 0.08 * out_expo(kf)
+    ww, hh = int(w * sc), int(h * sc)
+    xx, yy = int(bx + (w - ww) / 2), int(by + (h - hh) / 2)
+    pic2 = pic.resize((ww, hh), Image.LANCZOS)
+    sh, pad = oc.shadow((ww, hh), 26, int(150 * out_expo(kf)), 10)
+    img.paste(sh, (xx - pad, yy - pad), sh)
+    pic_a = alpha(pic2, out_expo(kf))
+    if pic_a is not None:
+        img.alpha_composite(pic_a, (xx, yy))
+    dd = ImageDraw.Draw(img)
+    dd.rounded_rectangle([xx, yy, xx + ww - 1, yy + hh - 1], radius=10, outline=LINE + (255,), width=2)
+    img = img.convert("RGB")
+    img = _panel_title(img, title or "КАРТА РЕГИОНА", bx, by, acc)
+    dd2 = ImageDraw.Draw(img)
+    dd2.text((bx, by + hh + 14), "линии приблизительные, не точная картография",
+             font=oc.font("head_l", 20), fill=GREY)
+    img = _kicker(img, kick or "КАРТА РЕГИОНА", channel, color=acc,
+                  y=int(H * (1 - 0.18)) - (SAFE_Y + 50))
+    return _finish(img, out, real_t, dur)
+
+
+# ===========================================================================
+# D18 · zona_svechenie — ЗОНА-СВЕЧЕНИЕ НА КАРТЕ (перенесена 03.12.2026, его
+# вопрос) источник: тот же приём, что B3 в библиотеке карты-брифинга
+# (`template/karta_brifing_atoms.py:fill_glow`), перенесён в палитру этой
+# карты — заливка зоны со светящимся краем вместо обычной плоской подсветки
+# `karta_koltso`.
+# ===========================================================================
+def zona_svechenie(out=None, t=None, lon_c=0.0, lat_c=0.0, span=14.0,
+                    country="", kick="", title="", channel="", watermark="",
+                    dur=5.0, sfx=None, **_):
+    """D18. Координаты и страна/регион резолвятся дверью по --accent, как
+    у `karta_koltso`."""
+    window = 1.6
+    tt, real_t = _settle(t, window, dur)
+    acc = _accent(channel)
+    k = real_t
+    w, h = 1400, 820
+    bx, by = int(W / 2 - w / 2), int(H / 2 - h / 2)
+
+    cosl = max(0.2, math.cos(math.radians(lat_c)))
+    dlon = span / 2
+    dlat = span * (h / w) * cosl / 2
+    lon = (lon_c - dlon, lon_c + dlon)
+    lat = (lat_c - dlat, lat_c + dlat)
+
+    base = _map_base((w, h), lon, lat, focus=country or None, accent=acc)
+
+    def xy(lo, la):
+        u = (lo - lon[0]) / (lon[1] - lon[0])
+        v = 1 - (la - lat[0]) / (lat[1] - lat[0])
+        return (u * w, v * h)
+
+    mask = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(mask)
+    for ft in _geo():
+        if not _focus_hit(_name_ru(ft), country):
+            continue
+        for ring in _rings(ft):
+            pts = [xy(*p) for p in ring]
+            if len(pts) >= 3:
+                md.polygon(pts, fill=255)
+
+    kk = out_expo(seg(k, 0.2, 1.2))
+    glow_im = None
+    if kk > 0:
+        import karta_brifing_atoms as kba
+        glow_im = kba.fill_glow(mask, color=acc, power=kk, halo=28)
+
+    pic = base.convert("RGBA")
+    if glow_im is not None:
+        pic = Image.alpha_composite(pic, glow_im)
+
+    img = oc.studio_bg(real_t, 0.2).convert("RGBA")
+    kf = seg(k, 0, 0.5)
+    sc = 0.92 + 0.08 * out_expo(kf)
+    ww, hh = int(w * sc), int(h * sc)
+    xx, yy = int(bx + (w - ww) / 2), int(by + (h - hh) / 2)
+    pic2 = pic.resize((ww, hh), Image.LANCZOS)
+    sh, pad = oc.shadow((ww, hh), 26, int(150 * out_expo(kf)), 10)
+    img.paste(sh, (xx - pad, yy - pad), sh)
+    pic_a = alpha(pic2, out_expo(kf))
+    if pic_a is not None:
+        img.alpha_composite(pic_a, (xx, yy))
+    dd = ImageDraw.Draw(img)
+    dd.rounded_rectangle([xx, yy, xx + ww - 1, yy + hh - 1], radius=10, outline=LINE + (255,), width=2)
+    img = img.convert("RGB")
+    img = _panel_title(img, title or "ЗОНА", bx, by, acc)
+    img = _kicker(img, kick or "ЗОНА-СВЕЧЕНИЕ", channel, color=acc,
+                  y=int(H * (1 - 0.18)) - (SAFE_Y + 50))
+    return _finish(img, out, real_t, dur)

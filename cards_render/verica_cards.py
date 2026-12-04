@@ -617,18 +617,25 @@ def shtamp_lestnica(out=None, t=None, kick="", accent="", items=None,
 # влетает с зачёркиванием, правый — с точкой-маркером на пружинном вылете.
 # ===========================================================================
 def sortirovka(out=None, t=None, left="", right="", items=None, channel="",
-              watermark="", dur=6.0, sfx=None, **_):
+              watermark="", dur=6.0, sfx=None, video="", photo="", **_):
     """P18. --left/--right — ярлыки столбцов, --item (повторить) —
-    распределяются по очереди в левый/правый столбец."""
+    распределяются по очереди в левый/правый столбец.
+    --video/--photo (03.12.2026, его вопрос) — необязательное окно
+    мелкого материала георадара справа; без них раскладка прежняя,
+    колонки на всю ширину."""
     tt, real_t = _settle(t, 1.8, dur)
     acc = _accent(channel)
     img = _graphite_bg(seed=29)
     pts = [str(p).strip() for p in (items or []) if str(p).strip()][:8]
-    lx, rx = W * 0.27, W * 0.73
+    # КОЛОНКИ СЖИМАЮТСЯ, КОГДА РЯДОМ ВСТАЁТ ОКНО (та же причина, что у
+    # `olga_cards.polosy` — правый столбец иначе лёг бы прямо под окно).
+    _есть_окно = bool(video or photo)
+    _w_eff = (W - 560) if _есть_окно else W
+    lx, rx = _w_eff * 0.27, _w_eff * 0.73
     k_div = clamp(tt * 2)
     img = img.convert("RGBA")
     d = ImageDraw.Draw(img)
-    d.rectangle([W / 2 - 2, H * 0.5 - H * 0.30 * k_div, W / 2 + 2, H * 0.5 + H * 0.30 * k_div], fill=GREY2)
+    d.rectangle([_w_eff / 2 - 2, H * 0.5 - H * 0.30 * k_div, _w_eff / 2 + 2, H * 0.5 + H * 0.30 * k_div], fill=GREY2)
     a_h = int(255 * k_div)
     for x, lbl in ((lx, left or "ОДНО"), (rx, right or "ДРУГОЕ")):
         lay = text_layer(lbl.strip().upper(), 36, WHITE, x, H * 0.22, font_path=F_SANS,
@@ -657,6 +664,14 @@ def sortirovka(out=None, t=None, left="", right="", items=None, channel="",
         d.ellipse([x - 180 - r, y - 14 - r, x - 180 + r, y - 14 + r], fill=acc + (a,))
         lay = text_layer(p[:28], 34, WHITE, x, y, font_path=F_SERIF, anchor="ls", track=0.0, a=a / 255)
         img.alpha_composite(lay)
+    if _есть_окно:
+        _fc = os.path.dirname(os.path.abspath(__file__))
+        if _fc not in sys.path:
+            sys.path.insert(0, _fc)
+        from olga_cards import _georadar_okno
+        _окно_box = (int(_w_eff) + 40, int(H * 0.5 - 150), 420, 300)
+        _georadar_okno(img, channel, video=video, photo=photo, t=real_t,
+                       dur=dur, box=_окно_box)
     img = img.convert("RGB")
     img = _kicker(img, "СОРТИРОВКА", channel)
     return _finish(img, out, real_t, dur)
@@ -802,6 +817,137 @@ def chertezh(out=None, t=None, accent="", items=None, channel="", watermark="",
     img = img.convert("RGB")
     img = _kicker(img, (accent or "ЧЕРТЁЖ"), channel, color=acc)
     return _finish(img, out, real_t, dur, vig=0.3)
+
+
+# ===========================================================================
+# P16 · pustaya_shkala — ПУСТАЯ ШКАЛА СРОКА (перенесена 03.12.2026, его
+# вопрос «почему не положить»). Источник — `~/kino-verica/engine/
+# scenes5.py:pustye_grafy`: у каждого пункта списка пунктирная шкала со
+# словом «СРОК:», но без единого заполненного значения; в конце шкалы
+# гаснут, вместо них встаёт прочерк, внизу — итоговая подпись.
+# ===========================================================================
+def pustaya_shkala(out=None, t=None, items=None, itog="", channel="",
+                    watermark="", dur=6.0, sfx=None, **_):
+    """P16. --item (повторить 2-5 раз) — пункты списка, у каждого пустая
+    шкала «СРОК:». --itog — итоговая подпись внизу (например «сроков нет»)."""
+    items = [str(x).strip() for x in (items or []) if str(x).strip()][:5]
+    if len(items) < 2:
+        items = (items + ["ПУНКТ", "ПУНКТ"])[:2]
+    n = len(items)
+    step_items = 0.9 / n
+    window = max(1.6, step_items * n + 1.1)
+    tt, real_t = _settle(t, window, dur)
+    k_items = clamp(tt / 0.55)
+    k_flash = seg(tt, 0.65, 1.0)
+    img = _graphite_bg(seed=37).convert("RGBA")
+    lay = layer()
+    d = ImageDraw.Draw(lay)
+    f_num = vc.font(F_HEAD, 40 * SS)
+    f_txt = vc.font(F_SERIF, 44 * SS)
+    f_lab = vc.font(F_SANS, 28 * SS)
+    f_dash = vc.font(F_HEAD, 44 * SS)
+    f_itog = vc.font(F_HEAD, 46 * SS)
+    for i, txt in enumerate(items):
+        ki = seg(k_items, i / n, (i + 1) / n + 0.1)
+        if ki <= 0:
+            break
+        a = int(255 * smoother(ki))
+        y = H * 0.24 + i * 150
+        dx = (1 - out_cubic(ki)) * 40
+        tracked(d, (SAFE_X + 40 + dx) * SS, y * SS, "%02d" % (i + 1), f_num, GREY + (a,), 0.1, "ls")
+        tracked(d, (SAFE_X + 120 + dx) * SS, y * SS, txt[:40], f_txt, WHITE + (a,), 0.04, "ls")
+        tracked(d, (SAFE_X + 120 + dx) * SS, (y + 52) * SS, "СРОК:", f_lab, GREY + (a,), 0.3, "ls")
+        gx0, gx1 = SAFE_X + 230 + dx, SAFE_X + 620 + dx
+        for xx in range(int(gx0), int(gx1), 14):
+            d.rectangle([xx * SS, (y + 54) * SS, (xx + 7) * SS, (y + 56) * SS], fill=GREY2 + (a,))
+        if k_flash <= 0 and (int(tt * 2 + i) % 2 == 0):
+            d.rectangle([(gx0 + 4) * SS, (y + 26) * SS, (gx0 + 7) * SS, (y + 56) * SS], fill=WHITE + (a,))
+        if k_flash > 0:
+            af = int(255 * smoother(k_flash))
+            tracked(d, ((gx0 + gx1) / 2) * SS, (y + 52) * SS, "—", f_dash, (204, 34, 30) + (af,), 0.0, "ms")
+    if itog:
+        ai = smoother(seg(tt, 0.8, 1.3))
+        if ai > 0:
+            tracked(d, W * SS / 2, H * 0.88 * SS, itog.upper(), f_itog,
+                    (204, 34, 30) + (int(255 * ai),), 0.08, "ms")
+    img = Image.alpha_composite(img, done(lay)).convert("RGB")
+    img = _kicker(img, "ПУСТАЯ ШКАЛА", channel)
+    return _finish(img, out, real_t, dur)
+
+
+# ===========================================================================
+# P17 · shtamp_kaskad — КАСКАД ШТАМПОВ (перенесена 03.12.2026, его вопрос).
+# Источник — `~/kino-verica/engine/scenes6.py:shtamp`: несколько штампов с
+# одной и той же надписью шлёпаются один за другим внахлёст под углом, в
+# конце добавляется итоговое слово.
+# ===========================================================================
+_shtamp_cache = {}
+
+
+def _shtamp_tex(text, color):
+    key = (text, tuple(color))
+    if key in _shtamp_cache:
+        return _shtamp_cache[key]
+    s = 2
+    f = vc.font(F_HEAD, 84 * s)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    tw = text_w(d0, text, f, 0.12)
+    w, h = int(tw + 100 * s), 150 * s
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4 * s, 4 * s, w - 4 * s, h - 4 * s], radius=14 * s,
+                         outline=color + (255,), width=6 * s)
+    tracked(d, w / 2, h / 2 + 30 * s, text, f, color + (255,), 0.12, "ms")
+    rng = np.random.default_rng(71)
+    n = rng.random((h, w)).astype(np.float32)
+    n2 = np.random.default_rng(72).random((h, w)).astype(np.float32)
+    al = np.asarray(im.getchannel("A"), np.float32) * np.clip(0.35 + 0.9 * n * (0.6 + 0.6 * n2), 0, 1)
+    im.putalpha(Image.fromarray(np.clip(al, 0, 255).astype(np.uint8), "L"))
+    im = im.resize((w // s, h // s), Image.LANCZOS)
+    _shtamp_cache[key] = im
+    return im
+
+
+def _stamp_hit(img, text, k, cx, cy, angle, color):
+    if k <= 0:
+        return
+    im = _shtamp_tex(text, color)
+    kk = out_expo(k)
+    sc = 1.8 - 0.8 * kk
+    rot = im.rotate(angle, Image.BICUBIC, expand=True)
+    if sc != 1.0:
+        rot = rot.resize((max(2, int(rot.size[0] * sc)), max(2, int(rot.size[1] * sc))), Image.LANCZOS)
+    a_mask = rot.split()[3].point(lambda v: int(v * clamp(k * 3) * (0.55 + 0.45 * kk)))
+    rot.putalpha(a_mask)
+    img.alpha_composite(rot, (int(cx - rot.size[0] / 2), int(cy - rot.size[1] / 2)))
+
+
+def shtamp_kaskad(out=None, t=None, text="", accent="", channel="",
+                   watermark="", dur=5.0, sfx=None, **_):
+    """P17. --text — надпись штампа (одна на все повторы, например «НЕ
+    СБЫЛОСЬ»), --accent — итоговое слово в конце (необязательно)."""
+    text = (text or "НЕ СБЫЛОСЬ").upper()
+    n = 4
+    step = 0.8 / n
+    window = max(1.6, step * n + 0.9)
+    tt, real_t = _settle(t, window, dur)
+    img = _graphite_bg(seed=41).convert("RGBA")
+    positions = [(W * 0.30, H * 0.40, -9), (W * 0.58, H * 0.46, 6),
+                 (W * 0.42, H * 0.62, -4), (W * 0.65, H * 0.68, 10)]
+    for i, (cx, cy, ang) in enumerate(positions[:n]):
+        ki = seg(tt, i * step, i * step + 0.22)
+        _stamp_hit(img, text, ki, cx, cy, ang, (204, 34, 30))
+    if accent:
+        ai = smoother(seg(tt, step * n + 0.1, step * n + 0.5))
+        if ai > 0:
+            lay = layer()
+            d = ImageDraw.Draw(lay)
+            tracked(d, W * SS / 2, H * 0.85 * SS, accent.upper(),
+                    vc.font(F_HEAD, 52 * SS), WHITE + (int(255 * ai),), 0.06, "ms")
+            img = Image.alpha_composite(img, done(lay))
+    img = img.convert("RGB")
+    img = _kicker(img, "КАСКАД ШТАМПОВ", channel)
+    return _finish(img, out, real_t, dur)
 
 
 # ===========================================================================

@@ -278,6 +278,29 @@ def _registry():
     except Exception as exc:
         print(f"  вид «dok_mosaic» недоступен: {type(exc).__name__}: {exc}",
               file=sys.stderr, flush=True)
+    # D1 ИЗ KINO-DOK (03.12.2026, его вопрос — «привести в работоспособный
+    # механизм» весь список кандидатов). Перенесён один в один из
+    # `~/kino-kissinger/engine/hook2.py` (`tv`/`room`). Импорт мягкий.
+    try:
+        reg["kino_dok_tv"] = __import__("kino_dok_tv")
+    except Exception as exc:
+        print(f"  вид «tv_v_komnate» недоступен: {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
+    # D16 ИЗ KINO-DOK (03.12.2026, та же причина) — `~/kino-kissinger/
+    # engine/hook3.py:timeline`. Импорт мягкий.
+    try:
+        reg["kino_dok_timeline"] = __import__("kino_dok_timeline")
+    except Exception as exc:
+        print(f"  вид «shkala_vremeni» недоступен: {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
+    # D21 (03.12.2026, та же причина) — `sceny_kodom.nochnoy_dom`, но как
+    # ОБЫЧНАЯ карточка (без камеры, без режима "cli" остальных девяти
+    # «длинных сцен» этого же файла — дом статичен, двигаться нечему).
+    try:
+        reg["sceny_kodom"] = __import__("sceny_kodom")
+    except Exception as exc:
+        print(f"  вид «nochnoy_dom» недоступен: {type(exc).__name__}: {exc}",
+              file=sys.stderr, flush=True)
     # ДВЕНАДЦАТЬ КАРТОЧЕК ИЗ «ВЕРИЦЫ» (27.11.2026, принято 26.11 — его слово,
     # план в effects-library/OPEN-ITEMS.md). Перенесены один в один, без
     # привязки к фильму, как и kino_dok_text выше. Импорт мягкий: падение
@@ -358,10 +381,17 @@ ALIAS = {
     # `card:dok_title`, без точки.
     "dok_word": "kino_dok_text.dok_word",
     "dok_title": "kino_dok_text.dok_title",
+    # D10 (03.12.2026, его вопрос «почему не положить») — та же причина.
+    "tezisy_kartinka": "kino_dok_text.tezisy_kartinka",
     # D3/D6 ИЗ KINO-DOK (24.11.2026): источники сцены — `card:dok_mosaic` и
     # `card:dok_wall`, без точки.
     "dok_mosaic": "kino_dok_mosaic.dok_mosaic",
     "dok_wall": "kino_dok_wall.dok_wall",
+    # D1/D16 ИЗ KINO-DOK (03.12.2026): источники сцены — `card:tv_v_komnate`
+    # и `card:shkala_vremeni`, без точки.
+    "tv_v_komnate": "kino_dok_tv.tv_v_komnate",
+    "shkala_vremeni": "kino_dok_timeline.shkala_vremeni",
+    "nochnoy_dom": "sceny_kodom.nochnoy_dom",
     # ДВЕНАДЦАТЬ КАРТОЧЕК ИЗ «ВЕРИЦЫ» (27.11.2026): источники сцены —
     # `card:kalendar`, `card:kartoteka` и так далее, без точки. Заводя новый
     # вид, не забудь ТРИ других места — `card_put.VIEWS` (дверь), `_registry`
@@ -378,6 +408,9 @@ ALIAS = {
     "sortirovka": "verica_cards.sortirovka",
     "kompas": "verica_cards.kompas",
     "chertezh": "verica_cards.chertezh",
+    # P16/P17 (03.12.2026, его вопрос «почему не положить») — та же причина.
+    "pustaya_shkala": "verica_cards.pustaya_shkala",
+    "shtamp_kaskad": "verica_cards.shtamp_kaskad",
     # ВОСЕМЬ КАРТОЧЕК ИЗ «ОЛЬГИ» (27.11.2026): источники сцены — `card:otbivka`
     # и так далее, без точки. Тот же набор ТРЁХ мест, что выше у «Верицы».
     "otbivka": "olga_cards.otbivka",
@@ -388,6 +421,13 @@ ALIAS = {
     "cheklist": "olga_cards.cheklist",
     "karta_koltso": "olga_cards.karta_koltso",
     "polosy": "olga_cards.polosy",
+    # O18/O24 (03.12.2026, его вопрос) — та же причина, тот же класс мины.
+    "hronologiya": "olga_cards.hronologiya",
+    "tezisy_nomer": "olga_cards.tezisy_nomer",
+    # D17/D18 ИЗ KINO-DOK (03.12.2026, та же причина): живут в olga_cards.py
+    # — та же карта, что у karta_koltso (`_map_base`/`_geo`/`_rings`).
+    "karta_region_krupno": "olga_cards.karta_region_krupno",
+    "zona_svechenie": "olga_cards.zona_svechenie",
 }
 
 

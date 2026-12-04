@@ -626,6 +626,41 @@ def рол_икон(img, cam, channel, номер, центр, t, t0=0.4, dur=0.
     билборд(img, cam, tex, центр, высота * дых, opacity=плавно(прих))
 
 
+# ---------- ОКНО ГЕОРАДАРА В ДЛИННЫХ СЦЕНАХ (03.12.2026) -------------------
+# Его вопрос про N48/N49: можно ли в уже боевые сцены `relsy`/`kreslo`
+# вставить мелкий материал георадара вторым, необязательным контейнером —
+# без материала сцена рисуется как раньше, один в один. Окно ПЛОСКОЕ,
+# лицом к экрану (как `video_okno`), а не на столе/стене в 3D: на мелком
+# материале перспективный перекос только добавил бы мыла. Та же рамка
+# `framed()`/`_photo_frame()`/`_video_for()`, что уже написана и проверена
+# у `video_okno.video_okno_dannye` — не дублируем код, зовём напрямую.
+# СЛЕВА, А НЕ СПРАВА (03.12, живой тест рендером): справа внизу уже стоит
+# ролевая иконка (`рол_икон`) в ОБЕИХ сценах — окно легло прямо на неё.
+# Слева, ниже заголовка (SAFE*H + доля_h) и выше таблички/иконки — чисто.
+GEORADAR_OKNO_BOX = (96, 330, 440, 290)
+
+
+def _georadar_okno(img, channel, video="", photo="", t=0.0, dur=0.0, caption=""):
+    if not video and not photo:
+        return
+    import video_okno as vo
+    acc, _ink, _mid = пал(channel)
+    k = плавно(дол(float(t), 0.3, 1.3))
+    if k <= 0:
+        return
+    if photo:
+        frame = vo._photo_frame(photo, GEORADAR_OKNO_BOX[2:])
+        is_video = False
+    else:
+        v = vo._video_for(video, GEORADAR_OKNO_BOX[2:], dur=float(dur or 7.0), fps=30)
+        frame = v.at(float(t))
+        is_video = True
+    win = vo.framed(frame, GEORADAR_OKNO_BOX, k=k, accent=acc,
+                     label=caption or "георадар", live=is_video)
+    if win is not None:
+        img.alpha_composite(win)
+
+
 # ===========================================================================
 # 1 · ТРИБУНА-СИЛУЭТ  (`card:tribuna`)
 # ---------------------------------------------------------------------------
@@ -1054,7 +1089,8 @@ def _веха(img, cam, tex, z, h, угол, acc, opacity=1.0, сдвиг=0.0):
 
 
 def relsy(out=None, t=None, text="", sobytiya=(), source="", channel="",
-          watermark="", dur=0.0, sfx=None, рол_номер=None, **_):
+          watermark="", dur=0.0, sfx=None, рол_номер=None,
+          video="", photo="", **_):
     """Лента времени: камера едет вдоль, вехи встают по очереди."""
     tt = 8.0 if t is None else float(t)
     acc, ink, mid = пал(channel)
@@ -1102,6 +1138,7 @@ def relsy(out=None, t=None, text="", sobytiya=(), source="", channel="",
     # РОЛЕВАЯ ИКОНКА: справа от ленты, на полу — стоит у рельса, едет вперёд
     # вместе с ним (та же проекция, что и вехи).
     рол_икон(img, cam, channel, рол_номер, (1.95, РОЛ_ИКОН_H / 2.0, RELS_V * 2.0 + 12.0), tt, 0.4)
+    _georadar_okno(img, channel, video=video, photo=photo, t=tt, dur=dur)
 
     источник(img, source)
     знак(img, watermark)
@@ -1211,7 +1248,8 @@ def _тень_пятном(img, cam, x, z, r, acc):
 
 
 def kreslo(out=None, t=None, text="", role="", place="", source="",
-           channel="", watermark="", dur=0.0, sfx=None, рол_номер=None, **_):
+           channel="", watermark="", dur=0.0, sfx=None, рол_номер=None,
+           video="", photo="", **_):
     """Кабинет с пустым креслом. Камера медленно подъезжает к столу."""
     tt = 3.0 if t is None else float(t)
     acc, ink, mid = пал(channel)
@@ -1273,6 +1311,7 @@ def kreslo(out=None, t=None, text="", role="", place="", source="",
     # (z=7.4) — не загораживает его и не лезет на табличку должности (она
     # слева внизу); камера в этой сцене почти неподвижна, глубина фиксированная.
     рол_икон(img, cam, channel, рол_номер, (2.1, РОЛ_ИКОН_H / 2.0, 6.2), tt, 0.4)
+    _georadar_okno(img, channel, video=video, photo=photo, t=tt, dur=dur)
 
     источник(img, source)
     знак(img, watermark)
@@ -2459,6 +2498,87 @@ def pechat(out=None, t=None, text="", stamp="утверждено", role="", sou
             сл.putalpha(сл.split()[3].point(lambda v: int(v * a)))
             img.alpha_composite(сл, (int(SAFE * W), int(H * 0.835)))
     источник(img, source)
+    знак(img, watermark)
+    im = img.convert("RGB")
+    if out:
+        im.save(out, quality=92)
+        return out
+    return im
+
+
+# ===========================================================================
+# D21 · nochnoy_dom — НОЧНОЙ ДОМ КОДОМ (перенесена 03.12.2026, его вопрос
+# «почему не положить»). Источник — фильм «Последний прогноз Киссинджера»
+# (`~/kino-kissinger/engine/scenes_c.py:_house/s23`): дом ночью со светом
+# в одном окне, нарисован целиком кодом — для места/момента, для которого
+# архивного кадра нет вообще. Без камеры — дом статичен, окно мерцает.
+# ===========================================================================
+def _dom_shum(w, h, seed=91):
+    rng = np.random.default_rng(seed)
+    n = rng.random((h, w)).astype(np.float32)
+    return Image.fromarray((n * 255).astype(np.uint8), "L")
+
+
+def _dom_tело(seed=3):
+    im = Image.new("RGB", (W, H), (9, 9, 12))
+    d = ImageDraw.Draw(im)
+    sky = _dom_shum(W, H, 91).filter(ImageFilter.GaussianBlur(30))
+    a = np.asarray(im, np.float32) + (np.asarray(sky, np.float32) - 128)[:, :, None] * 0.05
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    d = ImageDraw.Draw(im)
+    rng = np.random.default_rng(seed)
+    for _ in range(60):
+        x = rng.uniform(-100, W + 100)
+        h = rng.uniform(160, 420)
+        d.polygon([(x - 60, H * 0.72), (x, H * 0.72 - h), (x + 60, H * 0.72)], fill=(13, 13, 16))
+    d.rectangle([W * 0.30, H * 0.46, W * 0.70, H * 0.78], fill=(22, 21, 24))
+    d.polygon([(W * 0.27, H * 0.46), (W * 0.50, H * 0.24), (W * 0.73, H * 0.46)], fill=(17, 16, 19))
+    d.rectangle([W * 0.58, H * 0.30, W * 0.62, H * 0.40], fill=(15, 14, 17))
+    for x in (0.34, 0.60):
+        d.rectangle([W * x, H * 0.54, W * (x + 0.07), H * 0.64], fill=(14, 13, 15))
+    d.rectangle([W * 0.47, H * 0.60, W * 0.53, H * 0.78], fill=(14, 13, 15))
+    d.rectangle([0, H * 0.78, W, H], fill=(11, 11, 13))
+    return im
+
+
+def _dom_vinyet(img, k=0.6):
+    w, h = img.size
+    yy, xx = np.mgrid[0:h, 0:w]
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    v = np.clip(r - 0.45, 0, 1.2) ** 1.6
+    a = np.asarray(img.convert("RGB"), np.float32)
+    a *= (1.0 - k * v)[:, :, None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
+
+_nochnoy_dom_cache = {}
+
+
+def nochnoy_dom(out=None, t=None, text="", source="", channel="", watermark="",
+                 dur=6.0, sfx=None, **_):
+    """D21. Дом ночью, свет в одном окне мерцает и может погаснуть к концу
+    сцены. --text — подпись места/даты внизу (не обязательна)."""
+    tt = dur * 0.5 if t is None else float(t)
+    if "h" not in _nochnoy_dom_cache:
+        _nochnoy_dom_cache["h"] = _dom_tело()
+    img = _nochnoy_dom_cache["h"].copy()
+    a = np.asarray(img, np.float32)
+    fl = 1.0 + 0.07 * math.sin(tt * 17) * math.sin(tt * 5.3 + 1)
+    off = 1 - плавно(дол(tt, dur * 0.70, dur * 0.92))
+    x0, x1, y0, y1 = W * 0.34, W * 0.41, H * 0.54, H * 0.64
+    yy, xx = np.mgrid[0:H, 0:W]
+    win = ((xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y1)).astype(np.float32)
+    glow = np.exp(-(((xx - (x0 + x1) / 2) / 260) ** 2 + ((yy - (y0 + y1) / 2) / 200) ** 2))
+    lit = (win * 1.0 + glow * 0.35) * fl * off
+    a += lit[:, :, None] * np.array([215, 150, 70], np.float32)
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    d = ImageDraw.Draw(img)
+    d.rectangle([(x0 + x1) / 2 - 3, y0, (x0 + x1) / 2 + 3, y1], fill=(18, 16, 18))
+    d.rectangle([x0, (y0 + y1) / 2 - 3, x1, (y0 + y1) / 2 + 3], fill=(18, 16, 18))
+    d.rectangle([x0 - 6, y0 - 6, x1 + 6, y0], fill=(16, 15, 17))
+    d.rectangle([x0 - 6, y1, x1 + 6, y1 + 6], fill=(16, 15, 17))
+    img = _dom_vinyet(img, 0.6)
+    источник(img, source or text)
     знак(img, watermark)
     im = img.convert("RGB")
     if out:
