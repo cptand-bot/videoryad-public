@@ -511,11 +511,25 @@ def step_overlays(proj, scenes_json):
                    for w in range(n)], "build_overlays")
         os.remove(tmp)
         if _capdir and os.path.isdir(_capdir):
-            json.dump({"вожжено": sorted(int(k) for k in ids),
+            # П-ГЕО-04-12: отметка «вожжено» писала только `ids` — сцены С
+            # ВСПЛЫВАШКОЙ этого шарда (9 из 69 на живом ролике), хотя
+            # build_overlays.py вторым циклом (строки «СЦЕНЫ БЕЗ ВСПЛЫВАШЕК
+            # ТОЖЕ ПОЛУЧАЮТ СУБТИТРЫ») реально жжёт субтитры на ВСЕХ сценах
+            # этого шарда — остальные берутся по наличию файла клипа на
+            # диске, а восстановлен (actions/cache/restore) только клип этого
+            # шарда (сцены, у которых sid % OVL_SHARD_COUNT == OVL_SHARD_ID).
+            # Отметка должна отражать реально прожжённое, а не только `ov`.
+            # Живой случай: assemble отбил готовый ролик («покрывают 9 сцен
+            # из 69»), хотя субтитры были прожжены на всех 69 — чинится
+            # сверкой лога по 12 машинам (строки «[NNN] субтитры вжжены»).
+            _shard_ids = (sorted(x for x in _all_ids if x % shard_n == shard_i)
+                          if shard_n > 1 else sorted(_all_ids))
+            json.dump({"вожжено": _shard_ids,
                        "каталог": _capdir},
                       open(_capmark, "w", encoding="utf-8"),
                       ensure_ascii=False, indent=1)
-            log("субтитры: вжигание отмечено в %s" % os.path.basename(_capmark))
+            log("субтитры: вжигание отмечено в %s (%d сцен)"
+                % (os.path.basename(_capmark), len(_shard_ids)))
     json.dump({k: fp(k) for k in ids}, open(prev_path, "w"), ensure_ascii=False, indent=1)
 
 
