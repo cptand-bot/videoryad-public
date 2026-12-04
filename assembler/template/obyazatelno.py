@@ -1870,16 +1870,22 @@ def _abstraktnaya_v_poiske(scenes, scenes_path):
     except Exception:
         return []
     found = []
+    # ОКНО В СЛЕДУЮЩУЮ СЦЕНУ (04.12.2026) — см. docstring
+    # `konkretika.konkretnaya_s_sosedney`: мысль часто рвётся на границе
+    # субтитров, предмет здесь, событие/место — в следующей сцене.
+    тексты = [str((x or {}).get("text") or (x or {}).get("текст") or "")
+             for x in scenes]
     for i, s in enumerate(scenes, 1):
         if not isinstance(s, dict):
             continue
-        t = s.get("text") or s.get("текст") or ""
-        da, _ = _km.konkretnaya(t)
+        da, _ = _km.konkretnaya_s_sosedney(тексты, i - 1)
         if da:
             continue
         src = s.get("source")
         if not _km.poiskovyy(src):
             continue
+        if _km.dosye_put(src, s.get("source_query")):
+            continue                       # локальный файл досье — не поиск
         found.append((_nomer_sceny(s, i), str(src or "?")))
     if not found:
         return []
