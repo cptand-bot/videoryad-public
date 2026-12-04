@@ -1208,7 +1208,7 @@ def main():
             _da, _pochemu = _konkr_mod.konkretnaya(_t)
             if not _da:
                 continue
-            if _konkr_mod.poiskovyy(_sc.get("source")):
+            if _konkr_mod.nayden_material(_sc.get("source")):
                 continue
             _nom = _sc.get("id") or _i
             _konkr_zanyato.append((_nom, str(_sc.get("source") or "?"),
