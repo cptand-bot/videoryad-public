@@ -2929,11 +2929,20 @@ def _direct_split(query):
     return out
 
 
-def _direct_local_files(query):
+def _direct_local_files(query, base_dir=""):
     """\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0443\u0442\u0438 (\u043a\u0430\u043a \u0443 `dossier/\u0444\u0430\u0439\u043b.jpg`), \u0430 \u043d\u0435 http-\u0430\u0434\u0440\u0435\u0441 (01.12.2026,
     \u041f-0674-\u0439 \u043a\u043b\u0430\u0441\u0441: source_query = \u043f\u0443\u0442\u044c \u0432 dossier/ \u043d\u0435 \u0440\u0430\u0441\u043f\u043e\u0437\u043d\u0430\u0432\u0430\u043b\u0441\u044f \u0432\u043e\u0432\u0441\u0435 \u2014
     \u0441\u043a\u0430\u0447\u0430\u043d\u043d\u043e\u0435 \u0438\u0437 \u0433\u0435\u043e\u0440\u0430\u0434\u0430\u0440\u0430 \u043c\u043e\u043b\u0447\u0430 \u043d\u0435 \u0434\u043e\u0435\u0437\u0436\u0430\u043b\u043e \u0434\u043e \u0441\u0446\u0435\u043d\u044b, \u0444\u0435\u0442\u0447 \u0442\u0438\u0445\u043e \u0441\u043a\u0430\u0442\u044b\u0432\u0430\u043b\u0441\u044f
-    \u043d\u0430 \u043e\u0431\u044b\u0447\u043d\u044b\u0439 \u043f\u043e\u0438\u0441\u043a."""
+    \u043d\u0430 \u043e\u0431\u044b\u0447\u043d\u044b\u0439 \u043f\u043e\u0438\u0441\u043a.
+
+    \u0412\u0422\u041e\u0420\u041e\u0419 \u0428\u0410\u0413 \u2014 \u041e\u0422 \u041a\u041e\u0420\u041d\u042f \u041f\u0420\u041e\u0415\u041a\u0422\u0410, \u041d\u0415 \u0422\u041e\u041b\u042c\u041a\u041e \u041e\u0422 CWD (04.12.2026, \u0443\u043b\u043e\u0432
+    usuario-3e \u043d\u0430 \u041a\u0430\u043b\u0438\u043d\u0438\u043d\u0433\u0440\u0430\u0434\u0435). `fetch_shard.py` \u043d\u0430 \u043e\u0431\u043b\u0430\u0447\u043d\u043e\u043c \u0440\u0430\u043d\u043d\u0435\u0440\u0435
+    \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0435\u0442\u0441\u044f \u0441 cwd = \u043a\u043e\u0440\u0435\u043d\u044c \u0420\u0415\u041f\u041e\u0417\u0418\u0422\u041e\u0420\u0418\u042f (`proj="queue/<\u0442\u0435\u043c\u0430>"` \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442\u0441\u044f
+    \u0410\u0420\u0413\u0423\u041c\u0415\u041d\u0422\u041e\u041c, \u043d\u0435 \u0441\u043c\u0435\u043d\u043e\u0439 \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430), \u0430 \u0441\u0446\u0435\u043d\u0430 \u043f\u0438\u0448\u0435\u0442 \u043f\u0443\u0442\u044c \u0432\u0438\u0434\u0430 `dossier/x.jpg`
+    \u0442\u0430\u043a, \u043a\u0430\u043a \u043e\u043d \u0432\u044b\u0433\u043b\u044f\u0434\u0438\u0442 \u0418\u0417 \u041f\u0410\u041f\u041a\u0418 \u041f\u0420\u041e\u0415\u041a\u0422\u0410 \u2014 `os.path.isfile` \u043e\u0442 cwd \u0435\u0433\u043e \u043d\u0435
+    \u043d\u0430\u0445\u043e\u0434\u0438\u0442 \u043d\u0438\u043a\u043e\u0433\u0434\u0430 \u043d\u0430 \u044d\u0442\u043e\u043c \u043f\u0443\u0442\u0438, \u0442\u043e\u043b\u044c\u043a\u043e \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u043e \u043d\u0430 \u043c\u0430\u0448\u0438\u043d\u0435 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u043e\u0440\u0430/
+    \u0432\u043a\u043b\u0430\u0434\u043a\u0438, \u0433\u0434\u0435 cwd \u0438 \u0435\u0441\u0442\u044c \u043f\u0430\u043f\u043a\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u0430. \u0412\u0442\u043e\u0440\u043e\u0439 \u0437\u0430\u0445\u043e\u0434 \u2014 \u0442\u043e\u0442 \u0436\u0435 \u043f\u0443\u0442\u044c \u043e\u0442
+    `base_dir` (\u043f\u0430\u043f\u043a\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u0430, \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u0432\u044b\u0437\u044b\u0432\u0430\u044e\u0449\u0438\u0439 \u043a\u043e\u0434)."""
     out = []
     for chunk in (query or "").replace("|", " ").replace(",", " ").split():
         c = chunk.strip().strip("<>\u00ab\u00bb\"'")
@@ -2941,6 +2950,10 @@ def _direct_local_files(query):
             continue
         if os.path.isfile(c):
             out.append(c)
+        elif base_dir and not os.path.isabs(c):
+            p = os.path.join(base_dir, c)
+            if os.path.isfile(p):
+                out.append(p)
     return out
 
 
@@ -3288,7 +3301,7 @@ def _broadcast_banner(path, ffmpeg="ffmpeg"):
 
 
 def fetch_direct_url(query, out_base, ffmpeg="ffmpeg", for_overlay=False,
-                     is_map=False):
+                     is_map=False, base_dir=""):
     # `for_overlay` снимает ДВА ограничения базового кадра: порог «тяжёлый
     # текст» (скриншот публикации — законная всплывашка) и минимальное
     # разрешение (мелкое видео во всплывашке приемлемо, во весь экран нет).
@@ -3298,7 +3311,7 @@ def fetch_direct_url(query, out_base, ffmpeg="ffmpeg", for_overlay=False,
     промах здесь должен быть видно в логе, чтобы сцену переписали руками.
     """
     urls = _direct_split(query)
-    local_files = _direct_local_files(query)
+    local_files = _direct_local_files(query, base_dir=base_dir)
     if not urls and not local_files:
         print("  [direct_url] в source_query нет http-адреса и нет "
               "существующего локального файла", flush=True)
@@ -3765,7 +3778,8 @@ def main():
                           flush=True)
                 direct_out = fetch_direct_url(
                     query, os.path.join(images_dir, f"scene_{sid:03d}"),
-                    for_overlay=_is_ov, is_map=_is_map)
+                    for_overlay=_is_ov, is_map=_is_map,
+                    base_dir=os.path.dirname(os.path.normpath(images_dir)))
                 if direct_out:
                     ok, out_path = True, direct_out
                 else:
