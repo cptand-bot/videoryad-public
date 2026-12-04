@@ -1,0 +1,44 @@
+[
+ {
+  "scene": 9,
+  "view": "video_okno.video_okno",
+  "dur": 9.68,
+  "anim": 9.68,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_009.mp4",
+   "rows": [
+    "пресс-подход НАТО"
+   ],
+   "title": "Марк Рютте",
+   "caption": "Россия почти выдохлась, НАТО готово помогать годами",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.68,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 114,
+  "view": "video_okno.video_okno",
+  "dur": 12.16,
+  "anim": 12.16,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_114.mp4",
+   "rows": [
+    "комментарий на пресс-конференции"
+   ],
+   "title": "Борис Писториус",
+   "caption": "Повреждены фасад и окна посольства",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.16,
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
