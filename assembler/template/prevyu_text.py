@@ -77,12 +77,35 @@ def theme_name(folder):
 
 def channel_of(path):
     """Канал из ПУТИ. Сверяет палитрой, поэтому узнаёт и те каналы, у
-    которых гаммы превью ещё нет (чтобы сказать о них по имени)."""
+    которых гаммы превью ещё нет (чтобы сказать о них по имени).
+
+    РЕЦИДИВ 04.12.2026 (Каллас, planeta-1-kallas-otkaz-0412): путь по
+    пути работает только когда папка лежит в структуре
+    `D:\\YouTube\\НОВОСТИ\\<канал>\\…`. Рабочая папка вкладки —
+    `~/projects/<слаг>` — плоская, слова канала в пути НЕТ вовсе, канал
+    не читался, и запасной план (строка ниже, DEFAULT) молча подставил
+    гамму «5 МИНУТ» под ПЛАНЕТУ. Второй источник — тот же кэш, что уже
+    держит `review.py` (`_channel_of`): `ship.sh` кладёт туда путь вида
+    `D:\\YouTube\\НОВОСТИ\\<канал>\\…` независимо от того, где физически
+    лежит рабочая папка.
+    """
     parts = [p.strip().upper() for p in os.path.abspath(path).split(os.sep)]
     for p in parts:
         ch = palitra.kanal(p)
         if ch:
             return ch
+    try:
+        project = os.path.basename(os.path.abspath(path).rstrip(os.sep))
+        sd = os.path.expanduser(f"~/.cache/videoryad/{project}.source_dir")
+        if os.path.isfile(sd):
+            cached = open(sd, encoding="utf-8").read()
+            for p in [x.strip().upper() for x in
+                      cached.replace("\\", "/").split("/")]:
+                ch = palitra.kanal(p)
+                if ch:
+                    return ch
+    except OSError:
+        pass
     return ""
 
 

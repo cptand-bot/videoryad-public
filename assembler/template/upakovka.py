@@ -388,11 +388,34 @@ def find_text(folder):
 
 
 def channel_of(path):
+    """РЕЦИДИВ 04.12.2026 (Каллас, planeta-1-kallas-otkaz-0412): путь по
+    частям работает только когда папка лежит в `D:\\YouTube\\НОВОСТИ\\
+    <канал>\\…`. Рабочая папка вкладки — `~/projects/<слаг>`, плоская,
+    канал там не читается никогда — и `УПАКОВКА.json` писался с
+    `"канал": ""`, а `prevyu_text.py` на пустом канале молча подставлял
+    гамму «5 МИНУТ». Второй источник — кэш `ship.sh`
+    (`~/.cache/videoryad/<проект>.source_dir`), тот же, что уже держит
+    `review.py`: там лежит путь вида `D:\\YouTube\\НОВОСТИ\\<канал>\\…`
+    независимо от того, где физически работает вкладка.
+    """
     parts = [p.strip().upper() for p in os.path.abspath(path).split(os.sep)]
     for name in ("ПЛАНЕТА", "5 МИНУТ", "ОЛЬКА НОВОСТИ", "ОЛЬКА",
                  "ДИПЛОМАТИЯ СИЛЫ", "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО"):
         if name in parts:
             return name
+    try:
+        project = os.path.basename(os.path.abspath(path).rstrip(os.sep))
+        sd = os.path.expanduser(f"~/.cache/videoryad/{project}.source_dir")
+        if os.path.isfile(sd):
+            cached = [p.strip().upper() for p in
+                      open(sd, encoding="utf-8").read()
+                      .replace("\\", "/").split("/")]
+            for name in ("ПЛАНЕТА", "5 МИНУТ", "ОЛЬКА НОВОСТИ", "ОЛЬКА",
+                         "ДИПЛОМАТИЯ СИЛЫ", "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО"):
+                if name in cached:
+                    return name
+    except OSError:
+        pass
     return ""
 
 
