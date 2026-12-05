@@ -322,7 +322,9 @@ def main():
         if os.path.isfile(dst):
             os.remove(dst)
         _save(a.scenes, data)
-        print("сцена %d: эффект снят" % a.sid)
+        _mark_rejected(a.scenes, a.sid)
+        print("сцена %d: эффект снят (запомнено — --auto больше не вернёт "
+              "эффект на эту сцену)" % a.sid)
         return 0
 
     if str(sc.get("source", "")).startswith("card"):
@@ -416,7 +418,7 @@ SUB_MAX = 5          # кнопок на ролик — ПОТОЛОК, его �
 SUB_MIN_GAP = 6      # сцен между кнопками: «подряд» запрещено
 
 
-def _put_subscribe(scenes, by_id, first, n, kind="subscribe"):
+def _put_subscribe(scenes, by_id, first, n, kind="subscribe", rejected=None):
     """КНОПКА «ПОДПИШИСЬ»: ПЕРВАЯ — НА ПРИЗЫВЕ, ДАЛЬШЕ РОВНО, ВСЕГО ≤ 5.
 
     ЕГО ПРЯМОЕ СЛОВО 07.11, зло, по готовому дашборду: «на всех сборщиках,
@@ -443,8 +445,10 @@ def _put_subscribe(scenes, by_id, first, n, kind="subscribe"):
                 if str(x.get("fx", "")).strip().lower() == kind]
     busy = set(int(x.get("id", 0)) for x in scenes
                if str(x.get("fx", "")).strip())
+    _rej = rejected or set()
     ok = [int(x.get("id", 0)) for x in scenes
           if int(x.get("id", 0)) not in busy
+          and int(x.get("id", 0)) not in _rej
           and float(x.get("duration_sec") or 0) >= 4.5
           and not str(x.get("source", "")).startswith("card")]
 
@@ -452,7 +456,7 @@ def _put_subscribe(scenes, by_id, first, n, kind="subscribe"):
     _said = []
     for x in scenes:
         _sid = int(x.get("id", 0))
-        if _sid in busy or _sid in sub_have:
+        if _sid in busy or _sid in sub_have or _sid in _rej:
             continue
         _t = str(x.get("text", "")).lower().replace("ё", "е")
         if not SAID_RE.search(_t):
@@ -571,6 +575,7 @@ def _auto(a, data, scenes):
     ids = [int(s.get("id", 0)) for s in scenes]
     first = min(ids) if ids else 0
     by_id = {int(s.get("id", 0)): s for s in scenes}
+    _rej = _rejected_sids(a.scenes)
 
     def photo_like(sid):
         """Фото ли это. Если кадр уже скачан — смотрим ФАЙЛ, а не источник:
@@ -602,7 +607,7 @@ def _auto(a, data, scenes):
             print("канал «%s» в списке кнопки не значится — ничего не ставлю"
                   % (data.get("channel") if isinstance(data, dict) else "?"))
             return 0
-        put = _put_subscribe(scenes, by_id, first, len(scenes), _kind)
+        put = _put_subscribe(scenes, by_id, first, len(scenes), _kind, rejected=_rej)
         if put:
             _save(a.scenes, data)
             print("канал «%s»: кнопок «%s» в ролике %d"
@@ -626,7 +631,7 @@ def _auto(a, data, scenes):
     for k in _auto_kinds:
         need += [k] * max(0, FX_MAX - len(by_kind.get(k, [])))
     free = len(need)
-    _subs = _put_subscribe(scenes, by_id, first, len(scenes), _sub_kind)
+    _subs = _put_subscribe(scenes, by_id, first, len(scenes), _sub_kind, rejected=_rej)
     # ПЕРЕХОДЫ НЕ ЗАТИРАЮТ ТОЛЬКО ЧТО ПОСТАВЛЕННЫЕ КНОПКИ (07.11). Список
     # занятых сцен `have` собирался ДО расстановки кнопок, поэтому переход
     # вставал поверх кнопки — ключ `fx` у сцены один. Живой замер: печать
@@ -643,7 +648,7 @@ def _auto(a, data, scenes):
     ok = []
     for s in scenes:
         sid = int(s.get("id", 0))
-        if sid <= first or sid in have:
+        if sid <= first or sid in have or sid in _rej:
             continue
         if str(s.get("source", "")).startswith("card"):
             continue
@@ -773,6 +778,28 @@ def _save(path, data):
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
+
+
+def _rejected_path(scenes_path):
+    return os.path.join(os.path.dirname(os.path.abspath(scenes_path)), "fx_rejected.json")
+
+
+def _rejected_sids(scenes_path):
+    """Сцены, с которых эффект сняли РУКАМИ (`--off`) — `--auto` обязан их
+    обходить, иначе повторный `posle_fetcha` раскатывает ровно то, что уже
+    сняли (05.12.2026, улов «НАТО ЕС война»: ПЛАНЕТА-эффекты возвращались
+    на каждый повторный прогон, пока ролик не заморожен). Пустой/битый файл
+    читаем как «ничего не снято», не падаем."""
+    try:
+        return set(json.load(open(_rejected_path(scenes_path), encoding="utf-8")))
+    except (OSError, ValueError):
+        return set()
+
+
+def _mark_rejected(scenes_path, sid):
+    sids = _rejected_sids(scenes_path)
+    sids.add(int(sid))
+    _save(_rejected_path(scenes_path), sorted(sids))
 
 
 def _die(msg):
