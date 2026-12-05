@@ -2249,12 +2249,9 @@ def check(scenes, channel="", gate="dashboard", scenes_path=""):
                    "\n".join(_строки)))
     bad.extend(_abstraktnaya_v_poiske(scenes, scenes_path))
     bad.extend(_melkiy_ne_ispolzovan(scenes_path))
-    # ПОЛНЫЙ ПРОХОД ПО МЕНЮ 80 КАРТОЧЕК И ДОСЬЕ — ПОКА WARN, НЕ FAIL
-    # (04.12.2026, его прямое слово после живого случая «Отказ Москвы»: 3
-    # карточки из 80, 2 готовых фото досье без дела, а гейт сказал «чисто»
-    # — он проверял только МИНИМАЛЬНУЮ плотность, не полный проход. «Если
-    # оно не сделано, дальше не идти» — становится FAIL со следующего
-    # ролика, не задним числом на сегодняшние три). См. menu_sverka.py.
+    # ПОЛНЫЙ ПРОХОД ПО МЕНЮ 80 КАРТОЧЕК И ДОСЬЕ — FAIL (05.12.2026, его
+    # прямое слово: «надо делать жёсткий отказ, никаких мягких» — снимает
+    # отложенный мягкий период из записи 04.12). См. menu_sverka.py.
     if scenes_path:
         try:
             import importlib.util as _мсву
@@ -2266,7 +2263,9 @@ def check(scenes, channel="", gate="dashboard", scenes_path=""):
             _проект = os.path.dirname(os.path.abspath(scenes_path))
             _ок, _сообщ = _мсм.check(_проект, scenes_path)
             print(("[проход по меню 80: ОК] " if _ок
-                   else "[проход по меню 80: НЕ СДЕЛАН, пока WARN] ") + _сообщ)
+                   else "[проход по меню 80: ОТКАЗ] ") + _сообщ)
+            if not _ок:
+                bad.append("ПРОХОД ПО МЕНЮ НЕ СДЕЛАН: " + _сообщ)
         except Exception:
             pass
     return bad
