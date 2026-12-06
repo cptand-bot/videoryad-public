@@ -1,0 +1,329 @@
+[
+ {
+  "scene": 2,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.3,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 7.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "МЕСТЬ ЗА БЕНГАЗИ",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 7.3,
+    "kick": "Ливия · декабрь 2026"
+   }
+  },
+  "kwargs": {
+   "text": "МЕСТЬ ЗА БЕНГАЗИ",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 7.3,
+   "kick": "Ливия · декабрь 2026"
+  }
+ },
+ {
+  "scene": 15,
+  "view": "tape",
+  "dur": 6.6,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Готовьтесь к трудным временам и запасайтесь продуктами первой необходимости",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "video_okno.video_okno",
+  "dur": 17.0,
+  "anim": 17.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_018.mp4",
+   "rows": [
+    "кто — глава британской разведки MI6",
+    "оценка — большой конфликт не неизбежен"
+   ],
+   "caption": "Поддержка Украины продолжится, Россия не сможет этому помешать",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 17.0,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "poster.poster",
+  "dur": 10.6,
+  "anim": 10.6,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "title": "Истощающая борьба без большого конфликта",
+   "hero_photo": "cards/photo/card_019.jpg",
+   "bottom": "Большой войны при этом никто не хочет",
+   "facts": [
+    {
+     "label": "кто воюет",
+     "value": "Украина"
+    },
+    {
+     "label": "кто платит",
+     "value": "Европа"
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  },
+  "mode": "frame"
+ },
+ {
+  "scene": 20,
+  "view": "quote",
+  "dur": 8.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Чайник вроде выключен, но почему-то продолжает кипеть",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "duel",
+  "dur": 10.6,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "Запад",
+    "text": "Нет планов блокады, нет угрозы",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "Реальность",
+    "text": "Запись разговора Бёрнема и Макрона утекла в сеть",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "karta_koltso",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.4,
+   "lon_c": 20.51,
+   "lat_c": 54.71,
+   "span": 14.0,
+   "accent": "КАЛИНИНГРАД",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "otbivka",
+  "dur": 17.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 17.6,
+   "accent": "КАЛИНИНГРАД",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "stroki_faktov",
+  "dur": 13.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.8,
+   "items": [
+    "где — Средиземное море",
+    "что — атака морских беспилотников",
+    "итог — обвинения без независимого подтверждения"
+   ],
+   "kick": "Берега, порты и военные — уже не только украинские",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "cheklist",
+  "dur": 13.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.5,
+   "items": [
+    "вооружённые структуры",
+    "племена",
+    "местные интересы",
+    "старые счёты"
+   ],
+   "kick": "В Ливии нет одной вертикали власти",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "charts.map_dist",
+  "dur": 9.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Бенгази",
+     "lat": 32.1167,
+     "lon": 20.0667,
+     "accent": false
+    },
+    {
+     "label": "Киев",
+     "lat": 50.4501,
+     "lon": 30.5234,
+     "accent": false
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "charts.cartogram",
+  "dur": 18.0,
+  "anim": 18.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Ливия",
+    "Украина",
+    "Россия",
+    "Албания"
+   ],
+   "accent": [
+    "Ливия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "pereskaz",
+  "dur": 9.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.7,
+   "items": [
+    "Поддержка Украины продолжится",
+    "Сколько потребуется",
+    "Гражданам рассказывают разное"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "pull",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Другие тоже умеют отвечать",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "paper_hand",
+  "dur": 10.9,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Запаситесь продуктами первой необходимости",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "kartoteka",
+  "dur": 9.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.8,
+   "accent": "КАЛИНИНГРАД · БРИТАНИЯ · БЕНГАЗИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "zal_pol",
+  "dur": 10.75,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.75,
+   "sheets": [
+    "Пока конфликт в чужом доме — смелых много",
+    "Когда он находит свои двери — все за мир"
+   ],
+   "text": "Все вообще-то за мир",
+   "na_polu": "МИР",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
