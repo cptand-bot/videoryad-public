@@ -1,0 +1,31 @@
+[
+ {
+  "scene": 8,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.2,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 12.2,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Слова и приготовления рядом",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.2,
+    "region": "Россия"
+   }
+  },
+  "kwargs": {
+   "text": "Слова и приготовления рядом",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.2,
+   "region": "Россия"
+  }
+ }
+]
