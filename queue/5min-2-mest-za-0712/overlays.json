@@ -1,0 +1,133 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "БЕЗ УДАРА?",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.5,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "5": {
+    "text": {
+      "words": "ДРУГИЕ СЛОВА",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "9": {
+    "text": {
+      "words": "КРАСИВО ЗВУЧИТ",
+      "color": "white",
+      "pos": "mc",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "16": {
+    "text": {
+      "words": "ЗАПАСАЙТЕСЬ",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "22": {
+    "text": {
+      "words": "АТАКА В МОРЕ",
+      "color": "red",
+      "pos": "tc",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "27": {
+    "text": {
+      "words": "ДРУГОЙ УРОВЕНЬ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "32": {
+    "text": {
+      "words": "ОБВИНЕНИЯ",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "37": {
+    "text": {
+      "words": "ДВОЕ ПОГИБЛИ",
+      "color": "red",
+      "pos": "tc",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 1.2,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "41": {
+    "text": {
+      "words": "ОТВЕТ НЕ ТАМ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  },
+  "48": {
+    "text": {
+      "words": "НЕ СОБИРАЕМСЯ",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "plate",
+      "approved": true
+    }
+  }
+}
