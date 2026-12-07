@@ -1,0 +1,111 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "НОВЫЙ ПЛАН?",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "4": {
+    "text": {
+      "words": "ОГОНЬ СТОП",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "9": {
+    "text": {
+      "words": "БЕЛОРУССИЯ",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "15": {
+    "text": {
+      "words": "POLITICO",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "20": {
+    "text": {
+      "words": "ВАШИНГТОН МОЛЧИТ",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "27": {
+    "text": {
+      "words": "ПЯТЬ ЛЕТ",
+      "color": "red",
+      "pos": "ml",
+      "font": "default",
+      "sound": "ding",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "38": {
+    "text": {
+      "words": "АБУ-ДАБИ?",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "45": {
+    "text": {
+      "words": "ЛОНДОН ЖДЁТ",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "54": {
+    "text": {
+      "words": "РЕЖУТ МЕДИЦИНУ",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "ding",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
