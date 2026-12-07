@@ -1,0 +1,122 @@
+[
+ {
+  "scene": 2,
+  "view": "video_okno.video_okno",
+  "dur": 9.8,
+  "anim": 9.8,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_002.jpg",
+   "rows": [
+    "Вопрос о внезапной срочности"
+   ],
+   "caption": "Если всё так удобно, недорого и рассчитано на годы вперёд, почему вдруг понадобилась срочность?",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.8,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "video_okno.video_okno",
+  "dur": 9.8,
+  "anim": 9.8,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_017.jpg",
+   "rows": [
+    "Помощь или прямое участие"
+   ],
+   "caption": "После такого спор о том, где заканчивается помощь и начинается прямое участие, становится совсем не академическим",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.8,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "video_okno.video_okno",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_025.mp4",
+   "rows": [
+    "Убежище, деньги, разговор с Путиным"
+   ],
+   "caption": "Главное не перепутать совещания",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.7,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "video_okno.video_okno",
+  "dur": 12.29,
+  "anim": 12.29,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_054.mp4",
+   "rows": [
+    "Космическая оборона Германии"
+   ],
+   "caption": "Немецкое Минобороны намерено запросить у Бундестага значительные средства",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.289,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "video_okno.video_okno",
+  "dur": 12.39,
+  "anim": 12.39,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "images/scene_068.jpg",
+   "rows": [
+    "Характер партнёра изучен верно"
+   ],
+   "caption": "Тут, надо признать, человек правильно изучил характер партнёра",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.389,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 86,
+  "view": "video_okno.video_okno",
+  "dur": 12.19,
+  "anim": 12.19,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_086.jpg",
+   "rows": [
+    "Конгресс США и один из участников"
+   ],
+   "caption": "Часть американского Конгресса хочет убрать одного из участников процесса",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.189,
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
