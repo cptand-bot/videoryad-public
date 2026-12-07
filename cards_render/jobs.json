@@ -1,0 +1,954 @@
+[
+ {
+  "scene": 2,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 6.06,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 6.06,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Другие в Киеве рассказывают совсем другое",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 6.06,
+    "role": "украинский чиновник"
+   }
+  },
+  "kwargs": {
+   "text": "Другие в Киеве рассказывают совсем другое",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 6.06,
+   "role": "украинский чиновник"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "karta_brifing",
+  "dur": 12.11,
+  "anim": 12.11,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Сухопутный коридор в Крым под огнём ВСУ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.17,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 9.17,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Окно возможностей до апреля 2027",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 9.17,
+    "pary": [
+     "Запад>сокращает помощь",
+     "Россия>давит на Европу"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Окно возможностей до апреля 2027",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 9.17,
+   "pary": [
+    "Запад>сокращает помощь",
+    "Россия>давит на Европу"
+   ]
+  }
+ },
+ {
+  "scene": 7,
+  "view": "otbivka",
+  "dur": 14.65,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.65,
+   "accent": "ПЛАН ДРАПАТОГО",
+   "value": "1",
+   "kick": "Крым · Баллистика · Фронт",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 8,
+  "view": "forces",
+  "dur": 14.09,
+  "anim": 14.09,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "ПЛАН ДРАПАТОГО",
+   "watermark": "5 МИНУТ",
+   "rows": [
+    {
+     "who": "Крым",
+     "want": "изолировать"
+    },
+    {
+     "who": "Баллистика",
+     "want": "нарастить"
+    },
+    {
+     "who": "Фронт",
+     "want": "не уступать"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 11,
+  "view": "cheklist",
+  "dur": 15.63,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.63,
+   "items": [
+    "+Усилить мобилизацию",
+    "-Людей хватает на 2027-2028"
+   ],
+   "kick": "МОБИЛИЗАЦИЯ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "strike",
+  "dur": 8.69,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Темпы мобилизации — минимально достаточными, говорит Драпатый",
+   "struck": "минимально достаточными",
+   "fix": "а коррупцию в ТЦК — проблемой",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 16,
+  "view": "shtamp_lestnica",
+  "dur": 6.39,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 6.39,
+   "kick": "ДОСТАТОЧНО ДЛЯ ЧЕГО?",
+   "accent": "НЕДОСТАТОЧНО",
+   "items": [
+    "Для удержания фронта?",
+    "Для продолжения войны?"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "pustaya_shkala",
+  "dur": 6.25,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 6.25,
+   "items": [
+    "Удержание фронта",
+    "Продолжение войны",
+    "Смена главкома"
+   ],
+   "itog": "сроков нет",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "duel",
+  "dur": 11.07,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "Цель объявлена максимальная",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "Ресурс под неё максимальным не называют",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "sortirovka",
+  "dur": 14.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.0,
+   "left": "АРМИЯ",
+   "right": "ЭКОНОМИКА",
+   "items": [
+    "бронирование",
+    "отсрочки"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "pull",
+  "dur": 12.64,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Каждый новый человек в армии — это человек, которого надо откуда-то забрать",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "tape",
+  "dur": 10.16,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Если людей недостаточно, почему нельзя остановиться на текущих позициях?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 5.82,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 5.82,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Целостность до границ 1991",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 5.82,
+    "region": "Украина"
+   }
+  },
+  "kwargs": {
+   "text": "Целостность до границ 1991",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 5.82,
+   "region": "Украина"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "kompas",
+  "dur": 5.77,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 5.77,
+   "accent": "Где прекращать? Возле Киева?",
+   "value": "СЗ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 8.08,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 8.08,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Людей нет. Где брать собрался?",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 8.08,
+    "role": "кабинет без ответа"
+   }
+  },
+  "kwargs": {
+   "text": "Людей нет. Где брать собрался?",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 8.08,
+   "role": "кабинет без ответа"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "timeline",
+  "dur": 5.53,
+  "anim": 5.53,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "КАЛЕНДАРЬ ДРАПАТОГО",
+   "watermark": "5 МИНУТ",
+   "title": "КОГДА?",
+   "events": [
+    {
+     "date": "2027 год",
+     "text": "не обещано",
+     "hot": true
+    },
+    {
+     "date": "2028 год",
+     "text": "тоже не обещано"
+    },
+    {
+     "date": "После смены главкома",
+     "text": "может быть тогда"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 28,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.29,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 12.29,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Он говорит не только как военный",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.29,
+    "repliki_": [
+     "Запад|оценивает помощь",
+     "Балтика|оценивает риск",
+     "Переговоры|формулирует условия",
+     "Европа|даёт прогнозы"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Он говорит не только как военный",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.29,
+   "repliki_": [
+    "Запад|оценивает помощь",
+    "Балтика|оценивает риск",
+    "Переговоры|формулирует условия",
+    "Европа|даёт прогнозы"
+   ]
+  }
+ },
+ {
+  "scene": 30,
+  "view": "marker_serif",
+  "dur": 14.64,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Сначала остановка огня, потом переговоры",
+   "accent": "потом переговоры",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.6,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 13.6,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Загадочный борт в Москве",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.6
+   }
+  },
+  "kwargs": {
+   "text": "Загадочный борт в Москве",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.6
+  }
+ },
+ {
+  "scene": 32,
+  "view": "doc",
+  "dur": 13.88,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Версия, не факт",
+   "mark": "Версия",
+   "stamp": "НЕ ПОДТВЕРЖДЕНО",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.25,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 12.25,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Заявление премьера",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.25,
+    "soobshcheniya": [
+     "Корецкий: исключать раскол на 5-м году войны — глупо",
+     "Готовятся к критическим сценариям"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Заявление премьера",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.25,
+   "soobshcheniya": [
+    "Корецкий: исключать раскол на 5-м году войны — глупо",
+    "Готовятся к критическим сценариям"
+   ]
+  }
+ },
+ {
+  "scene": 37,
+  "view": "video_okno.video_okno",
+  "dur": 6.19,
+  "anim": 6.19,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_037.jpg",
+   "rows": [
+    "Удары по мостам через Днепр",
+    "Угроза разрыва связности территории"
+   ],
+   "caption": "По материалам поста о риске раздела Украины",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 6.19,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "karta_region_krupno",
+  "dur": 12.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "accent": "Киев",
+   "lon_c": 30.52,
+   "lat_c": 50.45,
+   "country": "",
+   "path_lon": [
+    30.52,
+    35.05
+   ],
+   "path_lat": [
+    50.45,
+    48.46
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "slider",
+  "dur": 14.72,
+  "anim": 14.72,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_slider.py",
+  "cfg": {
+   "title": "",
+   "min": 0.0,
+   "max": 1000.0,
+   "low": 450.0,
+   "high": 1000.0,
+   "marker_value": 1000.0,
+   "marker_display": "1000",
+   "seconds": 14.72,
+   "range_label": "км/ч",
+   "caption": "Крейсерская выше 450, максимум до 1000",
+   "source": ""
+  }
+ },
+ {
+  "scene": 44,
+  "view": "chertezh",
+  "dur": 12.16,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.16,
+   "accent": "РАДИУС ПОРАЖЕНИЯ",
+   "items": [
+    "50–70 метров от эпицентра",
+    "Разрушение конструкций"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "quote",
+  "dur": 12.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Хорошо. Тогда всё будет лететь прямо в цель",
+   "accent": "лететь прямо в цель",
+   "author": "Сергей Бескрестнов",
+   "source": "Телеграм-канал Флеш",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "polosy",
+  "dur": 12.24,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.24,
+   "items": [
+    "Жалобы жителей=обломки падают",
+    "Ответ советника=альтернатива хуже"
+   ],
+   "kick": "ОБЛОМКИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "pereskaz",
+  "dur": 10.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.6,
+   "items": [
+    "Либо падает то, что сбили",
+    "Либо падает то, что не сбили"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 15.2,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 15.2,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Ограничения на информацию",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 15.2,
+    "tezisy": [
+     "Меньше информации",
+     "Меньше вопросов",
+     "О последствиях ударов"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Ограничения на информацию",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 15.2,
+   "tezisy": [
+    "Меньше информации",
+    "Меньше вопросов",
+    "О последствиях ударов"
+   ]
+  }
+ },
+ {
+  "scene": 53,
+  "view": "charts.waterfall",
+  "dur": 14.08,
+  "anim": 14.08,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "start": {
+    "label": "Был ремонт",
+    "value": 1.0
+   },
+   "steps": [
+    {
+     "label": "Латают дыры",
+     "value": 1.0
+    },
+    {
+     "label": "Новый удар",
+     "value": 1.0
+    },
+    {
+     "label": "Вечный ремонт",
+     "value": 1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "charts.radar",
+  "dur": 13.87,
+  "anim": 13.87,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "axes": [
+    "Ресурсы",
+    "Время",
+    "Расходы"
+   ],
+   "series": [
+    {
+     "label": "",
+     "values": [
+      2.0,
+      3.0,
+      8.0
+     ]
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "stroki_faktov",
+  "dur": 14.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.72,
+   "items": [
+    "Помощь Украине от США=350 млрд долларов",
+    "Трамп требует=редкоземельные металлы"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "charts.pie",
+  "dur": 12.72,
+  "anim": 12.72,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Под контролем России",
+     "value": 40.0
+    },
+    {
+     "label": "Остальное",
+     "value": 60.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "charts.network",
+  "dur": 12.2,
+  "anim": 12.2,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Драпатый",
+     "label": "Драпатый",
+     "weight": 2.0
+    },
+    {
+     "id": "Территории",
+     "label": "Территории",
+     "weight": 1.0
+    },
+    {
+     "id": "Следующие главкомы",
+     "label": "Следующие главкомы",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Драпатый",
+     "to": "Территории",
+     "weight": 1.0
+    },
+    {
+     "from": "Драпатый",
+     "to": "Следующие главкомы",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "zal",
+  "dur": 14.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Каждый занят своим делом",
+   "words": [
+    "ЛЮДИ",
+    "ДНЕПР",
+    "ПВО",
+    "ЭНЕРГИЯ"
+   ],
+   "sheets": [
+    "Людей для возврата территорий не хватает",
+    "Угроза раздела по Днепру",
+    "ПВО не хватает перехватчиков",
+    "Энергетика латает дыры",
+    "Расходы растут, денег не хватает",
+    "Новый удар — новый ремонт"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 14.8,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "charts.cartogram",
+  "dur": 9.53,
+  "anim": 9.53,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Украина",
+    "США"
+   ],
+   "mode": "bubble",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.66,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 13.66,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Трамп рассчитывает на возврат денег",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.66,
+    "sobytiya": [
+     "Требует компенсацию",
+     "Редкоземельные металлы",
+     "Миллиарды долларов"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Трамп рассчитывает на возврат денег",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.66,
+   "sobytiya": [
+    "Требует компенсацию",
+    "Редкоземельные металлы",
+    "Миллиарды долларов"
+   ]
+  }
+ },
+ {
+  "scene": 64,
+  "view": "hronologiya",
+  "dur": 7.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 7.6,
+   "items": [
+    "Сейчас=Киев контролирует территорию",
+    "Угроза=Днепр делит её надвое"
+   ],
+   "kick": "СЦЕНАРИЙ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 65,
+  "view": "charts.line",
+  "dur": 11.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "x_labels": [
+    "Большие военные цели",
+    "Нехватка людей",
+    "Состояние инфраструктуры",
+    "Делёж ресурсов"
+   ],
+   "series": [
+    {
+     "name": "",
+     "values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "source": "5 МИНУТ",
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
