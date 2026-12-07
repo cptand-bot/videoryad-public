@@ -53,6 +53,17 @@ scenes = d["scenes"] if isinstance(d, dict) else d
 meta = {} if not isinstance(d, dict) else {**d, **(d.get("meta") or {})}
 ids = [s["id"] for s in scenes]
 total = sum(s["duration_sec"] for s in scenes)
+# ПЕРВЫЙ КАДР РОЛИКА КАРТОЧКОЙ НЕ ЗАКРЫВАЕТСЯ — тот же запрет, что в
+# accept_scenes.py (26.10/04.12), но здесь ловит и ПОЗДНИЕ правки (card_put
+# после приёмки меняет source сцены 1 на карточку — accept_scenes в этот
+# момент уже не зовётся, улов usuario-3a 07.12: абстрактный текст сцены 1,
+# карточка поставлена руками в обход, selfcheck это пропускал молча).
+if scenes and str(scenes[0].get("source", "")).startswith("card:"):
+    FAIL.append(
+        "сцена %s: первая сцена ролика — «%s», а первый кадр карточкой не "
+        "закрывается (его слово 26.10). Сцена 1 обязана быть реальным "
+        "кадром с движением (поиск/медиатека/досье), карточку переставь "
+        "дальше по ролику." % (scenes[0].get("id"), scenes[0].get("source")))
 
 def asset(i):
     """Файлы кадра сцены. `.ready` — МЕТКА подготовленного вложения (06.11),
@@ -1218,10 +1229,38 @@ else:
     # `card_put.py` переписывает задание в `cards/queue`, но клип остаётся
     # прежним до следующего прогона `cards_cloud.py`. Вкладка едва не отдала
     # дашборд со старой карточкой, которую пользователь уже забраковал.
+    # ЛОВУШКА mtime ПОСЛЕ `cp -r` МЕЖДУ ЗАБОРОМ И ПРОЕКТОМ (улов usuario-3a,
+    # 07.12): копирование `cards/queue/*.json` поверх уже отрисованных
+    # клипов двигает mtime задания вперёд, хотя содержимое не изменилось —
+    # ложное «НЕ ПЕРЕРИСОВАНА» на ВСЕХ карточках разом. Сверяем по
+    # содержимому (отпечаток `cards/.sdelano.json`, тот же, что бережёт
+    # cards_cloud.py от повторного прогона), mtime — только запасной путь,
+    # если отпечатка нет вовсе (старый ролик без .sdelano.json).
+    _отпечаток_задания = None
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "fullcycle"))
+        import cards_cloud as _cc
+        _сделано = _cc._chitat_sdelano()
+
+        def _отпечаток_задания(job):
+            return _cc._otpechatok(job)
+    except Exception:
+        _сделано = {}
     for _qj in sorted(glob.glob(os.path.join("cards", "queue", "scene_*.json"))):
         _sid = os.path.basename(_qj)[6:9]
         _clip = os.path.join("images", "scene_%s.mp4" % _sid)
-        if os.path.exists(_clip) and os.path.getmtime(_clip) < os.path.getmtime(_qj):
+        if not os.path.exists(_clip):
+            continue
+        if _отпечаток_задания is not None:
+            try:
+                _job = json.load(open(_qj, encoding="utf-8"))
+                _запись = _сделано.get(str(int(_sid))) or _сделано.get(_sid)
+                if _запись and _запись.get("md5") == _отпечаток_задания(_job):
+                    continue  # содержимое задания уже отрисовано, mtime не важен
+            except Exception:
+                pass
+        if os.path.getmtime(_clip) < os.path.getmtime(_qj):
             FAIL.append("карточка сцены %s НЕ ПЕРЕРИСОВАНА: задание новее клипа "
                         "— прогони `cards_cloud.py`, иначе на экране старая "
                         "версия" % int(_sid))

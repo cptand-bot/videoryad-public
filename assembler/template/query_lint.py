@@ -2122,7 +2122,25 @@ if __name__ == "__main__":
             print("  " + _l)
         sys.exit(0)
 
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # `--channel <канал>` НЕ СУЩЕСТВУЕТ КАК ЛИНТ-ПАРАМЕТР (канал и так
+    # написан в самом scenes.json, самостоятельно его читать незачем), но
+    # вкладка его звала по аналогии с другими инструментами (улов usuario-39,
+    # 07.12: «не прочитать <канал>» — значение после флага ПРОСТО, А НЕ
+    # НАЧИНАЕТСЯ С `--`, тихо село вторым позиционным файлом сценария).
+    # Флаг и его значение здесь молча проглатываются, а не ломают вызов.
+    _raw = sys.argv[1:]
+    args = []
+    _skip_next = False
+    for _a in _raw:
+        if _skip_next:
+            _skip_next = False
+            continue
+        if _a == "--channel":
+            _skip_next = True
+            continue
+        if _a.startswith("--"):
+            continue
+        args.append(_a)
     if not args:
         print(__doc__)
         sys.exit(2)
