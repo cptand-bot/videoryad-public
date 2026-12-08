@@ -82,8 +82,13 @@ def rows_of(path):
                 yield ws.title, line
 
 
-CLAIMS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                      "..", "base", "tg_claims.json")
+# ТА ЖЕ МИНА, ЧТО В pravki.py (08.12.2026, П-0768) — плоская копия внутри
+# клона трубы.
+_ВОЗМОЖНЫЙ_СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_СКИЛЛ = (_ВОЗМОЖНЫЙ_СКИЛЛ
+          if os.path.isdir(os.path.join(_ВОЗМОЖНЫЙ_СКИЛЛ, "fullcycle"))
+          else os.path.expanduser("~/.claude/skills/news-video"))
+CLAIMS = os.path.join(_СКИЛЛ, "base", "tg_claims.json")
 
 
 def claims_load():

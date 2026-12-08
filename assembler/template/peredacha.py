@@ -26,7 +26,13 @@ import os
 import re
 import subprocess
 
-СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# ТА ЖЕ МИНА, ЧТО В pravki.py/zanyato.py (08.12.2026, П-0768) — запуск из
+# плоской копии внутри клона трубы резолвил бы несуществующий локальный
+# путь. Признак настоящего скилла — соседняя fullcycle/.
+_ВОЗМОЖНЫЙ_СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+СКИЛЛ = (_ВОЗМОЖНЫЙ_СКИЛЛ
+         if os.path.isdir(os.path.join(_ВОЗМОЖНЫЙ_СКИЛЛ, "fullcycle"))
+         else os.path.expanduser("~/.claude/skills/news-video"))
 НОВОСТИ = "/mnt/d/YouTube/НОВОСТИ"
 СОСТОЯНИЕ = "/mnt/d/YouTube/НОВОСТИ-СОСТОЯНИЕ.txt"
 КАНАЛЫ = ("ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ", "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",

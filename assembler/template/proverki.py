@@ -40,7 +40,11 @@ import io
 import os
 import sys
 
-СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# ТА ЖЕ МИНА, ЧТО В pravki.py/zanyato.py (08.12.2026, П-0768).
+_ВОЗМОЖНЫЙ_СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+СКИЛЛ = (_ВОЗМОЖНЫЙ_СКИЛЛ
+         if os.path.isdir(os.path.join(_ВОЗМОЖНЫЙ_СКИЛЛ, "fullcycle"))
+         else os.path.expanduser("~/.claude/skills/news-video"))
 ЖУРНАЛ = os.path.join(СКИЛЛ, "base", "proverki.tsv")
 
 КЛАССЫ = ("mine", "gate", "door")

@@ -1778,8 +1778,13 @@ def main():
             _chan = (open(_chf, encoding="utf-8").read().strip()
                      if os.path.isfile(_chf) else (a.channel or ""))
             if _key:
-                _reg_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                        "..", "base", "raskadrovka_gotovo")
+                # ТА ЖЕ МИНА, ЧТО В pravki.py (08.12.2026, П-0768) — плоская
+                # копия внутри клона трубы.
+                _зд_skl = os.path.dirname(os.path.abspath(__file__))
+                _skl = (os.path.dirname(_зд_skl)
+                        if os.path.isdir(os.path.join(os.path.dirname(_зд_skl), "fullcycle"))
+                        else os.path.expanduser("~/.claude/skills/news-video"))
+                _reg_dir = os.path.join(_skl, "base", "raskadrovka_gotovo")
                 os.makedirs(_reg_dir, exist_ok=True)
                 _reg_f = os.path.join(_reg_dir, _key + ".json")
                 # Статус "готово" (03.12) — файл заявки СОЗДАН ещё при заказе

@@ -526,7 +526,12 @@ def _base_catalog(dest=".", match_text="", channel=""):
     try:
         import importlib.util
         here = os.path.dirname(os.path.abspath(__file__))
-        cat_py = os.path.join(here, "..", "base", "catalog.py")
+        # ТА ЖЕ МИНА, ЧТО В pravki.py (08.12.2026, П-0768) — плоская копия
+        # внутри клона трубы.
+        _skl = (os.path.dirname(here)
+                if os.path.isdir(os.path.join(os.path.dirname(here), "fullcycle"))
+                else os.path.expanduser("~/.claude/skills/news-video"))
+        cat_py = os.path.join(_skl, "base", "catalog.py")
         spec = importlib.util.spec_from_file_location("base_catalog", cat_py)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
@@ -1268,9 +1273,12 @@ def main():
             if os.path.isfile(_kf):
                 _key = open(_kf, encoding="utf-8").read().strip()
                 if _key:
-                    _reg_dir = os.path.join(
-                        os.path.dirname(os.path.abspath(__file__)),
-                        "..", "base", "raskadrovka_gotovo")
+                    # ТА ЖЕ МИНА, ЧТО В pravki.py (08.12.2026, П-0768).
+                    _зд_skl2 = os.path.dirname(os.path.abspath(__file__))
+                    _skl2 = (os.path.dirname(_зд_skl2)
+                             if os.path.isdir(os.path.join(os.path.dirname(_зд_skl2), "fullcycle"))
+                             else os.path.expanduser("~/.claude/skills/news-video"))
+                    _reg_dir = os.path.join(_skl2, "base", "raskadrovka_gotovo")
                     os.makedirs(_reg_dir, exist_ok=True)
                     _reg_f = os.path.join(_reg_dir, _key + ".json")
                     # ЛОВУШКА ВРЕМЕНИ ЗАКРЫТА (03.12.2026, его прямое слово:

@@ -36,9 +36,13 @@ import sys
 import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-БАЗА = os.path.join(os.path.dirname(HERE), "base")
+# ТА ЖЕ МИНА, ЧТО В pravki.py/zanyato.py (08.12.2026, П-0768).
+_СКИЛЛ = (os.path.dirname(HERE)
+          if os.path.isdir(os.path.join(os.path.dirname(HERE), "fullcycle"))
+          else os.path.expanduser("~/.claude/skills/news-video"))
+БАЗА = os.path.join(_СКИЛЛ, "base")
 ФАЙЛ = os.path.join(БАЗА, "zamechaniya.json")
-ГЛАЗАМИ = os.path.join(os.path.dirname(HERE), "ЗАМЕЧАНИЯ-ЖИВЫЕ.md")
+ГЛАЗАМИ = os.path.join(_СКИЛЛ, "ЗАМЕЧАНИЯ-ЖИВЫЕ.md")
 
 
 def читать():

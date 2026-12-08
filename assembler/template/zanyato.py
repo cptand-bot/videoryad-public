@@ -63,8 +63,17 @@ import time
 # машину, значит файл видят ВСЕ вкладки и все субагенты, а `flock` на нём
 # работает честно (на `/mnt/d` через drvfs блокировки ненадёжны — именно
 # поэтому реестр НЕ на D:, хотя копия георадара лежит там).
-REESTR = os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "base", "zanyato.json"))
+# ТА ЖЕ МИНА, ЧТО В pravki.py (08.12.2026, П-0768): запуск из плоской копии
+# внутри клона трубы (assembler/template/) резолвил бы реестр в несуществующий
+# локальный assembler/base/zanyato.json — вкладка молча взяла бы тему, которую
+# никто другой не видит занятой. Признак настоящего скилла — соседняя
+# fullcycle/, её в клоне трубы нет.
+_ВОЗМОЖНЫЙ_СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_ПОСТОЯННЫЙ_СКИЛЛ = os.path.expanduser("~/.claude/skills/news-video")
+_СКИЛЛ = (_ВОЗМОЖНЫЙ_СКИЛЛ
+          if os.path.isdir(os.path.join(_ВОЗМОЖНЫЙ_СКИЛЛ, "fullcycle"))
+          else _ПОСТОЯННЫЙ_СКИЛЛ)
+REESTR = os.path.normpath(os.path.join(_СКИЛЛ, "base", "zanyato.json"))
 ZAMOK = REESTR + ".lock"
 
 def _drugoy_reestr(path):

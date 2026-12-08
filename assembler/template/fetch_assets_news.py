@@ -1764,8 +1764,13 @@ def _by_rarity(tag_dir, files):
 
 # ── РЕЕСТР ИСПОЛЬЗОВАННЫХ КАДРОВ БАЗЫ (15.11) ───────────────────────────
 ROTACIYA_DNEY = 7
-_REESTR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       "base", "ispolzovano.json")
+# ТА ЖЕ МИНА, ЧТО В pravki.py (08.12.2026, П-0768) — плоская копия внутри
+# клона трубы.
+_ВОЗМОЖНЫЙ_СКИЛЛ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_СКИЛЛ = (_ВОЗМОЖНЫЙ_СКИЛЛ
+          if os.path.isdir(os.path.join(_ВОЗМОЖНЫЙ_СКИЛЛ, "fullcycle"))
+          else os.path.expanduser("~/.claude/skills/news-video"))
+_REESTR = os.path.join(_СКИЛЛ, "base", "ispolzovano.json")
 
 
 def _reestr_chitat():
