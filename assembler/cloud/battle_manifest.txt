@@ -127,6 +127,7 @@ template/fx/particles.mp4
 template/fx/preset-news-max.json
 template/fx/preset-news.json
 template/fx_inset.py
+template/fx_check.py
 template/fx_put.py
 template/fx_rings.py
 template/fx_sheet.py

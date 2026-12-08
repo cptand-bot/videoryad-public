@@ -376,6 +376,11 @@ final)
             "$PROJ/overlays.json"
     fi
     step "слои на карточках" python3 "$T/cards_queue.py" --gate "$SCENES" "$PROJ"
+    # ЭФФЕКТЫ КАНАЛА — ЗАМЕЧАНИЕМ ЗДЕСЬ, ДО ДАШБОРДА (08.12.2026,
+    # НА-РАСКАТКУ.md п.258, три повтора: эффекты ставили ПОСЛЕ утверждения,
+    # приходилось снимать заморозку). Та же проверка жёстко стоит в
+    # cloud/ship.sh перед сдачей — здесь просто пораньше увидеть.
+    step "эффекты канала"   python3 "$T/fx_check.py" "$SCENES"
     step "дедуп"            python3 "$T/autodedup.py" "$SCENES" images
     step "повтор кадров"    python3 "$T/povtor_kadrov.py" "$PROJ"
     step "качество фото"    python3 "$T/photo_quality.py" "$SCENES" images
