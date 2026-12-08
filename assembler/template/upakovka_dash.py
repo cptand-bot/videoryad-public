@@ -89,10 +89,12 @@ import palitra
 
 CH_COLOR = {ch: palitra.KANALY[ch]["dash"] for ch in palitra.KANALY}
 
-# КАНАЛЫ СО СВОЕЙ ГАММОЙ ВЫРЕЗКИ (07.12, образец пользователя: чёрный фон,
-# реальные фигуры, три строки жёлтый/белый/жёлтый). Список держим тут ЖЕ,
-# что в `prevyu_vyrezka.GAMMA_VYREZKA` — свериться при добавлении канала.
-_VYREZKA_CHANNELS = {"ДИПЛОМАТИЯ СИЛЫ"}
+# ТРИ ПОЛЯ ПОД КАРТИНКОЙ ОТКЛЮЧЕНЫ ВЕЗДЕ (08.12, его слово: «3 поля не
+# должно быть уже ни у кого»). Было заведено 07.12 только для канала с
+# гаммой вырезки (чёрный фон, три строки жёлтый/белый/жёлтый) — пустой
+# список гасит инлайн-блок для всех, сама гамма вырезки в рендере картинки
+# (prevyu_vyrezka.GAMMA_VYREZKA) не тронута, это разные вещи.
+_VYREZKA_CHANNELS = set()
 
 
 def ch_color(name):
@@ -160,7 +162,11 @@ function openDlg(item, n, src, titles, sig, where, ch, tema, top, bottom){
   // переоткрываем ИМЕННО ТОТ вариант, на который надписи уже легли —
   // подставляем их, чтобы можно было поправить, а не перепечатывать.
   document.getElementById('dlg-top').value = top || '';
+  // СРЕДНЕЕ ПОЛЕ УБРАНО ВЕЗДЕ (08.12, его слово: «3 поля не должно быть
+  // уже ни у кого») — раньше рисовалось для ЛЮБОГО канала, хотя
+  // предполагалось только для вырезки; теперь просто не используется.
   document.getElementById('dlg-mid').value = '';
+  document.getElementById('dlg-mid').style.display = 'none';
   document.getElementById('dlg-bottom').value = bottom || '';
   var ok = document.getElementById('dlg-ok');
   ok.textContent = 'ОК'; ok.disabled = false;
