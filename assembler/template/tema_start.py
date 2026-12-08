@@ -76,7 +76,7 @@ def main():
     ap = argparse.ArgumentParser(description="запустить тему целиком и параллельно")
     ap.add_argument("folder")
     ap.add_argument("--key", required=True, help="ключ георадара (ARM_… / PROD_…)")
-    ap.add_argument("--channel-2", default="ПЛАНЕТА", dest="ch2",
+    ap.add_argument("--channel-2", default="ДИПЛОМАТИЯ СИЛЫ", dest="ch2",
                     help="канал, на который делается вторая статья")
     ap.add_argument("--only", default="", help="через запятую: rewrite,upakovka,prevyu")
     a = ap.parse_args()
