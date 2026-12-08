@@ -127,8 +127,8 @@ STICKER_BG_БАЗА = (255, 212, 0)
 # Было: mosaic/panels/wipe/depth/tear — только ПЛАНЕТА (DEFAULT_CHANNELS
 # держал один канал). Теперь оба канала равно; та же правка — в
 # `fx_trans5.py` и `fx_put.py`.
-FX_CHANNELS = {"flash": None, "sticker": ("ПЛАНЕТА", "5 МИНУТ")}
-DEFAULT_CHANNELS = ("ПЛАНЕТА", "5 МИНУТ")
+FX_CHANNELS = {"flash": None, "sticker": ("ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ")}
+DEFAULT_CHANNELS = ("ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ")
 _LAT_RE = re.compile(r"[A-Za-z]")
 
 

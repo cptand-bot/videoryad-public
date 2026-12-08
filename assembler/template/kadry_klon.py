@@ -160,7 +160,7 @@ def доноры(pdir):
         к, дн, ном = тема_и_день(d)
         if дн != день or (номер and ном != номер):
             continue
-        if к.upper().replace("Ё", "Е") not in ("5 МИНУТ", "ПЛАНЕТА"):
+        if к.upper().replace("Ё", "Е") not in ("5 МИНУТ", "ПЛАНЕТА", "ДИПЛОМАТИЯ СИЛЫ"):
             continue
         if not glob.glob(os.path.join(d, "images", "scene_*")):
             continue

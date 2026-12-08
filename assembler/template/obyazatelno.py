@@ -74,7 +74,7 @@ MIN_GAP_БАЗА = 8
         "min": 1,
         "на_сцен": 8.5,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ('в `overlays.json` сцене: {"text": {"words": "ЗАГОЛОВОК", '
                 '"sub": "подзаголовок", "style": "mask_plate", "pos": "ml", '
                 '"at": 0.5}} — без заливки "style": "mask"'),
@@ -170,7 +170,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal --text «фраза сцены» "
                 "--word ХАЙП --word ФЕЙК --sheet «строка» --sheet «строка»"),
@@ -188,7 +188,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_slova",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_slova --text «фраза сцены» --accent «слово» --na-polu «вторая строка» --sheet «строка»"),
         "когда": ("начало блока или смена темы: фраза должна прозвучать как заявление, а не подпись к кадру"),
@@ -203,7 +203,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_pol",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_pol --text «фраза сцены» --accent «слово» --na-polu «СЛОВО»"),
         "когда": ("одно слово решает сцену: итог, приговор, название — оно выдвигается из пола"),
@@ -224,7 +224,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_makety",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_makety --text «фраза» --accent «слово» --maket «банк=БАНКИ» --maket «больница=КЛИНИКИ»"),
         "когда": ("перечисление объектов или отраслей: кто попал под удар, что отключили, где это работает"),
@@ -239,7 +239,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_shkala",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_shkala --text «фраза» --accent «слово» --value «116 175» --value-sub «период» --source «источник»"),
         "когда": ("названа цифра с периодом: сумма, счёт, количество — она набирается на глазах"),
@@ -254,7 +254,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_efir",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_efir --text «фраза» --say «реплика» --author «Имя Фамилия» --role «должность» --source «источник»"),
         "когда": ("кто-то сказал это публично: реплика ведущего, заявление в эфире, цитата из интервью"),
@@ -273,7 +273,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_g01",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_g01 --text «фраза сцены» "
                 "--sheet «строка» --sheet «строка» [--value «14 %»]"),
@@ -287,7 +287,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_g48",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_g48 --text «фраза сцены» "
                 "--sheet «строка» --sheet «строка»"),
@@ -301,7 +301,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_g44",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_g44 --text «фраза сцены» "
                 "--value «14 %» --value-sub «ПРОТИВ ПЕРЕГОВОРОВ»"),
@@ -315,7 +315,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_g18",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_g18 --text «фраза сцены» "
                 "--value «116 175» --value-sub «ЗА ГОД»"),
@@ -330,7 +330,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_schetchik",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_schetchik --text «фраза сцены» --accent «слово» --value «7 856»"),
         "когда": ("названо число, которое растёт на глазах: счёт, потери, количество за период"),
@@ -344,7 +344,7 @@ MIN_GAP_БАЗА = 8
         "view": "zal_ekran",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zal_ekran --text «фраза» --say «реплика» --author «Имя Фамилия» --role «должность» --source «источник»"),
         "когда": ("прямая речь из эфира: показать говорящего во весь кадр и вернуться в зал"),
@@ -525,7 +525,7 @@ MIN_GAP_БАЗА = 8
         "view": "tribuna",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> tribuna --text «фраза сцены» --role «должность НА МОМЕНТ события» [--place «город»]"),
         "когда": ("названо лицо, чьего кадра у нас нет — вместо круга правок на поиск портрета"),
@@ -536,7 +536,7 @@ MIN_GAP_БАЗА = 8
         "view": "prohod",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> prohod --text «фраза» --tezis «…» --tezis «…» --tezis «…»"),
         "когда": ("абзац из 3-5 тезисов: «что стоит за решением», перечисление доводов"),
@@ -547,7 +547,7 @@ MIN_GAP_БАЗА = 8
         "view": "relsy",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> relsy --text «фраза» --sobytie «веха» --sobytie «веха» --sobytie «веха»"),
         "когда": ("«как это развивалось» — перечень событий СЛОВАМИ, без единой цифры"),
@@ -558,7 +558,7 @@ MIN_GAP_БАЗА = 8
         "view": "kreslo",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> kreslo --text «фраза» --role «чьё место» [--place «где»]"),
         "когда": ("«его там не было», «решили без него», «место пустовало»"),
@@ -569,7 +569,7 @@ MIN_GAP_БАЗА = 8
         "view": "mehanizm",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> mehanizm --text «фраза» --para «КТО>НА КОГО» --para «КТО>НА КОГО»"),
         "когда": ("«кто на кого давит»: пары сторон, расстановка сил, схема нажима"),
@@ -580,7 +580,7 @@ MIN_GAP_БАЗА = 8
         "view": "prolog",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> prolog --text «заголовок темы» [--kick «место · дата»]"),
         "когда": ("первые 3-6 секунд ролика: снимает требование видео-лида на первой сцене"),
@@ -591,7 +591,7 @@ MIN_GAP_БАЗА = 8
         "view": "repliki",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> repliki --text «фраза» --replika «КТО|что сказал» ×4-6"),
         "когда": ("«все отреагировали» — вместо шести цитат подряд одной сценой"),
@@ -602,7 +602,7 @@ MIN_GAP_БАЗА = 8
         "view": "lenta",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> lenta --text «фраза» --soobshchenie «строка» ×2-6"),
         "когда": ("«сообщают агентства», «по данным источников» — поток сообщений"),
@@ -613,7 +613,7 @@ MIN_GAP_БАЗА = 8
         "view": "globus_map",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> globus_map --text «фраза» --region «Германия»"),
         "когда": ("названы страна или регион. ИМЯ ЗАДАНИЯ содержит «map» — по этому слову едет папка geo с контурами; без неё шар нарисуется без суши, и МОЛЧА"),
@@ -636,7 +636,7 @@ MIN_GAP_БАЗА = 8
         "view": "kalendar",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> kalendar --accent «месяц год» "
                 "--value 27 --kick «что случилось в этот день»"),
@@ -648,7 +648,7 @@ MIN_GAP_БАЗА = 8
         "view": "kartoteka",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> kartoteka --accent «Имя Фамилия» --kick «категория/должность»"),
         "когда": ("названо конкретное лицо или организация, которую нужно «вытащить» из множества — фигурант, причастный"),
@@ -659,7 +659,7 @@ MIN_GAP_БАЗА = 8
         "view": "pismo",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> pismo --text «текст письма» --author «кому/от кого»"),
         "когда": ("цитируется письмо, личное обращение, заявление от руки — текст идёт документом, а не речью"),
@@ -670,7 +670,7 @@ MIN_GAP_БАЗА = 8
         "view": "pereskaz",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> pereskaz --item «пункт» --item «пункт» --item «пункт»"),
         "когда": ("перечисление коротких шагов без чисел и дат — пересказ хода событий по порядку"),
@@ -681,7 +681,7 @@ MIN_GAP_БАЗА = 8
         "view": "otschet_dney",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> otschet_dney --value 45 --accent «ДНЕЙ»"),
         "когда": ("в тексте настоящее число «сколько дней/времени прошло» — число берётся из текста, не выдумывается"),
@@ -692,7 +692,7 @@ MIN_GAP_БАЗА = 8
         "view": "shtamp_lestnica",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> shtamp_lestnica --accent «ОТКАЗ» "
                 "--kick «заголовок листа» --item «промах» --item «промах»"),
@@ -704,7 +704,7 @@ MIN_GAP_БАЗА = 8
         "view": "sortirovka",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> sortirovka --left «ЗА» --right «ПРОТИВ» "
                 "--item «пункт» --item «пункт»"),
@@ -716,7 +716,7 @@ MIN_GAP_БАЗА = 8
         "view": "kompas",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> kompas --value «С» --accent «подпись под циферблатом»"),
         "когда": ("речь о курсе/направлении политики — «куда дальше», «смена курса», «развернулись на…»"),
@@ -727,7 +727,7 @@ MIN_GAP_БАЗА = 8
         "view": "chertezh",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> chertezh --accent «название объекта» "
                 "--item «подпись» --item «подпись»"),
@@ -739,7 +739,7 @@ MIN_GAP_БАЗА = 8
         "view": "otbivka",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> otbivka --value 1 --accent «заголовок сюжета» --kick «место/источник»"),
         "когда": ("начало нового сюжета/блока внутри ролика — отбивка перед сменой темы"),
@@ -750,7 +750,7 @@ MIN_GAP_БАЗА = 8
         "view": "zastavka",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> zastavka --accent «имя выпуска» --kick «подзаголовок»"),
         "когда": ("открывающая заставка ролика/рубрики — первые секунды, где называется тема выпуска"),
@@ -761,7 +761,7 @@ MIN_GAP_БАЗА = 8
         "view": "stroki_faktov",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> stroki_faktov --kick «заголовок панели» "
                 "--item «Подпись=Значение» --item «Подпись=Значение»"),
@@ -773,7 +773,7 @@ MIN_GAP_БАЗА = 8
         "view": "krupnoe_chislo",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> krupnoe_chislo --value 73 --accent «слово» --kick «подпись над числом»"),
         "когда": ("в тексте настоящий числовой факт, который стоит показать крупно и один раз — число не выдумывается"),
@@ -784,7 +784,7 @@ MIN_GAP_БАЗА = 8
         "view": "cheklist",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> cheklist --kick «заголовок» "
                 "--item «+сделано» --item «-не сделано» --item «?неизвестно»"),
@@ -796,7 +796,7 @@ MIN_GAP_БАЗА = 8
         "view": "karta_koltso",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> karta_koltso --accent «город/страна» "
                 "--kick «подпись у точки» --title «заголовок карты»"),
@@ -808,7 +808,7 @@ MIN_GAP_БАЗА = 8
         "view": "polosy",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> polosy --kick «заголовок панели» "
                 "--item «Подпись=Число» --item «Подпись=Число»"),
@@ -820,7 +820,7 @@ MIN_GAP_БАЗА = 8
         "view": "schetchik_let",
         "min": 1,
         "gate": "dashboard",
-        "каналы": ["ПЛАНЕТА", "5 МИНУТ"],
+        "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"],
         "чем": ("python3 ~/.claude/skills/news-video/fullcycle/card_put.py "
                 "<scenes.json> <сцена> schetchik_let --value 10 --accent «ЛЕТ» --kick «подпись»"),
         "когда": ("названы годы/годовщина — «уже N лет» — число берётся из текста, не выдумывается"),
@@ -835,7 +835,7 @@ MIN_GAP_БАЗА = 8
 # касается. Вернуть — только по его слову:
 #     {"код": "S10", "имя": "ПЕЧАТЬ НА БЛАНКЕ: подпись ведётся пером, сверху
 #      ложится оттиск", "view": "pechat", "min": 1, "gate": "dashboard",
-#      "каналы": ["ПЛАНЕТА", "5 МИНУТ"], …}
+#      "каналы": ["ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ"], …}
 
 
 # ── ВСЕ НАШИ ВИДЫ ИДУТ В КАЖДЫЙ РОЛИК (12.11.2026, его прямое слово) ──
@@ -940,7 +940,7 @@ def _добрать_effekty():
         if k in есть:
             continue
         _ch = [c for c in (_карта.get(k) or _по_умолчанию)
-               if c.upper() in ("ПЛАНЕТА", "5 МИНУТ")]
+               if c.upper() in ("ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ")]
         if not _ch:
             continue                 # вид не для наших двух каналов вовсе
         ОБЯЗАТЕЛЬНЫЕ.append({

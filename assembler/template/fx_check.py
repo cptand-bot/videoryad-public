@@ -22,7 +22,7 @@ import sys
 
 FX_VIEWS = ("inset", "mosaic", "panels", "wipe", "depth", "tear",
             "player", "curl", "slides", "stamps", "torn", "filmwin")
-ОБЯЗАНЫ = ("ПЛАНЕТА", "5 МИНУТ")
+ОБЯЗАНЫ = ("ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ")
 
 
 def main():

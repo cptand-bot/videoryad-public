@@ -60,7 +60,7 @@ KINDS = ("player", "curl", "slides", "stamps", "torn", "filmwin")
 TRANS_SEC = {"player": 1.8, "curl": 1.6, "slides": 1.5,
              "stamps": 1.6, "torn": 1.4, "filmwin": 1.5}
 CHANNEL = "5 МИНУТ"           # имя-по-умолчанию для --channel, не замок
-ALLOWED_CHANNELS = ("5 МИНУТ", "ПЛАНЕТА")
+ALLOWED_CHANNELS = ("5 МИНУТ", "ПЛАНЕТА", "ДИПЛОМАТИЯ СИЛЫ")
 
 STAMP_COLS, STAMP_ROWS = 7, 4
 PAPER = (223, 216, 201)          # бежевая подложка стены марок
