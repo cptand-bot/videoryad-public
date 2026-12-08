@@ -145,9 +145,10 @@ FX_FIVE = ("player", "curl", "slides", "stamps", "torn", "filmwin")
 # при сборке: сцена собирается обычным кадром, а прогон рапортует успех —
 # ровно та мина, что была 06.11 с шестью приёмами «5 МИНУТ».
 FX_KINDS = ("inset", "mosaic", "panels", "wipe", "depth", "tear", "flash",
-            "sticker", "subscribe", "subscribe2") + FX_FIVE
+            "sticker", "subscribe", "subscribe2",
+            "proyavka", "raspad", "vydelenie") + FX_FIVE
 FX_TRANS = ("mosaic", "panels", "wipe", "depth", "tear", "flash",
-            "sticker") + FX_FIVE
+            "sticker", "proyavka", "raspad", "vydelenie") + FX_FIVE
 FX_MAX = 3
 FX_OF = {}                  # sid -> вид эффекта (уже с потолком и каналом)
 INSET_SIDS = set()          # из них те, что «врезка» (для совместимости)

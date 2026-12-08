@@ -605,9 +605,10 @@ def main():
         except Exception:
             _five = {"player", "curl", "slides", "stamps", "torn", "filmwin"}
             _ok_fx = {"inset", "mosaic", "panels", "wipe", "depth", "tear",
-                      "flash", "subscribe", "subscribe2"} | _five
+                      "flash", "subscribe", "subscribe2",
+                      "proyavka", "raspad", "vydelenie"} | _five
             _trans = {"mosaic", "panels", "wipe", "depth", "tear",
-                      "flash"} | _five
+                      "flash", "proyavka", "raspad", "vydelenie"} | _five
         _first = min((int(sc.get("id", 0)) for sc in scenes), default=0)
         for sc in scenes:
             v = str(sc.get("fx", "")).strip().lower()

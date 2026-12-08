@@ -69,10 +69,15 @@ if HERE not in sys.path:
 FONTS = os.path.join(HERE, "fonts")
 
 W, H, FPS = 1920, 1080, 30
-KINDS = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "sticker")
+KINDS = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "sticker",
+         "proyavka", "raspad", "vydelenie")
 # Длительность самого перехода по умолчанию — замер по образцу.
 TRANS_SEC = {"mosaic": 1.6, "panels": 1.3, "wipe": 0.7, "depth": 1.1,
              "tear": 1.3,
+             # P5/P6/P7 ИЗ «ВЕРИЦЫ» (08.12.2026) — проявка держится дольше
+             # остальных (пятнами, нужно время прочитать), распад и
+             # выделение короче, под темп своих оригиналов.
+             "proyavka": 1.8, "raspad": 1.2, "vydelenie": 1.0,
              # ЗАСВЕТ (A73 с полки, назван им 06.11) — самый короткий из всех:
              # вспышка держится 0,6 с. Длиннее она читается как брак записи,
              # а не как приём, и на светлом кадре слепит.
@@ -478,6 +483,87 @@ def _flash_frame(p, A, Bc):
     return Image.blend(white, im, q)
 
 
+# -------------------------------------------- P5/P6/P7 из «Верицы» (08.12)
+# Три эффекта перенесены из ~/kino-verica/engine/fx.py: там они открывали
+# СКРЫТЫЙ УЧАСТОК ОДНОГО И ТОГО ЖЕ кадра (base/true_img одного документа) —
+# у нас на сцену один реальный кадр, второй версии «до» взять неоткуда.
+# Решение (его прямое слово 08.12: «эффект ради эффекта, больше ничего») —
+# переложить ту же механику на переход A→Bc, как у остальных видов этого
+# файла: никакой подделки «версии до», просто другой рисунок перехода на
+# ДВУХ настоящих кадрах (прошлый кадр и свой).
+def _trans_noise(w, h, seed, scale):
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(seed)
+    sw, sh = max(2, int(w / scale)), max(2, int(h / scale))
+    n = rng.random((sh, sw)).astype(np.float32)
+    im = Image.fromarray((n * 255).astype(np.uint8), "L")
+    if scale != 1.0:
+        im = im.resize((w, h), Image.BILINEAR)
+    return np.asarray(im, np.float32) / 255
+
+
+def _proyavka_frame(p, A, Bc):
+    """ПРОЯВКА (P5): новый кадр проступает пятнами, как фотография в
+    ванночке проявителя — сначала тёмно и мутно, потом чисто."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    if A is None:
+        A = Image.new("RGB", (W, H), (10, 10, 12))
+    n = 0.65 * _trans_noise(W, H, 5, 26.0) + 0.35 * _trans_noise(W, H, 8, 5.0)
+    kk = _smootherstep(p)
+    m = np.clip((kk * 1.35 - n) / 0.22, 0, 1)
+    bs = np.asarray(A, np.float32)
+    wet = np.asarray(Bc.filter(ImageFilter.GaussianBlur(1.6 * (1 - kk))), np.float32)
+    wet = wet * (0.72 + 0.28 * kk)
+    res = bs * (1 - m[:, :, None]) + wet * m[:, :, None]
+    return Image.fromarray(np.clip(res, 0, 255).astype(np.uint8), "RGB")
+
+
+def _raspad_frame(p, A, Bc):
+    """РАСПАД (P6): прошлый кадр рассыпается пылью и уносится вверх, под
+    ним остаётся свой кадр."""
+    import numpy as np
+    from PIL import Image
+    if A is None:
+        return Bc
+    xx, yy = np.meshgrid(np.arange(W), np.arange(H))
+    n_speed = _trans_noise(W, H, 9, 7.0)
+    n_dir = _trans_noise(W, H, 10, 120.0)
+    n_life = _trans_noise(W, H, 11, 4.0)
+    kk, amp = p * p, 260.0
+    dy = (0.35 + 0.65 * n_speed) * amp * kk * (0.6 + 0.8 * n_dir)
+    dx = (n_dir - 0.5) * amp * 0.5 * kk + (n_speed - 0.5) * 30 * p
+    sy = np.clip(yy + dy, 0, H - 1).astype(np.int32)
+    sx = np.clip(xx + dx, 0, W - 1).astype(np.int32)
+    moved = np.asarray(A, np.float32)[sy, sx]
+    alive = np.clip((n_life + 0.15 - p * 1.3) / 0.18, 0, 1)
+    alive *= np.clip((H - 1 - (yy + dy)) / 40.0, 0, 1)
+    out = moved * alive[:, :, None] + np.asarray(Bc, np.float32) * (1 - alive[:, :, None])
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+
+
+def _vydelenie_frame(p, A, Bc):
+    """ВЫДЕЛЕНИЕ МАРКЕРОМ (P7): новый кадр открывается слева направо под
+    красной полосой выделения, впереди белый курсор-засечка."""
+    from PIL import Image, ImageDraw
+    if A is None:
+        A = Image.new("RGB", (W, H), (10, 10, 12))
+    kk = _out_expo(p)
+    out = A.copy()
+    xe = int(W * kk)
+    if xe > 0:
+        out.paste(Bc.crop((0, 0, xe, H)), (0, 0))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    pad = int(H * 0.09)
+    y0, y1 = int(H * 0.5 - pad), int(H * 0.5 + pad)
+    d.rectangle([0, y0, xe, y1], fill=(204, 34, 30, 95))
+    if p < 0.97:
+        d.rectangle([max(0, xe - 2), y0 - 10, xe + 2, y1 + 10], fill=(255, 255, 255, 230))
+    return Image.alpha_composite(out.convert("RGBA"), lay).convert("RGB")
+
+
 # ------------------------------------------------------------ наклейка G13
 def _out_expo(t):
     """Ход осадки из прототипа «белый зал» (`zal_core.out_expo`). ПЕРЕНЕСЁН
@@ -637,6 +723,12 @@ def _one(arg):
                              _ST.get("tfar") or 0.0, _ST["B"])
         elif kind == "flash":
             im = _flash_frame(p, _ST["A"], _ST["B"])
+        elif kind == "proyavka":
+            im = _proyavka_frame(p, _ST["A"], _ST["B"])
+        elif kind == "raspad":
+            im = _raspad_frame(p, _ST["A"], _ST["B"])
+        elif kind == "vydelenie":
+            im = _vydelenie_frame(p, _ST["A"], _ST["B"])
         else:
             im = _wipe_frame(p, _ST["A"], _ST["B"])
     else:
