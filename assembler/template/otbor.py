@@ -59,6 +59,12 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FULLCYCLE = os.path.join(HERE, "..", "fullcycle")
+# КОПИЯ ПРОЕКТА (клон трубы) НЕ НЕСЁТ fullcycle/ ВООБЩЕ — найдено 08.12.2026
+# (улов usuario-4f): `import card_put` падал ModuleNotFoundError. fullcycle/
+# раскатывается только посылкой cards_cloud.py, не sync_assembler.sh —
+# сиблинга рядом с otbor.py может не быть. Падаем на главную папку скилла.
+if not os.path.isdir(FULLCYCLE):
+    FULLCYCLE = os.path.expanduser("~/.claude/skills/news-video/fullcycle")
 
 
 def _load(name, path):
