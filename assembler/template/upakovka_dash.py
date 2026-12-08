@@ -89,6 +89,11 @@ import palitra
 
 CH_COLOR = {ch: palitra.KANALY[ch]["dash"] for ch in palitra.KANALY}
 
+# КАНАЛЫ СО СВОЕЙ ГАММОЙ ВЫРЕЗКИ (07.12, образец пользователя: чёрный фон,
+# реальные фигуры, три строки жёлтый/белый/жёлтый). Список держим тут ЖЕ,
+# что в `prevyu_vyrezka.GAMMA_VYREZKA` — свериться при добавлении канала.
+_VYREZKA_CHANNELS = {"ДИПЛОМАТИЯ СИЛЫ"}
+
 
 def ch_color(name):
     """Пара (акцент, фон) карточки канала. Неизвестный канал — нейтральная
@@ -155,6 +160,7 @@ function openDlg(item, n, src, titles, sig, where, ch, tema, top, bottom){
   // переоткрываем ИМЕННО ТОТ вариант, на который надписи уже легли —
   // подставляем их, чтобы можно было поправить, а не перепечатывать.
   document.getElementById('dlg-top').value = top || '';
+  document.getElementById('dlg-mid').value = '';
   document.getElementById('dlg-bottom').value = bottom || '';
   var ok = document.getElementById('dlg-ok');
   ok.textContent = 'ОК'; ok.disabled = false;
@@ -175,6 +181,35 @@ function openDlg(item, n, src, titles, sig, where, ch, tema, top, bottom){
   var box = dlg.firstElementChild;
   if(box){ box.scrollTop = 0; }
 }
+// ТРИ ПОЛЯ ПРЯМО ПОД КАРТИНКОЙ (07.12) — без окна, без клика по картинке.
+// Та же дверь /make, что и у старого окна, просто поля читаются из
+// карточки напрямую по id "t3-i-num" / "m3-i-num" / "b3-i-num".
+function make3(i, num, sig, src, ch, tema){
+  var fid = i + '-' + num;
+  var top = document.getElementById('t3-'+fid).value.trim();
+  var mid = document.getElementById('m3-'+fid).value.trim();
+  var bot = document.getElementById('b3-'+fid).value.trim();
+  if(!top && !mid && !bot){ alert('Введи хотя бы одну надпись'); return; }
+  var res = document.getElementById('r3-'+fid);
+  res.innerHTML = 'делаю…';
+  fetch('/make', {method:'POST', headers:{'Content-Type':'application/json'},
+                  body: JSON.stringify({item:i, n:num, sig:sig, ch:ch, tema:tema,
+                                        top:top, mid:mid, bottom:bot})})
+   .then(function(r){ return r.json(); })
+   .then(function(d){
+      if(d.ok){
+        res.innerHTML = '<img src="' + d.url + '?t=' + Date.now() +
+          '" style="width:100%;border-radius:6px;margin-top:6px">';
+        var tile = document.getElementById('p-' + i + '-' + num);
+        if(tile){ tile.src = d.url + '?t=' + Date.now();
+                  tile.style.border = '3px solid ' + (d.accent || '#e0b33a'); }
+      } else {
+        res.innerHTML = '<span style="color:#e06a6a">не вышло: ' +
+          (d.error||'?') + '</span>';
+      }
+   })
+   .catch(function(e){ res.innerHTML = ''; alert(e); });
+}
 function pickInto(which){
   var v = document.getElementById('dlg-pick').value;
   if(v) document.getElementById(which).value = v;
@@ -185,14 +220,15 @@ function closeDlg(){
 }
 function makeIt(){
   var top = document.getElementById('dlg-top').value.trim();
+  var mid = document.getElementById('dlg-mid').value.trim();
   var bot = document.getElementById('dlg-bottom').value.trim();
-  if(!top && !bot){ alert('Введи хотя бы одну надпись'); return; }
+  if(!top && !mid && !bot){ alert('Введи хотя бы одну надпись'); return; }
   var btn = document.getElementById('dlg-ok');
   btn.textContent = 'делаю…'; btn.disabled = true;
   fetch('/make', {method:'POST', headers:{'Content-Type':'application/json'},
                   body: JSON.stringify({item:CUR.item, n:CUR.n, sig:CUR.sig,
                                         ch:CUR.ch, tema:CUR.tema,
-                                        top:top, bottom:bot})})
+                                        top:top, mid:mid, bottom:bot})})
    .then(function(r){ return r.json(); })
    .then(function(d){
       btn.textContent='ОК'; btn.disabled=false;
@@ -1024,6 +1060,34 @@ def page(items, day):
                             json.dumps(_bot_pref, ensure_ascii=False),
                             ("3px solid %s" % _accent) if _ready
                             else "1px solid var(--line)"))
+                # ТРИ ПОЛЯ ПРЯМО ПОД КАРТИНКОЙ, БЕЗ ОКНА (07.12, его слово,
+                # зло: «под ним должны быть 3 поля, блин. Поле под поле»).
+                # Только для каналов с гаммой вырезки (сейчас — ДИПЛОМАТИЯ
+                # СИЛЫ) — остальные каналы работают как раньше, через
+                # клик → модальное окно с двумя полями.
+                if (it.get("канал") or "").upper() in _VYREZKA_CHANNELS:
+                    _fid = "%d-%d" % (_i, _num)
+                    P.append(
+                        '<div style="margin-top:6px">'
+                        '<input id="t3-%s" placeholder="верх — жёлтым" '
+                        'style="width:100%%;padding:8px;margin-bottom:5px;'
+                        'background:#121214;color:#e8e8e8;border:1px solid '
+                        '#26262b;border-radius:6px;font-size:14px">'
+                        '<input id="m3-%s" placeholder="середина — белым" '
+                        'style="width:100%%;padding:8px;margin-bottom:5px;'
+                        'background:#121214;color:#e8e8e8;border:1px solid '
+                        '#26262b;border-radius:6px;font-size:14px">'
+                        '<input id="b3-%s" placeholder="низ — жёлтым" '
+                        'style="width:100%%;padding:8px;margin-bottom:5px;'
+                        'background:#121214;color:#e8e8e8;border:1px solid '
+                        '#26262b;border-radius:6px;font-size:14px">'
+                        '<button onclick=\'make3(%d,%d,"%s","%s",%s,%s)\' '
+                        'style="width:100%%;padding:8px;font-size:14px">'
+                        'наложить текст</button>'
+                        '<div id="r3-%s" style="margin-top:6px"></div>'
+                        '</div>'
+                        % (_fid, _fid, _fid, _i, _num, _sig, u, _ch_js,
+                           _tema_js, _fid))
             P.append('</div>')
             # ПЕРЕГЕНЕРАЦИЯ РЯДА ПО ЕГО ПРАВКЕ (10.11): поле правки,
             # диктовка голосом и кнопка «ещё пять картинок». Старые
@@ -1076,10 +1140,13 @@ def page(items, day):
     <button onclick="pickInto('dlg-top')">вставить наверх</button>
     <button onclick="pickInto('dlg-bottom')">вставить вниз</button>
   </div>
-  <input id="dlg-top" placeholder="надпись СВЕРХУ" style="width:100%;padding:10px;
+  <input id="dlg-top" placeholder="надпись СВЕРХУ (жёлтым)" style="width:100%;padding:10px;
      background:#121214;color:#e8e8e8;border:1px solid #26262b;border-radius:6px;
      margin-bottom:8px;font-size:15px">
-  <input id="dlg-bottom" placeholder="надпись СНИЗУ" style="width:100%;padding:10px;
+  <input id="dlg-mid" placeholder="надпись В СЕРЕДИНЕ (белым) — только для вырезки"
+     style="width:100%;padding:10px;background:#121214;color:#e8e8e8;
+     border:1px solid #26262b;border-radius:6px;margin-bottom:8px;font-size:15px">
+  <input id="dlg-bottom" placeholder="надпись СНИЗУ (жёлтым)" style="width:100%;padding:10px;
      background:#121214;color:#e8e8e8;border:1px solid #26262b;border-radius:6px;
      font-size:15px">
   <div class="row">
@@ -1408,6 +1475,11 @@ def main():
                                     "prevyu_text.py"))
     _pt = _ilu.module_from_spec(_spec)
     _spec.loader.exec_module(_pt)
+    _spec_pv = _ilu.spec_from_file_location(
+        "prevyu_vyrezka", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       "prevyu_vyrezka.py"))
+    _pv = _ilu.module_from_spec(_spec_pv)
+    _spec_pv.loader.exec_module(_pv)
     _spec2 = _ilu.spec_from_file_location(
         "upakovka", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  "upakovka.py"))
@@ -1839,11 +1911,18 @@ def main():
                         "(Ctrl+F5) и выбери картинку заново — надписи на "
                         "чужой кадр я не кладу." % (num, it.get("тема", "")))
                 ch = (it.get("канал") or "").upper()
+                # ВЫРЕЗКА (07.12, его образец: чёрный фон + реальные
+                # фигуры + три строки жёлтый/белый/жёлтый) — СВОЯ ГАММА,
+                # свой накладчик текста, своя проверка «уже с надписью».
+                # Канал есть в GAMMA_VYREZKA — идём туда, иначе по-старому
+                # через prevyu_text (две полосы).
+                _vyrezka_style = ch in _pv.GAMMA_VYREZKA
                 gamma = _pt.GAMMA.get(ch, _pt.DEFAULT)
                 # ГОТОВОЕ — В КОРЕНЬ ТЕМЫ, рядом с озвучкой, имя ПО
                 # НАЗВАНИЮ РОЛИКА (07.11)
                 name = _pt.theme_name(folder)
                 _t = (req.get("top") or "").upper()
+                _m = (req.get("mid") or "").upper()
                 _b = (req.get("bottom") or "").upper()
                 dst = os.path.join(folder, "%s ПРЕВЬЮ-%d.png" % (name, num))
                 # ЧИСТЫЙ ИСХОДНИК ОТКЛАДЫВАЕМ ДО ПЕРВОЙ ЗАПИСИ (13.11, его
@@ -1862,8 +1941,10 @@ def main():
                 чистый = os.path.join(vdir_ch, "ПРЕВЬЮ-%d.png" % num)
                 def _чистая(путь):
                     try:
-                        return not _pt.уже_с_надписью(
-                            _pt.Image.open(путь).convert("RGB"))
+                        im = _pt.Image.open(путь).convert("RGB")
+                        if _vyrezka_style:
+                            return not _pv.уже_с_надписью(im)
+                        return not _pt.уже_с_надписью(im)
                     except Exception:
                         return False
                 if os.path.exists(чистый) and _чистая(чистый):
@@ -1879,20 +1960,25 @@ def main():
                         "надписей я не кладу: возьми другой вариант или "
                         "перерисуй зеркало заново."
                         % (num, it.get("тема", "")))
-                _pt.put(src, dst, _t, _b, gamma)
-                # КВАДРАТ СРАЗУ ЖЕ, тем же именем плюс «КВАДРАТ», в ту же
-                # папку (07.11, его слово: «делаю с тем же названием,
-                # только квадратное, и ложишь туда же, рядышком»).
-                _pt.put(src, os.path.join(
-                    folder, "%s ПРЕВЬЮ-%d-КВАДРАТ.png" % (name, num)),
-                    _t, _b, gamma, square=True)
+                sq_dst = os.path.join(
+                    folder, "%s ПРЕВЬЮ-%d-КВАДРАТ.png" % (name, num))
+                if _vyrezka_style:
+                    _pv.put(src, dst, _t, _m, _b, ch)
+                    _pv.put(src, sq_dst, _t, _m, _b, ch, square=True)
+                else:
+                    _pt.put(src, dst, _t, _b, gamma)
+                    # КВАДРАТ СРАЗУ ЖЕ, тем же именем плюс «КВАДРАТ», в ту
+                    # же папку (07.11, его слово: «делаю с тем же
+                    # названием, только квадратное, и ложишь туда же,
+                    # рядышком»).
+                    _pt.put(src, sq_dst, _t, _b, gamma, square=True)
                 # кладём рядом со страницей, чтобы браузер смог показать
                 sub = os.path.join(d, "prevyu", str(int(req["item"])))
                 os.makedirs(sub, exist_ok=True)
                 web = os.path.join(sub, "%d-text.png" % num)
                 shutil.copy2(dst, web)
-                _bad = _opechatki(_t) + _opechatki(_b)
-                _gram = _grammatika(_t) + _grammatika(_b)
+                _bad = _opechatki(_t) + _opechatki(_b) + (_opechatki(_m) if _vyrezka_style else [])
+                _gram = _grammatika(_t) + _grammatika(_b) + (_grammatika(_m) if _vyrezka_style else [])
                 # СВЯЗКА ПИШЕТСЯ САМА (15.11, его слово: «я чокнусь каждый
                 # пункт тебя контролировать»). `svyazki.jsonl` наполнялся
                 # инструментом, который зовёт человек, — то есть не

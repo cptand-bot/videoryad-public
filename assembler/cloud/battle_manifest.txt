@@ -185,8 +185,10 @@ template/agent_gate.py
 template/model_gate.py
 template/modeli.py
 template/prevyu.py
+template/prevyu_figura.py
 template/prevyu_klon.py
 template/prevyu_text.py
+template/prevyu_vyrezka.py
 template/prizyv.py
 template/proverka_fayla.py
 template/query_lint.py
