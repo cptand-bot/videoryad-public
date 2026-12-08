@@ -1,0 +1,115 @@
+[
+ {
+  "scene": 26,
+  "view": "marker_serif",
+  "dur": 13.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Для него виноваты либо европейцы, либо Зеленский",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "video_okno.video_okno",
+  "dur": 17.6,
+  "anim": 17.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_038.jpg",
+   "rows": [
+    "Угроза — остановка помощи Украине",
+    "Причина — возможный шатдаун правительства США",
+    "Последствия — вывод войск из Европы, Азии, Африки"
+   ],
+   "kick": "предупреждение",
+   "title": "Трамп",
+   "caption": "Заявление о шатдауне",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 17.6,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "charts.cartogram",
+  "dur": 15.8,
+  "anim": 15.8,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "США",
+    "Польша"
+   ],
+   "mode": "bubble",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.8,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 9.8,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Ливия обвиняет, Украина отвечает",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 9.8,
+    "pary": [
+     "Ливия>Украина",
+     "Ливия>Албания"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Ливия обвиняет, Украина отвечает",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 9.8,
+   "pary": [
+    "Ливия>Украина",
+    "Ливия>Албания"
+   ]
+  }
+ },
+ {
+  "scene": 65,
+  "view": "video_okno.video_okno",
+  "dur": 12.4,
+  "anim": 12.4,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_065.jpg",
+   "rows": [
+    "Министр — иностранных дел Мали",
+    "Обвинение — поддержка террористических группировок",
+    "Основание — форум в Дохе"
+   ],
+   "kick": "министр иностранных дел",
+   "title": "Мали",
+   "caption": "Выступление на форуме в Дохе",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.4,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
