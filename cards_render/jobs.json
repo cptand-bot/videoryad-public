@@ -1,0 +1,21 @@
+[
+ {
+  "scene": 24,
+  "view": "video_okno.video_okno_dannye",
+  "dur": 11.0,
+  "anim": 11.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_024.jpg",
+   "rows": [
+    "ТЕЛЕГРАМ|Утром в одном Киеве, вечером в другом"
+   ],
+   "caption": "Не обязательно даже полностью разрушать город. Достаточно нарушить связность",
+   "side": "right",
+   "dur": 11.0,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
