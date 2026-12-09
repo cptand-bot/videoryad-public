@@ -478,6 +478,11 @@ def _card_nosit_media(вид):
         try:
             here = os.path.dirname(os.path.abspath(__file__))
             fullcycle = os.path.join(here, "..", "fullcycle")
+            if not os.path.isdir(fullcycle):
+                # П-0751: клон трубы не несёт fullcycle/ как сиблинга —
+                # падаем на общую папку скилла, тот же приём, что в otbor.py.
+                fullcycle = os.path.expanduser(
+                    "~/.claude/skills/news-video/fullcycle")
             for p in (fullcycle, here):
                 if p not in sys.path:
                     sys.path.insert(0, p)
