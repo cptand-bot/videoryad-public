@@ -1,0 +1,43 @@
+[
+ {
+  "scene": 19,
+  "view": "video_okno.video_okno_dannye",
+  "dur": 12.0,
+  "anim": 12.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_019.mp4",
+   "rows": [
+    "ТЕЛЕГРАМ|Представительства предупреждены"
+   ],
+   "caption": "Интересно посмотреть, когда закончится героизм европейцев",
+   "side": "right",
+   "dur": 12.0,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "video_okno.video_okno",
+  "dur": 16.1,
+  "anim": 16.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_033.mp4",
+   "rows": [
+    "Ограничения на публикацию сведений о разрушениях",
+    "Проблема не только в Киеве"
+   ],
+   "title": "ЭНЕРГООБЪЕКТЫ",
+   "caption": "Корольчук: проблемы с защитой энергообъектов не только в Киеве",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 16.1,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
