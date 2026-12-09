@@ -1,0 +1,23 @@
+[
+ {
+  "scene": 74,
+  "view": "video_okno.video_okno_dannye",
+  "dur": 11.07,
+  "anim": 11.07,
+  "tail_zoom": 0.045,
+  "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "photo": "cards/photo/card_074.jpg",
+   "rows": [
+    "2026|Заявление о скорой сделке"
+   ],
+   "kick": "США",
+   "title": "Трамп",
+   "caption": "Уже пообещал скорое освобождение Кубы",
+   "side": "right",
+   "dur": 11.072,
+   "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО"
+  }
+ }
+]
