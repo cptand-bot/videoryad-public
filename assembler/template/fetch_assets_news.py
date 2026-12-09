@@ -625,10 +625,20 @@ def _ocr_alive(tess_bin):
     return ok
 
 
-def _ocr_raw(image_path, tess_bin):
+def _ocr_raw(image_path, tess_bin, conf_floor=60):
     """One tesseract pass over whatever image is at `image_path`. Same
     parsing as before, split out so it can run over a cropped/upscaled
-    region too, not just the full frame."""
+    region too, not just the full frame.
+
+    `conf_floor` default 60 everywhere except the full-bottom-strip caption
+    crop (see _corner_watermark_blob), which passes 45. Reason (09.12.2026,
+    улов сцены 53): a thumbnail's deliberately bold, tight-kerned caption
+    font makes tesseract fuse adjacent words ('БОЛЬШЕ НЕТ' -> 'БОЛЬШЕНЕТ')
+    and knocks its own confidence down into the 45-60 band even though the
+    text is perfectly legible to a human eye — unlike a faint background
+    sign or tiny logo, where a LOW confidence read is usually genuine noise
+    and conf>60 is the right guard. A caption bar built to be read at a
+    glance earns a softer floor; everything else keeps 60."""
     if not _ocr_alive(tess_bin):
         return 0, ""
     try:
@@ -651,7 +661,7 @@ def _ocr_raw(image_path, tess_bin):
         if not word:
             continue
         tokens.append(word.lower())
-        if conf > 60 and sum(c.isalnum() for c in word) >= 3:
+        if conf > conf_floor and sum(c.isalnum() for c in word) >= 3:
             real_words += 1
     return real_words, " ".join(tokens)
 
@@ -665,28 +675,53 @@ def _corner_watermark_blob(image_path, tess_bin):
     text at full-frame resolution). Crop each corner + the bottom strip
     (where most agencies put it), upscale 3x, OCR each separately - a tile
     that's illegible at 1920px wide becomes readable once it's the whole
-    crop. Returns a lowercased text blob (empty string on any failure -
-    never blocks the pipeline)."""
+    crop. Returns (lowercased text blob, real_word_count of the FULL BOTTOM
+    STRIP region only) - the blob is empty / the count is 0 on any failure,
+    never blocks the pipeline.
+
+    ДЫРА ПРОШЛА ЖИВЬЁМ 09.12.2026 (`5min-1-kiev-prigovoren-1012`, сцена 53,
+    его прямое слово «каким хреном она туда попала?»): чужой YouTube-
+    клик-бейт-превью с коллажем лиц и огромной жирной подписью по всей
+    нижней трети кадра («МОСТОВ БОЛЬШЕ НЕТ») доехал до сцены. Эта самая
+    «full bottom strip» область УЖЕ кроилась и ОСRилась здесь — но счёт её
+    слов раньше шёл ТОЛЬКО в блоб для поиска клейм/в мягкий угловой штраф
+    (см. `_corner_penalty`, ×0.3), а не в жёсткий счёт `real_words`,
+    которым `_accept()`/`has_heavy_text_overlay` бракуют кадр. Причина
+    была в другом классе брака (мелкий, еле видный угловой знак — апскейл
+    там может ПРИДУМАТЬ слово из шума, см. docstring `_ocr_words`), но
+    широкая, в полный рост, нарочно читаемая подпись-плашка — другой
+    случай: она не шум, она и задумана быть прочитанной. Поэтому именно
+    ЭТА (и только эта) из пяти кроп-зон теперь дополнительно считается в
+    `real_words` отдельной переменной, а мелкие угловые кропы по-прежнему
+    в жёсткий счёт не идут."""
     try:
         from PIL import Image
     except Exception:
-        return ""
+        return "", 0
     try:
         im = Image.open(image_path).convert("RGB")
     except Exception:
-        return ""
+        return "", 0
     w, h = im.size
     if w < 40 or h < 40:
-        return ""
+        return "", 0
     cw, ch = max(1, w // 5), max(1, h // 6)
+    # Нижняя полоса под ПОДПИСЬ-ПЛАШКУ шире, чем угловой кроп под клеймо
+    # (09.12.2026, живой случай сцены 53): у клик-бейт-превью подпись в
+    # 1-2 строки стоит не впритык к нижней кромке, а занимает треть кадра
+    # снизу — `h // 6` ловил только самую нижнюю строку и недобирал слов
+    # до порога. Углы (клеймо агентства) не трогаем — там расширение
+    # просто добавило бы шума апскейлу без выгоды.
+    ch_wide = max(1, h // 3)
     regions = [
         (0, h - ch, cw, h),                  # bottom-left
         (w - cw, h - ch, w, h),              # bottom-right
         (0, 0, cw, ch),                      # top-left
         (w - cw, 0, w, ch),                  # top-right
-        (0, h - ch, w, h),                   # full bottom strip
+        (0, h - ch_wide, w, h),              # full bottom strip (подпись-плашка)
     ]
     blob_parts = []
+    bottom_strip_words = 0
     # ПОТОЛОК НА УВЕЛИЧЕНИЕ (23.10, улов `usuario-fa`). Кроп увеличивался
     # ВТРОЕ безусловно, и на крупном кадре это давало чудовищный размер:
     # у 6467×4311 нижняя полоса 6467×718 превращалась в 19401×2154 — сорок
@@ -695,7 +730,7 @@ def _corner_watermark_blob(image_path, tess_bin):
     # вывод пустой, процессов нет. Увеличиваем ровно настолько, насколько
     # нужно мелкому клейму, и не больше 3000 px по длинной стороне.
     _t0 = time.time()
-    for box in regions:
+    for _i, box in enumerate(regions):
         if time.time() - _t0 > 60:
             blob_parts.append("")      # дальше не идём: бюджет кадра вышел
             break
@@ -711,8 +746,12 @@ def _corner_watermark_blob(image_path, tess_bin):
                                    Image.LANCZOS)
             tmp = image_path + f".wmcrop.jpg"
             crop.save(tmp, "JPEG", quality=90)
-            _, blob = _ocr_raw(tmp, tess_bin)
+            _is_caption_bar = (_i == len(regions) - 1)   # "full bottom strip"
+            _words, blob = _ocr_raw(tmp, tess_bin,
+                                     conf_floor=45 if _is_caption_bar else 60)
             blob_parts.append(blob)
+            if _is_caption_bar:
+                bottom_strip_words = _words
         except Exception:
             continue
         finally:
@@ -720,7 +759,7 @@ def _corner_watermark_blob(image_path, tess_bin):
                 os.remove(tmp)
             except OSError:
                 pass
-    return " ".join(blob_parts)
+    return " ".join(blob_parts), bottom_strip_words
 
 
 
@@ -750,7 +789,7 @@ def _corner_penalty(path, md5_=None):
     try:
         tess = _TESS_BIN if os.path.exists(_TESS_BIN) else "tesseract"
         if _ocr_alive(tess):
-            blob = _corner_watermark_blob(path, tess)
+            blob, _ = _corner_watermark_blob(path, tess)
             txt = "".join(ch for ch in str(blob or "") if ch.isalnum())
             if len(txt) >= 4:
                 mult = 0.3
@@ -786,11 +825,14 @@ def _ocr_words(image_path):
     """Run tesseract over the full frame AND each corner/bottom-strip crop
     (see _corner_watermark_blob); return (real_word_count, full_lowercased_
     text). real_word_count = high-confidence words (conf>60, >=3 alnum
-    chars) on the FULL image only (a corner crop's upscale can manufacture
-    false 'words' out of noise, so it must never feed the heavy-text-
-    screenshot count - only the watermark-token blob). Returns (0, "") if
-    tesseract is unavailable so a missing OCR tool never blocks the
-    pipeline."""
+    chars) on the full frame PLUS the full-bottom-strip crop only (a small
+    corner crop's upscale can manufacture false 'words' out of noise, so
+    only ITS blob feeds the watermark-token search, not this count - but
+    the full-width bottom strip is a YouTube-thumbnail-style caption bar
+    when one is present, not noise, and is counted here too since 09.12.2026
+    - see _corner_watermark_blob's docstring for the live catch). Returns
+    (0, "") if tesseract is unavailable so a missing OCR tool never blocks
+    the pipeline."""
     tess_bin = _TESS_BIN if os.path.exists(_TESS_BIN) else "tesseract"
     # НЕТ OCR — ГОВОРИМ ОБ ЭТОМ, А НЕ ОТВЕЧАЕМ «ТЕКСТА НЕТ» (16.11, пункт
     # 198). Класс «успех значит ничего не сделано»: без бинаря функция
@@ -809,8 +851,8 @@ def _ocr_words(image_path):
         _ocr_net_flag(image_path)
         return 0, ""
     real_words, blob = _ocr_raw(image_path, tess_bin)
-    corner_blob = _corner_watermark_blob(image_path, tess_bin)
-    return real_words, (blob + " " + corner_blob).strip()
+    corner_blob, bottom_strip_words = _corner_watermark_blob(image_path, tess_bin)
+    return real_words + bottom_strip_words, (blob + " " + corner_blob).strip()
 
 
 def has_heavy_text_overlay(image_path, word_threshold=5):
