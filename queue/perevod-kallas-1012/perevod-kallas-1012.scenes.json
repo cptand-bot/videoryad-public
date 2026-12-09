@@ -1,0 +1,896 @@
+{
+ "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+ "scenes": [
+  {
+   "id": 1,
+   "start_sec": 0.0,
+   "duration_sec": 9.387,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "dossier/OstashkoNews_230432_photo0.jpg"
+  },
+  {
+   "id": 2,
+   "start_sec": 9.39,
+   "duration_sec": 9.693,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ИСТРЕБИТЕЛЬ-EUROFIGHTER-РУЛЁЖКЕ"
+  },
+  {
+   "id": 3,
+   "start_sec": 19.08,
+   "duration_sec": 9.641,
+   "text": "",
+   "source": "card:quote",
+   "source_query": "карточка «quote» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Мне в своё время командир батальона рассказал одну замечательную историю."
+   }
+  },
+  {
+   "id": 4,
+   "start_sec": 28.72,
+   "duration_sec": 11.466,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/БУНДЕСВЕР"
+  },
+  {
+   "id": 5,
+   "start_sec": 40.19,
+   "duration_sec": 9.44,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ИСТРЕБИТЕЛЬ-EUROFIGHTER-РУЛЁЖКЕ"
+  },
+  {
+   "id": 6,
+   "start_sec": 49.63,
+   "duration_sec": 12.62,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/УЧЕНИЯ-НАТО-БРОНЕТЕХНИКА"
+  },
+  {
+   "id": 7,
+   "start_sec": 62.25,
+   "duration_sec": 9.84,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/МИНОБОРОНЫ-РОССИИ",
+   "card_args": {
+    "text": "Теперь уже Приходько отдавал комбату приказы."
+   }
+  },
+  {
+   "id": 8,
+   "start_sec": 72.09,
+   "duration_sec": 11.164,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗДАНИЕ-ПРАВИТЕЛЬСТВА-ЭСТОНИИ"
+  },
+  {
+   "id": 9,
+   "start_sec": 83.25,
+   "duration_sec": 10.913,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗДАНИЕ-ПРАВИТЕЛЬСТВА-ЭСТОНИИ"
+  },
+  {
+   "id": 10,
+   "start_sec": 94.16,
+   "duration_sec": 9.557,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗДАНИЕ-БЕРЛАЙМОН-БРЮССЕЛЕ"
+  },
+  {
+   "id": 11,
+   "start_sec": 103.72,
+   "duration_sec": 9.633,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Эстонский премьер Кая Каллас с коллегами в Таллине"
+  },
+  {
+   "id": 12,
+   "start_sec": 113.35,
+   "duration_sec": 9.879,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Еврокомиссия ограничение полномочий Каи Каллас в Брюсселе"
+  },
+  {
+   "id": 13,
+   "start_sec": 123.23,
+   "duration_sec": 12.673,
+   "text": "",
+   "source": "card:network",
+   "source_query": "карточка «network» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "row": [
+     "Группа европейских чиновников — убрать её с нынешней должности",
+     "История моего комбата — рассказать европейцам"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "start_sec": 135.91,
+   "duration_sec": 9.79,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗАЛ-ЕВРОПАРЛАМЕНТА-СТРАСБУРГЕ"
+  },
+  {
+   "id": 15,
+   "start_sec": 145.7,
+   "duration_sec": 9.851,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Выступление Каи Каллас о России в Брюсселе"
+  },
+  {
+   "id": 16,
+   "start_sec": 155.55,
+   "duration_sec": 11.682,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Кая Каллас Россия Грузия Крым заявление"
+  },
+  {
+   "id": 17,
+   "start_sec": 167.23,
+   "duration_sec": 11.663,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗДАНИЕ-ПАРЛАМЕНТА-ФИНЛЯНДИИ",
+   "card_args": {
+    "text": "Какого такого и чего этого будет больше?"
+   }
+  },
+  {
+   "id": 18,
+   "start_sec": 178.89,
+   "duration_sec": 9.962,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/НАТО"
+  },
+  {
+   "id": 19,
+   "start_sec": 188.85,
+   "duration_sec": 9.841,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ШТАБ-НАТО-БРЮССЕЛЕ"
+  },
+  {
+   "id": 20,
+   "start_sec": 198.69,
+   "duration_sec": 9.561,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/ГОСДЕП-США"
+  },
+  {
+   "id": 21,
+   "start_sec": 208.26,
+   "duration_sec": 10.2,
+   "text": "",
+   "source": "card:duel",
+   "source_query": "карточка «duel» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "top_text": "С дипломом слесаря устроиться в банк вполне реально.",
+    "bottom_text": "Слесарем."
+   }
+  },
+  {
+   "id": 22,
+   "start_sec": 218.46,
+   "duration_sec": 9.711,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗДАНИЕ-БЕРЛАЙМОН-БРЮССЕЛЕ"
+  },
+  {
+   "id": 23,
+   "start_sec": 228.17,
+   "duration_sec": 9.724,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗАЛ-ЗАСЕДАНИЙ-НАТО"
+  },
+  {
+   "id": 24,
+   "start_sec": 237.89,
+   "duration_sec": 11.401,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/СОВЕТ-МИНИСТРОВ-ПОЛЬШИ"
+  },
+  {
+   "id": 25,
+   "start_sec": 249.29,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Кристин Лагард МВФ ЕЦБ биография и должности"
+  },
+  {
+   "id": 26,
+   "start_sec": 259.29,
+   "duration_sec": 12.448,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗАЛ-ЗАСЕДАНИЙ-НАТО",
+   "card_args": {
+    "text": "И всё это без профильного экономического образования. Нет, ну согласитесь, прекрасная карьера."
+   }
+  },
+  {
+   "id": 27,
+   "start_sec": 271.74,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Давосская встреча Кристин Лагард Всемирный экономический форум"
+  },
+  {
+   "id": 28,
+   "start_sec": 281.74,
+   "duration_sec": 12.596,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Клаус Шваб уход из Всемирного экономического форума 2025"
+  },
+  {
+   "id": 29,
+   "start_sec": 294.34,
+   "duration_sec": 9.897,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Reuters Кристин Лагард дипломатические способности и прагматизм"
+  },
+  {
+   "id": 30,
+   "start_sec": 304.23,
+   "duration_sec": 9.863,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЕЛИСЕЙСКИЙ-ДВОРЕЦ-ПАРИЖЕ"
+  },
+  {
+   "id": 31,
+   "start_sec": 314.1,
+   "duration_sec": 9.84,
+   "text": "",
+   "source": "card:paper_typed",
+   "source_query": "карточка «paper_typed» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "В отделе кадров вам скажут, что образование не соответствует должности."
+   }
+  },
+  {
+   "id": 32,
+   "start_sec": 323.94,
+   "duration_sec": 9.926,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/БУНДЕСТАГ-БЕРЛИНЕ-СТЕКЛЯННЫЙ"
+  },
+  {
+   "id": 33,
+   "start_sec": 333.86,
+   "duration_sec": 11.283,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗДАНИЕ-ПАРЛАМЕНТА-ФИНЛЯНДИИ"
+  },
+  {
+   "id": 34,
+   "start_sec": 345.14,
+   "duration_sec": 10.807,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ШТАБ-НАТО-БРЮССЕЛЕ",
+   "card_args": {
+    "text": "Хотя тут уже масштабы гораздо серьёзнее одного государства."
+   }
+  },
+  {
+   "id": 35,
+   "start_sec": 355.95,
+   "duration_sec": 10.849,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/МИНОБОРОНЫ-РОССИИ"
+  },
+  {
+   "id": 36,
+   "start_sec": 366.8,
+   "duration_sec": 11.389,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/БУНДЕСТАГ-БЕРЛИНЕ-СТЕКЛЯННЫЙ",
+   "card_args": {
+    "row": [
+     "А здесь — финансовые учреждения, оборона, управление Европой",
+     "Тут — законы не пишут, дипломы не нужны"
+    ],
+    "source": "А здесь финансовые учреждения, оборона, управление Европой."
+   }
+  },
+  {
+   "id": 37,
+   "start_sec": 378.19,
+   "duration_sec": 11.164,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/ГРУЗОВОЙ-ПОЕЗД-КОНТЕЙНЕРАМИ"
+  },
+  {
+   "id": 38,
+   "start_sec": 389.35,
+   "duration_sec": 11.588,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/ГРУЗОВОЙ-ПОЕЗД-КОНТЕЙНЕРАМИ"
+  },
+  {
+   "id": 39,
+   "start_sec": 400.94,
+   "duration_sec": 10.842,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/БУНДЕСВЕР"
+  },
+  {
+   "id": 40,
+   "start_sec": 411.78,
+   "duration_sec": 12.24,
+   "text": "",
+   "source": "card:krupnoe_chislo",
+   "source_query": "карточка «krupnoe_chislo» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "value": "130",
+    "text": "часов"
+   }
+  },
+  {
+   "id": 41,
+   "start_sec": 424.02,
+   "duration_sec": 12.469,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/ПОГРУЗЧИК-ЗАГРУЖАЕТ-ПАЛЛЕТЫ"
+  },
+  {
+   "id": 42,
+   "start_sec": 436.49,
+   "duration_sec": 11.888,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Рабочие Mercedes бесплатные дополнительные часы Германия"
+  },
+  {
+   "id": 43,
+   "start_sec": 448.38,
+   "duration_sec": 12.627,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Петер Ляйбингер Федерация германской промышленности заявление"
+  },
+  {
+   "id": 44,
+   "start_sec": 461.01,
+   "duration_sec": 12.916,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Промышленность Германии Петер Ляйбингер потеря рабочих мест"
+  },
+  {
+   "id": 45,
+   "start_sec": 473.92,
+   "duration_sec": 11.959,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Ford Кёльн закрытие производства в Германии"
+  },
+  {
+   "id": 46,
+   "start_sec": 485.88,
+   "duration_sec": 12.433,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/ПОГРУЗЧИК-ЗАГРУЖАЕТ-ПАЛЛЕТЫ",
+   "card_args": {
+    "text": "И ведь за каждым рабочим местом стоит человек. У него семья, расходы, обязательства перед банком."
+   }
+  },
+  {
+   "id": 47,
+   "start_sec": 498.32,
+   "duration_sec": 12.131,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Сотрудник завода Ford Кёльн ищет новую работу"
+  },
+  {
+   "id": 48,
+   "start_sec": 510.45,
+   "duration_sec": 12.22,
+   "text": "",
+   "source": "card:cheklist",
+   "source_query": "карточка «cheklist» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "item": [
+     "Только новую должность во Всемирном экономическом форуме ему вряд ли предложат."
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "start_sec": 522.67,
+   "duration_sec": 11.631,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Работники Mercedes IG Metall условия сохранения рабочих мест"
+  },
+  {
+   "id": 50,
+   "start_sec": 534.3,
+   "duration_sec": 11.706,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Дания Швеция золотые резервы Банк Англии проверка"
+  },
+  {
+   "id": 51,
+   "start_sec": 546.0,
+   "duration_sec": 12.046,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/ЗАЛ-ЕВРОПАРЛАМЕНТА-СТРАСБУРГЕ"
+  },
+  {
+   "id": 52,
+   "start_sec": 558.05,
+   "duration_sec": 12.21,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/КОНТЕЙНЕРНЫЙ-ТЕРМИНАЛ-ПОРТА",
+   "card_args": {
+    "text": "А если резерв хранится за границей, владельцу необходимо понимать, в каком состоянии находится его имущество."
+   }
+  },
+  {
+   "id": 53,
+   "start_sec": 570.26,
+   "duration_sec": 12.229,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-УКРАИНА/НАЦИОНАЛЬНЫЙ-БАНК-УКРАИНЫ"
+  },
+  {
+   "id": 54,
+   "start_sec": 582.49,
+   "duration_sec": 11.393,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/КОНТЕЙНЕРНЫЙ-ТЕРМИНАЛ-ПОРТА",
+   "card_args": {
+    "text": "Какую реакцию вызвал бы у вас подобный ответ?"
+   }
+  },
+  {
+   "id": 55,
+   "start_sec": 593.88,
+   "duration_sec": 11.244,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/КОНТЕЙНЕРНЫЙ-ПОРТ-ЛОС-АНДЖЕЛЕСА"
+  },
+  {
+   "id": 56,
+   "start_sec": 605.13,
+   "duration_sec": 11.716,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Куба санкции США экономическое положение острова"
+  },
+  {
+   "id": 57,
+   "start_sec": 616.84,
+   "duration_sec": 11.716,
+   "text": "",
+   "source": "web_search",
+   "source_query": "одномоторный самолёт в небе над Гаваной Куба 2026"
+  },
+  {
+   "id": 58,
+   "start_sec": 628.56,
+   "duration_sec": 12.034,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "здание министерства иностранных дел Кубы Гавана"
+  },
+  {
+   "id": 59,
+   "start_sec": 640.59,
+   "duration_sec": 11.883,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 60,
+   "start_sec": 652.48,
+   "duration_sec": 12.156,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/КАПИТОЛИЙ-ВАШИНГТОНЕ-ДНЁМ",
+   "card_args": {
+    "item": [
+     "Пролетел самолёт, разбросал листовки.",
+     "Людям добра хотят, мира, процветания."
+    ]
+   }
+  },
+  {
+   "id": 61,
+   "start_sec": 664.63,
+   "duration_sec": 12.181,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Американские самолёты Афганистан Ирак военная операция"
+  },
+  {
+   "id": 62,
+   "start_sec": 676.81,
+   "duration_sec": 11.997,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Дональд Трамп скорое освобождение Кубы заявление"
+  },
+  {
+   "id": 63,
+   "start_sec": 688.81,
+   "duration_sec": 12.447,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/ПЕНТАГОН-ВОЗДУХА",
+   "card_args": {
+    "kick": "Интерес к сделке",
+    "item": [
+     "Кубинское руководство само заинтересовано в заключении сделки с Вашингтоном.",
+     "И вот здесь интересно посмотреть, при каких обстоятельствах у кубинцев возник этот интерес к сделке."
+    ]
+   }
+  },
+  {
+   "id": 64,
+   "start_sec": 701.26,
+   "duration_sec": 11.489,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/БРИФИНГ-ЗАЛ-БЕЛОГО-ДОМА"
+  },
+  {
+   "id": 65,
+   "start_sec": 712.75,
+   "duration_sec": 12.604,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Марко Рубио санкции Куба ключевые товары"
+  },
+  {
+   "id": 66,
+   "start_sec": 725.35,
+   "duration_sec": 11.679,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Джон Рэтклифф визит на Кубу Axios"
+  },
+  {
+   "id": 67,
+   "start_sec": 737.03,
+   "duration_sec": 12.37,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/БЕЛЫЙ-ДОМ-СО"
+  },
+  {
+   "id": 68,
+   "start_sec": 749.4,
+   "duration_sec": 12.371,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/КАПИТОЛИЙ-ВАШИНГТОНЕ-ДНЁМ"
+  },
+  {
+   "id": 69,
+   "start_sec": 761.77,
+   "duration_sec": 12.276,
+   "text": "",
+   "source": "card:forces",
+   "source_query": "карточка «forces» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card_args": {
+    "item": [
+     "Они могут пойти на требуемые Вашингтоном изменения.",
+     "А если не хотят, то пусть внимательно изучат венесуэльский опыт."
+    ]
+   },
+   "card": {
+    "kind": "forces",
+    "kick": "Выбор для Кубы",
+    "lines": [
+     "требует фундаментальных изменений",
+     "готова обсуждать сделку",
+     "пример для несогласных"
+    ],
+    "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО",
+    "anim": 12.28
+   }
+  },
+  {
+   "id": 70,
+   "start_sec": 774.05,
+   "duration_sec": 12.544,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "dossier/OstashkoNews_230368_photo0.jpg"
+  },
+  {
+   "id": 71,
+   "start_sec": 786.59,
+   "duration_sec": 12.037,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/ПЕНТАГОН-ВОЗДУХА"
+  },
+  {
+   "id": 72,
+   "start_sec": 798.63,
+   "duration_sec": 13.354,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/БРИФИНГ-ЗАЛ-БЕЛОГО-ДОМА",
+   "card_args": {
+    "text": "Это уже разговор совсем другого порядка."
+   }
+  },
+  {
+   "id": 73,
+   "start_sec": 811.98,
+   "duration_sec": 11.519,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Иран Китай Вашингтон нефтяная торговля"
+  },
+  {
+   "id": 74,
+   "start_sec": 823.5,
+   "duration_sec": 11.072,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Джон Рэтклифф Дональд Трамп Иран нефтяные доходы"
+  },
+  {
+   "id": 75,
+   "start_sec": 834.57,
+   "duration_sec": 12.999,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "dossier/OstashkoNews_230368_vid0.mp4"
+  },
+  {
+   "id": 76,
+   "start_sec": 847.57,
+   "duration_sec": 12.24,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/ХАЙВЕЙ-США-ПОТОК"
+  },
+  {
+   "id": 77,
+   "start_sec": 859.81,
+   "duration_sec": 11.438,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Иранские удары регион военное противостояние"
+  },
+  {
+   "id": 78,
+   "start_sec": 871.25,
+   "duration_sec": 12.487,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-РОССИЯ/НЕФТЕПЕРЕРАБАТЫВАЮЩИЙ-ЗАВОД-ФАКЕЛ"
+  },
+  {
+   "id": 79,
+   "start_sec": 883.74,
+   "duration_sec": 12.93,
+   "text": "",
+   "source": "card:mehanizm",
+   "source_query": "карточка «mehanizm» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "row": [
+     "Есть ещё покупатели этой нефти.",
+     "И главный вопрос состоит в том, насколько далеко Соединённые Штаты готовы зайти в давлении на тех, кто заинтересован в продолжении торговли с Ираном."
+    ]
+   }
+  },
+  {
+   "id": 80,
+   "start_sec": 896.67,
+   "duration_sec": 12.464,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Китай Иран торговля нефтью"
+  },
+  {
+   "id": 81,
+   "start_sec": 909.13,
+   "duration_sec": 12.593,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/НЕФТЯНОЙ-ТАНКЕР-ОТКРЫТОМ"
+  },
+  {
+   "id": 82,
+   "start_sec": 921.72,
+   "duration_sec": 11.245,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-РОССИЯ/ПОРТ-НОВОРОССИЙСКА-ПРИЧАЛЫ"
+  },
+  {
+   "id": 83,
+   "start_sec": 932.97,
+   "duration_sec": 11.635,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Иранские нефтяные доходы блокада Соединённых Штатов"
+  },
+  {
+   "id": 84,
+   "start_sec": 944.6,
+   "duration_sec": 11.286,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Дональд Трамп продолжительность блокады Ирана"
+  },
+  {
+   "id": 85,
+   "start_sec": 955.89,
+   "duration_sec": 11.057,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/БЕЛЫЙ-ДОМ-СО",
+   "card_args": {
+    "text": "И здесь стоит обратить внимание ещё на одну историю, связанную с американскими авианосными группами."
+   }
+  },
+  {
+   "id": 86,
+   "start_sec": 966.95,
+   "duration_sec": 12.905,
+   "text": "",
+   "source": "card:bars",
+   "source_query": "карточка «bars» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card_args": {
+    "item": [
+     "Самоубийства|14",
+     "Попытки самоубийства|124"
+    ]
+   },
+   "card": {
+    "kind": "bars",
+    "код": "A4",
+    "kick": "С начала конфликта с Ираном",
+    "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО",
+    "anim": 12.9
+   }
+  },
+  {
+   "id": 87,
+   "start_sec": 979.85,
+   "duration_sec": 13.132,
+   "text": "",
+   "source": "web_search",
+   "source_query": "ВМС США авианосные группы самоубийства моряков MeidasTouch"
+  },
+  {
+   "id": 88,
+   "start_sec": 992.98,
+   "duration_sec": 12.041,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/НАТО"
+  },
+  {
+   "id": 89,
+   "start_sec": 1005.02,
+   "duration_sec": 12.516,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/УЧЕНИЯ-НАТО-БРОНЕТЕХНИКА",
+   "card_args": {
+    "text": "Но авианосец не функционирует сам по себе. На нём служат люди. Тысячи людей."
+   }
+  },
+  {
+   "id": 90,
+   "start_sec": 1017.54,
+   "duration_sec": 11.81,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/АРМИЯ-США"
+  },
+  {
+   "id": 91,
+   "start_sec": 1029.35,
+   "duration_sec": 11.907,
+   "text": "",
+   "source": "card:otbivka",
+   "source_query": "карточка «otbivka» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Поэтому разговор о готовности Соединённых Штатов сколько угодно долго демонстрировать свою военную мощь имеет ещё одну сторону."
+   }
+  },
+  {
+   "id": 92,
+   "start_sec": 1041.26,
+   "duration_sec": 12.204,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/ГОСДЕП-США"
+  },
+  {
+   "id": 93,
+   "start_sec": 1053.46,
+   "duration_sec": 11.491,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-США/КОНТЕЙНЕРНЫЙ-ПОРТ-ЛОС-АНДЖЕЛЕСА"
+  },
+  {
+   "id": 94,
+   "start_sec": 1064.95,
+   "duration_sec": 12.224,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-ЕВРОПА-НАТО/СОВЕТ-МИНИСТРОВ-ПОЛЬШИ",
+   "card_args": {
+    "row": [
+     "Они знают совершенно конкретную цену решения, которое касается их предприятия.",
+     "Её можно посчитать в часах собственного времени."
+    ]
+   }
+  },
+  {
+   "id": 95,
+   "start_sec": 1077.17,
+   "duration_sec": 12.826,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЕДОМСТВА/АРМИЯ-США"
+  },
+  {
+   "id": 96,
+   "start_sec": 1090.0,
+   "duration_sec": 11.899,
+   "text": "",
+   "source": "card:pereskaz",
+   "source_query": "карточка «pereskaz» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "В графе об образовании? В графе о дипломатических способностях? Или такой графы вообще нет?"
+   }
+  }
+ ]
+}
