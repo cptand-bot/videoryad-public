@@ -1,0 +1,80 @@
+[
+ {
+  "scene": 10,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 14.8,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 14.8,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Загадочный человек ограничивает Starlink",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 14.8,
+    "role": "ЗАГАДОЧНЫЙ ЧЕЛОВЕК"
+   }
+  },
+  "kwargs": {
+   "text": "Загадочный человек ограничивает Starlink",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 14.8,
+   "role": "ЗАГАДОЧНЫЙ ЧЕЛОВЕК"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "zal_makety",
+  "dur": 9.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.5,
+   "sheets": [],
+   "text": "2 КМ ДО ЗАПОРОЖЬЯ",
+   "makety": [
+    "банк=штаб операции",
+    "ракета=удар"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "karta_brifing",
+  "dur": 11.6,
+  "anim": 11.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Гоптовка, Старица, Терновая — атаки на Слобожанском направлении",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "pismo",
+  "dur": 6.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 6.1,
+   "text": "Запорожсталь горит.|А Запорожью присваивают звание города-героя.|Очень своевременно",
+   "author": "редакция",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
