@@ -1,0 +1,76 @@
+[
+ {
+  "scene": 8,
+  "view": "zal",
+  "dur": 14.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Теряешь канал связи и не понимаешь, чем тебя выключили",
+   "words": [
+    "СВЯЗЬ",
+    "ОТКАЗ"
+   ],
+   "sheets": [
+    "Рация вместо Starlink",
+    "Паника в штабах ВСУ"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 14.3,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "otschet_dney",
+  "dur": 18.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 18.0,
+   "accent": "КВ. КМ ТЕРРИТОРИИ",
+   "value": "3500",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "zal_pol",
+  "dur": 16.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 16.2,
+   "sheets": [],
+   "text": "Нельзя снять всё с фланга",
+   "na_polu": "МАТЕМАТИКА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "polosy",
+  "dur": 11.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.2,
+   "items": [
+    "РФ=2 км",
+    "DeepState=15 км"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
