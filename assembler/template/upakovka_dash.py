@@ -54,6 +54,25 @@ def collect(day):
             d = os.path.join(NEWS, ch, mon, day)
             if not os.path.isdir(d):
                 continue
+            # ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО: день и тема слиты в одно имя
+            # папки («ДД-ММ-Тема»), УПАКОВКА.json лежит прямо в ней, без
+            # вложенной папки темы — найдено 10.12.2026 на живых темах
+            # «Врет как сивый мерин»/«Украину разделят на 2 части»
+            # (collect() всегда возвращал [] для этого канала молча).
+            j_flat = os.path.join(d, "УПАКОВКА.json")
+            if os.path.isfile(j_flat):
+                try:
+                    data = json.load(open(j_flat, encoding="utf-8"))
+                except ValueError:
+                    data = None
+                if data is not None:
+                    if not (data.get("канал") or "").strip():
+                        data["канал"] = ch
+                    data.setdefault("тема", day)
+                    data["превью_папка"] = d
+                    data["превью_файлы"] = []
+                    out.append(data)
+                continue
             for t in sorted(os.listdir(d)):
                 j = os.path.join(d, t, "УПАКОВКА.json")
                 if os.path.isfile(j):
