@@ -1,0 +1,57 @@
+{
+ "1": {
+  "text": {
+   "words": "ГОРОД-ГЕРОЙ",
+   "sound": "pop"
+  }
+ },
+ "3": {
+  "text": {
+   "words": "ПАНИКА",
+   "sound": "ding"
+  }
+ },
+ "16": {
+  "text": {
+   "words": "ПОТЕРИ",
+   "sound": "pshik"
+  }
+ },
+ "17": {
+  "text": {
+   "words": "СВЯЗИ НЕТ",
+   "sound": "whoosh"
+  }
+ },
+ "20": {
+  "text": {
+   "words": "ПРИКАЗ",
+   "sound": "zatvor"
+  }
+ },
+ "24": {
+  "text": {
+   "words": "ШТУРМ",
+   "sound": "pop"
+  }
+ },
+ "27": {
+  "text": {
+   "words": "2 КМ",
+   "sound": "ding"
+  }
+ },
+ "41": {
+  "text": {
+   "words": "15 КМ",
+   "sound": "pshik"
+  }
+ },
+ "55": {
+  "text": {
+   "words": "ДЕНЬГИ",
+   "sound": "whoosh"
+  }
+ },
+ "anchor": "top"
+}
