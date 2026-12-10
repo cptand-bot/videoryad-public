@@ -316,5 +316,24 @@ def main():
     return 0
 
 
+def _ne_bolshe_50_procentov():
+    """ЕГО ПК — ПОТОЛОК 50% ОДНОГО ЯДРА (10.12.2026, его прямое слово,
+    жёстко: «то, что нельзя сделать в облаке, можно делать у меня, причём
+    на 50% производительности, не больше»). Этот скрипт (и его дети —
+    ffmpeg/tesseract) пока единственный путь остался локальным — перенос
+    в облачный fetch в очереди, не сделан ещё. До переноса — аппаратный
+    потолок через cpulimit, не просьба, а внешний присмотр за PID. Тихо
+    пропускаем, если cpulimit не стоит (на облачном раннере он и не нужен —
+    там свой лимит runner'а).
+    """
+    import subprocess as _sp
+    try:
+        _sp.Popen(["cpulimit", "-l", "50", "-i", "-p", str(os.getpid())],
+                  stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
+    _ne_bolshe_50_procentov()
     sys.exit(main())
