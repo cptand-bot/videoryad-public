@@ -1,0 +1,837 @@
+[
+ {
+  "scene": 2,
+  "view": "otbivka",
+  "dur": 13.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.5,
+   "accent": "ПАНИКА НА ФРОНТЕ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 3,
+  "view": "tape",
+  "dur": 9.1,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Военные РФ подавляют Starlink прямо во время боёв",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "otschet_dney",
+  "dur": 13.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.0,
+   "value": "60",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "chertezh",
+  "dur": 14.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.9,
+   "accent": "РАЦИЯ ВМЕСТО STARLINK",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 7,
+  "view": "marker_serif",
+  "dur": 8.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Россия глушит Starlink — механизм неизвестен",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 8,
+  "view": "zal",
+  "dur": 14.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Теряешь канал связи и не понимаешь, чем тебя выключили",
+   "words": [
+    "СВЯЗЬ",
+    "ОТКАЗ"
+   ],
+   "sheets": [
+    "Рация вместо Starlink",
+    "Паника в штабах ВСУ"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 14.3,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 9,
+  "view": "kartoteka",
+  "dur": 9.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.0,
+   "accent": "ЗАМЕНА STARLINK В ТРЁХ СТРАНАХ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 11,
+  "view": "paper_hand",
+  "dur": 9.8,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Стефанчук: кто-то искусственно ограничивает Starlink для ВСУ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "charts.network",
+  "dur": 12.7,
+  "anim": 12.7,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Starlink",
+     "label": "Starlink",
+     "weight": 1.0
+    },
+    {
+     "id": "ВСУ",
+     "label": "ВСУ",
+     "weight": 2.0
+    },
+    {
+     "id": "Командование",
+     "label": "Командование",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Starlink",
+     "to": "ВСУ",
+     "weight": 1.0
+    },
+    {
+     "from": "ВСУ",
+     "to": "Командование",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 10.6,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 10.6,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Переходишь на обычную радиосвязь",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 10.6,
+    "region": "Украина"
+   }
+  },
+  "kwargs": {
+   "text": "Переходишь на обычную радиосвязь",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 10.6,
+   "region": "Украина"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "krupnoe_chislo",
+  "dur": 11.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.1,
+   "value": "30",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 15,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.3,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 7.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Погиб подполковник Деревянко",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 7.3,
+    "role": "командир батальона"
+   }
+  },
+  "kwargs": {
+   "text": "Погиб подполковник Деревянко",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 7.3,
+   "role": "командир батальона"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 11.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Устойчивее система не становится",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.0,
+    "role": "военный аналитик"
+   }
+  },
+  "kwargs": {
+   "text": "Устойчивее система не становится",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.0,
+   "role": "военный аналитик"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "stroki_faktov",
+  "dur": 11.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.3,
+   "items": [
+    "Связь=доводит приказ",
+    "Командир=превращает приказ в действие"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "tezisy_kartinka",
+  "dur": 7.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "items": [
+    {
+     "text": "Цели операции должны быть выполнены",
+     "photo": ""
+    },
+    {
+     "text": "Стратегическая инициатива в руках России",
+     "photo": ""
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "dok_word",
+  "dur": 12.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Стратегическая инициатива находится в руках российской армии",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "zona_svechenie",
+  "dur": 14.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "accent": "Запорожье",
+   "lon_c": 35.14,
+   "lat_c": 47.84,
+   "country": "",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "charts.map_dist",
+  "dur": 17.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Запорожье",
+     "lat": 47.85,
+     "lon": 35.19,
+     "accent": false
+    },
+    {
+     "label": "Серая зона",
+     "lat": 47.7,
+     "lon": 35.4,
+     "accent": false
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "karta_brifing",
+  "dur": 11.5,
+  "anim": 11.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Под контролем ВСУ остаётся восемь процентов территории ДНР",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "reshetka_schetchik",
+  "dur": 5.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 5.2,
+   "value": "161",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "nochnoy_dom",
+  "dur": 18.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "3500 КВ. КМ ТЕРРИТОРИИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "karta_koltso",
+  "dur": 13.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.2,
+   "lon_c": 35.14,
+   "lat_c": 47.84,
+   "span": 14.0,
+   "accent": "Запорожье",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "hronologiya",
+  "dur": 7.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 7.3,
+   "items": [
+    "Сейчас=давление на Купянском",
+    "Готовится=наступление в Харьковской области"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "zal_pol",
+  "dur": 16.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 16.2,
+   "sheets": [],
+   "text": "Резервы нельзя снять с одного фланга",
+   "na_polu": "МАТЕМАТИКА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "duel",
+  "dur": 11.2,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "Герасимов: город взят",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "ВСУ: подтверждения нет",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "polosy",
+  "dur": 11.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.2,
+   "items": [
+    "Генштаб РФ=2 км",
+    "DeepState=15 км"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "video_okno.video_okno",
+  "dur": 13.1,
+  "anim": 13.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_044.mp4",
+   "rows": [
+    "Кушугум=контроль ВСУ"
+   ],
+   "caption": "Видео украинских военных в Кушугуме",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 13.1,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "kartochka_naklon",
+  "dur": 14.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.6,
+   "text": "Российская карта закрашивала Кушугум и Балабино украинскими",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "poisk_naydeno",
+  "dur": 10.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.8,
+   "text": "Видео снято не там, где заявлен контроль РФ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "stena_ulik",
+  "dur": 9.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.3,
+   "items": [
+    "Видео из Кушугума",
+    "Видео из Балабино"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "pismo",
+  "dur": 9.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.0,
+   "text": "Видео не заканчивает спор о контроле над городом",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "video_okno.video_okno_dannye",
+  "dur": 12.5,
+  "anim": 12.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_049.mp4",
+   "rows": [
+    "Балабино=контроль ВСУ"
+   ],
+   "caption": "Военные в кадре — чистые, выбритые",
+   "side": "right",
+   "dur": 12.5,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.7,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 9.7,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Карты расходятся на 13 километров",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 9.7,
+    "soobshcheniya": [
+     "Независимого подтверждения нет"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Карты расходятся на 13 километров",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 9.7,
+   "soobshcheniya": [
+    "Независимого подтверждения нет"
+   ]
+  }
+ },
+ {
+  "scene": 51,
+  "view": "strike",
+  "dur": 14.3,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Независимые СМИ объясняют, кому верить",
+   "struck": "Независимые",
+   "fix": "профинансированные извне",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "zal_g44",
+  "dur": 13.6,
+  "anim": 13.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.6,
+   "sheets": [],
+   "text": "СМИ Украины на деньги США",
+   "value": "90",
+   "value_sub": "процентов",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "dokument_podsvetka",
+  "dur": 7.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 7.3,
+   "text": "Меморандум 2022 года: программа борьбы с дезинформацией",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "doc",
+  "dur": 12.8,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Дополнительное финансирование восемь-десять миллионов долларов на инициативу демократического обновления общества, согласно меморандуму две тысячи двадцать второго года",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "shtamp_lestnica",
+  "dur": 15.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.9,
+   "items": [
+    "USAID финансирует независимые СМИ",
+    "OCCRP получает поддержку для немецкого медиарынка"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "paper_typed",
+  "dur": 11.5,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Кто платит зарплату, от того и зависит — вся независимость СМИ держится на этом простом правиле",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "tezisy_nomer",
+  "dur": 11.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.8,
+   "items": [
+    "Независимость не выдаётся с логотипом",
+    "Платит зарплату — тот и решает"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "zastavka",
+  "dur": 8.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 8.5,
+   "accent": "5 МИНУТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "pull",
+  "dur": 12.3,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Независимость не выдаётся вместе с логотипом организации",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.9,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 12.9,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Разные карты — разная дистанция",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.9,
+    "repliki_": [
+     "Генштаб РФ=готова операция",
+     "DeepState=другая дистанция"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Разные карты — разная дистанция",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.9,
+   "repliki_": [
+    "Генштаб РФ=готова операция",
+    "DeepState=другая дистанция"
+   ]
+  }
+ },
+ {
+  "scene": 61,
+  "view": "cheklist",
+  "dur": 6.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 6.1,
+   "items": [
+    "Пожары у Запорожстали (снимки НАСА)",
+    "Запорожью присвоено звание города-героя"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "quote",
+  "dur": 15.44,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Независимых вообще не бывает — есть Монголия, от неё ничего не зависит",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
