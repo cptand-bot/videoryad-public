@@ -1222,9 +1222,22 @@ def main():
         # списком «да» шага 1), а не верит факту существования файла.
         _отбор_путь = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    "otbor.py")
+        # ПАПКА ПРОЕКТА ДЛЯ ГЕЙТА ОТБОРА — НЕ `_proj` (10.12.2026, та же мина,
+        # что уже чинили для `.geo_key` в 03.12.2026 чуть ниже). `_proj`
+        # резолвится через `_dossier_dir()`, которая ищет `tg*.json` и при
+        # их отсутствии честно отдаёт "" → падает на `.` (cwd) — для тем с
+        # ОСОЗНАННО пустым досье (0 вложений, шаг 2 закрыт `--net-dosye`)
+        # отметки `.отбор-*.json` лежат в реальной папке проекта, а гейт
+        # проверял cwd и всегда отказывал. Берём папку тем же способом, что
+        # и `_ключ_папка` ниже — без требования tg*.json.
+        _отбор_папка = next((d for d in (a.dest,
+                                         os.path.dirname(os.path.abspath(a.srt)) if a.srt else "",
+                                         os.path.dirname(os.path.abspath(a.scenes)) if a.scenes else "",
+                                         os.getcwd())
+                             if d and os.path.isdir(d)), ".")
         try:
             _обс = _load_module("_otbor_gate", _отбор_путь)
-            _отбор_ок, _отбор_строки = _обс.самопроверка(_proj, вывод=False)
+            _отбор_ок, _отбор_строки = _обс.самопроверка(_отбор_папка, вывод=False)
         except Exception as _exc:
             _отбор_ок, _отбор_строки = False, [
                 "  [ ] otbor.py не прочитался: %s" % _exc]
@@ -1239,7 +1252,7 @@ def main():
                 "--applied / --skachat-dosye / --лист / --sopostav / --status\n"
                 "  Обход — ТОЛЬКО по его прямому слову про ЭТОТ ролик: "
                 "VIDEORYAD_OTBOR_SKIP=1"
-                % (_proj, _отбор_путь))
+                % (_отбор_папка, _отбор_путь))
         if _отбор_ок:
             print("САМОПРОВЕРКА ШАГА 0 ПРОЙДЕНА, АЛГОРИТМ ОТРАБОТАН "
                   "ПОЛНОСТЬЮ — отправляемся на раскадровку:")
@@ -1338,9 +1351,15 @@ def main():
                                 _said = True
                             time.sleep(30)
 
+        # `project=_отбор_папка`, НЕ `_proj` (10.12.2026) — та же мина: внутри
+        # `write_scenes_task` -> `_must_block` читает `obyazatelno-spisok.json`
+        # (заморозку шага 0) из `project`, а `_proj` на темах с пустым досье
+        # резолвится в "." и список «да» молча не находится — агенту уезжает
+        # ПОЛНЫЙ каталог вместо суженного (живой случай: 5min-1-zaporozhe-
+        # panika-1112, 34 «да» из 98, но в задании оказались все 98).
         path, want, total = write_scenes_task(
             a.dest, a.srt, a.channel,
-            _dest_file or "ЗАДАНИЕ-РАСКАДРОВКА.txt", project=_proj)
+            _dest_file or "ЗАДАНИЕ-РАСКАДРОВКА.txt", project=_отбор_папка)
         print("задание на раскадровку: %s" % win(path))
         _тг = _tg_files(_proj)
         if _тг:
