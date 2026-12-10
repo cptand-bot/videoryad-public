@@ -6,8 +6,8 @@
    "start_sec": 0.0,
    "duration_sec": 11.3,
    "text": "",
-   "source": "local_library",
-   "source_query": "БАЗА/ПЕРСОНЫ/ЗЕЛЕНСКИЙ"
+   "source": "direct_url",
+   "source_query": "dossier/infantmilitario_202826_photo0.jpg"
   },
   {
    "id": 2,
@@ -79,7 +79,7 @@
    "duration_sec": 14.8,
    "text": "",
    "source": "press_photo",
-   "source_query": "Руслан Стефанчук Starlink заявление загадочный человек декабрь 2026"
+   "source_query": "Руслан Стефанчук председатель Верховной Рады портрет 2026"
   },
   {
    "id": 11,
@@ -210,8 +210,8 @@
    "start_sec": 276.2,
    "duration_sec": 9.5,
    "text": "",
-   "source": "press_photo",
-   "source_query": "Валерий Герасимов брифинг декабрь 2026"
+   "source": "web_search",
+   "source_query": "штурм Запорожья российские войска подступы декабрь 2026"
   },
   {
    "id": 26,
@@ -303,8 +303,8 @@
    "start_sec": 399.8,
    "duration_sec": 13.5,
    "text": "",
-   "source": "card:split",
-   "source_query": "карточка"
+   "source": "press_photo",
+   "source_query": "Виктор Трегубов представитель группировки Хортица портрет 2026"
   },
   {
    "id": 37,
