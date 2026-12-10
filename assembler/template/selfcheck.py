@@ -577,7 +577,12 @@ if (not os.path.exists("overlays.json") and isinstance(_embedded_ov, dict)
             len([k for k in _embedded_ov if str(k).isdigit()])))
 
 if not os.path.exists("overlays.json"):
-    FAIL.append("overlays.json НЕТ — всплывашки не расставлены (SKILL.md 3b, обязательно ДО дашборда)")
+    # ВСПЛЫВАШКИ ЗАПРЕЩЕНЫ НАВСЕГДА (02.12.2026, его слово) — отсутствие
+    # overlays.json теперь нормальный и единственно верный результат на
+    # КАЖДОМ ролике, не повод для отказа. Строка ниже (SKILL.md 3b, «~3/мин»)
+    # — текст старого правила ДО запрета, её искать незачем. Убрано его
+    # прямым словом 10.12.2026 («удалять нахуй»).
+    pass
 else:
     ov = json.load(open("overlays.json", encoding="utf-8"))
     n_ov = len([k for k in ov if k != "anchor"])
