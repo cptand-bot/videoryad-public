@@ -151,7 +151,7 @@
    "duration_sec": 11.4,
    "text": "",
    "source": "card:video_okno",
-   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен",
+   "source_query": "карточка",
    "card_args": {
     "photo": "dossier/OstashkoNews_230679_photo0.jpg",
     "caption": "Путин назвал полное освобождение ДНР главной задачей"
@@ -174,8 +174,8 @@
    "start_sec": 230.2,
    "duration_sec": 7.3,
    "text": "",
-   "source": "direct_url",
-   "source_query": "dossier/infantmilitario_202799_photo0.jpg"
+   "source": "card:otschet_dney",
+   "source_query": "карточка"
   },
   {
    "id": 22,
@@ -198,8 +198,8 @@
    "start_sec": 264.7,
    "duration_sec": 11.5,
    "text": "",
-   "source": "direct_url",
-   "source_query": "dossier/XU_kraine_104637_photo0.jpg",
+   "source": "press_photo",
+   "source_query": "военный завод ВПК Украины взрыв декабрь 2026",
    "card_args": {
     "text": "Давление идёт сразу по системе",
     "na_polu": "ЗАПОРОЖЬЕ"
@@ -210,8 +210,8 @@
    "start_sec": 276.2,
    "duration_sec": 9.5,
    "text": "",
-   "source": "direct_url",
-   "source_query": "dossier/infantmilitario_202826_photo0.jpg"
+   "source": "press_photo",
+   "source_query": "Валерий Герасимов брифинг декабрь 2026"
   },
   {
    "id": 26,
@@ -226,8 +226,8 @@
    "start_sec": 303.6,
    "duration_sec": 6.9,
    "text": "",
-   "source": "press_photo",
-   "source_query": "Валерий Герасимов заявление Запорожское направление декабрь 2026",
+   "source": "web_search",
+   "source_query": "Запорожское направление карта боевые действия декабрь 2026",
    "card_args": {
     "text": "Операция уже спланирована",
     "say": "Выход в пригороды намечен на декабрь",
@@ -296,15 +296,15 @@
    "duration_sec": 11.6,
    "text": "",
    "source": "web_search",
-   "source_query": "Гоптовка Старица Терновая атаки Харьковская область 2026"
+   "source_query": "Слобожанское направление Харьковская область бои декабрь 2026"
   },
   {
    "id": 36,
    "start_sec": 399.8,
    "duration_sec": 13.5,
    "text": "",
-   "source": "press_photo",
-   "source_query": "Виктор представитель Виктор Трегубов говорил"
+   "source": "card:split",
+   "source_query": "карточка"
   },
   {
    "id": 37,
@@ -347,8 +347,8 @@
    "start_sec": 459.2,
    "duration_sec": 8.5,
    "text": "",
-   "source": "direct_url",
-   "source_query": "dossier/XU_kraine_104644_photo0.jpg"
+   "source": "press_photo",
+   "source_query": "Запорожье линия фронта украинские позиции декабрь 2026"
   },
   {
    "id": 42,
