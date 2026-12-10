@@ -198,8 +198,16 @@ def do_one(folder, keep=5, pravka="", start=1):
     # комплекта: три новых и три зеркальных». То есть на день из трёх тем
     # рисуется ТРИ комплекта по пять вариантов, а не шесть.
     # Обход — только его словом: VIDEORYAD_PREVYU_PLANETA=1.
-    _БЕЛЫЙ = ("5 МИНУТ",) if os.environ.get("VIDEORYAD_PREVYU_PLANETA") != "1" \
-        else ("5 МИНУТ", "ПЛАНЕТА")
+    _БЕЛЫЙ = ["5 МИНУТ"]
+    if os.environ.get("VIDEORYAD_PREVYU_PLANETA") == "1":
+        _БЕЛЫЙ.append("ПЛАНЕТА")
+    # ОБХОД ОДИН РАЗ, ЕГО ПРЯМОЕ СЛОВО 09.12.2026 (координатор): донора того
+    # же дня для «ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО» не нашлось (тема не совпадает
+    # номером ни с одной темой дня на других каналах), а он велел рисовать
+    # прямо сейчас, в обход правила. VIDEORYAD_PREVYU_PEREVOD=1.
+    if os.environ.get("VIDEORYAD_PREVYU_PEREVOD") == "1":
+        _БЕЛЫЙ.append("ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО")
+    _БЕЛЫЙ = tuple(_БЕЛЫЙ)
     _ch = _kanal_iz_puti(folder)
     if _ch and _ch.upper().replace("Ё", "Е") not in _БЕЛЫЙ:
         _don = _donory_temy(folder)
