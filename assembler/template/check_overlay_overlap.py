@@ -191,6 +191,14 @@ def main():
     import tempfile
     _tmp = tempfile.mkdtemp(prefix="ovlchk_")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    # ВСПЛЫВАШКИ ЗАПРЕЩЕНЫ НАВСЕГДА (02.12.2026, его слово) — `overlays.json`
+    # теперь не появляется НИ НА ОДНОМ ролике, и эта проверка раньше падала
+    # трейсбеком на каждом финале. Отсутствие файла = ноль всплывашек,
+    # нормальный и единственно верный результат, не повод для отказа
+    # (убрано его прямым словом 10.12.2026: «удалять нахуй»).
+    if not os.path.isfile(ov_path):
+        print("overlays.json нет — всплывашки запрещены навсегда, перекрытий 0")
+        return
     ov = json.load(open(ov_path, encoding="utf-8"))
     # ANCHOR БЕРЁТСЯ У КАЖДОЙ ЗАПИСИ, А НЕ ТОЛЬКО ОБЩИЙ (03.11, улов
     # `usuario-1f`). `build_overlays.py` чтит `anchor` ОТДЕЛЬНОЙ всплывашки

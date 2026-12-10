@@ -247,6 +247,13 @@ def used_strings(paths):
     blob = []
     stats = {"direct_url": 0, "search": 0, "library": 0, "card": 0, "total": 0}
     for p in paths:
+        # ВСПЛЫВАШКИ ЗАПРЕЩЕНЫ НАВСЕГДА (02.12.2026) — `overlays.json`
+        # теперь не появляется НИ НА ОДНОМ ролике, и путь к нему приходит
+        # сюда позиционно на каждом вызове. Отсутствие файла — нормальное
+        # постоянное состояние, не ошибка; шуметь про него нечего (убрано
+        # его прямым словом 10.12.2026: «путает, останавливает работу»).
+        if not os.path.isfile(p):
+            continue
         try:
             d = json.load(open(p, encoding="utf-8"))
         except Exception as e:
