@@ -96,7 +96,9 @@ for s in scenes:
     _карт = str(src).startswith("card:") or str(s.get("source", "")).startswith("card:")
     label = f"{sid:02d} [{src}] {status}" + (" · НАША КАРТОЧКА, НЕ ПРОВЕРЯТЬ"
                                              if _карт else "")
-    sub = s["source_query"][:52]
+    # `.get(...)`, НЕ `s[...]` (11.12.2026, улов usuario-0c): у карточных
+    # сцен это поле не обязано стоять — `KeyError` ронял весь лист контактов.
+    sub = s.get("source_query", "")[:52]
 
     img = Image.new("RGB", (TW, TH), (30, 30, 34))
     if hits:

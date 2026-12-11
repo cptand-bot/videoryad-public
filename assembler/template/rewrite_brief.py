@@ -553,7 +553,33 @@ def main():
         print("авторских мыслей на контроле: %d" % (len(notes) + len(reasoning)))
         return
 
-    out = args.out or os.path.join(args.folder, "ЗАДАНИЕ-РЕРАЙТ.txt")
+    # БЫЛО: по умолчанию писало в ПАПКУ ДОНОРА (args.folder) — на третьем
+    # экземпляре темы это уже сданная/замороженная папка (улов usuario-3f,
+    # ПЛАНЕТА «Запорожье паника на фронте», 11.12). Задание адресовано
+    # «--channel» (получателю), а не оригиналу — по умолчанию кладём в его
+    # зеркальную папку (та же функция, что у `razlozhit_rerayt.py`), донора
+    # трогаем только если явно попросили через --out или зеркало вычислить
+    # не удалось (нет «НОВОСТИ» в пути — старый/нетиповой проект).
+    out = args.out
+    if not out:
+        _целевая = ""
+        try:
+            import importlib.util as _ilu2
+            _sp2 = _ilu2.spec_from_file_location(
+                "razlozhit_rerayt",
+                os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "razlozhit_rerayt.py"))
+            _rr = _ilu2.module_from_spec(_sp2); _sp2.loader.exec_module(_rr)
+            _канал1 = _rr.канал_из_пути(args.folder)
+            if _канал1 and _канал1.upper() != (args.channel or "").upper():
+                _целевая = _rr.зеркальная_папка(args.folder, _канал1, args.channel)
+        except Exception:
+            _целевая = ""
+        if _целевая:
+            os.makedirs(_целевая, exist_ok=True)
+            out = os.path.join(_целевая, "ЗАДАНИЕ-РЕРАЙТ.txt")
+        else:
+            out = os.path.join(args.folder, "ЗАДАНИЕ-РЕРАЙТ.txt")
     L = []
     L.append("ЗАДАНИЕ: НАПИСАТЬ ВТОРУЮ СТАТЬЮ НА ТУ ЖЕ ТЕМУ")
     L.append("=" * 70)

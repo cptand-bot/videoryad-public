@@ -5400,6 +5400,30 @@ def main():
         os.makedirs(os.path.join(images_dir, ".rev"), exist_ok=True)
     except OSError:
         pass
+    # ВИЗУАЛЬНАЯ СВЕРКА — ДО ПОДНЯТИЯ ДАШБОРДА, НЕ ПОСЛЕ (11.12.2026, его
+    # прямое слово, зло: «это после запрещено делать. Строго запрещено»).
+    # Раньше `kadry_sverka.py --status` звал только `ship.sh` перед сборкой —
+    # и сверка случалась уже ПОСЛЕ «утверждаю», ломая порядок «сначала
+    # дашборд готов целиком, потом утверждение, потом сборка без единого
+    # лишнего шага». Теперь дашборд САМ не поднимается, пока сверка не
+    # пройдена — к открытию страницы она уже позади.
+    try:
+        _ksv = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "kadry_sverka.py")
+        _rc = subprocess.run(
+            [sys.executable, _ksv, os.getcwd(), "--status", scenes_path],
+            capture_output=True, text=True).returncode
+        if _rc != 0:
+            print("!! ДАШБОРД НЕ ПОДНИМАЮ: визуальная сверка кадров с "
+                  "поиска не пройдена (его слово 11.12 — делать её ДО "
+                  "дашборда, после запрещено).", file=sys.stderr)
+            print("   python3 %s %s --status %s" % (_ksv, os.getcwd(), scenes_path),
+                  file=sys.stderr)
+            sys.exit(1)
+    except Exception as _e:
+        print("!! сверку проверить не удалось (%s) — дашборд не поднимаю, "
+              "почини и повтори" % _e, file=sys.stderr)
+        sys.exit(1)
     if live:
         port = int(args[2]) if len(args) > 2 else 8747
         run_live(scenes_path, images_dir, port)

@@ -355,8 +355,31 @@ document.addEventListener('DOMContentLoaded', foldRestore);
 // понимал, что это я уже сделал, это будет мне сигналом»). Карточка
 // остаётся, но описание прячется и помечается галочкой — видно с одного
 // взгляда, что по этому ролику описание уже ушло на YouTube.
+// КОПИРОВАНИЕ ПАДАЛО МОЛЧА НА АДРЕСЕ ПО IP (11.12.2026, живой случай: localhost
+// у WSL сломался после перезагрузки, дашборд открывали по http://172.19.7.219 —
+// `navigator.clipboard` недоступен в небезопасном контексте, не https и не
+// localhost, `.writeText` либо отсутствует, либо тихо отклоняет промис, и
+// кнопка «копировать» ничего не делает). Запасной путь — скрытый textarea +
+// `execCommand('copy')`, он работает в любом контексте.
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).catch(function(){ return copyTextFallback(txt); });
+  }
+  return copyTextFallback(txt);
+}
+function copyTextFallback(txt){
+  return new Promise(function(resolve, reject){
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    if(ok){ resolve(); } else { reject(new Error('execCommand copy failed')); }
+  });
+}
 function copy(txt,el,descId,item,ch,tema){
-  navigator.clipboard.writeText(txt).then(function(){
+  copyText(txt).then(function(){
     el.textContent='скопировано';
     el.classList.add('done');
     if(descId){
@@ -570,7 +593,7 @@ function zhurnal(kind, text, item, ch, tema){
 function copyLi(li){
   zhurnal(li.dataset.k || 'строка', li.dataset.t, li.dataset.i || 0,
           li.dataset.ch, li.dataset.tema);
-  navigator.clipboard.writeText(li.dataset.t).then(function(){
+  copyText(li.dataset.t).then(function(){
     var o=li.style.color; li.style.color='#4a9d5f';
     setTimeout(function(){li.style.color=o},900);
   });
