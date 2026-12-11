@@ -1,0 +1,86 @@
+[
+ {
+  "scene": 22,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 15.7,
+  "anim": 15.7,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_022.mp4",
+   "rows": [
+    "Макрон и Стармер могут просто сказать правду"
+   ],
+   "caption": "Путин: ничего не мешает лично заявить, что разговора не было",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 15.7,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 14.1,
+  "anim": 14.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_037.mp4",
+   "rows": [
+    "Угроза уже не дипломатическая"
+   ],
+   "caption": "Путин: Россия способна уничтожить агрессора по нескольким направлениям",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 14.1,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 15.1,
+  "anim": 15.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_038.mp4",
+   "rows": [
+    "Назвал это паритетом"
+   ],
+   "caption": "Путин: у России 650 пусковых установок, у США — 800",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 15.1,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 15.7,
+  "anim": 15.7,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_039.mp4",
+   "rows": [
+    "Предложил сравнить потенциалы"
+   ],
+   "caption": "Путин: тактический арсенал России больше, чем у всех стран НАТО вместе",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 15.7,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
