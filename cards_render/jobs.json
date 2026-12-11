@@ -1,0 +1,605 @@
+[
+ {
+  "scene": 4,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 3.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 3.5,
+   "sheets": [],
+   "text": "ФОРМУЛИРОВКА КРАСИВАЯ",
+   "na_polu": "РЕШЕНИЕ УЖЕ ПРИНЯТО",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 9,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 8.2,
+  "anim": 8.2,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_009.mp4",
+   "rows": [
+    "Иначе — рассуждения дилетантов"
+   ],
+   "caption": "Путин: сравнить ядерные потенциалы, прежде чем угрожать России",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 8.2,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 14.0,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Отношения сложные, разногласия огромные — но когда директор ФБР едет в Москву, нужны несколько дней без сюрпризов",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 16,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 5.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "items": [
+    {
+     "label": "Решение",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Исполнение"
+    },
+    {
+     "label": "Слова",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Дела"
+    }
+   ],
+   "left_label": "ПРИНЯТЬ",
+   "right_label": "ИСПОЛНИТЬ",
+   "source": "по словам источников",
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "zal_makety",
+  "card_view": "zal_makety",
+  "dur": 13.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.4,
+   "sheets": [],
+   "text": "ГАРАНТИИ: СИЛА, НЕ ПОДПИСЬ",
+   "makety": [
+    "ракета=ОБОРОНА",
+    "банк=РЕСУРСЫ"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "shtamp_lestnica",
+  "card_view": "shtamp_lestnica",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.0,
+   "kick": "Что НЕ нужно для ответа",
+   "items": [
+    "Секретные документы",
+    "Комиссия",
+    "Расследование на тысячу страниц"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 15.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.9,
+   "accent": "НЕУДОБНЫЙ ВОПРОС",
+   "kick": "Если подделка — зачем возвращаться?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 6.5,
+  "anim": 6.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "США",
+     "label": "США",
+     "weight": 2.0
+    },
+    {
+     "id": "Россия",
+     "label": "Россия",
+     "weight": 2.0
+    },
+    {
+     "id": "Украина",
+     "label": "Украина",
+     "weight": 2.0
+    }
+   ],
+   "links": [
+    {
+     "from": "США",
+     "to": "Россия",
+     "weight": 1.0
+    },
+    {
+     "from": "США",
+     "to": "Украина",
+     "weight": 1.0
+    },
+    {
+     "from": "Россия",
+     "to": "Украина",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 11.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ПОДПИШИСЬ СЕЙЧАС",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.0
+   }
+  },
+  "kwargs": {
+   "text": "ПОДПИШИСЬ СЕЙЧАС",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.0
+  }
+ },
+ {
+  "scene": 31,
+  "view": "charts.cartogram",
+  "card_view": "map_regions",
+  "dur": 8.3,
+  "anim": 8.3,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Калининградская область"
+   ],
+   "level": "region",
+   "admin": "Россия",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "bars",
+  "dur": 11.3,
+  "anim": 11.3,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "",
+   "caption": "",
+   "seconds": 11.3,
+   "bars": [
+    {
+     "label": "ПОЛЬСКАЯ АРМИЯ",
+     "value": 1.0,
+     "color": "EABD23"
+    },
+    {
+     "label": "ГРУППИРОВКА В КАЛИНИНГРАДЕ",
+     "value": 0.2,
+     "color": "B92526"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 40,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 8.8,
+   "items": [
+    "Паритет=назван",
+    "Тактический перевес=назван",
+    "Вопрос=не закрыт"
+   ],
+   "kick": "ЦИФРЫ ВПЕЧАТЛЯЮТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 6.1,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 6.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ПОТЕНЦИАЛ ЕВРОПЫ",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 6.1,
+    "tezisy": [
+     "Промышленность",
+     "Технологии",
+     "Население",
+     "Деньги"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "ПОТЕНЦИАЛ ЕВРОПЫ",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 6.1,
+   "tezisy": [
+    "Промышленность",
+    "Технологии",
+    "Население",
+    "Деньги"
+   ]
+  }
+ },
+ {
+  "scene": 42,
+  "view": "pereskaz",
+  "card_view": "pereskaz",
+  "dur": 11.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.4,
+   "items": [
+    "Финансировать перевооружение годами",
+    "Строить заводы",
+    "Европа раздроблена"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "krupnoe_chislo",
+  "card_view": "krupnoe_chislo",
+  "dur": 13.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.8,
+   "value": "100",
+   "accent": "МЛРД",
+   "kick": "На бумаге — не то же, что в строю",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "charts.waterfall",
+  "card_view": "waterfall",
+  "dur": 19.0,
+  "anim": 19.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "start": {
+    "label": "Не по щелчку пальцев",
+    "value": 1.0
+   },
+   "steps": [
+    {
+     "label": "Раздробленность Европы",
+     "value": 1.0
+    },
+    {
+     "label": "Общий раздражитель объединяет",
+     "value": 1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "zal_g01",
+  "card_view": "zal_g01",
+  "dur": 12.4,
+  "anim": 12.4,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.4,
+   "sheets": [],
+   "text": "Угроза должна пугать противника",
+   "kick": "Со временем это работает иначе",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "polosy",
+  "card_view": "polosy",
+  "dur": 4.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 4.4,
+   "items": [
+    "Россия=650",
+    "США=800"
+   ],
+   "kick": "СПОР О БОЕГОЛОВКАХ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 11.6,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Когда чрезвычайное предупреждение повторяют слишком часто, оно перестаёт восприниматься как чрезвычайное",
+   "struck": "чрезвычайное",
+   "fix": "ОБЫЧНОЕ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "sortirovka",
+  "card_view": "sortirovka",
+  "dur": 10.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.5,
+   "left": "ПРИВЫЧНОЕ",
+   "right": "ЧРЕЗВЫЧАЙНОЕ",
+   "items": [
+    "Риторика",
+    "Красная линия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.3,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 12.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "КТО ОПРЕДЕЛЯЕТ ЭТОТ МОМЕНТ?",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.3,
+    "role": "Принимающий решение"
+   }
+  },
+  "kwargs": {
+   "text": "КТО ОПРЕДЕЛЯЕТ ЭТОТ МОМЕНТ?",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.3,
+   "role": "Принимающий решение"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 14.1,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 14.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ОДНА СТОРОНА СЧИТАЕТ ЧЕРТУ ПРОЙДЕННОЙ",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 14.1,
+    "pary": [
+     "Одна сторона=думает: это слова",
+     "Другая сторона=думает: черта пройдена"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "ОДНА СТОРОНА СЧИТАЕТ ЧЕРТУ ПРОЙДЕННОЙ",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 14.1,
+   "pary": [
+    "Одна сторона=думает: это слова",
+    "Другая сторона=думает: черта пройдена"
+   ]
+  }
+ },
+ {
+  "scene": 57,
+  "view": "cheklist",
+  "card_view": "cheklist",
+  "dur": 13.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.9,
+   "items": [
+    "+Решение принято",
+    "-Исполнение пока нет"
+   ],
+   "kick": "ЧТО ГОТОВО",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 9.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.3,
+   "items": [
+    "Война",
+    "Европейские интересы",
+    "Украинские требования",
+    "Военные расчёты",
+    "Взаимные угрозы"
+   ],
+   "kick": "ЧТО ВПЕРЕДИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "zal",
+  "card_view": "zal",
+  "dur": 11.61,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "НАСТОЯЩАЯ ПОЛИТИКА НАЧИНАЕТСЯ ЗДЕСЬ",
+   "words": [
+    "ИТОГИ",
+    "РАСЧЁТ"
+   ],
+   "sheets": [
+    "Арифметика уже посчитана",
+    "Решение давно принято",
+    "Калининград под усиленной защитой",
+    "Паритет: 650 против 800",
+    "Экономика — тоже оружие",
+    "Красная линия размыта"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 11.61,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
