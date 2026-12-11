@@ -54,6 +54,7 @@ import argparse
 import importlib.util
 import json
 import os
+import shutil
 import sys
 import urllib.request
 
@@ -219,6 +220,16 @@ def cmd_skachat(a):
         for i, url in enumerate(it.get("videos", [])):
             fn = os.path.join(a.проект, "dossier", "%s_%s_video%d.mp4" % (ch, pid, i))
             if os.path.isfile(fn) and os.path.getsize(fn) > 5000:
+                ok_video += 1
+                continue
+            # УЖЕ СКАЧАНО tg_media.py — НЕ КАЧАТЬ ВТОРОЙ РАЗ (11.12.2026,
+            # улов usuario-8b): `tg_media.py` кладёт то же видео в папку
+            # темы как `<ch>_<pid>_vid<i>.mp4` (другое имя, та же ссылка) —
+            # байт-идентичный файл, просто под чужим именем. Копируем его
+            # сюда вместо похода в сеть заново.
+            _уже = os.path.join(a.проект, "%s_%s_vid%d.mp4" % (ch, pid, i))
+            if os.path.isfile(_уже) and os.path.getsize(_уже) > 5000:
+                shutil.copy2(_уже, fn)
                 ok_video += 1
                 continue
             try:
