@@ -1,0 +1,86 @@
+{
+  "14": {
+    "text": {
+      "words": "ОТВЕТ ВАШИНГТОНА",
+      "color": "orange",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "кибербезопасность и терроризм",
+      "approved": true
+    }
+  },
+  "32": {
+    "text": {
+      "words": "КАЛИНИНГРАД",
+      "color": "red",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "предупреждение о цене",
+      "approved": true
+    }
+  },
+  "53": {
+    "text": {
+      "words": "АРИФМЕТИКА ЕВРОПЫ",
+      "color": "green",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "станки против ракет",
+      "approved": true
+    }
+  },
+  "9": {
+    "text": {
+      "words": "ТИХИЕ КАНАЛЫ",
+      "color": "orange",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "тайная дипломатия",
+      "approved": true
+    }
+  },
+  "46": {
+    "text": {
+      "words": "РЕСУРСЫ ЕВРОПЫ",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "промышленность и время",
+      "approved": true
+    }
+  },
+  "51": {
+    "text": {
+      "words": "ОБЫЧНЫЕ СИЛЫ",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "не только ядерный щит",
+      "approved": true
+    }
+  }
+}
