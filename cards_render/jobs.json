@@ -1,0 +1,40 @@
+[
+ {
+  "scene": 27,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.16,
+  "anim": 12.16,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_027.mp4",
+   "rows": [
+    "ни архивов, ни комиссий — пара ясных слов"
+   ],
+   "kick": "декабрь 2026",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.16,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "vyrezka.gazeta",
+  "card_view": "vyrezka",
+  "dur": 12.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_043.jpg",
+   "author": "ВЛАДИМИР ПУТИН",
+   "role": "о нескольких направлениях ответа",
+   "kick": "декабрь 2026",
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
