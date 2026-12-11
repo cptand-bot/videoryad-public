@@ -442,7 +442,17 @@ def step_overlays(proj, scenes_json):
     # же, как `.overlaid.*.json`: покрыли все сцены — повторять нечего.
     _capped_ids = set()
     if shard_n == 1:
-        for _f in glob.glob(os.path.join(clips, ".capped.*.json")):
+        # БАГ 11.12.2026 (живой случай ds-1-zaporozhe-panika-1212, падала 5
+        # раз подряд на «СУБТИТРЫ НЕ ДОЖГЛИСЬ, 0 из 71» несмотря на строку
+        # «вжигание отмечено... 71 сцен» минутой раньше в том же логе): шаблон
+        # `.capped.*.json` требует ВТОРУЮ точку между `*` и `json` — файл без
+        # шарда называется ровно `.capped.json` (эта же ветка, shard_n==1,
+        # пишет его ниже как `_capmark`), и под такой шаблон он никогда не
+        # подходит (`fnmatch('.capped.json', '.capped.*.json')` == False).
+        # Отметка писалась и тут же не находилась НИ разу — не гонка кэша,
+        # детерминированная ошибка шаблона. `.capped*.json` ловит и голый, и
+        # шардованный `.capped.<N>.json`.
+        for _f in glob.glob(os.path.join(clips, ".capped*.json")):
             try:
                 _d = json.load(open(_f, encoding="utf-8"))
                 _capped_ids |= {int(x) for x in (_d.get("вожжено") or [])}
@@ -475,7 +485,7 @@ def step_overlays(proj, scenes_json):
         _ass = [f for f in glob.glob(os.path.join(_capdir, "*.ass"))] if _capdir else []
         if _ass and _capped_ids:
             _ass_m = max(os.path.getmtime(f) for f in _ass)
-            _marks = glob.glob(os.path.join(clips, ".capped.*.json"))
+            _marks = glob.glob(os.path.join(clips, ".capped*.json"))
             if _marks and _ass_m > max(os.path.getmtime(f) for f in _marks) + 1:
                 _caps_newer = True
                 log("субтитры: captions.ass НОВЕЕ отметок вжигания — "
@@ -734,7 +744,7 @@ def step_deliver(proj, scenes_json):
     if glob.glob(os.path.join(proj, "*.ass")):
         _clips_dir = os.path.join(proj, "clips")
         _capped_ids = set()
-        for _f in glob.glob(os.path.join(_clips_dir, ".capped.*.json")):
+        for _f in glob.glob(os.path.join(_clips_dir, ".capped*.json")):
             try:
                 _d = json.load(open(_f, encoding="utf-8"))
                 _capped_ids |= {int(x) for x in (_d.get("вожжено") or [])}
