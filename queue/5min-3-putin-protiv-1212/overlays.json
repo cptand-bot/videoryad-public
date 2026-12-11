@@ -1,73 +1,87 @@
 {
- "anchor": "top",
- "1": {
-  "text": {
-   "words": "СЧЁТ ПОСЧИТАН",
-   "color": "yellow",
-   "pos": "tr",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "СЧЁТ ПОСЧИТАН",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "8": {
+    "text": {
+      "words": "13 ЛЕТ МОЛЧАНИЯ",
+      "color": "white",
+      "pos": "ml",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "19": {
+    "text": {
+      "words": "БУМАЖКИ НЕ СТОЯТ",
+      "color": "red",
+      "pos": "mr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "27": {
+    "text": {
+      "words": "КАЛИНИНГРАД УСИЛЯТ",
+      "color": "orange",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "33": {
+    "text": {
+      "words": "ТОЛЬКО СО СЛОВ",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "47": {
+    "text": {
+      "words": "БАЛАНС СМЕНИТСЯ",
+      "color": "green",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "50": {
+    "text": {
+      "words": "STORM SHADOW",
+      "color": "orange",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
   }
- },
- "8": {
-  "text": {
-   "words": "13 ЛЕТ МОЛЧАНИЯ",
-   "color": "white",
-   "pos": "ml",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
-  }
- },
- "19": {
-  "text": {
-   "words": "БУМАЖКИ НЕ СТОЯТ",
-   "color": "red",
-   "pos": "mr",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
-  }
- },
- "27": {
-  "text": {
-   "words": "КАЛИНИНГРАД УСИЛЯТ",
-   "color": "orange",
-   "pos": "tl",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
-  }
- },
- "33": {
-  "text": {
-   "words": "ТОЛЬКО СО СЛОВ",
-   "color": "yellow",
-   "pos": "tr",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
-  }
- },
- "47": {
-  "text": {
-   "words": "БАЛАНС СМЕНИТСЯ",
-   "color": "green",
-   "pos": "tc",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
-  }
- },
- "50": {
-  "text": {
-   "words": "STORM SHADOW",
-   "color": "orange",
-   "pos": "tl",
-   "sound": "pop",
-   "at": 0.6,
-   "scale": 1.0
-  }
- }
 }
