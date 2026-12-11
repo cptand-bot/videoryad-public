@@ -1,0 +1,109 @@
+[
+ {
+  "scene": 9,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 8.2,
+  "anim": 8.2,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_009.mp4",
+   "rows": [
+    "Иначе — рассуждения дилетантов",
+    "Предложено лично Макрону и Стармеру"
+   ],
+   "caption": "Путин: сравнить ядерные потенциалы, прежде чем угрожать России",
+   "side": "left",
+   "dur": 8.2,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 15.7,
+  "anim": 15.7,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_022.mp4",
+   "rows": [
+    "Макрон и Стармер могут просто сказать правду",
+    "Секретных документов для этого не нужно"
+   ],
+   "caption": "Путин: ничего не мешает лично заявить, что разговора не было",
+   "side": "right",
+   "dur": 15.7,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 14.1,
+  "anim": 14.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_037.mp4",
+   "rows": [
+    "Угроза уже не дипломатическая",
+    "Удар возможен сразу по нескольким фронтам"
+   ],
+   "caption": "Путин: Россия способна уничтожить агрессора по нескольким направлениям",
+   "side": "left",
+   "dur": 14.1,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 15.1,
+  "anim": 15.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_038.mp4",
+   "rows": [
+    "Назвал это паритетом"
+   ],
+   "caption": "Путин: у России 650 пусковых установок, у США — 800",
+   "side": "right",
+   "counter_total": "650",
+   "counter_unit": "УСТАНОВОК",
+   "counter_kick": "У РОССИИ",
+   "dur": 15.1,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 15.7,
+  "anim": 15.7,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_039.mp4",
+   "rows": [
+    "Предложил сравнить потенциалы",
+    "Иначе — рассуждения дилетантов"
+   ],
+   "caption": "Путин: тактический арсенал России больше, чем у всех стран НАТО вместе",
+   "side": "left",
+   "dur": 15.7,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
