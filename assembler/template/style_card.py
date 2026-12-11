@@ -392,47 +392,12 @@ def main():
         src = str(x.get("source", ""))
         if src.startswith("card") and int(x.get("id", -1)) != a.sid:
             others[int(x.get("id", 0))] = src.split(":", 1)[-1]
-    # НОРМА И ЗАЗОР БЕРУТСЯ ИЗ ОБЩЕГО СПИСКА ОБЯЗАТЕЛЬНЫХ (06.11). Пока они
-    # были константами здесь, одиннадцать обязательных элементов и норма
-    # «одна карточка на 15 сцен» противоречили друг другу: инструмент сам
-    # требовал поставить кадр и сам же ругался, что кадров больше нормы.
-    _norm, _gap = None, MIN_GAP
-    _ob = None
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import obyazatelno as _ob
-        _norm, _gap = _ob.норма(len(scenes)), _ob.зазор(len(scenes))
-    except Exception:
-        pass
-    norm = _norm if _norm else max(1, round(len(scenes) / PER_SCENES))
-    MIN_GAP_EFF = _gap
-    # ЗАЗОР СЧИТАЕМ ПО СЕМЬЯМ (06.11, улов `usuario-a3`): плоский зазор на
-    # ролике в 101 сцену отбивал законную пару «фото в окне» + «стена улик»
-    # через 6 сцен, и вкладка жала `--force` на ОБЯЗАТЕЛЬНОМ элементе.
-    def _gap_to(_sid_other):
-        try:
-            return _ob.зазор_вида(a.kind, len(scenes), others.get(_sid_other))
-        except Exception:
-            return MIN_GAP_EFF
-    near = [i for i in others if abs(i - a.sid) < _gap_to(i)]
-    if near:
-        msg = (f"карточка слишком близко к соседней (сцены {', '.join(map(str, sorted(near)))}): "
-               f"держим не меньше {MIN_GAP_EFF} сцен между любыми карточками.")
-        if not a.force:
-            _fail(2, msg, "  выбери сцену подальше или сними ключом --force")
-        print("ВНИМАНИЕ:", msg)
-    # ОДИН ВИД ПОДРЯД — ЭТО ПРЕЗЕНТАЦИЯ, А НЕ РОЛИК. Своя, более широкая
-    # дистанция: два списка тезисов через восемь сцен читаются как слайды.
-    same = [i for i, k in others.items()
-            if k == a.kind and abs(i - a.sid) < MIN_GAP_SAME_KIND]
-    if same:
-        msg = (f"такой же вид «{a.kind}» уже стоит рядом (сцены "
-               f"{', '.join(map(str, sorted(same)))}): одинаковые карточки ближе "
-               f"{MIN_GAP_SAME_KIND} сцен читаются как слайды презентации.")
-        if not a.force:
-            _fail(2, msg, "  возьми другой вид (bullets/forces/timeline) "
-                          "или сцену подальше, либо сними ключом --force")
-        print("ВНИМАНИЕ:", msg)
+    # РАССТОЯНИЕ МЕЖДУ КАРТОЧКАМИ (зазор) УБРАНО ЦЕЛИКОМ — его прямое слово
+    # 11.12.2026: «один и тот же вид вообще не может применяться дважды в
+    # ролике, никакого правила зазора быть не может». Повтор вида теперь
+    # держит только гейт «максимум один раз за ролик» (kartochki_srazu.py /
+    # obyazatelno.py check()), эта правка его не трогает. Снято тем же
+    # заходом, что и в `fullcycle/card_put.py`.
     # СТАРАЯ АРИФМЕТИЧЕСКАЯ НОРМА-КОРИДОР ОТМЕНЕНА ЦЕЛИКОМ 29.11.2026 его
     # прямым словом («количество карточек решает ТЕКСТ, не формула») и
     # удалена отсюда 10.12.2026, тоже его прямым словом — печать «при норме

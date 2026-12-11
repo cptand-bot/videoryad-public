@@ -140,6 +140,8 @@ template/grab_stream_frame.py
 template/grab_video_frame.py
 template/imena_pod_kadrom.py
 template/kadry_klon.py
+template/kadry_sverka.py
+cloud/sborka_status.sh
 template/karta_brifing_atoms.py
 template/karta_brifing_data/base_map.jpg
 template/karta_brifing_data/meta.json
