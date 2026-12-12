@@ -171,7 +171,8 @@ def chain_cards(out=None, t=None, kick="", channel="", watermark="",
     """D16-Ш3. До пяти карточек в ряд, связаны пунктиром. --kadr «путь.jpg=
     подпись», повторить 2-5 раз (путь можно пустым — тогда просто бумажный
     бланк с подписью)."""
-    kadry = list(kadry or [])[:5] or [("", "ПУБЛИКАЦИЯ %d" % (i + 1)) for i in range(5)]
+    kadry = [tuple((str(p).split("=", 1) + [""])[:2]) for p in (kadry or [])][:5] \
+        or [("", "ПУБЛИКАЦИЯ %d" % (i + 1)) for i in range(5)]
     acc = _accent(channel)
     img = _bg(17)
     n = len(kadry)
@@ -204,6 +205,13 @@ def chrono_frame(out=None, t=None, video="", photo="", kick="", title="",
     """D16-Ш4. Телефон с видео/фото в рамке + счётчик секунд и полоса хода —
     «разбор по секундам», не только по датам. --video/--photo — материал,
     --counter-total — длительность в секундах (по умолчанию длина видео)."""
+    if counter_total is not None and str(counter_total).strip():
+        try:
+            counter_total = float(str(counter_total).replace(",", "."))
+        except ValueError:
+            counter_total = None
+    else:
+        counter_total = None
     img = _bg(21)
     PH_W, PH_H = 540, 960
     cx = W * 0.26 if side != "left" else W * 0.74
@@ -323,7 +331,8 @@ def dossier_empty(out=None, t=None, title="", rows=None, kick="", channel="",
     """D16-Ш8. Карточка-досье с пустыми строками рядом с силуэтом-заглушкой
     и знаком вопроса. --title — шапка («женщина во главе России»), --row
     «поле=значение» (пусто — просто черта, значение — красным)."""
-    rows = list(rows or []) or [("ИМЯ", ""), ("ВОЗРАСТ", ""), ("СЕМЬЯ", ""), ("ГОД", "")]
+    rows = [tuple((str(r).split("=", 1) + [""])[:2]) for r in (rows or [])] \
+        or [("ИМЯ", ""), ("ВОЗРАСТ", ""), ("СЕМЬЯ", ""), ("ГОД", "")]
     acc = _accent(channel)
     img = _bg(33)
     # силуэт слева
@@ -725,6 +734,13 @@ def timer_overlay(out=None, t=None, photo="", video="", counter_total=None,
     """D16-Ш20. Телефонная рамка с видео/фото + бегущий счётчик времени и
     тонкая полоса хода. --video/--photo — материал, --counter-total —
     длина ролика в секундах (значение «сейчас» — половина)."""
+    if counter_total is not None and str(counter_total).strip():
+        try:
+            counter_total = float(str(counter_total).replace(",", "."))
+        except ValueError:
+            counter_total = None
+    else:
+        counter_total = None
     acc = _accent(channel)
     img = _bg(81)
     PH_W, PH_H = 540, 960
