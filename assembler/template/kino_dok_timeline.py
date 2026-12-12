@@ -117,9 +117,12 @@ def _parse_year(s, default=0):
 
 def shkala_vremeni(out=None, t=None, marks=None, spans=None, thumbs=None,
                     lo=None, hi=None, kick="", channel="", watermark="",
-                    dur=6.0, sfx=None, **_):
+                    photo=None, dur=6.0, sfx=None, **_):
     """D16. --mark «ГОД=подпись» (2-6), --span «ГОД0=ГОД1=подпись[=broken]»
-    (0-2), --thumb «ГОД=путь.jpg» (0-4, мелкий материал георадара)."""
+    (0-2), --thumb «ГОД=путь.jpg» (0-4, мелкий материал георадара).
+    --photo «путь.jpg» — большой кадр НАД осью (12.12.2026, его слово:
+    «верхняя часть пустая, туда тоже нужно что-то ложить» — одна ось лет
+    без иллюстрации наверху читалась пустой половиной карточки)."""
     marks = marks or []
     spans = spans or []
     thumbs = thumbs or []
@@ -141,6 +144,22 @@ def shkala_vremeni(out=None, t=None, marks=None, spans=None, thumbs=None,
 
     img = _studio_bg().convert("RGBA")
     d = ImageDraw.Draw(img)
+
+    # БОЛЬШОЙ КАДР НАД ОСЬЮ — верхние две трети иначе пустуют (12.12.2026).
+    if photo and os.path.isfile(photo):
+        kp = smoother(seg(real_t, 0.0, 0.4))
+        if kp > 0:
+            px0, py0, px1, py1 = SAFE_X, 130, W - SAFE_X, tl_y - 110
+            try:
+                ph_im = _cover(Image.open(photo).convert("RGB"), (px1 - px0, py1 - py0))
+                panel = Image.new("RGBA", (px1 - px0 + 4, py1 - py0 + 4), GREY2 + (255,))
+                panel.paste(ph_im, (2, 2))
+                ap = panel.split()[3].point(lambda v: int(v * kp))
+                panel.putalpha(ap)
+                img.alpha_composite(panel, (px0 - 2, py0 - 2))
+            except Exception:
+                pass
+
     a = int(255 * clamp(k_axis * 2))
     xe = tl_x0 + (tl_x1 - tl_x0) * out_cubic(k_axis)
     d.rectangle([tl_x0, tl_y, xe, tl_y + 2], fill=GREY2 + (a,))
