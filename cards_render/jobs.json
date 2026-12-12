@@ -1,0 +1,37 @@
+[
+ {
+  "scene": 14,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 5.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Подпишитесь: дальше подсчёты соединяются с недрами",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "pereskaz",
+  "card_view": "pereskaz",
+  "dur": 12.02,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.02,
+   "items": [
+    "Перестать воевать",
+    "Наладить безопасность",
+    "Построить инфраструктуру",
+    "Запустить добычу"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
