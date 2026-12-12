@@ -764,10 +764,20 @@ def step_deliver(proj, scenes_json):
 
 
 def step_dashboard(proj, scenes_json):
+    """Best-effort HTML snapshot for later review — NOT a gate. step_deliver
+    above is the one true pass/fail verdict on the finished file (12.12.2026,
+    улов `andrey6908`: review.py отказал тут из-за kadry_sverka, у которого
+    нет способа увидеть локальную отметку этого прогона, и уронил ВЕСЬ job —
+    видео при этом уже было принято step_deliver и лежало в релизе; ждали
+    зря). Крах здесь не должен топить уже принятый файл — логируем и идём
+    дальше, пусть qa/report/release всё равно случатся."""
     prefix = os.path.splitext(os.path.basename(scenes_json))[0]
-    run(["python3", os.path.join(TPL, "review.py"), scenes_json,
-         os.path.join(proj, "images"),
-         os.path.join(proj, f"{prefix}-дашборд.html")], cwd=proj)
+    try:
+        run(["python3", os.path.join(TPL, "review.py"), scenes_json,
+             os.path.join(proj, "images"),
+             os.path.join(proj, f"{prefix}-дашборд.html")], cwd=proj)
+    except SystemExit as e:
+        log(f"!! снимок дашборда не собрался (не блокирую — файл уже принят step_deliver): {e}")
 
 
 # ---------------------------------------------------------------- QA report
