@@ -1,0 +1,21 @@
+[
+ {
+  "scene": 52,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 16.16,
+  "anim": 16.16,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_052.jpg",
+   "rows": [
+    "Эфир|Бутусов о преимуществе России"
+   ],
+   "side": "right",
+   "dur": 16.164,
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
