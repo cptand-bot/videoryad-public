@@ -13,8 +13,8 @@
    "start_sec": 5.803,
    "duration_sec": 13.988,
    "text": "",
-   "source": "card:quote",
-   "source_query": "карточка «quote» — кадр рисуется в облаке, фетч не нужен"
+   "source": "card:zastavka",
+   "source_query": "карточка «zastavka» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 3,
@@ -120,7 +120,7 @@
    "duration_sec": 8.704,
    "text": "",
    "source": "web_search",
-   "source_query": "Киев заявление возвращение литиевого месторождения Донецкая область",
+   "source_query": "Покровск Мирноград литиевое месторождение Донецкая область карта",
    "fx": "stamps"
   },
   {
@@ -203,7 +203,7 @@
    "duration_sec": 15.749,
    "text": "",
    "source": "web_search",
-   "source_query": "ВСУ нехватка личного состава удержание территории операция Вивальди",
+   "source_query": "украинские военные позиция окоп зима оборона",
    "fx": "wipe"
   },
   {
@@ -211,16 +211,16 @@
    "start_sec": 256.347,
    "duration_sec": 13.678,
    "text": "",
-   "source": "local_donor",
-   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_003.mp4"
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 27,
    "start_sec": 270.025,
    "duration_sec": 16.579,
    "text": "",
-   "source": "card:paper_typed",
-   "source_query": "карточка «paper_typed» — кадр рисуется в облаке, фетч не нужен"
+   "source": "card:kartoteka",
+   "source_query": "карточка «kartoteka» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 28,
@@ -244,8 +244,8 @@
    "start_sec": 322.144,
    "duration_sec": 12.331,
    "text": "",
-   "source": "local_donor",
-   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_004.mp4"
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 31,
@@ -294,7 +294,7 @@
    "duration_sec": 22.692,
    "text": "",
    "source": "web_search",
-   "source_query": "заседание сейма Польши депутаты зал пленарное"
+   "source_query": "сейм Польши зал пленарных заседаний Варшава"
   },
   {
    "id": 37,
@@ -318,9 +318,8 @@
    "start_sec": 440.891,
    "duration_sec": 12.227,
    "text": "",
-   "source": "local_donor",
-   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_005.mp4",
-   "fx": "subscribe"
+   "source": "card:video_okno_dannye",
+   "source_query": "карточка «video_okno_dannye» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 40,
@@ -361,16 +360,16 @@
    "duration_sec": 24.246,
    "text": "",
    "source": "web_search",
-   "source_query": "украинские морские дроны Средиземное море удар по кораблю"
+   "source_query": "украинские морские дроны Средиземное море удар по кораблю",
+   "fx": "depth"
   },
   {
    "id": 45,
    "start_sec": 534.663,
    "duration_sec": 10.88,
    "text": "",
-   "source": "local_donor",
-   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_006.mp4",
-   "fx": "depth"
+   "source": "card:video_okno_dannye",
+   "source_query": "карточка «video_okno_dannye» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 46,
@@ -425,9 +424,8 @@
    "start_sec": 606.78,
    "duration_sec": 16.164,
    "text": "",
-   "source": "local_donor",
-   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_007.mp4",
-   "fx": "subscribe"
+   "source": "card:video_okno_dannye",
+   "source_query": "карточка «video_okno_dannye» — кадр рисуется в облаке, фетч не нужен"
   },
   {
    "id": 53,
