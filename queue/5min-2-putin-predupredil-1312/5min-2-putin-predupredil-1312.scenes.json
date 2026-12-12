@@ -1,0 +1,630 @@
+{
+ "channel": "5 МИНУТ",
+ "scenes": [
+  {
+   "id": 1,
+   "start_sec": 0.0,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Владимир Путин заявление Кремль декабрь 2026"
+  },
+  {
+   "id": 2,
+   "start_sec": 10.0,
+   "duration_sec": 13.8,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Киев здание Кабинета министров Украины 2026"
+  },
+  {
+   "id": 3,
+   "start_sec": 23.8,
+   "duration_sec": 11.76,
+   "text": "",
+   "source": "card:slope",
+   "source_query": "карточка «slope» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 4,
+   "start_sec": 35.56,
+   "duration_sec": 9.746,
+   "text": "",
+   "source": "card:zal_g18",
+   "source_query": "карточка «zal_g18» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 5,
+   "start_sec": 45.31,
+   "duration_sec": 10.974,
+   "text": "",
+   "source": "card:zal_shkala",
+   "source_query": "карточка «zal_shkala» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Счёт за армию на десять лет",
+    "value": "10 лет",
+    "value_sub": "расходы вперёд"
+   }
+  },
+  {
+   "id": 6,
+   "start_sec": 56.28,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "card:bars",
+   "source_query": "карточка «bars» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "bars",
+    "код": "A4",
+    "kick": "ЧИСЛЕННОСТЬ АРМИИ",
+    "title": "Войска Украины после войны",
+    "watermark": "5 МИНУТ",
+    "anim": 10.0
+   }
+  },
+  {
+   "id": 7,
+   "start_sec": 66.28,
+   "duration_sec": 9.716,
+   "text": "",
+   "source": "card:polosy",
+   "source_query": "карточка «polosy» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 8,
+   "start_sec": 76.0,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "card:zal_schetchik",
+   "source_query": "карточка «zal_schetchik» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 9,
+   "start_sec": 86.0,
+   "duration_sec": 12.32,
+   "text": "",
+   "source": "card:waterfall",
+   "source_query": "карточка «waterfall» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 10,
+   "start_sec": 98.32,
+   "duration_sec": 13.44,
+   "text": "",
+   "source": "card:mehanizm",
+   "source_query": "карточка «mehanizm» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 11,
+   "start_sec": 111.76,
+   "duration_sec": 12.559,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/sRZtbqOQ2ZSkK_ObsIuCGTKikZqJZHXD9C9oS10VunhkVS9otnQZqN2pu-_7VpzxCFYI0KnuRvuyA05X3o5_UU17f4ru9PS8NQgr_-VzdCN6vRPyFPYRad8TVYeZvRCbCyl8hL-JMzwuWjMKlcqxCTP9ohbtClLlmajfa7RA_9A1u7cOZ-IjI8FsBvuIMyz54cIYC2tQMPsdT3dNhJLvEZhusLfPVZENuOO4M4uIOMlBteBum2HLba-ot34lK_kst2tGYWafgATh0HCJnFQ4PYEIFxqqK-FENBYn_3YlCnM_6-Mvj2lTdG_1g7w9zDRWC1ynFtolkAyA70FyrZ5tzg.jpg"
+  },
+  {
+   "id": 12,
+   "start_sec": 124.31,
+   "duration_sec": 9.672,
+   "text": "",
+   "source": "card:tv_v_komnate",
+   "source_query": "карточка"
+  },
+  {
+   "id": 13,
+   "start_sec": 133.99,
+   "duration_sec": 12.969,
+   "text": "",
+   "source": "card:prohod",
+   "source_query": "карточка «prohod» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 14,
+   "start_sec": 146.96,
+   "duration_sec": 12.312,
+   "text": "",
+   "source": "card:repliki",
+   "source_query": "карточка «repliki» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 15,
+   "start_sec": 159.27,
+   "duration_sec": 9.64,
+   "text": "",
+   "source": "card:zal_slova",
+   "source_query": "карточка «zal_slova» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Союзники не договорились",
+    "na_polu": "РАЗДРАЙ"
+   }
+  },
+  {
+   "id": 16,
+   "start_sec": 168.91,
+   "duration_sec": 9.761,
+   "text": "",
+   "source": "card:otbivka",
+   "source_query": "карточка «otbivka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 17,
+   "start_sec": 178.67,
+   "duration_sec": 9.439,
+   "text": "",
+   "source": "card:paper_typed",
+   "source_query": "карточка «paper_typed» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 18,
+   "start_sec": 188.11,
+   "duration_sec": 12.401,
+   "text": "",
+   "source": "card:dossier",
+   "source_query": "карточка"
+  },
+  {
+   "id": 19,
+   "start_sec": 200.51,
+   "duration_sec": 12.122,
+   "text": "",
+   "source": "card:map",
+   "source_query": "карточка «map» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 20,
+   "start_sec": 212.63,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "card:zal_pol",
+   "source_query": "карточка «zal_pol» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Военная функция не исчезает",
+    "na_polu": "СДЕРЖИВАНИЕ"
+   }
+  },
+  {
+   "id": 21,
+   "start_sec": 222.63,
+   "duration_sec": 10.0,
+   "text": "",
+   "source": "card:krupnoe_chislo",
+   "source_query": "карточка «krupnoe_chislo» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 22,
+   "start_sec": 232.63,
+   "duration_sec": 9.683,
+   "text": "",
+   "source": "card:pereskaz",
+   "source_query": "карточка «pereskaz» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 23,
+   "start_sec": 242.31,
+   "duration_sec": 9.597,
+   "text": "",
+   "source": "card:doc",
+   "source_query": "карточка «doc» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 24,
+   "start_sec": 251.91,
+   "duration_sec": 12.561,
+   "text": "",
+   "source": "card:network",
+   "source_query": "карточка «network» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 25,
+   "start_sec": 264.47,
+   "duration_sec": 9.439,
+   "text": "",
+   "source": "card:film",
+   "source_query": "карточка «film» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 26,
+   "start_sec": 273.91,
+   "duration_sec": 11.175,
+   "text": "",
+   "source": "card:wall",
+   "source_query": "карточка"
+  },
+  {
+   "id": 27,
+   "start_sec": 285.09,
+   "duration_sec": 11.102,
+   "text": "",
+   "source": "card:poster",
+   "source_query": "карточка"
+  },
+  {
+   "id": 28,
+   "start_sec": 296.19,
+   "duration_sec": 11.777,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Владимир Мединский переговоры Абу-Даби ноябрь 2026",
+   "card_args": {
+    "text": "Из списка выбрали только часть",
+    "value": "117 из 1175",
+    "value_sub": "выбор Киева"
+   }
+  },
+  {
+   "id": 29,
+   "start_sec": 307.97,
+   "duration_sec": 11.904,
+   "text": "",
+   "source": "card:zal_g44",
+   "source_query": "карточка «zal_g44» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 30,
+   "start_sec": 319.87,
+   "duration_sec": 10.801,
+   "text": "",
+   "source": "card:vyrezka",
+   "source_query": "карточка"
+  },
+  {
+   "id": 31,
+   "start_sec": 330.67,
+   "duration_sec": 12.558,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Александр Сырский Великобритания визит 2026"
+  },
+  {
+   "id": 32,
+   "start_sec": 343.23,
+   "duration_sec": 11.165,
+   "text": "",
+   "source": "card:forces",
+   "source_query": "карточка «forces» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "forces",
+    "kick": "РАССТАНОВКА СИЛ",
+    "lines": [
+     "обвиняет Запад в медлительности",
+     "долго готовится к войне",
+     "наступает на двух направлениях"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 11.16
+   }
+  },
+  {
+   "id": 33,
+   "start_sec": 354.39,
+   "duration_sec": 13.6,
+   "text": "",
+   "source": "card:dokument_podsvetka",
+   "source_query": "карточка «dokument_podsvetka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 34,
+   "start_sec": 367.99,
+   "duration_sec": 11.6,
+   "text": "",
+   "source": "card:photo",
+   "source_query": "карточка"
+  },
+  {
+   "id": 35,
+   "start_sec": 379.59,
+   "duration_sec": 12.4,
+   "text": "",
+   "source": "card:kartochka_naklon",
+   "source_query": "карточка «kartochka_naklon» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 36,
+   "start_sec": 391.99,
+   "duration_sec": 11.411,
+   "text": "",
+   "source": "card:zal_efir",
+   "source_query": "карточка «zal_efir» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Российский потенциал недооценивать нельзя",
+    "say": "Наступление способно расшириться",
+    "author": "Александр Сырский"
+   }
+  },
+  {
+   "id": 37,
+   "start_sec": 403.4,
+   "duration_sec": 11.229,
+   "text": "",
+   "source": "card:stroki_faktov",
+   "source_query": "карточка «stroki_faktov» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 38,
+   "start_sec": 414.63,
+   "duration_sec": 11.309,
+   "text": "",
+   "source": "card:pismo",
+   "source_query": "карточка «pismo» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 39,
+   "start_sec": 425.94,
+   "duration_sec": 12.24,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/BWMlQSirUIun3_gbxlPboegTZ9mCUU5H-ptVozEV5XAwoOpBQZG2XWZTleYF0kxT2jYYZo4Sudsq7JwI0DkP5g55umYhcbgpEVUS4A521NAtB-e4uGhE22CfCB8Abcp682DkmtKrmsdXG8u9ow9dijn01O3EzAP3XPEatVSnCf52wBflf7ShDclPtWUzsn4aACpEWTLK6GixiucvTd8r7oaCMBgkyqpnSaYZS3UidL7lcJHQRmp7G5J6v66biecIQCiWhXIvO3n8v0lWA_xCSvD4p9jwf_7ONhSybb3s3dgYlWnespkBPVO6bXmIRqIEVJ4_VwtUbGOUGLBOMyOWIg.jpg"
+  },
+  {
+   "id": 40,
+   "start_sec": 438.18,
+   "duration_sec": 13.003,
+   "text": "",
+   "source": "card:split",
+   "source_query": "карточка"
+  },
+  {
+   "id": 41,
+   "start_sec": 451.19,
+   "duration_sec": 12.355,
+   "text": "",
+   "source": "card:tape",
+   "source_query": "карточка «tape» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 42,
+   "start_sec": 463.54,
+   "duration_sec": 13.12,
+   "text": "",
+   "source": "card:otschet_dney",
+   "source_query": "карточка «otschet_dney» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 43,
+   "start_sec": 476.66,
+   "duration_sec": 11.762,
+   "text": "",
+   "source": "card:timeline",
+   "source_query": "карточка «timeline» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "timeline",
+    "title": "Два стола переговоров",
+    "lines": [
+     "хочет стол по Украине",
+     "хочет стол по всей Европе",
+     "Россия как равный участник"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 11.76
+   }
+  },
+  {
+   "id": 44,
+   "start_sec": 488.42,
+   "duration_sec": 12.748,
+   "text": "",
+   "source": "card:duel",
+   "source_query": "карточка «duel» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 45,
+   "start_sec": 501.17,
+   "duration_sec": 11.28,
+   "text": "",
+   "source": "card:dok_word",
+   "source_query": "карточка «dok_word» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 46,
+   "start_sec": 512.45,
+   "duration_sec": 13.36,
+   "text": "",
+   "source": "card:tezisy_nomer",
+   "source_query": "карточка «tezisy_nomer» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 47,
+   "start_sec": 525.81,
+   "duration_sec": 11.12,
+   "text": "",
+   "source": "card:nochnoy_dom",
+   "source_query": "карточка «nochnoy_dom» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 48,
+   "start_sec": 536.93,
+   "duration_sec": 12.08,
+   "text": "",
+   "source": "card:strike",
+   "source_query": "карточка «strike» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 49,
+   "start_sec": 549.01,
+   "duration_sec": 12.037,
+   "text": "",
+   "source": "card:stena_ulik",
+   "source_query": "карточка"
+  },
+  {
+   "id": 50,
+   "start_sec": 561.05,
+   "duration_sec": 13.36,
+   "text": "",
+   "source": "card:liniya_do_daty",
+   "source_query": "карточка «liniya_do_daty» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 51,
+   "start_sec": 574.41,
+   "duration_sec": 10.8,
+   "text": "",
+   "source": "card:marker_serif",
+   "source_query": "карточка «marker_serif» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 52,
+   "start_sec": 585.21,
+   "duration_sec": 12.238,
+   "text": "",
+   "source": "card:zal",
+   "source_query": "карточка «zal» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 53,
+   "start_sec": 597.45,
+   "duration_sec": 12.323,
+   "text": "",
+   "source": "card:pie",
+   "source_query": "карточка «pie» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 54,
+   "start_sec": 609.77,
+   "duration_sec": 12.959,
+   "text": "",
+   "source": "card:globus_map",
+   "source_query": "карточка «globus_map» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 55,
+   "start_sec": 622.73,
+   "duration_sec": 11.329,
+   "text": "",
+   "source": "card:tribuna",
+   "source_query": "карточка «tribuna» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 56,
+   "start_sec": 634.06,
+   "duration_sec": 12.244,
+   "text": "",
+   "source": "card:device",
+   "source_query": "карточка"
+  },
+  {
+   "id": 57,
+   "start_sec": 646.3,
+   "duration_sec": 12.236,
+   "text": "",
+   "source": "card:zal_ekran",
+   "source_query": "карточка «zal_ekran» — кадр рисуется в облаке, фетч не нужен",
+   "card_args": {
+    "text": "Противостояние меняет форму",
+    "say": "Самые жёсткие ответные меры",
+    "author": "Владимир Путин"
+   }
+  },
+  {
+   "id": 58,
+   "start_sec": 658.54,
+   "duration_sec": 12.88,
+   "text": "",
+   "source": "card:karta_brifing",
+   "source_query": "карточка «karta_brifing» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 59,
+   "start_sec": 671.42,
+   "duration_sec": 12.626,
+   "text": "",
+   "source": "card:lenta",
+   "source_query": "карточка «lenta» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 60,
+   "start_sec": 684.04,
+   "duration_sec": 11.854,
+   "text": "",
+   "source": "card:relsy",
+   "source_query": "карточка «relsy» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 61,
+   "start_sec": 695.9,
+   "duration_sec": 11.956,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Джаред Кушнер заявление декабрь 2026"
+  },
+  {
+   "id": 62,
+   "start_sec": 707.85,
+   "duration_sec": 12.64,
+   "text": "",
+   "source": "card:slider",
+   "source_query": "карточка «slider» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "slider",
+    "код": "A5",
+    "kick": "ВИЛКА РАСХОДОВ",
+    "watermark": "5 МИНУТ",
+    "anim": 12.64
+   }
+  },
+  {
+   "id": 63,
+   "start_sec": 720.49,
+   "duration_sec": 12.24,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка"
+  },
+  {
+   "id": 64,
+   "start_sec": 732.73,
+   "duration_sec": 11.12,
+   "text": "",
+   "source": "card:quote",
+   "source_query": "карточка «quote» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 65,
+   "start_sec": 743.85,
+   "duration_sec": 11.2,
+   "text": "",
+   "source": "card:video_okno_dannye",
+   "source_query": "карточка"
+  },
+  {
+   "id": 66,
+   "start_sec": 755.05,
+   "duration_sec": 11.083,
+   "text": "",
+   "source": "card:karta_koltso",
+   "source_query": "карточка «karta_koltso» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 67,
+   "start_sec": 766.14,
+   "duration_sec": 11.52,
+   "text": "",
+   "source": "card:shkala_vremeni",
+   "source_query": "карточка «shkala_vremeni» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 68,
+   "start_sec": 777.66,
+   "duration_sec": 10.8,
+   "text": "",
+   "source": "card:pull",
+   "source_query": "карточка «pull» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 69,
+   "start_sec": 788.46,
+   "duration_sec": 11.52,
+   "text": "",
+   "source": "card:vyrezka_kontur",
+   "source_query": "карточка"
+  },
+  {
+   "id": 70,
+   "start_sec": 799.98,
+   "duration_sec": 10.425,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ПЕРСОНЫ/ПУТИН"
+  }
+ ]
+}
