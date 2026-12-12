@@ -1475,6 +1475,9 @@ def main():
                          "режим при комплекте 56 — иначе 56 вызовов руками")
     ap.add_argument("--limit", type=int, default=0,
                     help="поставить не больше N карточек (0 — сколько получится)")
+    ap.add_argument("--hvost-ok", action="store_true",
+                    help="разрешить обрывок фразы на каждой карточке (сцены "
+                         "клона — окна по времени, не по предложению)")
     a = ap.parse_args()
 
     if not os.path.isfile(a.scenes):
@@ -1783,7 +1786,8 @@ def main():
         поставлено, отказы = 0, []
         _ok_sceny = set()
         for ном, вид, т, кл in назначенные:
-            r = subprocess.run([sys.executable, CARD_PUT, a.scenes, str(ном), вид] + кл,
+            _кл = кл + (["--hvost-ok"] if a.hvost_ok else [])
+            r = subprocess.run([sys.executable, CARD_PUT, a.scenes, str(ном), вид] + _кл,
                                capture_output=True, text=True)
             if r.returncode == 0:
                 поставлено += 1

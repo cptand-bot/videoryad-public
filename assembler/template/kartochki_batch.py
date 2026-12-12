@@ -604,7 +604,7 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
     # один из двух» в своём main()). Та же логика — «rows» у этого вида
     # заменяется картой места (--map-lon/--map-lat), сюда пока не дотянуто
     # за отсутствием живого случая.
-    if вид == "video_okno":
+    if вид in ("video_okno", "tv_v_komnate"):
         if "video" in стоит and "photo" in обязательные:
             стоит.add("photo")
         elif "photo" in стоит and "video" in обязательные:
