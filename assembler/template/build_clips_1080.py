@@ -792,15 +792,21 @@ def main():
                   # засвет (A73, 06.11) — на всех каналах, см. fx_put.py
                   "flash": ("ПЛАНЕТА", "5 МИНУТ", "ОЛЬКА",
                             "ДИПЛОМАТИЯ СИЛЫ", "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО")}
+        _fx_default = ("ПЛАНЕТА",)
         try:
             sys.path.insert(0, HERE)
             import fx_put as _fxp
             _allow = dict(_fxp.CHANNEL_FX)
+            # 12.12.2026 (улов usuario-99, та же мина второй раз): дефолт
+            # здесь был своей копией ("ПЛАНЕТА",), не знавшей про
+            # расширение `fx_put.DEFAULT_CHANNELS` 04.12 — читаем его
+            # оттуда же, одним источником правды.
+            _fx_default = tuple(getattr(_fxp, "DEFAULT_CHANNELS", _fx_default))
         except Exception as _e:
             print("  !! таблицу каналов беру запасную (%s)" % _e)
         _want = [(i, k) for i, k in _want
                  if _ch in tuple(x.upper().replace("Ё", "Е")
-                                 for x in _allow.get(k, ("ПЛАНЕТА",)))]
+                                 for x in _allow.get(k, _fx_default))]
         _plan = bool(_want)
         if not _plan:
             print("эффекты: канал «%s» — НЕ ставлю (его слово 03.11: только "

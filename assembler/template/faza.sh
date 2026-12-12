@@ -1636,9 +1636,46 @@ posle_fetcha)
         # дашборд (review.py --live) и часть сит смотрят только $PROJ/images
         # буквально — 11 сцен показывали «ждём кадра» при реально готовых
         # карточках. Сводим defensively, как и у фетча.
+        # СВОД ТОЛЬКО card:-СЦЕН (12.12.2026, улов usuario-a3). Было:
+        # `cp -n "$PROJ-cloud/images"/*` слепо тащил ВСЁ, что лежит в
+        # `-cloud/images` — включая уже корректно зафетченные БИБЛИОТЕЧНЫЕ
+        # (local_library) кадры, если их копия по какой-то причине тоже
+        # осела в `-cloud/images` (общая папка облачного забора на той же
+        # трубе). `-n` не перезаписывает УЖЕ СУЩЕСТВУЮЩИЙ файл в `images/`,
+        # но если порядок шагов другой (карточки сведены РАНЬШЕ, чем
+        # библиотечный кадр лёг в `images/`), заглушка карточки садится
+        # первой, а настоящий библиотечный кадр её уже не перетирает —
+        # найдено на сценах 5 и 8 живого ролика (md5/контрольные листы).
+        # Фикс: сводим ТОЛЬКО файлы, чей scene id размечен в scenes.json
+        # как `card:` — ровно то, что реально рисует cards_cloud.py,
+        # ничего больше.
         if [ -d "$PROJ-cloud/images" ]; then
-            cp -n "$PROJ-cloud/images"/* "$PROJ/images/" 2>/dev/null || true
-            echo "[ОК]    карточки сведены в images/ из $PROJ-cloud/images (если там что-то было)"
+            python3 - "$SCENES" "$PROJ-cloud/images" "$PROJ/images" <<'PYSYNC'
+import json, os, shutil, sys
+scenes_path, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
+d = json.load(open(scenes_path, encoding="utf-8"))
+sc = d["scenes"] if isinstance(d, dict) else d
+card_ids = {int(s.get("id", -1)) for s in sc
+            if str(s.get("source", "")).startswith("card:")}
+n = 0
+for fn in os.listdir(src):
+    base = os.path.splitext(fn)[0]
+    if not base.startswith("scene_"):
+        continue
+    try:
+        sid = int(base.split("_", 1)[1])
+    except ValueError:
+        continue
+    if sid not in card_ids:
+        continue
+    dst_f = os.path.join(dst, fn)
+    if os.path.exists(dst_f):
+        continue
+    shutil.copy2(os.path.join(src, fn), dst_f)
+    n += 1
+print("    карточек сведено в images/ из -cloud/images: %d (только card:-сцены)" % n)
+PYSYNC
+            echo "[ОК]    карточки сведены в images/ из $PROJ-cloud/images"
         fi
         # ЗАГЛУШКА .jpg РЯДОМ С ГОТОВЫМ .mp4 НА ОДНОЙ card:-СЦЕНЕ (17.11,
         # улов usuario-e1: autodedup по похожести ловит это не всегда —

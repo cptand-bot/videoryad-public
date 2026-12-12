@@ -634,8 +634,16 @@ def main():
         # списком видов): таблица была переписана здесь руками, и `flash`,
         # разрешённый на всех каналах, отбивался на «5 МИНУТ» как чужой.
         _allow = {"subscribe2": ("5 МИНУТ",)}
+        _fx_default = ("ПЛАНЕТА",)
         try:
             _allow = dict(_fx_mod.CHANNEL_FX)
+            # 12.12.2026 (улов usuario-99): дефолт был СВОЕЙ копией
+            # ("ПЛАНЕТА",) и не знал про расширение `fx_put.DEFAULT_CHANNELS`
+            # 04.12 (wipe/panels/mosaic/depth/tear и т.п. на все каналы) —
+            # для видов без явного ключа в CHANNEL_FX приёмка их всё равно
+            # отбивала на «5 МИНУТ»/«ДИПЛОМАТИЯ СИЛЫ». Берём дефолт тоже у
+            # `fx_put.py`, как уже сделано в `obyazatelno.py`.
+            _fx_default = tuple(getattr(_fx_mod, "DEFAULT_CHANNELS", _fx_default))
         except Exception:
             pass
         _wrong = [sc.get("id") for sc in scenes
@@ -644,7 +652,7 @@ def main():
                       x.upper().replace("Ё", "Е")
                       for x in _allow.get(
                           str(sc.get("fx", "")).strip().lower(),
-                          ("ПЛАНЕТА",)))]
+                          _fx_default))]
         if _wrong:
             bad.append("на сценах %s стоят эффекты, которых на канале «%s» "
                        "нет: у каждого канала свой набор (кнопка вида 2 — "

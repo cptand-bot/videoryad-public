@@ -83,7 +83,16 @@ def _catalog():
     import style_card
     import element_put
 
-    banned = {"dok_title", "pechat", "zal_kub"}
+    # БАН — ОДИН СПИСОК НА ВСЕХ, НЕ ДВА (12.12.2026, улов usuario-d0:
+    # `nochnoy_dom` забанен в `obyazatelno.py`, а здесь жил СВОЙ отдельный
+    # хардкод `banned`, который про него не знал — каталог продолжал
+    # предлагать забаненный вид). Берём список прямо у obyazatelno.py,
+    # второй копии больше нет.
+    try:
+        _ob = _load("_obyaz", os.path.join(HERE, "obyazatelno.py"))
+        banned = set(_ob.ИСКЛЮЧЕНЫ_НАВСЕГДА)
+    except Exception:
+        banned = {"dok_title", "pechat", "zal_kub", "nochnoy_dom"}  # запасной список
     out = {}
     for view, (fields, _min, desc) in card_put.VIEWS.items():
         if view in banned:
@@ -277,6 +286,21 @@ def cmd_list(a):
 
 def cmd_sopostav(a):
     reshenie = json.load(open(a.sopostav, encoding="utf-8"))
+    # ПРОВЕРКА ФОРМАТА ЗДЕСЬ, А НЕ ПОЗЖЕ (12.12.2026, улов usuario-d0):
+    # каждое значение обязано быть словарём {"как":..., "причина":...}, а
+    # не голой строкой — иначе самопроверка падала НАМНОГО позже с сырым
+    # `'str' object has no attribute 'get'`, непонятным без чтения кода.
+    # Один лишний круг на это уже стоил времени — отказ должен быть сразу
+    # и по-русски, с примером правильного формата.
+    _не_словарь = [f for f, v in reshenie.items() if not isinstance(v, dict)]
+    if _не_словарь:
+        sys.exit(
+            "ОТКАЗ: --sopostav ждёт по каждому файлу СЛОВАРЬ "
+            '{"как": "card:<вид>|press_photo|...", "причина": "..."}, '
+            "а не голую строку. Не в формате: %s\n"
+            'Пример верной записи: {"файл.jpg": {"как": "card:bars", '
+            '"причина": "данные по сцене 12"}}'
+            % ", ".join(_не_словарь[:5]))
     json.dump(reshenie, open(os.path.join(a.проект, "dossier_match.json"), "w",
                              encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"записей": len(reshenie)},
