@@ -1,0 +1,47 @@
+{
+  "1": {
+    "text": {
+      "words": "ПОТЕРИ",
+      "color": "yellow",
+      "pos": "mr",
+      "font": "default",
+      "sound": "mashinka",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "счёт штабов",
+      "approved": true
+    },
+    "sound": "whoosh"
+  },
+  "18": {
+    "text": {
+      "words": "РЕСУРСЫ",
+      "color": "green",
+      "pos": "ml",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "литий и территория",
+      "approved": true
+    },
+    "sound": "whoosh"
+  },
+  "42": {
+    "text": {
+      "words": "ЕВРОПА",
+      "color": "red",
+      "pos": "mr",
+      "font": "default",
+      "sound": "pshik",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "усталость союзников",
+      "approved": true
+    },
+    "sound": "whoosh"
+  }
+}
