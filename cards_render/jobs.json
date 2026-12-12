@@ -1,0 +1,142 @@
+[
+ {
+  "scene": 2,
+  "view": "zastavka",
+  "card_view": "zastavka",
+  "dur": 13.99,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.99,
+   "accent": "ЧУДОВИЩНЫЕ ПОТЕРИ",
+   "kick": "Голоса против триумфа",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 13.68,
+  "anim": 13.68,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_026.jpg",
+   "rows": [
+    "Заявлено: 800 км²",
+    "По оценке: 80-100 км²"
+   ],
+   "caption": "Линия фронта под Запорожьем",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 13.678,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "kartoteka",
+  "card_view": "kartoteka",
+  "dur": 16.58,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 16.58,
+   "accent": "Повестки",
+   "kick": "Внутренняя аудитория",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.33,
+  "anim": 12.33,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_030.jpg",
+   "rows": [
+    "Польша уже помогла Украине"
+   ],
+   "caption": "Кшиштоф Босак, вице-спикер сейма Польши",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 12.331,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.23,
+  "anim": 12.23,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_039.mp4",
+   "rows": [
+    "Парадокс европейских кабинетов"
+   ],
+   "caption": "Военные траты во время войны и после",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.227,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 10.88,
+  "anim": 10.88,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "video": "cards/photo/card_045.mp4",
+   "rows": [
+    "Министр иностранных дел Греции"
+   ],
+   "caption": "Йоргос Герапетритис на встрече министров НАТО",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 10.88,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 16.16,
+  "anim": 16.16,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_052.jpg",
+   "rows": [
+    "Военный журналист в эфире"
+   ],
+   "caption": "Юрий Бутусов о кадровом преимуществе России",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 16.164,
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
