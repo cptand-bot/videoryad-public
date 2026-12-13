@@ -1,0 +1,212 @@
+[
+ {
+  "scene": 3,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.68,
+  "anim": 9.68,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_003.mp4",
+   "rows": [
+    "Рубио обвинил Зеленского в неблагодарности"
+   ],
+   "title": "РЕАКЦИЯ НА ЗАЯВЛЕНИЕ",
+   "caption": "Марко Рубио публично назвал заявление Зеленского неблагодарным",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.68,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 11.04,
+  "anim": 11.04,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "cards/photo/card_032.mp4",
+   "rows": [
+    "Зеленский|просит надавить на Путина"
+   ],
+   "title": "ПОЗИЦИЯ ЗЕЛЕНСКОГО",
+   "caption": "Зеленский просит Трампа повлиять на Путина",
+   "side": "left",
+   "dur": 11.038,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 10.04,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.04,
+   "text": "Готовность к миру|Спор становится громче",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "portret_quote",
+  "card_view": "portret_quote",
+  "dur": 11.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.56,
+   "photo": "cards/photo/card_044.jpg",
+   "text": "Путин хочет мира больше, чем Зеленский",
+   "author": "Трамп",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 10.24,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "items": [
+    {
+     "label": "раздавали оружие бесплатно",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "продают оружие за цену"
+    },
+    {
+     "label": "помощь напрямую",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "продажи через Европу"
+    }
+   ],
+   "left_label": "РАНЬШЕ",
+   "right_label": "ТЕПЕРЬ",
+   "source": "по словам Трампа",
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 10.08,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.08,
+   "text": "Европа платит за оружие",
+   "rows": [
+    "Кто платит?=Европа",
+    "Что получит Украина?=меньше США, больше Европы"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 10.38,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.38,
+   "text": "КОНФЛИКТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 70,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 12.09,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.09,
+   "items": [
+    "Сделка с Путиным",
+    "Давление на Трампа"
+   ],
+   "itog": "без срока",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 71,
+  "view": "glitch",
+  "card_view": "glitch",
+  "dur": 9.63,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.63,
+   "text": "ЭТО НЕ ПРОСТО СПОР",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 74,
+  "view": "tv_v_komnate",
+  "card_view": "tv_v_komnate",
+  "dur": 9.78,
+  "anim": 9.78,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "title": "ЗАВИСИМОСТЬ РАСТЁТ",
+   "video": "cards/photo/card_074.mp4",
+   "caption": "Зависимость от Вашингтона растёт",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 75,
+  "view": "dok_word",
+  "card_view": "dok_word",
+  "dur": 11.18,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "ЧТО СЛУЧИТСЯ РАНЬШЕ?",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
