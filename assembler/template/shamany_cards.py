@@ -559,13 +559,18 @@ def qa_scene(out=None, t=None, text="", sobytiya=None, rows=None, kick="",
     sheet = _sentence_sheet(text or "", hl_words, _accent(channel))
     img = Image.alpha_composite(img, sheet)
     y = H * 0.62
+    # ШАГ 150 px (14.12.2026, P-0621-класс, улов usuario-29): при трёх
+    # --row (докстринг разрешает 1-3) третья пара уезжала на 969 px —
+    # внутри полосы субтитров (начинается на H*0.82≈886 px), вторая пара
+    # вплотную к границе. Шаг урезан так, чтобы даже третья пара (баланс
+    # вопрос+ответ, до +60 px на ответ) оставалась выше полосы с запасом.
     for row in list(rows or [])[:3]:
         q, a = (row.split("=", 1) + [""])[:2]
         lab = C.text_layer([q], "head_l", 34, C.GREY_L, SAFE_X, y, "ls", 0.35, halo=0.85)
         img = Image.alpha_composite(img, lab)
         w_lab = C.text_layer([a.upper()], "head", 56, C.WHITE, SAFE_X, y + 60, "ls", 0.08, halo=0.7)
         img = Image.alpha_composite(img, w_lab)
-        y += 150
+        y += 60
     img = _kicker(img, kick, channel)
     return _finish(img, out)
 
