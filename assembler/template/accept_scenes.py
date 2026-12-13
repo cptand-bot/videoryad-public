@@ -1769,6 +1769,33 @@ def main():
               file=sys.stderr)
         return 1
     if a.out:
+        # НЕ ЗАТИРАТЬ РУЧНЫЕ ПРАВКИ КАРТОЧЕК МЕЖДУ ПОВТОРНЫМИ ПРИЁМКАМИ
+        # (13.12.2026, улов usuario-1c, п.285). `--out` раньше писал `data`
+        # из СЫРОГО источника (`a.src`) безусловно — а `card_put.py`/
+        # `kartochki_srazu.py` между прогонами приёмки правят ИМЕННО файл
+        # `a.out` (меняют `source` на `card:<вид>` и дописывают
+        # `card_args`). Повторный `accept_scenes.py --out` (например, после
+        # правки тайминга/автофикса) стирал эти правки молча — поймано
+        # трижды за смену. Если `a.out` уже существует, переносим в новые
+        # сцены `source`/`card_args` у тех id, где старый `source` —
+        # `card:*` (ручная карточка), а новый — нет (то есть это не повтор
+        # той же самой карточки, а настоящая ручная правка поверх сырого).
+        try:
+            _old = json.load(open(a.out, encoding="utf-8"))
+            _old_by_id = {s.get("id"): s for s in (_old.get("scenes") or [])}
+        except Exception:
+            _old_by_id = {}
+        if _old_by_id:
+            for _sc in scenes:
+                _prev = _old_by_id.get(_sc.get("id"))
+                if not _prev:
+                    continue
+                _prev_src = str(_prev.get("source", ""))
+                _new_src = str(_sc.get("source", ""))
+                if _prev_src.startswith(CARD_PREFIX) and not _new_src.startswith(CARD_PREFIX):
+                    _sc["source"] = _prev["source"]
+                    if "card_args" in _prev:
+                        _sc["card_args"] = _prev["card_args"]
         if isinstance(data, dict):
             data["channel"] = a.channel
             data["scenes"] = scenes
