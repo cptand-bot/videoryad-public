@@ -175,9 +175,17 @@ def _local_only_gate(scenes_path, images_dir):
 
 
 def run(scenes_path, images_dir, env_path, k):
-    # АБСОЛЮТНЫЙ ПУТЬ СРАЗУ (03.12.2026) — см. тот же урок в
-    # fetch_assets_news.py: относительный `images_dir`, запущенный не из
-    # папки проекта, писал кадры не туда молча.
+    # АБСОЛЮТНЫЙ ПУТЬ ОТ ПАПКИ ПРОЕКТА, НЕ ОТ CWD (03.12.2026, усилено
+    # 13.12.2026 — улов usuario-44, п.279/292). `os.path.abspath` сам по
+    # себе резолвит относительный `images_dir` от ТЕКУЩЕЙ рабочей папки
+    # вызова: позвали из `template/` вместо папки проекта — и «images»
+    # молча стало `template/images`, а manifest/shard-файлы легли в общую
+    # папку скилла под именем проекта «template». Если `images_dir`
+    # относительный, резолвим его от папки `scenes_path` (где и лежит сам
+    # проект), а не от cwd — абсолютный путь, данный явно, не трогаем.
+    if not os.path.isabs(images_dir):
+        images_dir = os.path.join(
+            os.path.dirname(os.path.abspath(scenes_path)), images_dir)
     images_dir = os.path.abspath(images_dir)
     scenes_path = _local_only_gate(scenes_path, images_dir)
     if not scenes_path:

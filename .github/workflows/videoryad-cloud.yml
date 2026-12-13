@@ -236,8 +236,16 @@ jobs:
           p = sys.argv[1]
           sc = [x for x in glob.glob(os.path.join(p, "*.scenes.json")) if "overlays_fetch" not in os.path.basename(x)]
           if not sc: print("no"); raise SystemExit
-          # most scenes = the real script (ignore leftover retry*/r2.scenes.json)
-          sc.sort(key=lambda q: (-len(json.load(open(q)).get("scenes", [])), len(os.path.basename(q))))
+          # most scenes = the real script (ignore leftover retry*/r2.scenes.json).
+          # При РАВНОМ числе сцен раньше брали файл с короче именем — это почти
+          # всегда сырой `codex.scenes.json` (до приёмки), а не принятый
+          # `<проект>.scenes.json` (улов usuario-ae 13.12, п.284: гейт брал
+          # сырой файл и ронял прогон «не классифицирован», хотя принятый
+          # рядом лежал готовый). Теперь `codex.scenes.json` — последний
+          # кандидат среди равных по числу сцен, короткое имя — тише.
+          sc.sort(key=lambda q: (-len(json.load(open(q)).get("scenes", [])),
+                                  os.path.basename(q) == "codex.scenes.json",
+                                  len(os.path.basename(q))))
           d = json.load(open(sc[0]))
           # card:* — кадр нарисован у нас локально (цитата-лоскут и соседи,
           # 2026-10-22): запроса у него нет и быть не должно. Без этого

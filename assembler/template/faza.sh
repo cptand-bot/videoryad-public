@@ -935,6 +935,35 @@ print(1 if any(str(s.get('source','')) == 'local_donor' for s in sc) else 0)
         else
             echo "[ОТКАЗ] реестр не отметил"
         fi
+        # СТРАХОВКА: РЕЕСТР «РАСКАДРОВКА ГОТОВА» ТОЖЕ ЗАКРЫВАЕМ ЗДЕСЬ
+        # (13.12.2026, улов usuario-cd, п.277). `accept_scenes.py` пишет
+        # сюда "готово" уже при чистой приёмке — но если этот шаг когда-то
+        # не сработал (исключение, старый прогон до 03.12 и т.п.), запись
+        # так и висела "в_работе" НАВСЕГДА, хотя тема полностью сдана —
+        # `codex_brief.py` у следующего канала на тот же ключ ждал 30 минут
+        # и отказывал. Сама сдача — самое надёжное место поставить "готово":
+        # если тема здесь, значит раскадровка точно готова, независимо от
+        # того, записал ли это раньше кто-то другой.
+        python3 - "$PROJ" <<'PY' >> "$LOG" 2>&1
+import json, os, sys
+proj = sys.argv[1]
+kf = os.path.join(proj, ".geo_key")
+if os.path.isfile(kf):
+    key = open(kf, encoding="utf-8").read().strip()
+    if key:
+        reg_dir = os.path.expanduser("~/.claude/skills/news-video/base/raskadrovka_gotovo")
+        os.makedirs(reg_dir, exist_ok=True)
+        reg_f = os.path.join(reg_dir, key + ".json")
+        try:
+            d = json.load(open(reg_f, encoding="utf-8"))
+        except Exception:
+            d = {}
+        if d.get("status") != "готово":
+            d["status"] = "готово"
+            d.setdefault("project_dir", proj)
+            json.dump(d, open(reg_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print("  реестр raskadrovka_gotovo/%s.json — статус выставлен готово при сдаче" % key)
+PY
         free_pipe "$PIPE"
         echo "[ОК]    труба $PIPE освобождена"
         # СНИМАЕМ И ЛЮБОЙ ДРУГОЙ ЗАМОК ЭТОГО ПРОЕКТА (11.11,

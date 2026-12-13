@@ -3451,14 +3451,21 @@ def main():
         print("usage: fetch_assets_news.py <scenes.json> <output-images-dir> <.env>")
         sys.exit(1)
     scenes_path, images_dir, env_path = sys.argv[1:4]
-    # ПУТЬ КАДРОВ ВСЕГДА АБСОЛЮТНЫЙ (03.12.2026, живой случай 5min-1-evropa-
-    # protiv-0412): вызов из ЧУЖОГО cwd (например из `template/`, а не из
+    # ПУТЬ КАДРОВ ВСЕГДА АБСОЛЮТНЫЙ ОТ ПАПКИ ПРОЕКТА, НЕ ОТ CWD (03.12.2026,
+    # живой случай 5min-1-evropa-protiv-0412; усилено 13.12.2026, улов
+    # usuario-44, п.279/292 — `os.path.abspath` сам по себе резолвит
+    # относительный путь от ТЕКУЩЕЙ рабочей папки вызова, а не от папки
+    # проекта): вызов из ЧУЖОГО cwd (например из `template/`, а не из
     # папки проекта) с относительным `images_dir="images"` молча писал кадры
     # в `template/images/`, а `this_project`/`_usage_path` ниже всё равно
     # вычислялись через `os.path.abspath(images_dir)` и указывали на другое
     # место — две половины кода расходились НЕЗАМЕТНО. 61 сцена "успешно"
     # фетчилась, но в папку проекта ничего не попадало: дашборд показывал
-    # старые облачные заглушки как "нет кадра". Нормализуем один раз, здесь.
+    # старые облачные заглушки как "нет кадра". Нормализуем один раз, здесь,
+    # относительный путь — от папки `scenes_path`, абсолютный — как есть.
+    if not os.path.isabs(images_dir):
+        images_dir = os.path.join(
+            os.path.dirname(os.path.abspath(scenes_path)), images_dir)
     images_dir = os.path.abspath(images_dir)
     os.makedirs(images_dir, exist_ok=True)
     env = load_env(env_path)

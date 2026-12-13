@@ -212,10 +212,19 @@ def output_stem(proj, scenes_json):
 
 
 def scenes_classified(scenes_json):
+    # `card:*` (и `direct_url`) не обязаны нести `source_query` — это не
+    # поисковый запрос, а готовая карточка/прямая ссылка. Гейт раньше
+    # требовал непустой `source_query` у ВСЕХ сцен без исключения, и
+    # ручная смена вида на `card:*` с пустым запросом ронял весь прогон
+    # («scenes not fully classified») — улов usuario-1c 13.12, п.286.
+    # `accept_scenes.py` (CARD_PREFIX) этого исключения уже держится.
     d = json.load(open(scenes_json))
     bad = [s["id"] for s in d["scenes"]
-           if not s.get("source") or not s.get("source_query")
-           or str(s.get("source_query")).startswith("TODO")]
+           if not s.get("source")
+           or (not str(s.get("source", "")).startswith("card:")
+               and str(s.get("source", "")) != "direct_url"
+               and (not s.get("source_query")
+                    or str(s.get("source_query")).startswith("TODO")))]
     return (len(bad) == 0), bad
 
 
