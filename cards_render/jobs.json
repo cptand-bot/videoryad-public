@@ -1,0 +1,839 @@
+[
+ {
+  "scene": 2,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.1,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 13.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Деньги, оружие, поддержка",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 13.1,
+    "tezisy": [
+     "ДЕНЬГИ НУЖНЫ",
+     "ОРУЖИЕ НУЖНО",
+     "ПОДДЕРЖКА НУЖНА"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Деньги, оружие, поддержка",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 13.1,
+   "tezisy": [
+    "ДЕНЬГИ НУЖНЫ",
+    "ОРУЖИЕ НУЖНО",
+    "ПОДДЕРЖКА НУЖНА"
+   ]
+  }
+ },
+ {
+  "scene": 3,
+  "view": "cinematic.dossier",
+  "card_view": "dossier",
+  "dur": 11.2,
+  "anim": 11.2,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "rows": [
+    "имя — Владимир Зеленский",
+    "должность — Президент Украины",
+    "тема — спор о благодарности",
+    "суть — обвинён в неблагодарности",
+    "итог — открытый конфликт с Вашингтоном"
+   ],
+   "title": "ДОСЬЕ",
+   "photo": "cards/photo/card_003.jpg",
+   "stamp": "ПЕРВОИСТОЧНИК",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.4,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "США дают деньги, оружие, поддержку",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 11.4,
+    "pary": [
+     "США=деньги, оружие, поддержка",
+     "Киев=обвинение в нежелании победы"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "США дают деньги, оружие, поддержку",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 11.4,
+   "pary": [
+    "США=деньги, оружие, поддержка",
+    "Киев=обвинение в нежелании победы"
+   ]
+  }
+ },
+ {
+  "scene": 5,
+  "view": "vyrezka.gazeta",
+  "card_view": "vyrezka",
+  "dur": 7.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_005.jpg",
+   "author": "Владимир Зеленский",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 7,
+  "view": "charts.waterfall",
+  "card_view": "waterfall",
+  "dur": 12.7,
+  "anim": 12.7,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "start": {
+    "label": "помощь",
+    "value": 1.0
+   },
+   "steps": [
+    {
+     "label": "счёт",
+     "value": -1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 8,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.5,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 9.5,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Зеленский сравнил благодарность с маслом за столом",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 9.5,
+    "role": "Президент Украины"
+   }
+  },
+  "kwargs": {
+   "text": "Зеленский сравнил благодарность с маслом за столом",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 9.5,
+   "role": "Президент Украины"
+  }
+ },
+ {
+  "scene": 9,
+  "view": "stol_predmeta",
+  "card_view": "stol_predmeta",
+  "dur": 5.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 5.6,
+   "sobytiya": [
+    "РАКЕТЫ",
+    "ПВО",
+    "БЮДЖЕТЫ"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 10,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 19.4,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Разговор о благодарности стал разговором о праве на замечания",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 11,
+  "view": "split",
+  "card_view": "split",
+  "dur": 12.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Зеленский предложил Вашингтону лучше молчать, чем упрекать",
+   "photo": "cards/photo/card_011.jpg",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 13.1,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Рубио лучше промолчать, чем снова упрекать украинцев",
+   "struck": "лучше промолчать",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 7.7,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Протокол спора. Киев обвинён в неблагодарности. Киев отвечает встречным счётом. Спор выходит на уровень государственного секретаря США. Стороны не приходят к согласию",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Украинцы платят за войну самую высокую цену",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 16,
+  "view": "sortirovka",
+  "card_view": "sortirovka",
+  "dur": 12.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.6,
+   "left": "ЯСТРЕБЫ",
+   "right": "СДЕРЖИВАЛ",
+   "items": [
+    "Рубио=right",
+    "Вэнс=left"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "slider",
+  "dur": 3.5,
+  "anim": 3.5,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_slider.py",
+  "cfg": {
+   "title": "",
+   "min": 0.0,
+   "max": 10.0,
+   "low": 0.0,
+   "high": 10.0,
+   "marker_value": 4.0,
+   "marker_display": "4",
+   "seconds": 3.5,
+   "range_label": "переговорная линия по Украине",
+   "caption": "Рубио сдерживал более жёсткую линию",
+   "source": ""
+  }
+ },
+ {
+  "scene": 18,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 13.35,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Зеленский ставит Рубио перед выбором: Трамп или Украина",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "portret_quote",
+  "card_view": "portret_quote",
+  "dur": 15.35,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 15.35,
+   "photo": "cards/photo/card_019.jpg",
+   "text": "Зеленский довёл до конфликта даже тех, кто ему не мешал",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 11.4,
+  "anim": 11.4,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Зеленский",
+     "label": "Зеленский",
+     "weight": 3.0
+    },
+    {
+     "id": "Рубио",
+     "label": "Рубио",
+     "weight": 1.0
+    },
+    {
+     "id": "Вэнс",
+     "label": "Вэнс",
+     "weight": 1.0
+    },
+    {
+     "id": "Трамп",
+     "label": "Трамп",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Зеленский",
+     "to": "Рубио",
+     "weight": 1.0
+    },
+    {
+     "from": "Зеленский",
+     "to": "Вэнс",
+     "weight": 1.0
+    },
+    {
+     "from": "Зеленский",
+     "to": "Трамп",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 9.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.5,
+   "items": [
+    "Трамп=конфликт",
+    "Вэнс=конфликт",
+    "Рубио=конфликт"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "charts.map_dist",
+  "card_view": "map_dist",
+  "dur": 11.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Киев",
+     "lat": 50.45,
+     "lon": 30.52,
+     "accent": false
+    },
+    {
+     "label": "Москва",
+     "lat": 55.75,
+     "lon": 37.62,
+     "accent": true
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "otschet_dney",
+  "card_view": "otschet_dney",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.7,
+   "value": "7",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 12.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.3,
+   "accent": "НЕ ПРИГЛАШЁН НА G20",
+   "value": "2",
+   "kick": "но дорога в Москву уже открыта",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "krupnoe_chislo",
+  "card_view": "krupnoe_chislo",
+  "dur": 10.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.8,
+   "value": "350",
+   "accent": "МЛРД $",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "coin_layer",
+  "card_view": "coin_layer",
+  "dur": 11.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.5,
+   "accent": "КАССА",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 9.9,
+  "anim": 9.9,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "США",
+    "Евросоюз",
+    "Украина"
+   ],
+   "accent": [
+    "США"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 12.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "items": [
+    {
+     "label": "ПОСТАВКИ: бесплатно",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "по полной цене"
+    },
+    {
+     "label": "РОЛЬ США: спонсор",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "продавец"
+    }
+   ],
+   "source": "заявления администрации США",
+   "sobytiya": true,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 9.5,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "США: покупайте американское оружие",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "Украина: давайте больше, раз Америка даёт меньше",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "bars",
+  "dur": 14.8,
+  "anim": 14.8,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "Расходы на Европу и тон переговоров",
+   "caption": "",
+   "seconds": 14.8,
+   "bars": [
+    {
+     "label": "РАСХОДЫ ЕВРОПЫ",
+     "value": 0.7,
+     "color": "4A90E2"
+    },
+    {
+     "label": "РЕЗКОСТЬ РИТОРИКИ ЗЕЛЕНСКОГО",
+     "value": 0.8,
+     "color": "48BB78"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 47,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 11.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.4,
+   "text": "Зеленский хамит администрации США",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.9,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 12.9,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Трамп, Рубио и Вэнс — всем достаётся",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 12.9,
+    "repliki_": [
+     "Трампу=мало давит на Путина",
+     "Рубио=лучше помолчать",
+     "Вэнсу=публичный конфликт"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Трамп, Рубио и Вэнс — всем достаётся",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 12.9,
+   "repliki_": [
+    "Трампу=мало давит на Путина",
+    "Рубио=лучше помолчать",
+    "Вэнсу=публичный конфликт"
+   ]
+  }
+ },
+ {
+  "scene": 49,
+  "view": "zal_shkala",
+  "card_view": "zal_shkala",
+  "dur": 10.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.6,
+   "sheets": [],
+   "text": "Конфликт идёт с властью США",
+   "value": "3",
+   "value_sub": "первых лица в ссоре с Киевом",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "piramida",
+  "card_view": "piramida",
+  "dur": 14.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 14.5,
+   "sobytiya": [
+    "ДЕМОКРАТЫ",
+    "ЗЕЛЕНСКИЙ",
+    "ТРАМП"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "pereskaz",
+  "card_view": "pereskaz",
+  "dur": 12.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.0,
+   "items": [
+    "Трамп требует переговоров",
+    "Зеленский сопротивляется условиям",
+    "Киев просит Европу платить"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "charts.cartogram",
+  "card_view": "map_regions",
+  "dur": 16.6,
+  "anim": 16.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "Запорожская область"
+   ],
+   "level": "region",
+   "admin": "Украина",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "silhouette",
+  "card_view": "silhouette",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.0,
+   "accent": "КТО ИМЕННО?",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "zona_svechenie",
+  "card_view": "zona_svechenie",
+  "dur": 13.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "accent": "США",
+   "kick": "против своего президента",
+   "title": "ЗОНА СОВПАДЕНИЯ ИНТЕРЕСОВ",
+   "lon_c": -95.71,
+   "lat_c": 37.09,
+   "country": "США",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "zal_pol",
+  "card_view": "zal_pol",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 8.8,
+   "sheets": [],
+   "text": "Вашингтон сокращает помощь Киеву",
+   "na_polu": "ЕВРОПА ПЛАТИТ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "card_in",
+  "card_view": "card_in",
+  "dur": 10.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.7,
+   "title": "ТРЕБОВАНИЯ ЗЕЛЕНСКОГО",
+   "author": "оружие, деньги, уважение",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 64,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 7.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Конфликт с Трампом демократам политически не мешает",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 65,
+  "view": "karta_koltso",
+  "card_view": "karta_koltso",
+  "dur": 17.13,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 17.13,
+   "lon_c": -77.04,
+   "lat_c": 38.91,
+   "span": 14.0,
+   "accent": "Вашингтон",
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
