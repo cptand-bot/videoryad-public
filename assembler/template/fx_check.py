@@ -18,10 +18,27 @@
 обязан, а эффектов 0.
 """
 import json
+import os
 import sys
 
-FX_VIEWS = ("inset", "mosaic", "panels", "wipe", "depth", "tear",
-            "player", "curl", "slides", "stamps", "torn", "filmwin")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# БЕЛЫЙ СПИСОК — ОДИН ИСТОЧНИК, НЕ СВОЯ КОПИЯ (14.12.2026, улов usuario-00/
+# usuario-81): раньше здесь жил свой жёсткий кортеж, не знавший про
+# flash/sticker/proyavka/raspad/vydelenie из `fx_put.TRANS` — `fx_put.py
+# --auto` честно расставлял их, а эта проверка читала «КАНАЛ БЕЗ
+# ЭФФЕКТОВ» и держала сдачу (и в `ship.sh` это тихо гасило пуш `exit 1`
+# сразу после инфо-строки, без явного «ОШИБКА»). Берём список у fx_put.py,
+# как уже сделано для `DEFAULT_CHANNELS` (П-0819).
+_FALLBACK = ("inset", "mosaic", "panels", "wipe", "depth", "tear",
+             "player", "curl", "slides", "stamps", "torn", "filmwin")
+try:
+    sys.path.insert(0, HERE)
+    import fx_put as _fxp
+    FX_VIEWS = tuple(sorted(set(("inset",)) | set(_fxp.TRANS)))
+except Exception:
+    FX_VIEWS = _FALLBACK
+
 ОБЯЗАНЫ = ("ПЛАНЕТА", "5 МИНУТ", "ДИПЛОМАТИЯ СИЛЫ")
 
 
