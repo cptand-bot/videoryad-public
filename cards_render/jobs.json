@@ -1,0 +1,68 @@
+[
+ {
+  "scene": 36,
+  "view": "stol_predmeta",
+  "card_view": "stol_predmeta",
+  "dur": 11.84,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.84,
+   "sobytiya": [
+    "Coca-Cola",
+    "Активы",
+    "Внешнее управление"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 10.2,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Деньги, оборудование, энергия и долгосрочные отношения",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 66,
+  "view": "cracks_layer",
+  "card_view": "cracks_layer",
+  "dur": 12.88,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.88,
+   "text": "Привычная конструкция шатается",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "glitch",
+  "card_view": "glitch",
+  "dur": 10.08,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.08,
+   "text": "ПЕРЕМЕЩЕНИЕ ВНИМАНИЯ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
