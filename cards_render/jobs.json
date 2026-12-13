@@ -1,0 +1,93 @@
+[
+ {
+  "scene": 11,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 12.6,
+  "anim": 12.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "США",
+    "Украина"
+   ],
+   "accent": [
+    "США"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 7.7,
+  "anim": 7.7,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Зеленский",
+     "label": "Зеленский",
+     "weight": 2.0
+    },
+    {
+     "id": "Рубио",
+     "label": "Рубио",
+     "weight": 1.0
+    },
+    {
+     "id": "Госдеп США",
+     "label": "Госдеп США",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Зеленский",
+     "to": "Рубио",
+     "weight": 1.0
+    },
+    {
+     "from": "Зеленский",
+     "to": "Госдеп США",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 11.4,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Зеленский поссорился с Рубио. Рубио раньше не мешал интересам Украины. Теперь и он оказался на стороне конфликта. Список оппонентов администрации растёт",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "split",
+  "card_view": "split",
+  "dur": 9.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Трамп объяснил: США продают оружие Евросоюзу, Европа платит и передаёт его Украине",
+   "photo": "cards/photo/card_039.jpg",
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
