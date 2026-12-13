@@ -1,0 +1,87 @@
+[
+ {
+  "scene": 5,
+  "view": "cinematic.dossier",
+  "card_view": "dossier",
+  "dur": 9.2,
+  "anim": 9.2,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "rows": [
+    "Владимир Зеленский",
+    "Президент Украины",
+    "Благодарность — не каждую секунду",
+    "Считает себя в своём праве"
+   ],
+   "title": "ДОСЬЕ",
+   "photo": "cards/photo/card_005.jpg",
+   "stamp": "ПЕРВОИСТОЧНИК",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "hronologiya",
+  "card_view": "hronologiya",
+  "dur": 9.91,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.91,
+   "items": [
+    "Сначала=Трамп",
+    "Потом=Вэнс",
+    "Теперь=Рубио"
+   ],
+   "kick": "ОЧЕРЕДЬ ЗЕЛЕНСКОГО",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 11.6,
+  "anim": 11.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_024.jpg",
+   "rows": [
+    "Резкое заявление Зеленского"
+   ],
+   "caption": "Из публикации в Telegram",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 11.602,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.08,
+  "anim": 12.08,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_041.jpg",
+   "rows": [
+    "Трамп говорит о визите в Киев"
+   ],
+   "caption": "Из публикации в Telegram",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.08,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
