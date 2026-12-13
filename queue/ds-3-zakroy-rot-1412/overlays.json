@@ -1,0 +1,103 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "СПОР НАЧАЛСЯ",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Рубио против Зеленского",
+      "approved": true
+    }
+  },
+  "11": {
+    "text": {
+      "words": "БЕЗ ПРИГЛАШЕНИЯ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "саммит большой двадцатки",
+      "approved": true
+    }
+  },
+  "19": {
+    "text": {
+      "words": "КТО ТАКОЙ РУБИО",
+      "color": "orange",
+      "pos": "tr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "глава Госдепа США",
+      "approved": true
+    }
+  },
+  "30": {
+    "text": {
+      "words": "ПУСТОЕ КРЕСЛО",
+      "color": "white",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Украину не позвали",
+      "approved": true
+    }
+  },
+  "37": {
+    "text": {
+      "words": "ЯЗЫК РАСЧЁТА",
+      "color": "red",
+      "pos": "mr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "помощь становится товаром",
+      "approved": true
+    }
+  },
+  "48": {
+    "text": {
+      "words": "ОРУЖИЕ ЗА ДЕНЬГИ",
+      "sub": "Европа платит США",
+      "style": "mask_plate",
+      "pos": "tl",
+      "at": 0.4,
+      "sound": "whoosh"
+    }
+  },
+  "53": {
+    "text": {
+      "words": "ПОД РАЗДАЧУ",
+      "sub": "вся администрация Трампа",
+      "style": "mask_plate",
+      "pos": "tc",
+      "at": 0.4,
+      "sound": "whoosh"
+    }
+  },
+  "62": {
+    "text": {
+      "words": "СТАВКА НА ПАРТИЮ",
+      "sub": "внутренняя политика США",
+      "style": "mask_plate",
+      "pos": "tr",
+      "at": 0.4,
+      "sound": "whoosh"
+    }
+  }
+}
