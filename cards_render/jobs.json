@@ -1,0 +1,54 @@
+[
+ {
+  "scene": 19,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 11.6,
+  "anim": 11.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Украина",
+     "label": "Украина",
+     "weight": 3.0
+    },
+    {
+     "id": "ЕС",
+     "label": "ЕС",
+     "weight": 1.0
+    },
+    {
+     "id": "МВФ",
+     "label": "МВФ",
+     "weight": 1.0
+    },
+    {
+     "id": "Доноры",
+     "label": "Доноры",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Украина",
+     "to": "ЕС",
+     "weight": 1.0
+    },
+    {
+     "from": "Украина",
+     "to": "МВФ",
+     "weight": 1.0
+    },
+    {
+     "from": "Украина",
+     "to": "Доноры",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
