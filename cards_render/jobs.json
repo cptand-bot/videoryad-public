@@ -1,0 +1,129 @@
+[
+ {
+  "scene": 24,
+  "view": "bars",
+  "dur": 9.9,
+  "anim": 9.9,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "Бюджет Украины-2027",
+   "caption": "",
+   "seconds": 9.9,
+   "bars": [
+    {
+     "label": "ПАКЕТ ЕС",
+     "value": 0.5,
+     "color": "EABD23"
+    },
+    {
+     "label": "ДЫРА 25 МЛРД",
+     "value": 0.5,
+     "color": "B92526"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 30,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 10.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.9,
+   "text": "НЕУДОБНО",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "kalendar",
+  "card_view": "kalendar",
+  "dur": 12.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.9,
+   "accent": "2013",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "reshetka_schetchik",
+  "card_view": "reshetka_schetchik",
+  "dur": 11.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.0,
+   "value": "51 млрд",
+   "accent": "ДОЛГ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.6,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 11.6,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Страны блокируют, выставляют условия",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.6,
+    "role": "Европейский совет"
+   }
+  },
+  "kwargs": {
+   "text": "Страны блокируют, выставляют условия",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.6,
+   "role": "Европейский совет"
+  }
+ },
+ {
+  "scene": 64,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 15.61,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.61,
+   "text": "На чьи деньги она добежит до следующего года?",
+   "rows": [
+    "Деньги=чужие",
+    "Условия=чужие"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
