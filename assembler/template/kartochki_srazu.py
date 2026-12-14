@@ -173,6 +173,8 @@ CARDS_CLOUD = os.path.join(SKILL, "fullcycle", "cards_cloud.py")
     "vyrezka":       ("photo", "author"),
     "vyrezka_kontur": ("photo", "author"),
     "kollazh":       ("lica",),
+    "oskolki":       ("kadry",),
+    "pritsel":       ("lica", "kadry"),
     "split":         ("photo",),
     "device":        ("photo", "rows"),
     "radar":         ("rows",),

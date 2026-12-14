@@ -81,7 +81,7 @@ SRAZU = os.path.join(SKILL, "template", "kartochki_srazu.py")
         "paper_typed", "pechat", "perematka", "pereskaz", "pie", "prohod",
         "prolog", "pull", "quote", "radar", "relsy", "repliki",
         "shtamp_lestnica", "slope", "sortirovka", "split", "strike",
-        "tape", "torn", "tribuna", "vyrezka", "vyrezka_kontur", "kollazh", "waterfall",
+        "tape", "torn", "tribuna", "vyrezka", "vyrezka_kontur", "kollazh", "oskolki", "pritsel", "waterfall",
         "zal", "zal_efir", "zal_ekran", "zal_g01", "zal_g18", "zal_g44",
         "zal_g48", "zal_kub", "zal_makety", "zal_pol", "zal_schetchik",
         "zal_shkala", "zal_slova", "zastavka",

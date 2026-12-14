@@ -1517,7 +1517,7 @@ def _overlay_styles(scenes_path):
 ВСЕ_ВИДЫ = ["quote", "split", "tape", "doc", "strike", "duel", "pull",
             "marker_serif", "paper_typed", "paper_hand", "slope", "line",
             "map", "map_regions", "bubbles", "map_dist", "pie", "dossier",
-            "film", "film_frame", "vyrezka", "vyrezka_kontur", "kollazh", "zal"]
+            "film", "film_frame", "vyrezka", "vyrezka_kontur", "kollazh", "oskolki", "pritsel", "zal"]
 # Что вид просит на вход — чтобы предложение было командой, а не намёком.
 ЧЕМ_КОРМИТЬ = {
     # ДЕСЯТЬ ДЛИННЫХ СЦЕН (13.11): у каждой свои ключи, и их НЕ УГАДАТЬ —
@@ -1566,7 +1566,9 @@ def _overlay_styles(scenes_path):
     "film": '--images <папка> --title "ПРО ЧТО КИНО" (заголовок обязателен)',
     "film_frame": '--photo <файл> --title "ПРО ЧТО КАДР" (заголовок обязателен)',
     "vyrezka": '--photo <файл>', "vyrezka_kontur": '--photo <файл>',
-    "kollazh": '--lica <фото1> <фото2> … --kto «Фамилия» «Фамилия» … (1-4 персоны по смыслу текста)',
+    "kollazh": '--lica <фото1> <фото2> … --kto «Фамилия» «Фамилия» … (2-4 персоны по смыслу текста)',
+    "oskolki": '--kadry <кадр1> <кадр2> … (2-6 кадров темы; флаги и карта — по тексту)',
+    "pritsel": '--lica <портрет> --kadry <кадр1> <кадр2> (персона + 1-3 кадра; фактура и предмет — по тексту)',
     "zal": '--text "фраза" --word СЛОВО --word СЛОВО --sheet "строка" --sheet "строка"',
     # ВОСЕМЬ ПРИЁМОВ ЗАЛА (12.11): у каждого СВОИ обязательные поля, и общий
     # `--text "…"` отказом НЕ лечится — вкладка ставит вид, получает второй
