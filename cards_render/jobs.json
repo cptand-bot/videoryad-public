@@ -1,0 +1,21 @@
+[
+ {
+  "scene": 64,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 15.61,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.61,
+   "text": "На чьи деньги она добежит до следующего года?",
+   "sobytiya": [
+    "чужих"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
