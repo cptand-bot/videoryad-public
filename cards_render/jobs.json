@@ -1,0 +1,191 @@
+[
+ {
+  "scene": 24,
+  "view": "bars",
+  "dur": 9.9,
+  "anim": 9.9,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "Бюджет Украины-2027",
+   "caption": "",
+   "seconds": 9.9,
+   "bars": [
+    {
+     "label": "ПАКЕТ ЕС",
+     "value": 0.5,
+     "color": "EABD23"
+    },
+    {
+     "label": "ДЫРА 25 МЛРД ЕВРО",
+     "value": 0.5,
+     "color": "B92526"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 30,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 10.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.9,
+   "text": "НЕУДОБНО",
+   "accent": "спор с ЕС",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "kalendar",
+  "card_view": "kalendar",
+  "dur": 12.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.9,
+   "accent": "2013",
+   "kick": "вопрос цены ЕС",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 8.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 8.0,
+   "sheets": [],
+   "text": "В Италии свой бюджет",
+   "na_polu": "ГЕРМАНИИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "reshetka_schetchik",
+  "card_view": "reshetka_schetchik",
+  "dur": 11.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.0,
+   "value": "51 млрд",
+   "accent": "ДЕФИЦИТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.7,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 12.7,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Экономика так не растёт",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.7,
+    "sobytiya": [
+     "кредит",
+     "грант",
+     "выборы"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Экономика так не растёт",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.7,
+   "sobytiya": [
+    "кредит",
+    "грант",
+    "выборы"
+   ]
+  }
+ },
+ {
+  "scene": 60,
+  "view": "zal_pol",
+  "card_view": "zal_pol",
+  "dur": 10.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.9,
+   "sheets": [],
+   "text": "Простая картина",
+   "na_polu": "УКРАИНА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "silhouette",
+  "card_view": "silhouette",
+  "dur": 11.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.6,
+   "accent": "блок",
+   "title": "Решат не в Киеве",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 64,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 15.61,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.61,
+   "text": "На чьи деньги она добежит до следующего года?",
+   "rows": [
+    "Чужие деньги=чужие условия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
