@@ -1,0 +1,25 @@
+[
+ {
+  "scene": 3,
+  "view": "vyrezka.figura_kollazh",
+  "card_view": "kollazh",
+  "dur": 9.96,
+  "anim": 9.96,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "lica": [
+    "cards/photo/card_003.jpg",
+    "cards/photo/card_003_2.jpg",
+    "cards/photo/card_003_3.jpg"
+   ],
+   "kto": [
+    "Путин",
+    "Мерц",
+    "Рютте"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
