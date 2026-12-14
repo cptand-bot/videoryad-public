@@ -1,0 +1,19 @@
+[
+ {
+  "scene": 51,
+  "view": "otschet_dney",
+  "card_view": "otschet_dney",
+  "dur": 11.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.0,
+   "accent": "ДОЛГ",
+   "value": "51 млрд",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
