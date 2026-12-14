@@ -167,6 +167,67 @@ def _после_просмотра(pdir):
     return подозрительно
 
 
+def _пара(pdir):
+    """Папка-пара `<имя>` ↔ `<имя>-cloud`, если она реально существует.
+
+    Возвращает None, если пары на диске нет (проект без облачного зеркала
+    или уже сама `-cloud`-папка без обычной)."""
+    if pdir.endswith("-cloud"):
+        другая = pdir[:-len("-cloud")]
+    else:
+        другая = pdir + "-cloud"
+    return другая if os.path.isdir(другая) else None
+
+
+def _svesti_v_paru(pdir, snimok, p_json):
+    """Копирует УТВЕРЖДЁННЫЙ состав (сценарий, overlays.json, все кадры
+    из слепка) в папку-пару — туда же, откуда `ship.sh` реально собирает.
+
+    15.12.2026, живой случай (`ze-tramp-pobeda-rf`): дашборд открывался в
+    `<имя>`, а сдача шла из `<имя>-cloud`; вкладка переносила файлы между
+    ними РУКАМИ, и перенос разошёлся с утверждением — 12 кадров и сценарий
+    до зеркала не доехали, `check` отказал на сборке, труба простаивала.
+    Его прямое слово: «чтобы они не могли не доехать... исключить это
+    недоезжание». Раньше `postavit` замораживал ТОЛЬКО ту папку, где открыт
+    дашборд, — перенос в пару оставался на человека. Теперь перенос —
+    часть самого утверждения, одним шагом с записью слепка, руками делать
+    больше не нужно ни для одного проекта."""
+    пара = _пара(pdir)
+    if not пара:
+        return 0
+    перенесено = 0
+
+    def _скопировать(src, dst):
+        nonlocal перенесено
+        if not os.path.isfile(src):
+            return
+        try:
+            if os.path.isfile(dst) and _md5(dst) == _md5(src):
+                return
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(src, "rb") as _r, open(dst, "wb") as _w:
+                _w.write(_r.read())
+            перенесено += 1
+        except OSError as e:
+            print("   !! не перенёс в пару: %s (%s)" % (dst, e), file=sys.stderr)
+
+    sf = _scenes_file(pdir)
+    if sf:
+        _скопировать(sf, os.path.join(пара, os.path.basename(sf)))
+    ov = os.path.join(pdir, "overlays.json")
+    if os.path.isfile(ov):
+        _скопировать(ov, os.path.join(пара, "overlays.json"))
+    for k in snimok.get("kadry", {}):
+        _скопировать(os.path.join(pdir, k), os.path.join(пара, k))
+    # Слепок утверждения — туда же, той же строкой: `check`/`ship.sh`
+    # смотрят СВОЮ папку и должны увидеть ровно этот снимок, а не старый.
+    _скопировать(p_json, os.path.join(пара, FAIL_FILE))
+    if перенесено:
+        print("   перенесено в пару (%s): файлов %d — вручную копировать "
+              "между папками больше не нужно" % (пара, перенесено))
+    return перенесено
+
+
 def cmd_postavit(args):
     pdir = _pdir(args.project)
     p = os.path.join(pdir, FAIL_FILE)
@@ -193,6 +254,7 @@ def cmd_postavit(args):
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("УТВЕРЖДЕНО И ЗАМОРОЖЕНО в %s: кадров %d. Дальше правки запрещены."
           % (data["ts"], len(data["snimok"]["kadry"])))
+    _svesti_v_paru(pdir, data["snimok"], p)
     _сомнительные = _после_просмотра(pdir)
     if _сомнительные:
         print("!! ВНИМАНИЕ: %d файлов изменились ПОСЛЕ последнего открытия "

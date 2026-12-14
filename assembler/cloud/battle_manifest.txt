@@ -152,6 +152,7 @@ template/karta_brifing_data/base_map.jpg
 template/karta_brifing_data/meta.json
 template/karta_brifing_news.py
 template/kartochki_batch.py
+template/kartochki_posle_fetcha.py
 template/kartochki_srazu.py
 template/kino_dok_mosaic.py
 template/kino_dok_text.py
@@ -211,6 +212,7 @@ template/rewrite_fix.py
 template/rewrite_lint.py
 template/role_icons.py
 template/safe_area.py
+template/safe_area_otchet.py
 template/scenes_from_srt.py
 template/scenes_klon.py
 template/sdacha_proverka.py

@@ -3855,7 +3855,38 @@ def main():
                 # press_photo — после чего они нашлись с первого раза.
                 # Поиск по сети и так последний шаг водопада press_photo,
                 # поэтому обслуживаем тем же путём.
-                ok, used_source = _press_waterfall(query, out_path, env)
+                _card_view = scene.get("card_photo_view")
+                if _card_view:
+                    # КАРТОЧКА БЕЗ МАТЕРИАЛА — ФОТО ИЩЕТСЯ ОТДЕЛЬНО, В
+                    # `cards/photo/` (15.12.2026, его слово «пускай ставит
+                    # фото в эту карточку»). `card_put.py` НАСТРОГО
+                    # запрещает кадр из `images/scene_NNN.*` внутри
+                    # карточки — гейт повтора считает кадр сцены и фото
+                    # карточки ОДНИМ пулом (правило 12.11, «один день ты
+                    # берёшь с базы, другой мы не с базой работаем — каша»).
+                    # Значит для карточки нужен ВТОРОЙ, самостоятельный
+                    # файл — тем же водопадом, что и у обычного press_photo,
+                    # просто в другую папку. Обычный кадр сцены при этом
+                    # НЕ бросаем: если дверь `card_put.py` потом (на этапе
+                    # `posle_fetcha`) откажет вид (текст не влез, вид уже
+                    # занят) — сцена должна остаться нормальным фото, а не
+                    # дырой в ролике.
+                    _card_dir = os.path.join(
+                        os.path.dirname(os.path.abspath(images_dir)),
+                        "cards", "photo")
+                    os.makedirs(_card_dir, exist_ok=True)
+                    _card_out = os.path.join(_card_dir, "card_%03d.jpg" % sid)
+                    c_ok, c_src = _press_waterfall(query, _card_out, env)
+                    if c_ok:
+                        shutil.copyfile(_card_out, out_path)
+                        ok, used_source = True, c_src
+                    else:
+                        print(f"[{sid:03d}] для карточки «card:{_card_view}» "
+                              f"фото не нашлось — сцена остаётся обычным фото",
+                              flush=True)
+                        ok, used_source = _press_waterfall(query, out_path, env)
+                else:
+                    ok, used_source = _press_waterfall(query, out_path, env)
             elif source in ("pexels_photo", "pexels_video"):
                 blob = (query + " " + scene.get("visual_prompt", "")).lower()
                 hit = next((w for w in PEXELS_BLOCK if w in blob), None)

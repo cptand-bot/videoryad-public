@@ -293,38 +293,6 @@ def coin_layer(out=None, t=None, accent="", title="", kick="", channel="",
 
 
 # ───────────────────── P36 — трещины расползаются ────────────────────────
-def cracks_layer(out=None, t=None, text="", kick="", channel="", watermark="",
-                  seed=5, dur=3.0, **_):
-    """D16-Ш7. Трещины ломаными линиями расползаются из центра — метафора
-    распада/кризиса. --text — заголовок поверх (необязательно)."""
-    acc = _accent(channel)
-    img = _bg(29)
-    cx, cy, n, length = W * 0.55, H * 0.46, 9, 520
-    rng = np.random.default_rng(seed)
-    lay = C.layer()
-    d = ImageDraw.Draw(lay)
-    for i in range(n):
-        ang = rng.uniform(0, 2 * math.pi)
-        pts = [(cx, cy)]
-        x, y = cx, cy
-        L = length * rng.uniform(0.6, 1.2)
-        for j in range(9):
-            ang += rng.uniform(-0.6, 0.6)
-            x += math.cos(ang) * L / 9
-            y += math.sin(ang) * L / 9 * 0.7
-            pts.append((x, y))
-        seg = [(px * SS, py * SS) for px, py in pts]
-        d.line(seg, fill=acc + (230,), width=5 * SS, joint="curve")
-        d.line(seg, fill=(255, 120, 110, 90), width=12 * SS, joint="curve")
-    out_im = C.done(lay).filter(ImageFilter.GaussianBlur(0.6))
-    img = Image.alpha_composite(img, out_im)
-    if text:
-        lab = C.text_layer([text.upper()], "head", 70, C.WHITE, W / 2, H * 0.18, "ms", 0.06)
-        img = Image.alpha_composite(img, lab)
-    img = _kicker(img, kick, channel)
-    return _finish(img, out)
-
-
 # ───────────────────── P38 — пустое досье ────────────────────────────────
 def dossier_empty(out=None, t=None, title="", rows=None, kick="", channel="",
                    watermark="", dur=3.0, **_):

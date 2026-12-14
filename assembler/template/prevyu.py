@@ -39,7 +39,6 @@ import os
 import shutil
 import subprocess
 import sys
-import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VARIANTS = "превью-варианты"        # подпапка сырых вариантов
@@ -129,7 +128,19 @@ def gen_dirs():
 
 def fresh_images(since):
     """Картинки, появившиеся у агента ПОСЛЕ начала нашего запроса.
-    Берём по времени файла, а не по имени: имя у него случайное."""
+    Берём по времени файла, а не по имени: имя у него случайное.
+
+    ОСТАВЛЕНО ДЛЯ СОВМЕСТИМОСТИ (14.12.2026) — НЕ ЗВАТЬ НАПРЯМУЮ. Фильтр
+    только по `mtime >= since` небезопасен при НЕСКОЛЬКИХ параллельных
+    заходах: все они стартуют с почти одним `since`, и «первые 5 по
+    времени» у всех совпадают — забирается чужая, более РАННЯЯ генерация.
+    Живой случай 14.12: три темы 5 МИНУТ заказали превью почти одновременно,
+    и ВСЕ ТРИ получили один и тот же набор (пять картинок первой из трёх
+    Codex-сессий), хотя две другие сессии честно нарисовали свои — они
+    просто осели в generated_images нетронутыми. Правильный путь —
+    `my_fresh_images()` ниже: снимок каталогов ДО запуска агента и ПОСЛЕ,
+    берём только НОВУЮ подпапку (у каждого вызова codex exec она своя,
+    имя — его собственный id сессии)."""
     out = []
     for g in gen_dirs():
         for f in glob.glob(os.path.join(g, "*", "*.png")):
@@ -138,6 +149,33 @@ def fresh_images(since):
                     out.append(f)
             except OSError:
                 continue
+    return sorted(out, key=os.path.getmtime)
+
+
+def _session_subdirs():
+    """Все подпапки-сессии (по одной на каждый запуск codex exec) во всех
+    `gen_dirs()` прямо сейчас — для снимка «до»/«после» в `my_fresh_images`."""
+    out = set()
+    for g in gen_dirs():
+        for d in glob.glob(os.path.join(g, "*")):
+            if os.path.isdir(d):
+                out.add(os.path.realpath(d))
+    return out
+
+
+def my_fresh_images(before):
+    """Картинки РОВНО из той сессии, которую создал НАШ СОБСТВЕННЫЙ вызов
+    codex exec — не из какой-то другой, параллельно рисующей тем же
+    аккаунтом или другим (14.12.2026, см. докстринг `fresh_images` выше).
+    `before` — результат `_session_subdirs()`, снятый ДО запуска агента.
+    Новые подпапки (их не было в `before`) принадлежат нашему вызову: Codex
+    создаёт отдельную подпапку на каждую сессию, и между снимком «до» и
+    запуском здесь не вклинивается никто чужой — вызов синхронный."""
+    after = _session_subdirs()
+    new_dirs = after - before
+    out = []
+    for d in new_dirs:
+        out.extend(glob.glob(os.path.join(d, "*.png")))
     return sorted(out, key=os.path.getmtime)
 
 
@@ -251,10 +289,10 @@ def do_one(folder, keep=5, pravka="", start=1):
     open(tz, "w", encoding="utf-8").write(task)
 
     print("  %s — рисую пять превью…" % title)
-    t0 = time.time() - 2
+    _before = _session_subdirs()
     subprocess.run(["bash", os.path.join(HERE, "codex_ask.sh"), tz],
                    capture_output=True, text=True, timeout=3600)
-    got = fresh_images(t0)
+    got = my_fresh_images(_before)
     if not got:
         print("  ✗ картинок не появилось — проверь ЗАДАНИЕ-ПРЕВЬЮ.ОТВЕТ.txt")
         return False

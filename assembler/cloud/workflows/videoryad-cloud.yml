@@ -1723,6 +1723,31 @@ jobs:
           fi
           [ -d "$proj/thumbs" ] && tar czf "$NAME-thumbs.tgz" -C "$proj" thumbs || true
 
+      # БЕЗОПАСНАЯ ЗОНА — СЧИТАЕТ РАННЕР, НЕ ЕГО МАШИНА (15.12.2026, его
+      # прямое слово, зло: «не меня, мой компьютер не использовать... кто-то
+      # лезет в мой ПК»). До этой правки `safe_area.py` (OCR tesseract)
+      # запускался ЛОКАЛЬНО в фазах `klon`/`final` (`faza.sh`) — ровно тот
+      # класс нарушения, который уже дважды ловили за эту смену и не
+      # чинили. Кадры и tesseract у раннера уже есть (тот же джоб ставит
+      # его чуть выше для субтитров), поэтому считаем здесь же и кладём
+      # отчёт В ПАПКУ ПРОЕКТА — она вся целиком уезжает в `$NAME-project.tgz`
+      # ниже, отдельного ассета заводить не нужно. `--myagko`: находки
+      # печатаются и попадают в отчёт, сборку не роняют — то же самое, что
+      # и у карточек (`cards-render.yml`), один уровень строгости, не выше.
+      - name: Безопасная зона (текст карточек за краем/в полосе субтитров)
+        if: success() || failure()
+        continue-on-error: true
+        env:
+          NAME: ${{ needs.setup.outputs.name }}
+        run: |
+          proj="queue/$NAME"
+          if [ ! -d "$proj/images" ]; then
+            echo "безопасная зона: нет папки кадров, пропускаю"; exit 0
+          fi
+          python3 assembler/template/safe_area.py "$proj/images" --myagko \
+            --json "$proj/safe_area.json" \
+            || echo "safe_area не отработал — отчёта не будет, сборку не роняю"
+
       - name: Publish result as a Release
         if: success() || failure()
         env:
