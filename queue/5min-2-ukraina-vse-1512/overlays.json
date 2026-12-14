@@ -1,0 +1,111 @@
+{
+ "anchor": "top",
+ "1": {
+  "text": {
+   "words": "СЛОВО ИЗМЕНИЛОСЬ",
+   "color": "yellow",
+   "pos": "tc",
+   "sound": "whoosh",
+   "at": 0.4,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "6": {
+  "text": {
+   "words": "ПОЛЬША ПРОТИВ",
+   "color": "white",
+   "pos": "tl",
+   "sound": "zatvor",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "13": {
+  "text": {
+   "words": "МВФ ПРЕДУПРЕДИЛ",
+   "color": "orange",
+   "pos": "tr",
+   "sound": "ding",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "18": {
+  "text": {
+   "words": "УКРАИНА БАНКРОТ",
+   "color": "red",
+   "pos": "mc",
+   "sound": "pop",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "22": {
+  "text": {
+   "words": "ЧЬИ ДЕНЬГИ?",
+   "color": "white",
+   "pos": "tl",
+   "sound": "zatvor",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "38": {
+  "text": {
+   "words": "ДАТ НЕТ",
+   "color": "yellow",
+   "pos": "tc",
+   "sound": "whoosh",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "42": {
+  "text": {
+   "words": "ФРАНЦИЯ В РИСКЕ",
+   "color": "orange",
+   "pos": "tr",
+   "sound": "ding",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "49": {
+  "text": {
+   "words": "ЗИМА БУДЕТ ТЯЖЁЛОЙ",
+   "color": "white",
+   "pos": "tl",
+   "sound": "zatvor",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "55": {
+  "text": {
+   "words": "ВЫЖИВАНИЕ",
+   "color": "red",
+   "pos": "mc",
+   "sound": "pop",
+   "at": 0.3,
+   "font": "default",
+   "scale": 1.0,
+   "approved": true
+  }
+ }
+}
