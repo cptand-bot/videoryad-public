@@ -1,0 +1,688 @@
+[
+ {
+  "scene": 2,
+  "view": "charts.pie",
+  "card_view": "pie",
+  "dur": 14.8,
+  "anim": 14.8,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Да и европейские друзья",
+     "value": 25.0
+    },
+    {
+     "label": "Так что же произошло с этим",
+     "value": 25.0
+    },
+    {
+     "label": "Начнём с самого простого",
+     "value": 25.0
+    },
+    {
+     "label": "Еврокомиссия отправила",
+     "value": 25.0
+    }
+   ],
+   "title": "Да и европейские друзья обещаниями не",
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "cracks_layer",
+  "card_view": "cracks_layer",
+  "dur": 9.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.0,
+   "text": "БРЮССЕЛЬ ТОРМОЗИТ ДВЕРЬ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 7,
+  "view": "liniya_do_daty",
+  "card_view": "liniya_do_daty",
+  "dur": 9.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.1,
+   "value": "15 декабря",
+   "accent": "сельское хозяйство и транспорт",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 8,
+  "view": "note_typed",
+  "card_view": "note_typed",
+  "dur": 3.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 3.7,
+   "text": "ДРУЖНАЯ СЕМЬЯ|У КАЖДОГО СВОЙ ЗАМОК",
+   "author": "ЕС",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 10,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 10.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.4,
+   "items": [
+    "ЗАКОН",
+    "РЕФОРМА",
+    "ОТЧЁТ"
+   ],
+   "itog": "членства нет",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "dokument_podsvetka",
+  "card_view": "dokument_podsvetka",
+  "dur": 7.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 7.6,
+   "text": "Дыра во внешнем финансировании на две тысячи двадцать седьмой и две тысячи двадцать восьмой годы оценивается примерно в пятьдесят один миллиард долларов",
+   "accent": "финансировании",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 15,
+  "view": "zal",
+  "card_view": "zal",
+  "dur": 16.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "ДОЛГ — 205 МИЛЛИАРДОВ",
+   "words": [
+    "ИТОГ"
+   ],
+   "sheets": [
+    "Пятнадцать процентов выполнено",
+    "Дыра пятьдесят один миллиард"
+   ],
+   "channel": "5 МИНУТ",
+   "dur": 16.0,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "sortirovka",
+  "card_view": "sortirovka",
+  "dur": 11.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.6,
+   "left": "РОДСТВЕННИКИ",
+   "right": "ЕС, МВФ, ДОНОРЫ",
+   "items": [
+    "УКРАИНСКИЙ БЮДЖЕТ",
+    "ПОДДЕРЖКА"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 5.1,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "В Британии заморожено около двадцати восьми миллиардов фунтов российских суверенных активов",
+   "kick": "Лондон",
+   "title": "ЗАЛУЖНЫЙ: ВОЛИ НЕ ХВАТАЕТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "kartoteka",
+  "card_view": "kartoteka",
+  "dur": 17.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 17.2,
+   "accent": "Дэвид Петреус",
+   "kick": "экс-политики и военные",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "bars",
+  "dur": 9.9,
+  "anim": 9.9,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "Бюджет Украины-2027",
+   "caption": "",
+   "seconds": 9.9,
+   "bars": [
+    {
+     "label": "ОДОБРЕННЫЙ ПАКЕТ ЕС",
+     "value": 0.5,
+     "color": "EABD23"
+    },
+    {
+     "label": "ОСТАНЕТСЯ ДЫРА 25 МЛРД ЕВРО",
+     "value": 0.5,
+     "color": "B92526"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 25,
+  "view": "cheklist",
+  "card_view": "cheklist",
+  "dur": 15.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.0,
+   "items": [
+    "-деньги не нашли",
+    "-решение не приняли",
+    "-активы не конфискованы"
+   ],
+   "kick": "финансовая независимость?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "piramida",
+  "card_view": "piramida",
+  "dur": 10.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.5,
+   "sobytiya": [
+    "УГОВОРИТЬ ЕВРОПУ",
+    "УГОВОРИТЬ БРИТАНИЮ",
+    "ИСКАТЬ ОСТАТОК"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 19.1,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Экономический прогноз на следующий год жёсткий",
+   "accent": "Экономический",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "slider",
+  "dur": 9.3,
+  "anim": 9.3,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_slider.py",
+  "cfg": {
+   "title": "",
+   "min": 0.0,
+   "max": 100.0,
+   "low": 0.0,
+   "high": 100.0,
+   "marker_value": 80.0,
+   "marker_display": "80",
+   "seconds": 9.3,
+   "range_label": "база сжимается, потребность растёт",
+   "caption": "направление простое",
+   "source": ""
+  }
+ },
+ {
+  "scene": 30,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 10.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.9,
+   "text": "НЕУДОБНО",
+   "accent": "аграрный вопрос с Евросоюзом",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 9.0,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "ПОЛЬСКИЕ ФЕРМЕРЫ",
+    "text": "не хотят платить доходами за вступление Украины",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "ВАРШАВА",
+    "text": "защищает своего избирателя, не чужую мечту",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "kalendar",
+  "card_view": "kalendar",
+  "dur": 12.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.9,
+   "accent": "2013",
+   "kick": "Азаров поднял вопрос цены сближения",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "hronologiya",
+  "card_view": "hronologiya",
+  "dur": 14.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 14.4,
+   "items": [
+    "Март=Эстония",
+    "Весна=Финляндия, Франция, Греция",
+    "Сентябрь=Словакия"
+   ],
+   "kick": "Выборы-2027",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "vyrezka.figura",
+  "card_view": "vyrezka_kontur",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_043.jpg",
+   "author": "Макрон",
+   "title": "Эммануэль Макрон был одним из самых",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 14.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Чтобы закрывать бюджет, нужны решения иностранных правительств",
+   "accent": "правительств",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 8.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 8.0,
+   "sheets": [
+    "Франция тут только самый яркий пример",
+    "В Польше власть смотрит на фермеров"
+   ],
+   "text": "В Италии смотрят на собственный бюджет",
+   "na_polu": "ГЕРМАНИИ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "zal_shkala",
+  "card_view": "zal_shkala",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.7,
+   "sheets": [],
+   "text": "ВСЁ ТРЕБУЕТ ДЕНЕГ",
+   "value": "51 млрд $",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "reshetka_schetchik",
+  "card_view": "reshetka_schetchik",
+  "dur": 11.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.0,
+   "value": "51 млрд",
+   "accent": "ДОЛЛАРОВ ДЕФИЦИТА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.7,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 12.7,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Экономика так не растёт",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.7,
+    "sobytiya": [
+     "кредит",
+     "грант",
+     "активы",
+     "выборы"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Экономика так не растёт",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.7,
+   "sobytiya": [
+    "кредит",
+    "грант",
+    "активы",
+    "выборы"
+   ]
+  }
+ },
+ {
+  "scene": 56,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 12.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.8,
+   "items": [
+    "МВФ=держится ли долговая конструкция",
+    "Европа=закрыть бюджет",
+    "Британия=российские активы"
+   ],
+   "kick": "Пять кабинетов Киева",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 16.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 16.3,
+   "items": [
+    "Полякам: сельское хозяйство не убьёт фермеров",
+    "Еврокомиссии: реформы будут выполнены"
+   ],
+   "kick": "Кабинеты четыре и пять",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "chertezh",
+  "card_view": "chertezh",
+  "dur": 12.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.5,
+   "accent": "ДВИГАТЕЛЬ ЭКОНОМИКИ",
+   "items": [
+    "нет внешнего финансирования",
+    "нет политического двигателя интеграции"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "zal_pol",
+  "card_view": "zal_pol",
+  "dur": 10.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.9,
+   "sheets": [
+    "начинает буксовать именно тогда",
+    "когда деньги становятся нужны сильнее"
+   ],
+   "text": "Получается довольно простая картина",
+   "na_polu": "УКРАИНА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "forces",
+  "dur": 11.6,
+  "anim": 11.6,
+  "tail_zoom": 0.06,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "watermark": "5 МИНУТ",
+   "title": "Перспектив вступления нет",
+   "rows": [
+    {
+     "who": "Страны",
+     "want": "блокируют переговоры"
+    },
+    {
+     "who": "Другие",
+     "want": "новые условия"
+    },
+    {
+     "who": "Киев",
+     "want": "выполняет требования"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 62,
+  "view": "nine_cells",
+  "card_view": "nine_cells",
+  "dur": 12.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.0,
+   "sobytiya": [
+    "Эстония",
+    "Финляндия",
+    "Франция",
+    "Греция",
+    "Словакия",
+    "Словения",
+    "Польша",
+    "Италия",
+    ""
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 9.0,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Выживание прозвучало очень вовремя. Оно лучше деклараций описывает реальное положение дел",
+   "struck": "деклараций",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 64,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 15.61,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 15.61,
+   "text": "На чьи деньги она вообще добежит до следующего года?",
+   "sobytiya": [
+    "чужих"
+   ],
+   "rows": [
+    "Чужие деньги=чужие условия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
