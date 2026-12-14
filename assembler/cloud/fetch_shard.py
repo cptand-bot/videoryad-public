@@ -92,8 +92,14 @@ def main():
     mf = os.environ.get("MANIFEST_NAME", "manifest.shard.json")
     ov_mf = mf[:-5] + ".ov.json" if mf.endswith(".json") else mf + ".ov"
 
-    _run(main_scenes, os.path.join(proj, "images"), env_path, mf, proj)
-    _run(ov_scenes, os.path.join(proj, "overlays"), env_path, ov_mf, proj)
+    # АБСОЛЮТНЫЙ dest_dir ОБЯЗАТЕЛЕН (15.12, разбор usuario-50). Относительный
+    # `queue/<имя>/images` склеивался в fetch_assets_news.py с папкой
+    # ВРЕМЕННОГО scenes-файла (тот лежит ВНУТРИ того же dest_dir), и путь
+    # задваивался: `queue/<имя>/images/queue/<имя>/images/` — кадры честно
+    # писались, просто не туда, куда потом смотрел staging. Абсолютный путь
+    # не задевает ветку нормализации там вообще (`if not os.path.isabs(...)`).
+    _run(main_scenes, os.path.abspath(os.path.join(proj, "images")), env_path, mf, proj)
+    _run(ov_scenes, os.path.abspath(os.path.join(proj, "overlays")), env_path, ov_mf, proj)
     print(f"[fetch_shard] main={len(main_scenes)} overlays={len(ov_scenes)}", flush=True)
 
 

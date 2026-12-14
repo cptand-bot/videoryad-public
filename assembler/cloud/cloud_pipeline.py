@@ -38,6 +38,19 @@ TPL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "template"))
 STEPS = ["fetch", "overlays_fetch", "clips", "overlays", "concat", "stretch", "sfx",
          "deliver", "dashboard", "qa"]
 
+# ТАЙМАУТ НА ШАГ (15.12, второй заход того же разбора, что и
+# `build_clips_1080.py`/`CLIP_TIMEOUT_SEC` — там зависание ловилось на
+# уровне одной сцены на одной из 12 машин клипов, а `assemble` (concat,
+# stretch, sfx, dashboard) идёт на ОДНОЙ машине без матрицы вообще: раньше
+# ни один из этих вызовов не был ограничен по времени, и зависший ffmpeg
+# съедал весь 55-минутный потолок джоба молча — без партии успевших
+# шардов-соседей, которые могли бы его подхватить, то есть терялся ВЕСЬ
+# прогон целиком, вместе с дашбордом. 1200с (20 минут) — запас над самым
+# долгим честным замером (`stretch`, 606с на 15-минутном ролике), но
+# далеко внутри 55-минутного потолка джоба, так что настоящий зависший шаг
+# теперь останавливает сборку с явной ошибкой, а не тихо сжигает весь час.
+STEP_TIMEOUT_SEC = int(os.environ.get("VIDEORYAD_STEP_TIMEOUT", "1200"))
+
 _PROJ = None          # set in main(); used by log()
 _LOGF = None
 
@@ -63,19 +76,22 @@ def log(msg=""):
 def run(cmd, capture=True, **kw):
     """Run a command; tee stdout+stderr into the pipeline log."""
     log("$ " + " ".join(str(c) for c in cmd))
-    if capture:
-        r = subprocess.run(cmd, capture_output=True, text=True, **kw)
-        out = (r.stdout or "") + (r.stderr or "")
-        for ln in out.splitlines():
-            log("  | " + ln)
-        if r.returncode != 0:
-            raise SystemExit(f"step failed (exit {r.returncode}): {' '.join(map(str, cmd))}")
-        return r
-    else:
-        r = subprocess.run(cmd, **kw)
-        if r.returncode != 0:
-            raise SystemExit(f"step failed (exit {r.returncode}): {' '.join(map(str, cmd))}")
-        return r
+    kw.setdefault("timeout", STEP_TIMEOUT_SEC)
+    try:
+        if capture:
+            r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+            out = (r.stdout or "") + (r.stderr or "")
+            for ln in out.splitlines():
+                log("  | " + ln)
+        else:
+            r = subprocess.run(cmd, **kw)
+    except subprocess.TimeoutExpired:
+        log(f"  | ЗАВИС дольше {kw['timeout']}с — обрываю, а не жду весь потолок джоба")
+        raise SystemExit(
+            f"step зависла (timeout {kw['timeout']}с): {' '.join(map(str, cmd))}")
+    if r.returncode != 0:
+        raise SystemExit(f"step failed (exit {r.returncode}): {' '.join(map(str, cmd))}")
+    return r
 
 
 # ---------------------------------------------------------------- state
@@ -233,11 +249,12 @@ def _final_name(proj, scenes_json):
 
 
 def _dur(p):
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                        "-of", "csv=p=0", p], capture_output=True, text=True)
     try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "csv=p=0", p], capture_output=True, text=True,
+                           timeout=30)
         return float(r.stdout.strip())
-    except ValueError:
+    except (ValueError, subprocess.TimeoutExpired):
         return 0.0
 
 
@@ -592,13 +609,19 @@ def step_tail(proj, scenes_json):
     if need <= 0.05:
         return
     tmp = last + ".tail.mp4"
-    r = subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", last,
-         "-vf", "tpad=stop_mode=clone:stop_duration=%.3f" % need,
-         "-c:v", "libx264", "-preset", "veryfast",
-         "-crf", os.environ.get("VIDEORYAD_CRF", "16"),
-         "-pix_fmt", "yuv420p", "-an", tmp],
-        capture_output=True, text=True)
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", last,
+             "-vf", "tpad=stop_mode=clone:stop_duration=%.3f" % need,
+             "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", os.environ.get("VIDEORYAD_CRF", "16"),
+             "-pix_fmt", "yuv420p", "-an", tmp],
+            capture_output=True, text=True, timeout=180)
+    except subprocess.TimeoutExpired:
+        log(f"хвост тишины НЕ добавлен: завис дольше 180с")
+        if os.path.isfile(tmp):
+            os.remove(tmp)
+        return
     if r.returncode != 0 or not os.path.isfile(tmp):
         log("хвост тишины НЕ добавлен: %s" % r.stderr[-200:])
         return
@@ -742,11 +765,17 @@ def step_deliver(proj, scenes_json):
         os.path.isfile(os.path.join(proj, n))
         for n in ("narration.mp3", "narration.wav", "narration.m4a"))
     if _has_narration:
-        _probe = subprocess.run(
-            ["ffprobe", "-v", "error", "-select_streams", "a",
-             "-show_entries", "stream=index", "-of", "csv=p=0", final],
-            capture_output=True, text=True)
-        if not _probe.stdout.strip():
+        try:
+            _probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "a",
+                 "-show_entries", "stream=index", "-of", "csv=p=0", final],
+                capture_output=True, text=True, timeout=30)
+        except subprocess.TimeoutExpired:
+            problems.append(
+                "ПРОВЕРКА ЗВУКА ЗАВИСЛА: ffprobe не ответил за 30с на "
+                "готовом файле — подозрение на битый mp4")
+            _probe = None
+        if _probe is not None and not _probe.stdout.strip():
             problems.append(
                 "НЕМОЙ ФАЙЛ: narration.* лежит в проекте, а в готовом mp4 "
                 "нет звуковой дорожки вообще — шаг sfx не подмешал голос")
@@ -870,7 +899,7 @@ def step_qa(proj, scenes_json):
     try:
         r = subprocess.run(["python3", os.path.join(TPL, "check_lead.py"),
                             scenes_json, os.path.join(proj, "images")],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, timeout=180)
         (info if r.returncode == 0 else flags).append(
             "видео-лид: " + ("ok" if r.returncode == 0 else "НАРУШЕН") +
             " — " + r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "видео-лид проверка")
