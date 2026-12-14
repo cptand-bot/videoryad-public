@@ -81,7 +81,7 @@ SRAZU = os.path.join(SKILL, "template", "kartochki_srazu.py")
         "paper_typed", "pechat", "perematka", "pereskaz", "pie", "prohod",
         "prolog", "pull", "quote", "radar", "relsy", "repliki",
         "shtamp_lestnica", "slope", "sortirovka", "split", "strike",
-        "tape", "torn", "tribuna", "vyrezka", "vyrezka_kontur", "waterfall",
+        "tape", "torn", "tribuna", "vyrezka", "vyrezka_kontur", "kollazh", "waterfall",
         "zal", "zal_efir", "zal_ekran", "zal_g01", "zal_g18", "zal_g44",
         "zal_g48", "zal_kub", "zal_makety", "zal_pol", "zal_schetchik",
         "zal_shkala", "zal_slova", "zastavka",
@@ -517,7 +517,7 @@ def _predpolyot(вид, ключи):
             if "=" not in р:
                 out.append("--row «%s» — у line ряд пишется «метка=значение»"
                            % р[:30])
-    if вид == "vyrezka_kontur":
+    if вид in ("vyrezka_kontur", "kollazh"):
         out.append("вид режет маской СИЛУЭТ ЧЕЛОВЕКА: на фото без фигуры "
                    "облако молча не нарисует ничего — проверь кадр глазами")
     return out
