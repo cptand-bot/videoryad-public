@@ -14,6 +14,18 @@ import sys
 import subprocess
 import random
 
+# ТАЙМАУТ НА ОДНУ СЦЕНУ (14.12, его прямое слово после разбора — «одна
+# машина виснет на плохом кадре»). Раньше ни один вызов ffmpeg здесь не был
+# ограничен по времени: плохой/битый/огромный кадр вешал subprocess
+# НАВСЕГДА, и единственное, что его останавливало — внешний таймаут
+# GitHub-джоба (14 минут), который убивал ВСЮ машину разом вместе с
+# остальными 6-7 честными сценами на ней (их потом пересобирал `assemble`,
+# +~4 минуты). Теперь зависшая сцена сама обрывается через CLIP_TIMEOUT_SEC
+# и считается обычным браком сцены (как и падение самого ffmpeg) — машина
+# едет дальше по своим остальным сценам. 90с — то же самое, что уже
+# достаточный запас: обычная сцена делается за единицы-десятки секунд.
+CLIP_TIMEOUT_SEC = int(os.environ.get("VIDEORYAD_CLIP_TIMEOUT", "90"))
+
 
 # ОГРАНИЧЕНИЕ ПОТОКОВ FFMPEG: ЛОКАЛЬНО — ДА, В ОБЛАКЕ — НЕТ (2026-10-19).
 # Повод: вкладка второго сборщика гоняла локальный прогон, ffmpeg забрал
@@ -169,7 +181,15 @@ def build_inset_clip(ffmpeg, src, out_path, duration, sid):
     cmd = [sys.executable, os.path.join(HERE, "fx_inset.py"), src, inset,
            out_path, "--seconds", f"{float(duration):.3f}",
            "--channel", CHANNEL or "ПЛАНЕТА", "--ffmpeg", ffmpeg]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                            timeout=CLIP_TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        if os.path.isfile(out_path):
+            os.remove(out_path)
+        print(f"  !! эффект-врезка завис дольше {CLIP_TIMEOUT_SEC}с, "
+              "собираю обычный кадр", flush=True)
+        return False
     ok = r.returncode == 0 and os.path.isfile(out_path) and os.path.getsize(out_path) > 0
     if ok:
         print(f"  эффект-врезка ПОСТАВЛЕН ({os.path.getsize(out_path)//1024} КБ)",
@@ -197,15 +217,29 @@ def build_trans_clip(ffmpeg, ffprobe, src, out_path, duration, sid, kind,
         # у прошлой сцены видео — берём из него один кадр, иначе переходу
         # не с чего уезжать (и он молча поехал бы с чёрного)
         tmpf = os.path.join(os.path.dirname(out_path), f".prev_{sid:03d}.jpg")
-        r = subprocess.run([ffmpeg, "-y", "-v", "error", "-ss", "1", "-i",
-                            prev_src, "-frames:v", "1", tmpf],
-                           capture_output=True, text=True)
-        prev = tmpf if (r.returncode == 0 and os.path.isfile(tmpf)) else "-"
+        try:
+            r = subprocess.run([ffmpeg, "-y", "-v", "error", "-ss", "1", "-i",
+                                prev_src, "-frames:v", "1", tmpf],
+                               capture_output=True, text=True,
+                               timeout=CLIP_TIMEOUT_SEC)
+            prev = tmpf if (r.returncode == 0 and os.path.isfile(tmpf)) else "-"
+        except subprocess.TimeoutExpired:
+            prev = "-"
     mod = "fx_trans5.py" if kind in FX_FIVE else "fx_trans.py"
     cmd = [sys.executable, os.path.join(HERE, mod), prev, src,
            out_path, "--kind", kind, "--seconds", f"{float(duration):.3f}",
            "--channel", CHANNEL or "ПЛАНЕТА", "--ffmpeg", ffmpeg]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                            timeout=CLIP_TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        if tmpf and os.path.isfile(tmpf):
+            os.remove(tmpf)
+        if os.path.isfile(out_path):
+            os.remove(out_path)
+        print(f"  !! переход «{kind}» завис дольше {CLIP_TIMEOUT_SEC}с, "
+              "собираю обычный кадр", flush=True)
+        return False
     if tmpf and os.path.isfile(tmpf):
         os.remove(tmpf)
     ok = r.returncode == 0 and os.path.isfile(out_path) and os.path.getsize(out_path) > 0
@@ -250,7 +284,15 @@ def build_subscribe_clip(ffmpeg, out_path, sid):
     cmd = [sys.executable, os.path.join(HERE, tool),
            out_path, tmp, "--at", "0.3", "--ffmpeg", ffmpeg,
            "--corner", _sub_corner(sid)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                            timeout=CLIP_TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        if os.path.isfile(tmp):
+            os.remove(tmp)
+        print(f"  !! кнопка «подпишись» зависла дольше {CLIP_TIMEOUT_SEC}с, "
+              "клип без неё", flush=True)
+        return False
     ok = (r.returncode == 0 and os.path.isfile(tmp)
           and os.path.getsize(tmp) > 0)
     if ok:
@@ -274,10 +316,10 @@ def find_source(images_dir, sid):
 
 
 def _img_wh(ffprobe, src):
-    r = subprocess.run([ffprobe, "-v", "error", "-select_streams", "v:0",
-                        "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", src],
-                       capture_output=True, text=True)
     try:
+        r = subprocess.run([ffprobe, "-v", "error", "-select_streams", "v:0",
+                            "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", src],
+                           capture_output=True, text=True, timeout=CLIP_TIMEOUT_SEC)
         w, h = r.stdout.strip().split("x")[:2]
         return int(w), int(h)
     except Exception:
@@ -489,7 +531,7 @@ def build_image_clip(ffmpeg, src, out_path, duration, ffprobe="ffprobe"):
                "-i", os.path.join(tmp_frames, "z_%04d.jpg"), *fx_in,
                "-filter_complex", vf, *out_map, "-t", str(duration),
                "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("VIDEORYAD_CRF", "16"), "-pix_fmt", "yuv420p", out_path]
-        subprocess.run(cmd, check=True, capture_output=True)
+        subprocess.run(cmd, check=True, capture_output=True, timeout=CLIP_TIMEOUT_SEC)
     finally:
         _shutil.rmtree(tmp_frames, ignore_errors=True)
 
@@ -692,11 +734,14 @@ def _pick_start(src, sid, src_dur, duration):
 
 
 def build_video_clip(ffmpeg, ffprobe, src, out_path, duration):
-    probe = subprocess.run(
-        [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
-        capture_output=True, text=True,
-    )
-    src_dur = float(probe.stdout.strip() or 0)
+    try:
+        probe = subprocess.run(
+            [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+            capture_output=True, text=True, timeout=CLIP_TIMEOUT_SEC,
+        )
+        src_dur = float(probe.stdout.strip() or 0)
+    except (subprocess.TimeoutExpired, ValueError):
+        src_dur = 0
     start = _pick_start(src, os.path.basename(out_path), src_dur, duration) if src_dur else 0.0
     # fps=FPS is essential here, not cosmetic: stock video footage keeps its
     # source frame rate (often 25fps) unless forced, while image-based clips
@@ -741,7 +786,7 @@ def build_video_clip(ffmpeg, ffprobe, src, out_path, duration):
     seek_args = ["-ss", str(start)] if start > 0 else []
     cmd = [ffmpeg, "-y", *loop_args, *seek_args, "-i", src, *_vf_args, "-t", str(duration),
            "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("VIDEORYAD_CRF", "16"), "-pix_fmt", "yuv420p", "-an", out_path]
-    subprocess.run(cmd, check=True, capture_output=True)
+    subprocess.run(cmd, check=True, capture_output=True, timeout=CLIP_TIMEOUT_SEC)
 
 
 def main():
@@ -884,6 +929,11 @@ def main():
             except subprocess.CalledProcessError as e:
                 print(f"  FAILED: {e.stderr.decode()[-500:]}")
                 _failed.append((sid, "ffmpeg упал"))
+                continue
+            except subprocess.TimeoutExpired:
+                print(f"  FAILED: ffmpeg завис дольше {CLIP_TIMEOUT_SEC}с, "
+                      "сцена пропущена (не вся машина)")
+                _failed.append((sid, "ffmpeg завис"))
                 continue
         # absolute path - ffmpeg's concat demuxer resolves relative entries
         # against the list file's own directory, not the caller's cwd, so a
