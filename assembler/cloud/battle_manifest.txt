@@ -172,6 +172,7 @@ template/nadpisi_spread.py
 template/nakopiteli.py
 template/nalichie.py
 template/naydi.py
+template/needs_upload_prune.py
 template/nuli.sh
 template/o_chem.py
 template/obyazatelno.py
