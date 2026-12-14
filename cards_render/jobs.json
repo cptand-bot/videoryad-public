@@ -1,0 +1,19 @@
+[
+ {
+  "scene": 7,
+  "view": "liniya_do_daty",
+  "card_view": "liniya_do_daty",
+  "dur": 9.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.1,
+   "value": "15 декабря",
+   "accent": "два кластера переговоров",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
