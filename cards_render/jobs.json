@@ -1,24 +1,325 @@
 [
  {
-  "scene": 3,
-  "view": "vyrezka.figura_kollazh",
-  "card_view": "kollazh",
-  "dur": 9.96,
-  "anim": 9.96,
+  "scene": 6,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 18.73,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 18.73,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Переговоры застряли на сельском хозяйстве",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 18.73,
+    "pary": [
+     "Польша>Аграрный кластер",
+     "Венгрия>Переговоры",
+     "Болгария, Словакия, Чехия, Франция>Условия вступления"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Переговоры застряли на сельском хозяйстве",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 18.73,
+   "pary": [
+    "Польша>Аграрный кластер",
+    "Венгрия>Переговоры",
+    "Болгария, Словакия, Чехия, Франция>Условия вступления"
+   ]
+  }
+ },
+ {
+  "scene": 13,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.11,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 13.11,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Калькулятор вместо речей",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 13.11,
+    "soobshcheniya": [
+     "Reuters: МВФ предупредил Украину",
+     "О долговых ограничениях"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Калькулятор вместо речей",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 13.11,
+   "soobshcheniya": [
+    "Reuters: МВФ предупредил Украину",
+    "О долговых ограничениях"
+   ]
+  }
+ },
+ {
+  "scene": 22,
+  "view": "coin_layer",
+  "card_view": "coin_layer",
+  "dur": 7.79,
+  "anim": 2.6,
   "tail_zoom": 0.045,
   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
   "channel": "ДИПЛОМАТИЯ СИЛЫ",
   "kwargs": {
-   "lica": [
-    "cards/photo/card_003.jpg",
-    "cards/photo/card_003_2.jpg",
-    "cards/photo/card_003_3.jpg"
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.79,
+   "accent": "28 млрд фунтов",
+   "kick": "заморожено в Британии",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 15.87,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 15.87,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Правительство отвечает перед своими избирателями",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 15.87,
+    "role": "Правительство Польши"
+   }
+  },
+  "kwargs": {
+   "text": "Правительство отвечает перед своими избирателями",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 15.87,
+   "role": "Правительство Польши"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 9.96,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "items": [
+    {
+     "label": "Солидарность на словах",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Интерес на деле"
+    },
+    {
+     "label": "Общая фраза",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Свой карман"
+    }
    ],
-   "kto": [
-    "Путин",
-    "Мерц",
-    "Рютте"
+   "kick": "Логика вступления",
+   "source": "Еврокомиссия",
+   "sobytiya": true,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 12.22,
+  "anim": 12.22,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Варшава",
+     "label": "Варшава",
+     "weight": 2.0
+    },
+    {
+     "id": "Брюссель",
+     "label": "Брюссель",
+     "weight": 2.0
+    },
+    {
+     "id": "Будапешт",
+     "label": "Будапешт",
+     "weight": 2.0
+    }
    ],
+   "links": [
+    {
+     "from": "Варшава",
+     "to": "Брюссель",
+     "weight": 1.0
+    },
+    {
+     "from": "Будапешт",
+     "to": "Брюссель",
+     "weight": 1.0
+    },
+    {
+     "from": "Варшава",
+     "to": "Будапешт",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "charts.line",
+  "card_view": "line",
+  "dur": 11.24,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "x_labels": [
+    "Реформы выполнены",
+    "Вход обещан",
+    "Срок не назван"
+   ],
+   "series": [
+    {
+     "name": "",
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "source": "Еврокомиссия",
+   "sobytiya": true,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "silhouette",
+  "card_view": "silhouette",
+  "dur": 9.37,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.37,
+   "accent": "У кого ключ?",
+   "title": "Решение не принято",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "charts.radar",
+  "card_view": "radar",
+  "dur": 16.66,
+  "anim": 16.66,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "axes": [
+    "Цены",
+    "Налоги",
+    "Миграция",
+    "Долги",
+    "Бюджеты"
+   ],
+   "series": [
+    {
+     "label": "",
+     "values": [
+      70.0,
+      60.0,
+      50.0,
+      80.0,
+      65.0
+     ]
+    }
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "charts.waterfall",
+  "card_view": "waterfall",
+  "dur": 6.51,
+  "anim": 6.51,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "start": {
+    "label": "Кредит",
+    "value": 1.0
+   },
+   "steps": [
+    {
+     "label": "Грант",
+     "value": 1.0
+    },
+    {
+     "label": "Активы",
+     "value": 1.0
+    },
+    {
+     "label": "Выборы",
+     "value": 1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "sobytiya": true,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 11.63,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Так не выглядит рост. Так выглядит выживание — слово, которое теперь произносит сам Зеленский",
+   "struck": "Так не выглядит рост",
    "watermark": "ДИПЛОМАТИЯ СИЛЫ"
   }
  }
