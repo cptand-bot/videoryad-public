@@ -5424,6 +5424,68 @@ def main():
         print("!! сверку проверить не удалось (%s) — дашборд не поднимаю, "
               "почини и повтори" % _e, file=sys.stderr)
         sys.exit(1)
+    # ПОЛНЫЙ selfcheck.py — ТУДА ЖЕ, ДО ДАШБОРДА (14.12.2026, тот же повод
+    # ниже): он уже знает про разводку надписей (nadpisi_spread), обяз.
+    # состав, проход по меню — но раньше его звал только человек руками
+    # или ship.sh перед сдачей. Теперь дашборд сам требует его чистым.
+    try:
+        _slc = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "selfcheck.py")
+        _r = subprocess.run([sys.executable, _slc, scenes_path],
+                             capture_output=True, text=True)
+        if _r.returncode != 0 and not os.environ.get("VIDEORYAD_NO_SELFCHECK"):
+            print("!! ДАШБОРД НЕ ПОДНИМАЮ: selfcheck.py нашёл нарушения — "
+                  "чинить ДО дашборда, не на сдаче:", file=sys.stderr)
+            print(_r.stdout[-4000:], file=sys.stderr)
+            sys.exit(1)
+    except Exception as _e:
+        print("!! selfcheck проверить не удалось (%s) — дашборд не "
+              "поднимаю, почини и повтори" % _e, file=sys.stderr)
+        sys.exit(1)
+    # ЭФФЕКТЫ КАНАЛА И ГЕЙТ «ДЕТИ» — ТУДА ЖЕ, ДО ДАШБОРДА, А НЕ ТОЛЬКО В
+    # ship.sh (14.12.2026, его злое слово: «не хочу после дашборда
+    # заниматься этим анонизмом», живой случай — дашборд утвердили, а
+    # сдача упала трижды подряд на fx_check, deti_gate и разводке надписей,
+    # потому что до этой правки они проверялись ТОЛЬКО перед самой сдачей,
+    # когда сценарий уже заморожен и править его нельзя без слова
+    # пользователя). Тот же приём, что уже стоит для kadry_sverka чуть
+    # выше: дашборд САМ не поднимается, пока не пройдено — почини и
+    # открывай заново, а не утверждай и узнавай о дыре на сдаче.
+    try:
+        _fxc = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "fx_check.py")
+        _rc = subprocess.run([sys.executable, _fxc, scenes_path],
+                              capture_output=True, text=True).returncode
+        if _rc != 0 and not os.environ.get("VIDEORYAD_NO_FX"):
+            print("!! ДАШБОРД НЕ ПОДНИМАЮ: эффекты канала обязательны, их "
+                  "0 (его слово 04.11/06.11 — ставить ДО дашборда, не на "
+                  "сдаче).", file=sys.stderr)
+            print("   python3 %s/fx_put.py %s --auto"
+                  % (os.path.dirname(_fxc), scenes_path), file=sys.stderr)
+            print("   (подходящих сцен физически нет — VIDEORYAD_NO_FX=1)",
+                  file=sys.stderr)
+            sys.exit(1)
+    except Exception as _e:
+        print("!! fx_check проверить не удалось (%s) — дашборд не поднимаю, "
+              "почини и повтори" % _e, file=sys.stderr)
+        sys.exit(1)
+    try:
+        _dtg = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "deti_gate.py")
+        _rc = subprocess.run([sys.executable, _dtg, "check", os.getcwd()],
+                              capture_output=True, text=True).returncode
+        if _rc != 0 and not os.environ.get("VIDEORYAD_NO_DETI"):
+            print("!! ДАШБОРД НЕ ПОДНИМАЮ: гейт «дети и детские площадки» "
+                  "не пройден (его строжайший запрет — ни один такой кадр "
+                  "не доходит до дашборда).", file=sys.stderr)
+            print("   python3 %s listy %s" % (_dtg, os.getcwd()), file=sys.stderr)
+            print("   python3 %s verdikt %s --bad <номера> (или --vse-chisto)"
+                  % (_dtg, os.getcwd()), file=sys.stderr)
+            sys.exit(1)
+    except Exception as _e:
+        print("!! deti_gate проверить не удалось (%s) — дашборд не "
+              "поднимаю, почини и повтори" % _e, file=sys.stderr)
+        sys.exit(1)
     if live:
         port = int(args[2]) if len(args) > 2 else 8747
         run_live(scenes_path, images_dir, port)
