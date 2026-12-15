@@ -1,0 +1,485 @@
+{
+ "channel": "5 МИНУТ",
+ "context": null,
+ "scenes": [
+  {
+   "id": 1,
+   "text": "",
+   "start_sec": 0.0,
+   "duration_sec": 10.72,
+   "visual_prompt": "Louise Weiss building European Parliament Strasbourg exterior",
+   "source": "press_photo",
+   "source_query": "Louise Weiss building European Parliament Strasbourg exterior",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 2,
+   "text": "",
+   "start_sec": 10.72,
+   "duration_sec": 12.72,
+   "visual_prompt": "Руководители европейских стран на отдельной встрече",
+   "source": "card:network",
+   "source_query": "карточка «network» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 3,
+   "text": "",
+   "start_sec": 23.44,
+   "duration_sec": 12.16,
+   "visual_prompt": "Виктор Негреску в Европарламенте",
+   "source": "card:pismo",
+   "source_query": "карточка «pismo» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 4,
+   "text": "",
+   "start_sec": 35.6,
+   "duration_sec": 12.64,
+   "visual_prompt": "пограничный пункт пропуска Украина Польша реальное фото",
+   "source": "press_photo",
+   "source_query": "пограничный пункт пропуска Украина Польша реальное фото"
+  },
+  {
+   "id": 5,
+   "text": "",
+   "start_sec": 48.24,
+   "duration_sec": 8.08,
+   "visual_prompt": "Закрытый архивный шкаф с папками",
+   "source": "press_photo",
+   "source_query": "флаг Украины и Евросоюза на саммите",
+   "fx": "panels"
+  },
+  {
+   "id": 6,
+   "text": "",
+   "start_sec": 56.32,
+   "duration_sec": 9.468,
+   "visual_prompt": "Автомобиль у выезда с территории Евросоюза",
+   "source": "card:waterfall",
+   "source_query": "карточка «waterfall» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 7,
+   "text": "",
+   "start_sec": 65.79,
+   "duration_sec": 14.72,
+   "visual_prompt": "Карточка с цитатой о времени интеграции Украины",
+   "source": "card:quote",
+   "source_query": "карточка «quote» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 8,
+   "text": "",
+   "start_sec": 80.51,
+   "duration_sec": 8.16,
+   "visual_prompt": "Кирилл Дмитриев на инвестиционной конференции в Майами",
+   "source": "card:note_typed",
+   "source_query": "карточка «note_typed» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 9,
+   "text": "",
+   "start_sec": 88.67,
+   "duration_sec": 12.64,
+   "visual_prompt": "Кирилл Дмитриев РФПИ инвестиционная конференция Майами 2026",
+   "source": "press_photo",
+   "source_query": "Кирилл Дмитриев РФПИ инвестиционная конференция Майами 2026",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 10,
+   "text": "",
+   "start_sec": 101.31,
+   "duration_sec": 12.88,
+   "visual_prompt": "Пустые железнодорожные пути и инфраструктурный узел",
+   "source": "press_photo",
+   "source_query": "стройплощадка восстановление инфраструктуры реальное фото"
+  },
+  {
+   "id": 11,
+   "text": "",
+   "start_sec": 114.19,
+   "duration_sec": 14.801,
+   "visual_prompt": "Кирилл Дмитриев выступает перед американскими инвесторами",
+   "source": "card:strike",
+   "source_query": "карточка «strike» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 12,
+   "text": "",
+   "start_sec": 128.99,
+   "duration_sec": 9.165,
+   "visual_prompt": "Восстановительные работы в разрушенном районе Донбасса",
+   "source": "card:kartoteka",
+   "source_query": "карточка «kartoteka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 13,
+   "text": "",
+   "start_sec": 138.15,
+   "duration_sec": 10.311,
+   "visual_prompt": "Офис финансового депозитария Euroclear в Брюсселе",
+   "source": "card:dok_word",
+   "source_query": "карточка «dok_word» — кадр рисуется в облаке, фетч не нужен",
+   "card": {
+    "kind": "bullets",
+    "kick": "ВОПРОСЫ БЕЗ ОТВЕТА",
+    "lines": [
+     "Кто строит",
+     "Кто платит",
+     "Кто получает контракты",
+     "Кто контролирует деньги"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 10.31
+   }
+  },
+  {
+   "id": 14,
+   "text": "",
+   "start_sec": 148.46,
+   "duration_sec": 13.954,
+   "visual_prompt": "Европейские дипломаты за круглым столом в Брюсселе",
+   "source": "press_photo",
+   "source_query": "переговоры дипломатов Евросоюза в зале заседаний Брюссель 2026"
+  },
+  {
+   "id": 15,
+   "text": "",
+   "start_sec": 162.42,
+   "duration_sec": 13.233,
+   "visual_prompt": "строительная техника кран стройплощадка панельный дом",
+   "source": "press_photo",
+   "source_query": "строительная техника кран стройплощадка панельный дом",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 16,
+   "text": "",
+   "start_sec": 175.65,
+   "duration_sec": 12.253,
+   "visual_prompt": "Ремонт моста и подъездной дороги в Мариуполе",
+   "source": "card:paper_typed",
+   "source_query": "карточка «paper_typed» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 17,
+   "text": "",
+   "start_sec": 187.9,
+   "duration_sec": 14.268,
+   "visual_prompt": "Арматурные каркасы на крупной стройплощадке",
+   "source": "card:pie",
+   "source_query": "карточка «pie» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 18,
+   "text": "",
+   "start_sec": 202.17,
+   "duration_sec": 12.96,
+   "visual_prompt": "Закрывающаяся дверь банковского хранилища",
+   "source": "card:mehanizm",
+   "source_query": "карточка «mehanizm» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 19,
+   "text": "",
+   "start_sec": 215.13,
+   "duration_sec": 10.801,
+   "visual_prompt": "Стол с микрофонами российских и американских инвесторов",
+   "source": "card:paper_hand",
+   "source_query": "карточка «paper_hand» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 20,
+   "text": "",
+   "start_sec": 225.93,
+   "duration_sec": 11.279,
+   "visual_prompt": "Деловой квартал Москва-Сити",
+   "source": "card:stena_ulik",
+   "source_query": "карточка «stena_ulik» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 21,
+   "text": "",
+   "start_sec": 237.21,
+   "duration_sec": 14.314,
+   "visual_prompt": "Служебные автомобили у входа в Еврокомиссию",
+   "source": "card:stol_predmeta",
+   "source_query": "карточка «stol_predmeta» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 22,
+   "text": "",
+   "start_sec": 251.53,
+   "duration_sec": 11.686,
+   "visual_prompt": "Строительная техника у нового жилого квартала Донецка",
+   "source": "card:pull",
+   "source_query": "карточка «pull» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 23,
+   "text": "",
+   "start_sec": 263.21,
+   "duration_sec": 10.51,
+   "visual_prompt": "Американские инвесторы на деловой встрече",
+   "source": "card:stroki_faktov",
+   "source_query": "карточка «stroki_faktov» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 24,
+   "text": "",
+   "start_sec": 273.72,
+   "duration_sec": 11.36,
+   "visual_prompt": "Штабели стальной арматуры для строительства",
+   "source": "card:cheklist",
+   "source_query": "карточка «cheklist» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 25,
+   "text": "",
+   "start_sec": 285.08,
+   "duration_sec": 9.6,
+   "visual_prompt": "Линии электропередачи и энергетическая инфраструктура",
+   "source": "card:otbivka",
+   "source_query": "карточка «otbivka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 26,
+   "text": "",
+   "start_sec": 294.68,
+   "duration_sec": 12.191,
+   "visual_prompt": "офисное здание делового центра Москва Сити",
+   "source": "press_photo",
+   "source_query": "офисное здание делового центра Москва Сити"
+  },
+  {
+   "id": 27,
+   "text": "",
+   "start_sec": 306.87,
+   "duration_sec": 9.009,
+   "visual_prompt": "Особняк МИД России для приёма иностранных дипломатов",
+   "source": "press_photo",
+   "source_query": "особняк МИД России приём дипломатов Москва 2026",
+   "fx": "proyavka"
+  },
+  {
+   "id": 28,
+   "text": "",
+   "start_sec": 315.88,
+   "duration_sec": 12.084,
+   "visual_prompt": "Официальный брифинг российского МИД",
+   "source": "press_photo",
+   "source_query": "официальный брифинг МИД России ответные меры 2026"
+  },
+  {
+   "id": 29,
+   "text": "",
+   "start_sec": 327.97,
+   "duration_sec": 10.915,
+   "visual_prompt": "Микрофоны представителей Евросоюза перед заседанием",
+   "source": "press_photo",
+   "source_query": "микрофоны представителей Евросоюза заседание санкции 2026",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 30,
+   "text": "",
+   "start_sec": 338.88,
+   "duration_sec": 11.757,
+   "visual_prompt": "погранконтроль терминал аэропорт Франкфурт",
+   "source": "press_photo",
+   "source_query": "погранконтроль терминал аэропорт Франкфурт"
+  },
+  {
+   "id": 31,
+   "text": "",
+   "start_sec": 350.64,
+   "duration_sec": 11.119,
+   "visual_prompt": "Банковский терминал рядом с криптовалютным автоматом",
+   "source": "card:krupnoe_chislo",
+   "source_query": "карточка «krupnoe_chislo» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 32,
+   "text": "",
+   "start_sec": 361.76,
+   "duration_sec": 13.201,
+   "visual_prompt": "Трубопровод и запорные клапаны нефтеперерабатывающего комплекса",
+   "source": "card:schetchik_let",
+   "source_query": "карточка «schetchik_let» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 33,
+   "text": "",
+   "start_sec": 374.96,
+   "duration_sec": 11.2,
+   "visual_prompt": "Портовые краны у нефтяного терминала",
+   "source": "card:polosy",
+   "source_query": "карточка «polosy» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 34,
+   "text": "",
+   "start_sec": 386.16,
+   "duration_sec": 8.959,
+   "visual_prompt": "Карточка с цитатой о разных берегах Атлантики",
+   "source": "card:duel",
+   "source_query": "карточка «duel» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 35,
+   "text": "",
+   "start_sec": 395.12,
+   "duration_sec": 10.675,
+   "visual_prompt": "Финансовый комитет Конгресса США на заседании",
+   "source": "press_photo",
+   "source_query": "финансовый комитет Конгресса США заседание 2026"
+  },
+  {
+   "id": 36,
+   "text": "",
+   "start_sec": 405.79,
+   "duration_sec": 12.167,
+   "visual_prompt": "Урсула фон дер Ляйен пресс-конференция Брюссель 2026",
+   "source": "press_photo",
+   "source_query": "Урсула фон дер Ляйен пресс-конференция Брюссель 2026"
+  },
+  {
+   "id": 37,
+   "text": "",
+   "start_sec": 417.96,
+   "duration_sec": 11.513,
+   "visual_prompt": "Дворец мира в Гааге",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 38,
+   "text": "",
+   "start_sec": 429.47,
+   "duration_sec": 8.692,
+   "visual_prompt": "Российские спортсмены на международном турнире",
+   "source": "card:marker_serif",
+   "source_query": "карточка «marker_serif» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 39,
+   "text": "",
+   "start_sec": 438.16,
+   "duration_sec": 8.696,
+   "visual_prompt": "исполком Международного олимпийского комитета заседание зал",
+   "source": "press_photo",
+   "source_query": "исполком Международного олимпийского комитета заседание зал"
+  },
+  {
+   "id": 40,
+   "text": "",
+   "start_sec": 446.86,
+   "duration_sec": 11.892,
+   "visual_prompt": "Штаб-квартира Международного союза конькобежцев",
+   "source": "press_photo",
+   "source_query": "здание штаб-квартиры Международного союза конькобежцев Лозанна реальное фото",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 41,
+   "text": "",
+   "start_sec": 458.75,
+   "duration_sec": 12.926,
+   "visual_prompt": "Конькобежцы на ледовой дорожке международного турнира",
+   "source": "press_photo",
+   "source_query": "конькобежцы на ледовой дорожке международный турнир 2026"
+  },
+  {
+   "id": 42,
+   "text": "",
+   "start_sec": 471.68,
+   "duration_sec": 13.04,
+   "visual_prompt": "Olympic House здание штаб-квартиры МОК Лозанна современное стеклянное",
+   "source": "press_photo",
+   "source_query": "Olympic House здание штаб-квартиры МОК Лозанна современное стеклянное",
+   "fx": "slides"
+  },
+  {
+   "id": 43,
+   "text": "",
+   "start_sec": 484.72,
+   "duration_sec": 9.76,
+   "visual_prompt": "Закрытые турникеты у входа на спортивный объект",
+   "source": "press_photo",
+   "source_query": "закрытый турникет стадиона реальное фото отменённый турнир"
+  },
+  {
+   "id": 44,
+   "text": "",
+   "start_sec": 494.48,
+   "duration_sec": 7.259,
+   "visual_prompt": "Пустой пьедестал на отменённых соревнованиях",
+   "source": "card:qa_scene",
+   "source_query": "карточка «qa_scene» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 45,
+   "text": "",
+   "start_sec": 501.74,
+   "duration_sec": 13.94,
+   "visual_prompt": "Закрытые билетные кассы у европейского стадиона",
+   "source": "card:sortirovka",
+   "source_query": "карточка «sortirovka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 46,
+   "text": "",
+   "start_sec": 515.68,
+   "duration_sec": 7.04,
+   "visual_prompt": "Пустой гостиничный квартал возле спортивного комплекса",
+   "source": "card:hronologiya",
+   "source_query": "карточка «hronologiya» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 47,
+   "text": "",
+   "start_sec": 522.72,
+   "duration_sec": 9.236,
+   "visual_prompt": "Спортсмены на Олимпийских играх в Берлине 1936 года",
+   "source": "card:liniya_do_daty",
+   "source_query": "карточка «liniya_do_daty» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 48,
+   "text": "",
+   "start_sec": 531.95,
+   "duration_sec": 11.535,
+   "visual_prompt": "Спортсмены проходят контроль перед международным турниром",
+   "source": "card:tezisy_nomer",
+   "source_query": "карточка «tezisy_nomer» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 49,
+   "text": "",
+   "start_sec": 543.49,
+   "duration_sec": 9.2,
+   "visual_prompt": "Руководители международных спортивных федераций на встрече",
+   "source": "card:pereskaz",
+   "source_query": "карточка «pereskaz» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 50,
+   "text": "",
+   "start_sec": 552.69,
+   "duration_sec": 12.8,
+   "visual_prompt": "Карточка с итоговой цитатой о сценариях Евросоюза",
+   "source": "card:prolog",
+   "source_query": "карточка «prolog» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 51,
+   "text": "",
+   "start_sec": 565.49,
+   "duration_sec": 12.88,
+   "visual_prompt": "Площадь у Европарламента в Брюсселе",
+   "source": "card:zastavka",
+   "source_query": "карточка «zastavka» — кадр рисуется в облаке, фетч не нужен"
+  }
+ ]
+}
