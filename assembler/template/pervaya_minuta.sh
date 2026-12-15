@@ -32,7 +32,16 @@ SRT="$(ls "$PROJ"/*.srt 2>/dev/null | head -1)"; NARR="$(ls "$PROJ"/narration.mp
 CH="$(cat "$PROJ/.channel" 2>/dev/null || echo "5 МИНУТ")"
 
 if [ "$MODE" != "--osmotreno" ]; then
-  rm -rf "$PM"; mkdir -p "$PM/images" "$PM/cards/queue"
+  rm -rf "$PM"; mkdir -p "$PM/images" "$PM/cards/queue" "$PM/thumbs"
+  # МЕНЮ ПУСТЫМ, ЕСЛИ У ИСХОДНОГО ПРОЕКТА НЕТ СВОЕГО СКЕЛЕТА (15.12, находка
+  # usuario-8a): у отрезка меню строится из menu-reshenie.skeleton.json
+  # ИСХОДНОГО проекта, а он обычно есть только у остатка после своего же
+  # прохода, не с нуля. Раньше тут стоял бутафорский subprocess, который
+  # ничего не создавал — меню выходило `{}`, `obyazatelno.py` валил сборку
+  # «ПРОХОД ПО МЕНЮ НЕ СДЕЛАН», а шаг 2 тем временем уходил в `get.sh --wait`
+  # и висел вечно, потому что до него ship вообще не доезжал.
+  [ -f "$PROJ/menu-reshenie.skeleton.json" ] \
+    || python3 "$T/menu_sverka.py" "$PROJ" --skeleton > "$PROJ/menu-reshenie.skeleton.json" 2>/dev/null
   python3 - "$SRC" "$PM" "$QN" "$SEC" "$CH" <<'PY' || exit 1
 import json,sys,os,shutil,glob
 src,pm,qn,sec,ch=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]),sys.argv[5]
@@ -59,9 +68,8 @@ for e in ('.channel','.env','.kto','.source_dir','links.txt'):
     if os.path.exists(os.path.join(proj,e)): shutil.copy(os.path.join(proj,e),pm)
 open(os.path.join(pm,'.pm_end'),'w').write(str(end))
 # меню: взял = виды отрезка, остальное — не взял с причиной
+# (скелет у исходного проекта готовит сама bash-обвязка выше, до этого шага)
 sk=os.path.join(proj,'menu-reshenie.skeleton.json')
-if not os.path.exists(sk):
-    import subprocess; subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.dirname(src)),'..','.claude') ],capture_output=True)
 vid={}
 for s in head:
     if s['source'].startswith('card:'): vid.setdefault(s['source'],s['id'])
@@ -84,7 +92,7 @@ open(t,'w',encoding='utf-8').write('\n\n'.join(out)+'\n')
 PY
   [ -s "$PM/menu-reshenie.json" ] || python3 "$T/menu_sverka.py" "$PM" --skeleton > "$PM/menu-reshenie.skeleton.json" 2>/dev/null
   python3 "$T/captions_from_srt.py" "$PM/$(basename "$SRT")" --channel "$CH" >/dev/null 2>&1
-  python3 "$T/contact_sheet.py" "$PM/$QN.scenes.json" "$PM/images" thumbs 2>&1 | tail -1
+  python3 "$T/contact_sheet.py" "$PM/$QN.scenes.json" "$PM/images" "$PM/thumbs" 2>&1 | tail -1
   echo "--------------------------------------------------------------"
   echo "ШАГ 1 ГОТОВ: отрезок в $PM"
   echo "  Рисовка карточек (если клипов ещё нет в images/): bash $SK/cloud/va.sh $PIPE python3 $SK/fullcycle/cards_cloud.py $PM/$QN.scenes.json"

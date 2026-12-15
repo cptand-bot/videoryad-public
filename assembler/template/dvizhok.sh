@@ -4,7 +4,8 @@
 #
 #   bash template/dvizhok.sh <проект news-video> podgotovka [--golova <scenes.json первой минуты>] [--granica 60.6]
 #       → заготовка dvizhok/anketa.json: модель заполняет её по ПЕРВАЯ-МИНУТА-РАЗБОР-ОБРАЗЦА.md §10 (минимум — вступление)
-#   bash template/dvizhok.sh <проект> proba  [сцена t сцена t …]     → пробные кадры листом (локально, по одному кадру)
+#   bash template/dvizhok.sh <проект> proverka                       → гейт анкеты и плотности (планы, удары, звук, петля) — без рендера
+#   bash template/dvizhok.sh <проект> proba  [сцена t сцена t …]     → гейт + пробные кадры листом (локально, по одному кадру)
 #   bash template/dvizhok.sh <проект> render [otrezok|all]           → пуш кода, релиз медиа, прогон в облаке (shest), ожидание,
 #                                                                      забор фильма и листа проверки в <проект>-dvizhok/
 # Движок живёт в клоне трубы shest: ~/projects/videoryad-cloud-shest/dvizhok/ (модули образца planeta/ + scenes.py по анкете).
@@ -17,8 +18,11 @@ case "$CMD" in
   podgotovka)
     python3 "$DV/podgotovka.py" "$PROJ" "$@" || exit 1
     echo "ДАЛЬШЕ: заполни $DV/anketa.json (вступление обязательно, тело — по желанию), затем: dvizhok.sh $PROJ proba";;
+  proverka)
+    cd "$DV" && python3 proverka.py "$@";;
   proba)
     export KINO_ARCHIV="$DV/archiv"; rm -f "$OUT"/proba_*.jpg
+    ( cd "$DV" && python3 proverka.py ) || { echo "ГЕЙТ ЗАКРЫТ: чини anketa.json по строкам ОШИБКА выше, потом снова proba"; exit 1; }
     PAIRS=("$@"); [ ${#PAIRS[@]} -eq 0 ] && PAIRS=(01 1.0 01 5.0 02 2.0 02 6.0 03 3.0 04 3.0 05 2.0 06 2.0)
     for ((i=0; i<${#PAIRS[@]}; i+=2)); do
       python3 "$DV/shard.py" "${PAIRS[i]}" "$OUT/proba_${PAIRS[i]}_${PAIRS[i+1]}.jpg" --frame "${PAIRS[i+1]}" 2>&1 | grep -i 'error\|Trace' | tail -2
@@ -37,7 +41,9 @@ PY
     echo "СМОТРИ лист глазами (не субагентом): палитра одна, подписи есть, слово-удар на месте, чужих плашек нет";;
   render)
     OTR="${1:-all}"
+    ( cd "$DV" && python3 proverka.py ) || { echo "ГЕЙТ ЗАКРЫТ: рендер не отправляю — чини anketa.json по строкам ОШИБКА"; exit 1; }
     cd "$CLONE" || exit 1
+    git pull -q --rebase origin main 2>/dev/null || true
     SCENES="$(python3 -c "import json;print(json.dumps([s['id'] for s in json.load(open('$DV/timing.json'))['scenes']]))")"
     if [ "$OTR" != all ]; then
       SCENES="$(python3 -c "import json;print(json.dumps('$OTR'.split(',')))")"
@@ -66,5 +72,5 @@ PY
     [ -f "$F" ] || { echo "ОТКАЗ: фильма в релизе dvizhok-$RUN нет — смотри задания прогона: gh run view $RUN --log-failed"; exit 1; }
     echo "ФИЛЬМ: $F ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F" | cut -c1-6) с) · листы проверки: $OUT/list_*.jpg"
     echo "ДАЛЬШЕ: посмотреть листы и файл глазами рядом с образцом; на D: класть только после просмотра";;
-  *) echo "podgotovka | proba | render"; exit 1;;
+  *) echo "podgotovka | proverka | proba | render"; exit 1;;
 esac
