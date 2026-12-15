@@ -166,6 +166,22 @@ def main():
     if scene is None:
         _fail(2, f"в {a.scenes} нет сцены {a.sid}")
 
+    # --- ПОВТОР ВИДА — ОТКАЗ В МОМЕНТ ВЫЗОВА (15.12.2026, его прямое слово:
+    # поймал живьём 13 карточек «quote» подряд на одном ролике — этот
+    # скрипт старше общего правила 22.11 «один вид не больше раза на
+    # ролик» и свою собственную проверку (card_put.py, строка «ВИД УЖЕ ЕСТЬ
+    # В РОЛИКЕ») никогда не наследовал, поэтому вызов quote_card.py в
+    # обход card_put.py тихо проскакивал мимо гейта. БЕЗ --force-обхода:
+    # в card_put.py у этой проверки обхода тоже нет.
+    for _s in scenes:
+        if int(_s.get("id", -1)) == a.sid:
+            continue
+        if str(_s.get("source") or "") == "card:quote":
+            _fail(8, "ВИД «quote» УЖЕ ЕСТЬ В РОЛИКЕ: сцена %s." % _s.get("id"),
+                  "  Правило 22.11 — один вид не больше раза на ролик.",
+                  "  Ставь другой, ещё не занятый вид (card_put.py / element_put.py):",
+                  "  python3 obyazatelno.py %s --list" % a.scenes)
+
     dur = float(scene.get("duration_sec") or 0)
     if dur <= 0:
         _fail(2, f"у сцены {a.sid} нет duration_sec")

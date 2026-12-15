@@ -262,3 +262,4 @@ template/zamorozka.py
 template/zanyato.py
 template/zhurnal_zamen.py
 template/zoom.py
+template/pervaya_minuta.sh

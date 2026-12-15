@@ -142,7 +142,17 @@ def _collect_overlays(images_dir, proj):
             # текстовых разом. Живой случай: отправлено 26 записей (9 фото +
             # 17 текстовых), get.sh вернул 9. Для «5 МИНУТ», где текстовые
             # всплывашки обязательны, это означало ролик вообще без текста.
-            if (e.get("text") or {}).get("words"):
+            # КОРОТКАЯ ФОРМА "text": "СЛОВО" (15.12, находка usuario-8a на
+            # pervaya-minuta-1612) — раньше `(e.get("text") or {}).get("words")`
+            # звал `.get` прямо на строке и ронял AttributeError всю склейку
+            # уже после всех шардов. Короткая форма — тоже валидная запись,
+            # просто её слова и есть сама строка.
+            _etext = e.get("text")
+            if isinstance(_etext, str):
+                _etext = {"words": _etext}
+            elif not isinstance(_etext, dict):
+                _etext = {}
+            if _etext.get("words"):
                 kept_text += 1
                 continue
             if not glob.glob(os.path.join(dst, f"scene_{int(k):03d}.*")):
