@@ -1888,6 +1888,12 @@ def _abstraktnaya_v_poiske(scenes, scenes_path):
         da, _ = _km.konkretnaya_s_sosedney(тексты, i - 1)
         if da:
             continue
+        # первая минута (VIDEORYAD_PERVAYA_MINUTA, его слово 05.12/15.12.2026):
+        # врезка под имя/место по секундам — кадр, не карточка; та же
+        # оговорка, что в accept_scenes.py
+        if float(s.get("start_sec") or 0) < float(
+                os.environ.get("VIDEORYAD_PERVAYA_MINUTA", "0") or 0):
+            continue
         src = s.get("source")
         if not _km.poiskovyy(src):
             continue
