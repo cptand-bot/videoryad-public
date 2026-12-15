@@ -1,0 +1,80 @@
+[
+ {
+  "scene": 44,
+  "view": "stena_ulik",
+  "card_view": "stena_ulik",
+  "dur": 11.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.56,
+   "items": [
+    "cards/photo/card_044.jpg",
+    "cards/photo/card_044_2.jpg",
+    "cards/photo/card_044_3.jpg"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 75,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.56,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 11.56,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Победителей в ней не будет",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.56,
+    "repliki_": [
+     "Путин=не допустить ядерной войны",
+     "Путин=это не вторжение",
+     "Путин=экономика устойчива",
+     "Путин=готов работать над миром"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Победителей в ней не будет",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.56,
+   "repliki_": [
+    "Путин=не допустить ядерной войны",
+    "Путин=это не вторжение",
+    "Путин=экономика устойчива",
+    "Путин=готов работать над миром"
+   ]
+  }
+ },
+ {
+  "scene": 85,
+  "view": "portret_quote",
+  "card_view": "portret_quote",
+  "dur": 11.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.56,
+   "photo": "cards/photo/card_085.jpg",
+   "text": "От него ждут давления прежде всего на Москву",
+   "author": "Евросоюз — Пекину",
+   "role": "призыв повлияйте",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
