@@ -1,0 +1,14 @@
+{
+ "10": {
+  "text": {
+   "words": "ТАНГО ВТРОЁМ",
+   "color": "yellow",
+   "pos": "tc",
+   "font": "default",
+   "sound": "whoosh",
+   "at": 0.5,
+   "scale": 1.0
+  }
+ },
+ "anchor": "top"
+}
