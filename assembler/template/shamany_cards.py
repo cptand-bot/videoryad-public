@@ -398,13 +398,45 @@ def nine_cells(out=None, t=None, sobytiya=None, title="", kick="", channel="",
     y = H * 0.56
     lay = C.layer()
     d = ImageDraw.Draw(lay)
+    avail = (cw - 20) * SS  # поля внутри плитки, чтобы буквы не упирались в края
     for i, txt in enumerate(items):
         x0 = SAFE_X + i * (cw + gap)
         named = bool(txt)
         box = [x0 * SS, (y - ch / 2) * SS, (x0 + cw) * SS, (y + ch / 2) * SS]
         d.rectangle(box, fill=(236, 236, 240, 255) if named else (34, 34, 38, 255), outline=(70, 70, 76, 255), width=SS)
         if named:
-            C.tracked(d, (x0 + cw / 2) * SS, (y + 10) * SS, txt.upper(), C.font("head", 26 * SS), (20, 20, 24, 255), 0.06, "ms")
+            # СЛОВО МОЖЕТ НЕ ВЛЕЗТЬ В ПЛИТКУ (живой случай: «РЕШЕНИЕ СУДА»
+            # и «ИНАЯ ПРОЦЕДУРА» обрезались по краю при фиксированном
+            # кегле 26). Сначала пробуем ужать шрифт, если всё ещё не
+            # влезает — переносим по пробелу на две строки.
+            word = txt.upper()
+            size, fnt, lines = 26, None, [word]
+            while size >= 13:
+                fnt = C.font("head", size * SS)
+                if C.text_w(d, word, fnt, 0.06) <= avail:
+                    lines = [word]
+                    break
+                size -= 1
+            else:
+                size = 13
+                fnt = C.font("head", size * SS)
+                if " " in word:
+                    words = word.split(" ")
+                    best = None
+                    for k in range(1, len(words)):
+                        l1, l2 = " ".join(words[:k]), " ".join(words[k:])
+                        w1 = C.text_w(d, l1, fnt, 0.06)
+                        w2 = C.text_w(d, l2, fnt, 0.06)
+                        cand = max(w1, w2)
+                        if best is None or cand < best[0]:
+                            best = (cand, [l1, l2])
+                    lines = best[1]
+                else:
+                    lines = [word]
+            lh = size * 1.15
+            y0 = (y + 10) - lh * (len(lines) - 1) / 2
+            for li, ln in enumerate(lines):
+                C.tracked(d, (x0 + cw / 2) * SS, (y0 + li * lh) * SS, ln, fnt, (20, 20, 24, 255), 0.06, "ms")
         else:
             C.tracked(d, (x0 + cw / 2) * SS, (y + 30) * SS, "?", C.font("head", 80 * SS), acc + (255,), 0.0, "ms")
     img = Image.alpha_composite(img, C.done(lay))
