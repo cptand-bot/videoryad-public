@@ -445,6 +445,12 @@ def need_realign(scenes, srt):
 def autofix(scenes, srt, lib):
     """Починить всё механическое. Возвращает (сцены, журнал правок)."""
     log = []
+    _pm = float(os.environ.get("VIDEORYAD_PERVAYA_MINUTA", "0") or 0)
+    _pm_head = [s for s in scenes if _pm and float(s.get("start_sec") or 0) < _pm]
+    if _pm_head:   # первая минута: сцены до N с не склеиваем и не режем
+        scenes = [s for s in scenes if s not in _pm_head]
+        log.append("первая минута: %d сцен до %.1f с оставлены как есть"
+                   % (len(_pm_head), _pm))
     scenes = [dict(s) for s in scenes]
     # ПОРЯДОК ВАЖЕН И ВЫБРАН ЗАМЕРОМ (04.11). Склейка коротких сцен идёт
     # ПЕРВОЙ, и только если после неё плотность текста всё ещё выше нормы —
@@ -461,6 +467,8 @@ def autofix(scenes, srt, lib):
             scenes = fix_short(scenes, log)
     fix_folder_overload(scenes, log)
     fix_missing_file(scenes, lib, log)
+    if _pm_head:
+        scenes = _pm_head + scenes
     # НОМЕРА И ТАЙМИНГ ПОДРЯД: номер сцены — это имя файла кадра
     # (`images/scene_NNN`), поэтому после склейки и нарезки он обязан идти
     # без дыр, иначе манифест и дашборд разъедутся.
