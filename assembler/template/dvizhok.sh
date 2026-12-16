@@ -56,6 +56,35 @@ PY
   render)
     OTR="${1:-all}"
     ( cd "$DV" && python3 proverka.py ) || { echo "ГЕЙТ ЗАКРЫТ: рендер не отправляю — чини anketa.json по строкам ОШИБКА"; exit 1; }
+    # СУБТИТРЫ ВСТУПЛЕНИЯ — ТОЙ ЖЕ ПЛАШКОЙ, ЧТО И ТЕЛО (16.12.2026, его слово:
+    # «субтитры должны строиться точно так же, как тело, плашка та же, чтобы
+    # не отличалось»). Воркфлоу уже умеет жечь captions.ass канала (KINO_ASS),
+    # если он лежит в dvizhok/media.tgz — но `podgotovka.py` копирует его ОДИН
+    # раз, в момент заполнения анкеты, когда финальный captions.ass тела мог
+    # ещё не существовать (обычный порядок дня: анкету заполняют раньше, чем
+    # готовы субтитры). Обновляем перед КАЖДЫМ render, если у проекта есть
+    # более свежий файл — точечно внутри уже собранного media.tgz, без
+    # пересборки архива целиком (archiv/ тяжёлый, трогать его незачем).
+    _PROJ_ASS="$PROJ/captions.ass"
+    if [ -f "$_PROJ_ASS" ] && { [ ! -f "$DV/captions.ass" ] || [ "$_PROJ_ASS" -nt "$DV/captions.ass" ]; }; then
+        cp -f "$_PROJ_ASS" "$DV/captions.ass"
+        echo "[ОК]    субтитры вступления обновлены из $_PROJ_ASS (та же плашка, что у тела)"
+        if [ -f "$DV/media.tgz" ]; then
+            python3 - "$DV/media.tgz" "$DV/captions.ass" <<'PY'
+import sys, tarfile, os, shutil
+tgz, ass = sys.argv[1], sys.argv[2]
+tmp = tgz + ".tmp"
+with tarfile.open(tgz, "r:gz") as src, tarfile.open(tmp, "w:gz") as dst:
+    for m in src.getmembers():
+        if m.name in ("captions.ass", "./captions.ass"):
+            continue
+        dst.addfile(m, src.extractfile(m))
+    dst.add(ass, arcname="captions.ass")
+shutil.move(tmp, tgz)
+print("media.tgz: captions.ass обновлён на месте")
+PY
+        fi
+    fi
     cd "$CLONE" || exit 1
     git pull -q --rebase origin main 2>/dev/null || true
     SCENES="$(python3 -c "import json;print(json.dumps([s['id'] for s in json.load(open('$DV/timing.json'))['scenes']]))")"
