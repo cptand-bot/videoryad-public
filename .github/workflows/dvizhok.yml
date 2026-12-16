@@ -1,0 +1,162 @@
+# ДВИЖОК ВИДЕОРЯДА ПО ОБРАЗЦУ (папка dvizhok/, 15.12.2026): каждая сцена на своей машине, сборка + звук, релиз.
+name: dvizhok
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: "сцены считать, списком JSON (как печатает podgotovka.py); [] — только сборка"
+        default: '["01"]'
+      workers:
+        description: "процессов на сцену"
+        default: "4"
+      media:
+        description: "релиз с media.tgz (archiv+golos+captions)"
+        default: "dvizhok-media"
+      sborka:
+        description: "собрать фильм: self — из клипов этого прогона; run_id через запятую — из тех прогонов; пусто — нет"
+        default: "self"
+      otrezok:
+        description: "собрать только эти сцены подряд (01,02,03); пусто — все"
+        default: ""
+      ass:
+        description: "жечь субтитры канала (captions.ass из media): 1/0"
+        default: "1"
+concurrency:
+  group: dvizhok-${{ github.run_id }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  clip:
+    if: github.event.inputs.scenes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        scene: ${{ fromJSON(github.event.inputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: dvizhok
+      - name: Библиотеки
+        run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Медиа проекта (релиз)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release download "${{ github.event.inputs.media }}" -R "${{ github.repository }}" -p 'media.tgz' -D . --clobber
+          tar xzf media.tgz -C dvizhok && ls dvizhok/archiv dvizhok/golos | head -20
+      - name: Гейт анкеты и плотности
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/dvizhok/archiv
+        run: cd dvizhok && python3 proverka.py
+      - name: Клип сцены
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/dvizhok/archiv
+        run: |
+          cd dvizhok
+          time python3 shard.py "${{ matrix.scene }}" "$GITHUB_WORKSPACE/plan_${{ matrix.scene }}.mp4" --workers ${{ github.event.inputs.workers }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvizhok-${{ matrix.scene }}
+          path: plan_${{ matrix.scene }}.mp4
+          retention-days: 2
+  sborka:
+    needs: [clip]
+    if: ${{ always() && github.event.inputs.sborka != '' && needs.clip.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: dvizhok
+      - run: pip install --quiet numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+          sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core >/dev/null 2>&1 || true
+      - name: Медиа проекта (релиз)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release download "${{ github.event.inputs.media }}" -R "${{ github.repository }}" -p 'media.tgz' -D . --clobber
+          tar xzf media.tgz -C dvizhok
+      - name: Клипы этого же прогона
+        if: contains(github.event.inputs.sborka, 'self')
+        uses: actions/download-artifact@v4
+        with: {path: clips_self, pattern: "dvizhok-*", merge-multiple: true}
+      - name: Клипы из прогонов
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p clips
+          IFS=',' read -ra RUNS <<< "${{ github.event.inputs.sborka }}"
+          for r in "${RUNS[@]}"; do
+            [ "$r" = "self" ] && continue
+            rm -rf tmpdl; mkdir tmpdl
+            if gh release view "dvizhok-$r" -R "${{ github.repository }}" >/dev/null 2>&1; then
+              for i in 1 2 3; do gh release download "dvizhok-$r" -R "${{ github.repository }}" -p 'plan_*.mp4' -D tmpdl --clobber && break; sleep 20; done
+            else
+              for i in 1 2 3; do gh run download "$r" -R "${{ github.repository }}" -p 'dvizhok-[0-9]*' -D tmpdl && break; sleep 30; done || true
+            fi
+            find tmpdl -name 'plan_*.mp4' -exec cp -f {} clips/ \;
+          done
+          find clips_self -name 'plan_*.mp4' -exec cp -f {} clips/ \; 2>/dev/null || true
+          ls clips
+      - name: Сборка и звук
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/dvizhok/archiv
+          KINO_SCENES: ${{ github.event.inputs.otrezok }}
+        run: |
+          cd dvizhok
+          if [ "${{ github.event.inputs.ass }}" = "1" ] && [ -f captions.ass ]; then export KINO_ASS="$PWD/captions.ass"; fi
+          python3 sborka.py "$GITHUB_WORKSPACE/clips" golos/golos.mp3 voice.srt "$GITHUB_WORKSPACE/film_golos.mp4"
+          python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film.mp4"
+      - name: Проверка (длительность, громкость, чёрные места, лист 2 к/с)
+        run: |
+          mkdir -p check; f="$GITHUB_WORKSPACE/film.mp4"; FF=~/.local/bin/ffmpeg
+          $FF -nostdin -i "$f" 2>&1 | grep -E "Duration" | head -1 > check/probe.txt || true
+          $FF -nostdin -i "$f" -af loudnorm=print_format=summary -f null - 2>&1 | grep -E "Input Integrated|Input True Peak" >> check/probe.txt || true
+          $FF -nostdin -i "$f" -vf blackdetect=d=0.3:pix_th=0.08 -an -f null - 2>&1 | grep black_start | sed 's/.*black_start/black_start/' > check/black.txt || true
+          $FF -nostdin -v error -y -i "$f" -vf "fps=2,scale=320:-1,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=20:fontcolor=yellow:box=1:boxcolor=black@0.5,tile=6x10" check/list_%02d.jpg || true
+          cat check/probe.txt; wc -l check/black.txt; ls check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvizhok-film
+          path: film.mp4
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvizhok-check
+          path: check/*
+          retention-days: 3
+      - name: Релиз фильма
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag="dvizhok-${{ github.run_id }}"
+          cp "$GITHUB_WORKSPACE/film.mp4" "dvizhok-film-${{ github.run_id }}.mp4"
+          gh release create "$tag" "dvizhok-film-${{ github.run_id }}.mp4" check/*.jpg check/probe.txt -R "${{ github.repository }}" -t "$tag" -n "Фильм движка + лист проверки." || gh release upload "$tag" "dvizhok-film-${{ github.run_id }}.mp4" check/*.jpg -R "${{ github.repository }}" --clobber
+  pack:
+    needs: [clip]
+    if: ${{ always() && github.event.inputs.scenes != '[]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: clips, merge-multiple: true, pattern: "dvizhok-[0-9]*"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls -la clips
+          tag="dvizhok-${{ github.run_id }}"
+          gh release view "$tag" -R "${{ github.repository }}" >/dev/null 2>&1 && gh release upload "$tag" clips/plan_*.mp4 -R "${{ github.repository }}" --clobber || gh release create "$tag" clips/plan_*.mp4 -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен движка."
