@@ -68,10 +68,19 @@ PY
     # о лимит GitHub 100 МБ на файл, если media.tgz разросся.
     grep -qxF "dvizhok/media.tgz" .gitignore 2>/dev/null || echo "dvizhok/media.tgz" >> .gitignore
     grep -qxF "dvizhok/archiv/" .gitignore 2>/dev/null || echo "dvizhok/archiv/" >> .gitignore
+    # УЧЁТНЫЕ ДАННЫЕ — ВТОРЫМ СЛОЕМ (16.12.2026, повод: ключ GeoRadar уехал
+    # в olga-pub именно мимо штатной раскатки). secrets/ сюда сам dvizhok
+    # ничего не кладёт, но правило держим на случай ручной правки anketa.
+    for _pat in 'secrets/' '*-key.json' 'credentials*.json' '*service*account*.json' '*.pem' '*.p12' 'id_rsa*'; do
+      grep -qxF "$_pat" .gitignore 2>/dev/null || echo "$_pat" >> .gitignore
+    done
     git rm -r --cached --ignore-unmatch dvizhok/media.tgz dvizhok/archiv >/dev/null 2>&1
     git add -A dvizhok .github/workflows/dvizhok.yml .gitignore 2>/dev/null; git add -f dvizhok/voice.srt dvizhok/.proverka/ban.json dvizhok/.proverka/verdikt.json 2>/dev/null
     git -c user.name=dvizhok -c user.email=dvizhok@bot commit -q -m "dvizhok: $NAME" 2>/dev/null || true
-    bash "$VA" "$ACC" git push -q origin HEAD:main || { echo "ОТКАЗ: пуш не прошёл"; exit 1; }
+    # ЗАЩИТА ОТ УЧЁТНЫХ ДАННЫХ В ПУШЕ — ставим/обновляем pre-push хук в этом
+    # клоне ДО отправки (общий механизм с sync_assembler.sh, не дублируется).
+    bash "$SK/cloud/install_hook.sh" "$CLONE"
+    bash "$VA" "$ACC" git push -q origin HEAD:main || { echo "ОТКАЗ: пуш не прошёл (возможно, хук нашёл учётные данные — смотри вывод выше)"; exit 1; }
     TAG="dvizhok-media-$NAME"
     if ! bash "$VA" "$ACC" gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
       bash "$VA" "$ACC" gh release create "$TAG" "$DV/media.tgz" -R "$REPO" -t "$TAG" -n "медиа движка: $NAME" || exit 1

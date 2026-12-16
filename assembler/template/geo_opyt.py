@@ -38,8 +38,13 @@ import time
 GEO_DIR = os.environ.get("VIDEORYAD_GEO_DIR", "/mnt/d/_ГЕОРАДАР-КОПИЯ")
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_GEORADAR_KEY = os.path.join(_HERE, "upakovka_lib", "secrets",
-                             "georadar-sheets-key.json")
+# 16.12.2026: раньше путь был внутри template/upakovka_lib/secrets — именно
+# оттуда ключ уехал в публичный репозиторий (dvizhok, olga-pub). Теперь путь
+# только из переменной окружения, файл лежит вне ~/.claude/skills и вне
+# любого git-репозитория (~/.config/georadar/credentials.json, 700/600).
+# Не вернулся к старому пути намеренно: нет переменной — нет живой записи/
+# чтения, без автоматического отката на template.
+_GEORADAR_KEY = os.environ.get("GEORADAR_CREDENTIALS_FILE", "")
 _GEORADAR_SHEET_ID = "1BuaBPZQyIkpzXnRGK3cbIsLqRcTJy_sPR49_dDx71o4"
 _ЛИСТЫ = ("GEO2_VideoLearning", "GEO2_PackageExamples",
           "GEO2_LearningPatterns", "GEO2_ClaudeInstructions")
@@ -193,10 +198,11 @@ def _строки(ws):
 
 
 def _живые_листы():
-    """Прямой запрос к таблице GeoRadar через сервисный аккаунт (03.12.2026).
-    Тот же ключ и тот же путь, что `project_georadar_sheets_write`
-    (`upakovka_lib/secrets/georadar-sheets-key.json`), уже заведён для
-    записи в таблицу — чтение им же не требует ничего нового. Возвращает
+    """Прямой запрос к таблице GeoRadar через сервисный аккаунт (03.12.2026,
+    путь к ключу пересмотрен 16.12.2026 — см. GEORADAR_CREDENTIALS_FILE
+    выше). Тот же ключ, что заведён для записи в таблицу
+    (`project_georadar_sheets_write`) — чтение им же не требует ничего
+    нового. Возвращает
     {имя_листа: [строка-словарь, ...]} или None, если живой запрос не
     удался по любой причине (нет ключа, нет сети, отозван доступ, нет
     модуля `gspread`) — тогда вызывающий падает на локальную копию."""
