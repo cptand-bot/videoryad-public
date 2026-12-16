@@ -57,7 +57,16 @@ def main():
                            "volume=%.1fdB,aresample=48000[m%d]" % (n, total, max(0, total - 3.0), gain, n))
             mixes.append("[m%d]" % n)
             n += 1
-    cnt = 0
+    # ПОТОЛОК НА ВСЁ ВСТУПЛЕНИЕ, А НЕ ТОЛЬКО НА ОКНО (16.12.2026, его прямое
+    # слово: «максимум 3-5 на все 30 секунд... не нужно каждое действие
+    # снабжать звуком, это раздражает»). zvuk_events.py уже режет кашу
+    # одновременных/частых звуков ВНУТРИ окна (_МАКС_В_ОКНЕ), но ничего не
+    # мешало накопить 8-10 событий за минуту разными окнами подряд. Здесь —
+    # жёсткий общий потолок: если кандидатов больше MAX_ZVUK_VSEGO, берём
+    # их равномерно по всей длительности (не только первые — иначе звук
+    # кучкуется в начале), остальные молча отбрасываем.
+    MAX_ZVUK_VSEGO = int(os.environ.get("KINO_MAX_ZVUK", "5"))
+    candidates = []
     for sid in order:
         for when, snd in EVENTS.get(sid, []):
             path = os.path.join(SFX, snd + ".mp3")
@@ -66,13 +75,20 @@ def main():
             t = scenes[sid]["film_start"] - t_shift + float(when)
             if t < 0 or t > total:
                 continue
-            inputs += ["-i", path]
-            filters.append("[%d:a]volume=%.1fdB,adelay=%d|%d,aresample=48000[s%d]" % (n, SFX_DB, int(t * 1000), int(t * 1000), n))
-            mixes.append("[s%d]" % n)
-            n += 1
-            cnt += 1
-            if n > 900:      # предел входов ffmpeg; остальное — следующим проходом
-                break
+            candidates.append((t, path))
+    if len(candidates) > MAX_ZVUK_VSEGO:
+        step = len(candidates) / MAX_ZVUK_VSEGO
+        idx = sorted({int(i * step) for i in range(MAX_ZVUK_VSEGO)})
+        candidates = [candidates[i] for i in idx]
+    cnt = 0
+    for t, path in candidates:
+        inputs += ["-i", path]
+        filters.append("[%d:a]volume=%.1fdB,adelay=%d|%d,aresample=48000[s%d]" % (n, SFX_DB, int(t * 1000), int(t * 1000), n))
+        mixes.append("[s%d]" % n)
+        n += 1
+        cnt += 1
+        if n > 900:      # предел входов ffmpeg; остальное — следующим проходом
+            break
     if n == 1:
         subprocess.run([FF, "-nostdin", "-v", "error", "-y", "-i", src, "-c", "copy", out], check=True)
         print("звук: событий нет, файл скопирован")
