@@ -62,7 +62,14 @@ PY
     if [ "$OTR" != all ]; then
       SCENES="$(python3 -c "import json;print(json.dumps('$OTR'.split(',')))")"
     fi
-    git add -A dvizhok .github/workflows/dvizhok.yml 2>/dev/null; git add -f dvizhok/voice.srt dvizhok/.proverka/ban.json dvizhok/.proverka/verdikt.json 2>/dev/null
+    # media.tgz и archiv/ — НЕ в git (найдено 16.12, usuario-8a): media.tgz и так уходит
+    # отдельным релиз-ассетом (gh release upload ниже), а archiv/ — тяжёлый фетч-кэш
+    # (десятки-сотни МБ видео). `git add -A dvizhok` раньше ловил оба — пуш падал
+    # о лимит GitHub 100 МБ на файл, если media.tgz разросся.
+    grep -qxF "dvizhok/media.tgz" .gitignore 2>/dev/null || echo "dvizhok/media.tgz" >> .gitignore
+    grep -qxF "dvizhok/archiv/" .gitignore 2>/dev/null || echo "dvizhok/archiv/" >> .gitignore
+    git rm -r --cached --ignore-unmatch dvizhok/media.tgz dvizhok/archiv >/dev/null 2>&1
+    git add -A dvizhok .github/workflows/dvizhok.yml .gitignore 2>/dev/null; git add -f dvizhok/voice.srt dvizhok/.proverka/ban.json dvizhok/.proverka/verdikt.json 2>/dev/null
     git -c user.name=dvizhok -c user.email=dvizhok@bot commit -q -m "dvizhok: $NAME" 2>/dev/null || true
     bash "$VA" "$ACC" git push -q origin HEAD:main || { echo "ОТКАЗ: пуш не прошёл"; exit 1; }
     TAG="dvizhok-media-$NAME"
