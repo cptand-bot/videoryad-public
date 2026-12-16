@@ -1,0 +1,50 @@
+[
+ {
+  "scene": 21,
+  "view": "vyrezka.gazeta",
+  "card_view": "vyrezka",
+  "dur": 13.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_021.jpg",
+   "author": "Фридрих Мерц, канцлер Германии",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "schetchik_let",
+  "card_view": "schetchik_let",
+  "dur": 12.16,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.16,
+   "value": "5",
+   "accent": "ЛЕТ",
+   "kick": "санкции против России",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "vyrezka.figura",
+  "card_view": "vyrezka_kontur",
+  "dur": 12.22,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_026.jpg",
+   "author": "Урсула фон дер Ляйен",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
