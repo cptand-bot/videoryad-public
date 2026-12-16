@@ -1,0 +1,497 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 11.4,
+   "film_start": 0.0,
+   "film_end": 11.4,
+   "dur": 11.4,
+   "first": "Трамп напомнил Зеленскому, что",
+   "repliki": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 11.4,
+   "voice_end": 22.76,
+   "film_start": 11.4,
+   "film_end": 22.76,
+   "dur": 11.36,
+   "first": "китайцев. Причём Си Цзиньпин н",
+   "repliki": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 22.76,
+   "voice_end": 34.32,
+   "film_start": 22.76,
+   "film_end": 34.32,
+   "dur": 11.56,
+   "first": "Прежде чем подписывать большое",
+   "repliki": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 34.32,
+   "voice_end": 46.2,
+   "film_start": 34.32,
+   "film_end": 46.2,
+   "dur": 11.88,
+   "first": "который, по его словам, фактич",
+   "repliki": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 46.2,
+   "voice_end": 56.6,
+   "film_start": 46.2,
+   "film_end": 56.6,
+   "dur": 10.4,
+   "first": "и с самой мирной сделкой. Если",
+   "repliki": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 56.6,
+   "voice_end": 60.6,
+   "film_start": 56.6,
+   "film_end": 60.6,
+   "dur": 4.0,
+   "first": "пока вы будете полгода или год",
+   "repliki": [
+    19
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 60.6,
+   "voice_end": 94.68,
+   "film_start": 60.6,
+   "film_end": 94.68,
+   "dur": 34.08,
+   "first": "мы тихонько посидим и подождём",
+   "repliki": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 94.68,
+   "voice_end": 129.36,
+   "film_start": 94.68,
+   "film_end": 129.36,
+   "dur": 34.68,
+   "first": "канал, чтобы не пропускать нов",
+   "repliki": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 129.36,
+   "voice_end": 164.04,
+   "film_start": 129.36,
+   "film_end": 164.04,
+   "dur": 34.68,
+   "first": "недействительной. И отсюда выл",
+   "repliki": [
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 164.04,
+   "voice_end": 198.72,
+   "film_start": 164.04,
+   "film_end": 198.72,
+   "dur": 34.68,
+   "first": "несколько лет войны его влияни",
+   "repliki": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 198.72,
+   "voice_end": 233.4,
+   "film_start": 198.72,
+   "film_end": 233.4,
+   "dur": 34.68,
+   "first": "поставивший подпись, не имел н",
+   "repliki": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 233.4,
+   "voice_end": 268.08,
+   "film_start": 233.4,
+   "film_end": 268.08,
+   "dur": 34.68,
+   "first": "Post со ссылкой на европейског",
+   "repliki": [
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 268.08,
+   "voice_end": 302.76,
+   "film_start": 268.08,
+   "film_end": 302.76,
+   "dur": 34.68,
+   "first": "прекращении огня и требует, чт",
+   "repliki": [
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 302.76,
+   "voice_end": 337.44,
+   "film_start": 302.76,
+   "film_end": 337.44,
+   "dur": 34.68,
+   "first": "симпатия вообще не требуется. ",
+   "repliki": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 337.44,
+   "voice_end": 372.12,
+   "film_start": 337.44,
+   "film_end": 372.12,
+   "dur": 34.68,
+   "first": "Василий Небензя заявил, что Мо",
+   "repliki": [
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 372.12,
+   "voice_end": 406.8,
+   "film_start": 372.12,
+   "film_end": 406.8,
+   "dur": 34.68,
+   "first": "или ещё кто нибудь обещают Укр",
+   "repliki": [
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 406.8,
+   "voice_end": 441.48,
+   "film_start": 406.8,
+   "film_end": 441.48,
+   "dur": 34.68,
+   "first": "берёт. Какая тогда это гаранти",
+   "repliki": [
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 441.48,
+   "voice_end": 476.16,
+   "film_start": 441.48,
+   "film_end": 476.16,
+   "dur": 34.68,
+   "first": "отношений вообще довольно жест",
+   "repliki": [
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 476.16,
+   "voice_end": 510.84,
+   "film_start": 476.16,
+   "film_end": 510.84,
+   "dur": 34.68,
+   "first": "десять лет одной из сторон ста",
+   "repliki": [
+    56,
+    57,
+    58
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 510.84,
+   "voice_end": 545.52,
+   "film_start": 510.84,
+   "film_end": 545.52,
+   "dur": 34.68,
+   "first": "За двадцать лет вырастает ново",
+   "repliki": [
+    59,
+    60,
+    61
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 545.52,
+   "voice_end": 580.2,
+   "film_start": 545.52,
+   "film_end": 580.2,
+   "dur": 34.68,
+   "first": "Германии и новая власть заявля",
+   "repliki": [
+    62,
+    63,
+    64
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 580.2,
+   "voice_end": 614.88,
+   "film_start": 580.2,
+   "film_end": 614.88,
+   "dur": 34.68,
+   "first": "Европа пошла разговаривать с К",
+   "repliki": [
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 614.88,
+   "voice_end": 649.56,
+   "film_start": 614.88,
+   "film_end": 649.56,
+   "dur": 34.68,
+   "first": "что раз Китай много сотруднича",
+   "repliki": [
+    68,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 649.56,
+   "voice_end": 684.24,
+   "film_start": 649.56,
+   "film_end": 684.24,
+   "dur": 34.68,
+   "first": "Ну хорошо. Повлияйте как? На к",
+   "repliki": [
+    71,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 684.24,
+   "voice_end": 718.92,
+   "film_start": 684.24,
+   "film_end": 718.92,
+   "dur": 34.68,
+   "first": "надавите на Киев, пусть Зеленс",
+   "repliki": [
+    74,
+    75,
+    76
+   ]
+  },
+  {
+   "id": "26",
+   "part": "01",
+   "para": 25,
+   "insert": 0.0,
+   "voice_start": 718.92,
+   "voice_end": 753.6,
+   "film_start": 718.92,
+   "film_end": 753.6,
+   "dur": 34.68,
+   "first": "номенклатуры имеет китайское п",
+   "repliki": [
+    77,
+    78,
+    79
+   ]
+  },
+  {
+   "id": "27",
+   "part": "01",
+   "para": 26,
+   "insert": 0.0,
+   "voice_start": 753.6,
+   "voice_end": 788.28,
+   "film_start": 753.6,
+   "film_end": 788.28,
+   "dur": 34.68,
+   "first": "снова требуется новая техника.",
+   "repliki": [
+    80,
+    81,
+    82
+   ]
+  },
+  {
+   "id": "28",
+   "part": "01",
+   "para": 27,
+   "insert": 0.0,
+   "voice_start": 788.28,
+   "voice_end": 822.96,
+   "film_start": 788.28,
+   "film_end": 822.96,
+   "dur": 34.68,
+   "first": "Ну серьёзно. Если Европа хочет",
+   "repliki": [
+    83,
+    84,
+    85
+   ]
+  },
+  {
+   "id": "29",
+   "part": "01",
+   "para": 28,
+   "insert": 0.0,
+   "voice_start": 822.96,
+   "voice_end": 846.2,
+   "film_start": 822.96,
+   "film_end": 846.2,
+   "dur": 23.24,
+   "first": "имеет ли Зеленский вообще прав",
+   "repliki": [
+    86,
+    87
+   ]
+  }
+ ]
+}
