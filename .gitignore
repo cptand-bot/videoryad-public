@@ -45,3 +45,12 @@
 *.bak
 *.bak-*
 __pycache__/
+dvizhok/media.tgz
+dvizhok/archiv/
+secrets/
+*-key.json
+credentials*.json
+*service*account*.json
+*.pem
+*.p12
+id_rsa*

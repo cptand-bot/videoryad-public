@@ -115,6 +115,60 @@ def main():
             if u.get("vid") == "shtamp" and not any(s.get("tip") in ("doc", "media") for s in a["sushchestvitelnye"]):
                 err(rid, "штамп без документа/публикации в той же реплике", "добавь тип doc или media, либо смени vid на slam_red")
 
+    # ── 1.5. ОДИН ФАЙЛ — ОДИН РАЗ НА РОЛИК (16.12.2026, его прямое слово
+    # «у нас есть правило не более одного кадра/видео на видеоряд, значит оно
+    # должно применяться и здесь»). Живой случай: реплики 1 и 4 одной и той
+    # же анкеты сослались на один и тот же archiv/kadry/r_001.jpg — то же
+    # фото Путина дважды в первой минуте, и ни одна проверка выше этого не
+    # ловила (она смотрит ОДНУ реплику за раз, а не анкету целиком). В
+    # основном конвейере это держат autodedup.py/povtor_kadrov.py — у
+    # движка своего эквивалента не было вовсе.
+    _файл_у_реплики = {}
+    for r in repl:
+        rid = int(r["id"])
+        a = anketa.get(rid)
+        if not a:
+            continue
+        # ПРОВЕРЕНО 16.12 (usuario-a2, по коду рендера scenes.py
+        # plan_po_tipu/plan_po_materialu): `material` НИКОГДА не читается
+        # рендером — мёртвое поле, добавлять его сюда было ошибкой (давало
+        # ложные срабатывания). Сравниваем только то, что реально рендерится
+        # — `sushchestvitelnye[].file`.
+        for s in a.get("sushchestvitelnye") or []:
+            f = s.get("file")
+            if f:
+                _файл_у_реплики.setdefault(f, []).append(rid)
+    for f, rids in _файл_у_реплики.items():
+        if len(rids) > 1:
+            err(", ".join(str(x) for x in rids),
+                "один и тот же файл «%s» стоит на нескольких репликах разом" % f,
+                "оставь файл ТОЛЬКО на одной реплике, остальным дай другой кадр того же человека "
+                "(archiv/foto/persony/<Фамилия>/ или archiv/dossier/) либо смени тип на verdict/place")
+
+    # ── 1.5-бис. ОДНО И ТО ЖЕ СОДЕРЖИМОЕ ПОД РАЗНЫМИ ИМЕНАМИ (16.12.2026,
+    # живой случай usuario-8a: фетч вернул одну и ту же картинку несколько
+    # раз под разными именами r_NNN.jpg — проверка 1.5 выше сравнивает ИМЕНА
+    # и такое не ловит вовсе. Сверяем по md5 содержимого файла.
+    import hashlib as _hl
+    _md5_у_файла = {}
+    for f, rids in _файл_у_реплики.items():
+        _путь = S.apath(f)
+        try:
+            _md5 = _hl.md5(open(_путь, "rb").read()).hexdigest()
+        except OSError:
+            continue
+        _md5_у_файла.setdefault(_md5, []).append((f, rids))
+    for _md5, _группа in _md5_у_файла.items():
+        if len(_группа) > 1:
+            _все_rids = sorted({r for _, rids in _группа for r in rids}, key=int) \
+                if all(isinstance(r, str) and r.isdigit() for _, rids in _группа for r in rids) \
+                else [r for _, rids in _группа for r in rids]
+            err(", ".join(str(x) for x in _все_rids),
+                "РАЗНЫЕ файлы (%s) — ОДНО И ТО ЖЕ содержимое (байт-в-байт, md5 %s)"
+                % (", ".join(f for f, _ in _группа), _md5[:8]),
+                "фетч вернул одну картинку несколько раз под разными именами — "
+                "оставь её только на одной реплике, остальным закажи другой кадр заново")
+
     # ── 2. счётная проверка вступления
     intro = [r for r in repl if float(r["start_sec"]) < gran]
     sec = sum(float(r["duration_sec"]) for r in intro)
