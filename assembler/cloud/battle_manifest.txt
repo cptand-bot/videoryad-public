@@ -264,3 +264,5 @@ template/zhurnal_zamen.py
 template/zoom.py
 template/pervaya_minuta.sh
 template/dvizhok.sh
+template/pervaya_minuta_kartochki.sh
+template/minuta_dash.py

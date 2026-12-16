@@ -4,25 +4,39 @@
 #
 #   bash template/dvizhok.sh <проект news-video> podgotovka [--golova <scenes.json первой минуты>] [--granica 60.6]
 #       → заготовка dvizhok/anketa.json: модель заполняет её по ПЕРВАЯ-МИНУТА-РАЗБОР-ОБРАЗЦА.md §10 (минимум — вступление)
-#   bash template/dvizhok.sh <проект> proverka                       → гейт анкеты и плотности (планы, удары, звук, петля) — без рендера
+#   bash template/dvizhok.sh <проект> material                       → бренд-кроп по анкете, баны md5/phash, листы материала на осмотр
+#   bash template/dvizhok.sh <проект> deti --vse-chisto | --bad "файл,файл"  → вердикт осмотра листов (дети/площадки, клейма, плашки)
+#   bash template/dvizhok.sh <проект> proverka                       → гейт анкеты, плотности и материала — без рендера
 #   bash template/dvizhok.sh <проект> proba  [сцена t сцена t …]     → гейт + пробные кадры листом (локально, по одному кадру)
-#   bash template/dvizhok.sh <проект> render [otrezok|all]           → пуш кода, релиз медиа, прогон в облаке (shest), ожидание,
+#   bash template/dvizhok.sh <проект> render [otrezok|all]           → пуш кода, релиз медиа, прогон в облаке НА СВОЕЙ ТРУБЕ, ожидание,
 #                                                                      забор фильма и листа проверки в <проект>-dvizhok/
-# Движок живёт в клоне трубы shest: ~/projects/videoryad-cloud-shest/dvizhok/ (модули образца planeta/ + scenes.py по анкете).
+# Движок живёт в клоне ТОЙ трубы, что уже закреплена за темой — ~/projects/videoryad-cloud-<труба>/dvizhok/
+# (16.12.2026: раньше труба была жёстко вшита как `shest` одна на всех — шесть тем с первой минутой разом
+# упёрлись бы в одну трубу вместо шести параллельных. Теперь труба берётся из VIDEORYAD_ACCOUNT, как у всего
+# остального конвейера: export VIDEORYAD_ACCOUNT=<труба темы> перед вызовом dvizhok.sh).
 set -u
 PROJ="$(cd "${1:?проект}" && pwd)"; CMD="${2:?podgotovka|proba|render}"; shift 2
 SK="$(cd "$(dirname "$0")/.." && pwd)"
-CLONE="$HOME/projects/videoryad-cloud-shest"; DV="$CLONE/dvizhok"; REPO="aaa0562425887-ops/videoryad-public"
+ACC="${VIDEORYAD_ACCOUNT:?нужен VIDEORYAD_ACCOUNT=<труба темы> — dvizhok работает на СВОЕЙ трубе, не на общей}"
+export VIDEORYAD_ACCOUNT="$ACC"
+. "$SK/cloud/config.sh"
+CLONE="$CLOUD_REPO_DIR"; DV="$CLONE/dvizhok"
+REPO="$(echo "$CLOUD_REPO_URL" | sed -E 's#^https://github.com/([^/]+/[^/.]+)(\.git)?$#\1#')"
 VA="$SK/cloud/va.sh"; NAME="$(basename "$PROJ")"; OUT="$PROJ-dvizhok"; mkdir -p "$OUT"
 case "$CMD" in
   podgotovka)
     python3 "$DV/podgotovka.py" "$PROJ" "$@" || exit 1
-    echo "ДАЛЬШЕ: заполни $DV/anketa.json (вступление обязательно, тело — по желанию), затем: dvizhok.sh $PROJ proba";;
+    echo "ДАЛЬШЕ: заполни $DV/anketa.json (вступление обязательно, тело — по желанию); подними СВОЙ дашборд: python3 $SK/template/minuta_dash.py $DV --port 8830 (первый свободный от 8830, у каждой темы свой). Затем: dvizhok.sh $PROJ proba";;
   proverka)
     cd "$DV" && python3 proverka.py "$@";;
+  material)
+    cd "$DV" && python3 material.py prepare "$@";;
+  deti)
+    cd "$DV" && python3 material.py verdikt "$@";;
   proba)
     export KINO_ARCHIV="$DV/archiv"; rm -f "$OUT"/proba_*.jpg
-    ( cd "$DV" && python3 proverka.py ) || { echo "ГЕЙТ ЗАКРЫТ: чини anketa.json по строкам ОШИБКА выше, потом снова proba"; exit 1; }
+    ( cd "$DV" && python3 material.py prepare ) || echo "!! в материале есть забаненные файлы — замени их в анкете (см. строки ОШИБКА)"
+    ( cd "$DV" && python3 proverka.py ) || { echo "ГЕЙТ ЗАКРЫТ: чини anketa.json по строкам ОШИБКА выше; лист материала → dvizhok.sh $PROJ deti --vse-chisto | --bad \"файл,файл\"; потом снова proba"; exit 1; }
     PAIRS=("$@"); [ ${#PAIRS[@]} -eq 0 ] && PAIRS=(01 1.0 01 5.0 02 2.0 02 6.0 03 3.0 04 3.0 05 2.0 06 2.0)
     for ((i=0; i<${#PAIRS[@]}; i+=2)); do
       python3 "$DV/shard.py" "${PAIRS[i]}" "$OUT/proba_${PAIRS[i]}_${PAIRS[i+1]}.jpg" --frame "${PAIRS[i+1]}" 2>&1 | grep -i 'error\|Trace' | tail -2
@@ -48,29 +62,29 @@ PY
     if [ "$OTR" != all ]; then
       SCENES="$(python3 -c "import json;print(json.dumps('$OTR'.split(',')))")"
     fi
-    git add -A dvizhok .github/workflows/dvizhok.yml 2>/dev/null; git add -f dvizhok/voice.srt 2>/dev/null
+    git add -A dvizhok .github/workflows/dvizhok.yml 2>/dev/null; git add -f dvizhok/voice.srt dvizhok/.proverka/ban.json dvizhok/.proverka/verdikt.json 2>/dev/null
     git -c user.name=dvizhok -c user.email=dvizhok@bot commit -q -m "dvizhok: $NAME" 2>/dev/null || true
-    bash "$VA" shest git push -q origin HEAD:main || { echo "ОТКАЗ: пуш не прошёл"; exit 1; }
+    bash "$VA" "$ACC" git push -q origin HEAD:main || { echo "ОТКАЗ: пуш не прошёл"; exit 1; }
     TAG="dvizhok-media-$NAME"
-    if ! bash "$VA" shest gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
-      bash "$VA" shest gh release create "$TAG" "$DV/media.tgz" -R "$REPO" -t "$TAG" -n "медиа движка: $NAME" || exit 1
+    if ! bash "$VA" "$ACC" gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+      bash "$VA" "$ACC" gh release create "$TAG" "$DV/media.tgz" -R "$REPO" -t "$TAG" -n "медиа движка: $NAME" || exit 1
     else
-      bash "$VA" shest gh release upload "$TAG" "$DV/media.tgz" -R "$REPO" --clobber || exit 1
+      bash "$VA" "$ACC" gh release upload "$TAG" "$DV/media.tgz" -R "$REPO" --clobber || exit 1
     fi
     OTRF=""; [ "$OTR" != all ] && OTRF="$OTR"
-    bash "$VA" shest gh workflow run dvizhok.yml -R "$REPO" -f scenes="$SCENES" -f otrezok="$OTRF" -f media="$TAG" -f sborka=self -f ass=1 -f workers=4 || exit 1
+    bash "$VA" "$ACC" gh workflow run dvizhok.yml -R "$REPO" -f scenes="$SCENES" -f otrezok="$OTRF" -f media="$TAG" -f sborka=self -f ass=1 -f workers=4 || exit 1
     sleep 25
-    RUN="$(bash "$VA" shest gh run list -R "$REPO" --workflow dvizhok.yml -L 1 --json databaseId -q '.[0].databaseId')"
-    echo "ПРОГОН: $RUN · сцен $(echo "$SCENES" | tr -cd ',' | wc -c | awk '{print $1+1}') · жду (опрос раз в минуту)"
+    RUN="$(bash "$VA" "$ACC" gh run list -R "$REPO" --workflow dvizhok.yml -L 1 --json databaseId -q '.[0].databaseId')"
+    echo "ПРОГОН: $RUN · сцен $(echo "$SCENES" | tr -cd ',' | wc -c | awk '{print $1+1}') · жду (опрос раз в минуту) — ЭТОТ ШАГ ЗАПУСКАЙ В ФОНЕ (run_in_background), не жди здесь: тело ролика идёт своим ходом параллельно"
     while true; do
-      S="$(bash "$VA" shest gh run view "$RUN" -R "$REPO" --json status,conclusion -q '"\(.status) \(.conclusion // "")"' 2>/dev/null)"
+      S="$(bash "$VA" "$ACC" gh run view "$RUN" -R "$REPO" --json status,conclusion -q '"\(.status) \(.conclusion // "")"' 2>/dev/null)"
       case "$S" in completed*) break;; esac; sleep 60
     done
     echo "ПРОГОН $RUN: $S"
-    bash "$VA" shest gh release download "dvizhok-$RUN" -R "$REPO" -D "$OUT" --clobber 2>&1 | tail -1
+    bash "$VA" "$ACC" gh release download "dvizhok-$RUN" -R "$REPO" -D "$OUT" --clobber 2>&1 | tail -1
     F="$(ls -t "$OUT"/dvizhok-film-*.mp4 2>/dev/null | head -1)"
     [ -f "$F" ] || { echo "ОТКАЗ: фильма в релизе dvizhok-$RUN нет — смотри задания прогона: gh run view $RUN --log-failed"; exit 1; }
     echo "ФИЛЬМ: $F ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F" | cut -c1-6) с) · листы проверки: $OUT/list_*.jpg"
     echo "ДАЛЬШЕ: посмотреть листы и файл глазами рядом с образцом; на D: класть только после просмотра";;
-  *) echo "podgotovka | proverka | proba | render"; exit 1;;
+  *) echo "podgotovka | material | deti | proverka | proba | render"; exit 1;;
 esac
