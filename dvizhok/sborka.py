@@ -164,6 +164,74 @@ def mid_pauses(sc, mp3, cursor, parts, tmp, cuts):
     return cursor
 
 
+# ПЛАШКА ПОД СУБТИТРАМИ — ТА ЖЕ, ЧТО У ОБЫЧНОГО КОНВЕЙЕРА (16.12.2026, его
+# прямое слово: движок жёг captions.ass как есть — простой Style с тонкой
+# обводкой (BorderStyle 1), а канал рисует текст на сплошной цветной плашке
+# через второй стиль Plate + векторный прямоугольник (template/captions_shard.py
+# _restyle()/_plate_line()). Копия здесь, а не импорт: движок считается в
+# облаке на GitHub-раннере, где ~/.claude/skills/... не существует —
+# template/ в этот репозиторий не едет, только assembler/ и dvizhok/.
+_CAPTION_STYLE = ("Style: Caption,Roboto Condensed,52,&H00F2F2F2,&H000000FF,"
+                  "&H00101014,&H00000000,1,0,0,0,100,100,0.8,0,1,0,0,2,"
+                  "90,90,86,1")
+_PLATE_STYLE = ("Style: Plate,Arial,20,&H28000000,&H000000FF,&H28000000,"
+                "&H28000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1")
+_PLATE_W, _PLATE_H = 1920, 118
+_PLATE_X, _PLATE_Y = 0, 1080 - _PLATE_H - 34
+
+
+def _ts(v):
+    v = max(0.0, v)
+    return "%d:%02d:%05.2f" % (int(v // 3600), int(v % 3600 // 60), v % 60)
+
+
+def _plate_dialogue(dur):
+    """Неподвижная плашка на всю длительность вывода — отдельная Dialogue-строка
+    со своим стилем Plate, рисуется векторным прямоугольником (\\p1), как в
+    captions_shard.py. dur с запасом — конец строки не обязан совпадать
+    секунда в секунду с концом видео, лишнее libass просто не покажет."""
+    w, h = _PLATE_W, _PLATE_H
+    draw = f"m 0 0 l {w} 0 l {w} {h} l 0 {h}"
+    return (f"Dialogue: 0,{_ts(0.0)},{_ts(dur)},Plate,,0,0,0,,"
+            f"{{\\pos({_PLATE_X},{_PLATE_Y})\\p1}}{draw}{{\\p0}}\n")
+
+
+def _restyle_s(lines, total_dur):
+    """Подменяет Style Caption на канальный (цвет текста/плашки берём из
+    исходного файла, как в captions_shard._colors_from), добавляет стиль
+    Plate и одну сквозную Dialogue-плашку ПЕРЕД остальными репликами (её
+    рисует ПЕРВОЙ, остальные ложатся поверх — порядок строк в [Events]
+    и есть порядок отрисовки в ASS)."""
+    _text, _plate = "", ""
+    for ln in lines:
+        if ln.startswith("Style: Caption,"):
+            f = ln.split(",")
+            if len(f) > 7:
+                _text, _plate = f[3].strip(), f[6].strip()
+            break
+    cap, plate = _CAPTION_STYLE, _PLATE_STYLE
+    if _text and _plate:
+        _c = cap.split(","); _c[3] = _text; cap = ",".join(_c)
+        _p = plate.split(","); _p[3] = _p[5] = _p[6] = _plate; plate = ",".join(_p)
+    out, in_events, plate_done = [], False, False
+    for ln in lines:
+        if ln.strip().lower().startswith("[events]"):
+            in_events = True
+            out.append(ln)
+            continue
+        if ln.startswith("Style: Caption,"):
+            out.append(cap + "\n")
+            out.append(plate + "\n")
+            continue
+        if in_events and ln.startswith("Format:") and not plate_done:
+            out.append(ln)
+            out.append(_plate_dialogue(total_dur))
+            plate_done = True
+            continue
+        out.append(ln)
+    return out
+
+
 def ass_shift(src, dst, shift):
     """готовый .ass канала → копия со сдвигом времени на -shift (отрезок), строки до отрезка отбрасываются"""
     import re as _re
@@ -190,6 +258,54 @@ def ass_shift(src, dst, shift):
             line = ",".join(parts)
         out.append(line)
     open(dst, "w", encoding="utf-8").write("".join(out))
+
+
+def ass_pack(src, dst, scenes):
+    """captions.ass (время под настоящую, непрерывную озвучку) → копия под
+    ОТРЕЗОК (KINO_SCENES): картинка и голос там сшиты встык по voice_start..
+    voice_end каждой сцены, БЕЗ пауз между сценами (см. правку аудио-дорожки
+    выше, 16.12.2026, найдено на G20) — поэтому и субтитры нужно сжимать той
+    же сшивкой, простого сдвига на константу мало: через пару абзацев с
+    настоящей паузой между ними субтитры и голос начинают отставать от
+    картинки, к концу отрезка теряются последние слова."""
+    segs = sorted((float(s["voice_start"]), float(s["voice_end"])) for s in scenes)
+    bounds, cum = [], 0.0
+    for vs, ve in segs:
+        bounds.append((vs, ve, cum))
+        cum += ve - vs
+
+    def pack(t):
+        for vs, ve, p0 in bounds:
+            if t < vs:
+                return p0
+            if t <= ve:
+                return p0 + (t - vs)
+        vs, ve, p0 = bounds[-1]
+        return p0 + (ve - vs)
+
+    def ts2s(x):
+        h, mnt, sec = x.split(":")
+        return int(h) * 3600 + int(mnt) * 60 + float(sec)
+
+    def s2ts(v):
+        v = max(0.0, v)
+        return "%d:%02d:%05.2f" % (int(v // 3600), int(v % 3600 // 60), v % 60)
+    out = []
+    for line in open(src, encoding="utf-8-sig"):
+        if line.startswith("Dialogue:"):
+            parts = line.split(",", 9)
+            try:
+                a, b = pack(ts2s(parts[1])), pack(ts2s(parts[2]))
+            except Exception:
+                out.append(line)
+                continue
+            if b - a < 0.05:
+                continue
+            parts[1], parts[2] = s2ts(a), s2ts(b)
+            line = ",".join(parts)
+        out.append(line)
+    open(dst, "w", encoding="utf-8").write("".join(out))
+    return cum   # полная длина отрезка в "сшитом" времени — для плашки
 
 
 def main():
@@ -219,11 +335,28 @@ def main():
     if missing:
         raise SystemExit("нет клипов сцен: %s" % ", ".join(missing))
     # 2. звуковая дорожка: диктор режется на куски, между ними — оригинал
+    #
+    # ДВИЖОК БЕЗ ВСТАВОК (16.12.2026, найдено на G20 — темы без архивных
+    # вставок вообще, insert=0/mid=None на всех сценах подряд): раньше для
+    # такой сцены просто `continue` без сдвига cursor — в итоге голос вообще
+    # не резался по сценам, а единым куском от cursor до конца mp3 уходил в
+    # "хвост" ниже, тогда как КАРТИНКА уже склеена встык по каждой сцене СВОЕЙ
+    # длиной (dur = voice_end-voice_start), БЕЗ пауз между сценами. На стыке
+    # двух абзацев с настоящей паузой (0.1-0.3с) это копится и к концу отрезка
+    # голос/субтитры начинают отставать от картинки — последние слова отрезало
+    # по границе видео раньше, чем голос успевал их договорить. Чиним: для
+    # обычной сцены (без вставки) берём ЕЁ СОБСТВЕННЫЙ голос voice_start→voice_end
+    # (без паузы до следующей сцены) и двигаем cursor — тогда голос сложен
+    # встык той же без-пауз сборкой, что и картинка.
     parts = []
     cursor = scenes[0]["voice_start"] if only else 0.0   # позиция в голосе диктора
     for sc in scenes:
         mid = sc.get("mid", [])
         if sc["insert"] <= 0 and not mid:
+            seg = os.path.join(tmp, "v_%s.wav" % sc["id"])
+            if voice_piece(mp3, sc["voice_start"], sc["voice_end"], seg, cuts):
+                parts.append(seg)
+            cursor = sc["voice_end"]
             continue
         if sc["insert"] <= 0:
             cursor = mid_pauses(sc, mp3, cursor, parts, tmp, cuts)   # только паузы внутри сцены (сцена 14)
@@ -260,9 +393,14 @@ def main():
                  "-t", "%.3f" % sc["insert"], ins])
         parts.append(ins)
         cursor = mid_pauses(sc, mp3, cursor, parts, tmp, cuts)   # паузы внутри сцены со вставкой в начале (сцена 12)
-    tail = os.path.join(tmp, "v_tail.wav")
-    if voice_piece(mp3, cursor, None, tail, cuts):
-        parts.append(tail)
+    if not only:
+        # отрезок (KINO_SCENES) кончается последней запрошенной сценой —
+        # хвост до конца mp3 тут не нужен, его всё равно обрежет -shortest
+        # по видео, а тянуть и кодировать лишние полминуты-полчаса голоса
+        # в облаке незачем (его слово про экономию)
+        tail = os.path.join(tmp, "v_tail.wav")
+        if voice_piece(mp3, cursor, None, tail, cuts):
+            parts.append(tail)
     alist = os.path.join(tmp, "alist.txt")
     open(alist, "w", encoding="utf-8").write("".join("file '%s'\n" % p for p in parts))
     audio = os.path.join(tmp, "audio.wav")
@@ -273,8 +411,14 @@ def main():
     # отрезок (KINO_SCENES) — строки сдвигаются на начало отрезка
     if os.environ.get("KINO_ASS") and os.path.exists(os.environ["KINO_ASS"]):
         ass = os.path.join(tmp, "captions.ass")
-        shift = scenes[0]["voice_start"] if only else 0.0
-        ass_shift(os.environ["KINO_ASS"], ass, shift)
+        if only:
+            _cum = ass_pack(os.environ["KINO_ASS"], ass, scenes)
+            _total_dur = _cum + 5.0  # запас, лишнее libass не покажет
+        else:
+            ass_shift(os.environ["KINO_ASS"], ass, 0.0)
+            _total_dur = scenes[-1]["voice_end"] + 5.0
+        _lines = open(ass, encoding="utf-8").readlines()
+        open(ass, "w", encoding="utf-8").writelines(_restyle_s(_lines, _total_dur))
         vf = ["-vf", "ass='%s'" % ass.replace("\\", "/").replace(":", "\\:")]
     elif os.environ.get("KINO_SUBS"):
         ass = os.path.join(tmp, "captions.ass")
