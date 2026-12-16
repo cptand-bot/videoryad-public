@@ -68,6 +68,7 @@ cloud/workflows/base-harvest.yml
 cloud/workflows/base-video.yml
 cloud/workflows/cards-render.yml
 cloud/workflows/ozvuchka.yml
+cloud/workflows/sklejka.yml
 cloud/workflows/videoryad-cloud.yml
 cloud/youtube_upload.py
 template/accept_scenes.py
@@ -178,6 +179,7 @@ template/needs_upload_prune.py
 template/nuli.sh
 template/o_chem.py
 template/obyazatelno.py
+template/opisaniya_dash.py
 template/otbor.py
 template/overlay_fit.py
 template/ozvuchka.py
@@ -266,5 +268,6 @@ template/zhurnal_zamen.py
 template/zoom.py
 template/pervaya_minuta.sh
 template/dvizhok.sh
+template/dvizhok_sklejka.sh
 template/pervaya_minuta_kartochki.sh
 template/minuta_dash.py

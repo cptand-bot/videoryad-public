@@ -703,6 +703,36 @@ print(1 if any(str(s.get('source','')) == 'local_donor' for s in sc) else 0)
         echo "        Обход (только по его прямому слову про ЭТОТ ролик): VIDEORYAD_SDACHA_BEZ_UTVERZHDENIYA=1"
         exit 1
     fi
+    # ТЕМА С ДВИЖКОМ ПЕРВОЙ МИНУТЫ — БЕЗ СКЛЕЙКИ НЕ СДАЁМ МОЛЧА (16.12.2026,
+    # ДВИЖОК-ИНСТРУКЦИЯ.md §9 «МИНА»: этот же шаг сам доставляет тело на D: и
+    # сам метит «сдано», хотя первой минуты в файле нет — живой случай трижды
+    # за один день, 17-12, ДС-1/5МИНУТ-2/5МИНУТ-3). Тема опознаётся по
+    # dvizhok/proekt.json на ТРУБЕ ($PIPE), поле name совпадает с именем
+    # очереди; готовая склейка — по метке .dvizhok_sklejka_gotovo рядом с
+    # проектом (её пишет template/dvizhok_sklejka.sh).
+    _DV_PROEKT="$HOME/projects/videoryad-cloud-$PIPE/dvizhok/proekt.json"
+    _DV_TEMA=0
+    if [ -f "$_DV_PROEKT" ]; then
+        _DV_TEMA="$(python3 -c "
+import json
+try:
+    d = json.load(open('$_DV_PROEKT', encoding='utf-8'))
+    print(1 if d.get('name') == '$QNAME' else 0)
+except Exception:
+    print(0)
+" 2>/dev/null || echo 0)"
+    fi
+    if [ "$_DV_TEMA" = "1" ] && [ ! -f "$PROJ/.dvizhok_sklejka_gotovo" ] \
+       && [ "${VIDEORYAD_SDACHA_BEZ_DVIZHKA:-0}" != "1" ]; then
+        echo "ОТКАЗ: у темы «$QNAME» есть движок первой минуты (dvizhok/proekt.json),"
+        echo "        а склейки ещё не было (.dvizhok_sklejka_gotovo нет в $PROJ)."
+        echo "        Сдача этим шагом доставит только ТЕЛО и САМА пометит «сдано» —"
+        echo "        файл первой минуты в нём не будет (см. §9 ДВИЖОК-ИНСТРУКЦИЯ.md)."
+        echo "        Сначала склей: bash template/dvizhok_sklejka.sh $PIPE <тело.mp4> <интро.mp4> <granica>"
+        echo "        Обход (только по его прямому слову, что первую минуту клеит/доставляет он сам,"
+        echo "        или про ЭТУ тему решено сдавать телом): VIDEORYAD_SDACHA_BEZ_DVIZHKA=1"
+        exit 1
+    fi
     # СДАЧА НЕ НАЧИНАЕТСЯ СО СБОРКИ, ЕСЛИ ГОТОВЫЙ ФАЙЛ УЖЕ ЛЕЖИТ (11.11).
     # Два случая за смену: вкладка повторяла `sdacha` на СВОЁМ ЖЕ собранном
     # ролике — уходила вторая полная сборка и семь минут ожидания, а вердикт

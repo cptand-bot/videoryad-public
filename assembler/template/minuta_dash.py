@@ -134,6 +134,18 @@ def page(dv):
          'номер на плитке = номер реплики, говоришь его вкладке напрямую</div>'
          % html.escape(channel)]
     repliki = ank.get("repliki") or []
+    # ТОЛЬКО ПЕРВАЯ МИНУТА, БЕЗ ТЕЛА (16.12.2026, живой случай — анкета
+    # движка держит все реплики (1-70), включая реплики ТЕЛА за granica
+    # (пустые — для них анкету никто не обязан заполнять, тело идёт
+    # обычным конвейером). Без фильтра дашборд показывал кучу пустых
+    # плиток из тела вперемешку со вступлением. `render` и так берёт
+    # только сцены до granica — дашборд обязан показывать ровно то же.
+    _gran = proekt.get("granica")
+    if isinstance(_gran, (int, float)):
+        _starts = {int(r["id"]): float(r.get("start_sec", 0))
+                   for r in (proekt.get("repliki") or []) if "id" in r}
+        repliki = [r for r in repliki
+                   if _starts.get(int(r.get("replika", -1)), 0) < _gran]
     P.append('<div class="ryad">')
     плиток = 0
     for rep in repliki:

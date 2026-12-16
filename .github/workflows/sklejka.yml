@@ -1,0 +1,41 @@
+name: sklejka
+on:
+  workflow_dispatch:
+    inputs:
+      intro_tag:    {description: "релиз с файлом вступления", required: true}
+      intro_asset:  {description: "имя файла вступления в релизе", required: true}
+      body_tag:     {description: "релиз с файлом тела", required: true}
+      body_asset:   {description: "имя файла тела в релизе", required: true}
+      granica:      {description: "секунда, с которой начинается хвост тела", required: true}
+      out_tag:      {description: "тег релиза для готового файла", required: true}
+permissions:
+  contents: write
+jobs:
+  sklejka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Файлы
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release download "${{ inputs.intro_tag }}" -R "${{ github.repository }}" -p "${{ inputs.intro_asset }}" -D . --clobber
+          gh release download "${{ inputs.body_tag }}" -R "${{ github.repository }}" -p "${{ inputs.body_asset }}" -D . --clobber
+          mv "${{ inputs.intro_asset }}" intro.mp4
+          mv "${{ inputs.body_asset }}" body.mp4
+      - name: Хвост тела — звук под формат вступления, видео без перекодирования
+        run: |
+          ffmpeg -y -ss "${{ inputs.granica }}" -i body.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 body_tail.mp4
+      - name: Склейка — stream copy (форматы совпали)
+        run: |
+          printf "file 'intro.mp4'\nfile 'body_tail.mp4'\n" > list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy final.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: sklejka-final, path: final.mp4, retention-days: 3}
+      - name: Релиз
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cp final.mp4 "final-${{ inputs.out_tag }}.mp4"
+          gh release create "${{ inputs.out_tag }}" "final-${{ inputs.out_tag }}.mp4" -R "${{ github.repository }}" -t "${{ inputs.out_tag }}" -n "Готовый ролик (вступление+тело)" || gh release upload "${{ inputs.out_tag }}" "final-${{ inputs.out_tag }}.mp4" -R "${{ github.repository }}" --clobber
