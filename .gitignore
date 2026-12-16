@@ -1,6 +1,15 @@
 # ключи — только в GitHub Secrets, в репозитории их быть не должно
 .env
 .env.local
+# учётные данные любого вида — вторым слоем защиты поверх rsync-excludes
+# и pre-push хука (16.12.2026, повод: ключ GeoRadar в olga-pub)
+secrets/
+*-key.json
+credentials*.json
+*service*account*.json
+*.pem
+*.p12
+id_rsa*
 # озвучка пользователя по умолчанию в облако не отправляется (ship.sh,
 # 2026-10-12), НО с 03.11 она нужна в сборке: пользователь попросил отдавать
 # готовый файл уже с голосом (голос 100%, щелчки всплывашек 30%). Поэтому
@@ -45,12 +54,3 @@
 *.bak
 *.bak-*
 __pycache__/
-dvizhok/media.tgz
-dvizhok/archiv/
-secrets/
-*-key.json
-credentials*.json
-*service*account*.json
-*.pem
-*.p12
-id_rsa*

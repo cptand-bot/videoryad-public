@@ -219,7 +219,7 @@ def main():
     rows, bad, lib_bad = [], [], []
     for f in sorted(glob.glob(os.path.join(a.images, "scene_*.*"))):
         low = f.lower()
-        if low.endswith(SKIP) or low.endswith(VIDEO) or ".text." in low or ".ovthumb." in low:
+        if low.endswith(SKIP) or low.endswith(VIDEO) or ".text." in low or ".ovthumb." in low or ".revframe." in low:
             continue
         try:
             with Image.open(f) as im:

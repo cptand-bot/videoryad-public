@@ -51,6 +51,8 @@ cloud/ozvuchka_cloud.sh
 cloud/ozvuchka_job.py
 cloud/preflight.sh
 cloud/raskatat_vse.sh
+cloud/check_secrets.sh
+cloud/install_hook.sh
 cloud/run.sh
 cloud/sborka_status.sh
 cloud/setup_rezerv.sh
