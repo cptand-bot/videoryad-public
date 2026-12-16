@@ -44,6 +44,37 @@ def читать(путь, умолч):
         return умолч
 
 
+_PERS_CACHE = {}
+
+
+def персона_фото(dv, kto):
+    """Та же логика, что scenes.persona_file()/persony() у самого движка:
+    фамилия → первый файл (видео приоритетнее фото) в archiv/foto/persony/<Фамилия>/.
+    Своя копия, чтобы не тащить весь dvizhok-модуль в лёгкий дашборд."""
+    if not kto:
+        return None
+    base = os.path.join(dv, "archiv", "foto", "persony")
+    if base not in _PERS_CACHE:
+        pers = {}
+        if os.path.isdir(base):
+            for d in sorted(os.listdir(base)):
+                try:
+                    fs = sorted(os.listdir(os.path.join(base, d)))
+                except OSError:
+                    continue
+                vid = [f for f in fs if f.lower().endswith((".mp4", ".mov"))]
+                pic = [f for f in fs if f.lower().endswith((".jpg", ".jpeg", ".png"))]
+                pers[d] = (os.path.join("foto", "persony", d, (vid or pic)[0])
+                           if (vid or pic) else None)
+        _PERS_CACHE[base] = pers
+    key = kto.upper().replace("Ё", "Е").split()[-1]
+    for d, f in _PERS_CACHE[base].items():
+        dd = d.upper().replace("Ё", "Е").replace("-БЫВШИЙ", "")
+        if f and (key in dd or dd in key):
+            return f
+    return None
+
+
 def миниатюра(dv, relpath):
     """Кэшированный jpg-превью файла archiv/<relpath>. Видео — кадр на 0.3 с,
     фото — просто пережатое. Файла нет/битый — None (плитка без картинки)."""
@@ -110,7 +141,18 @@ def page(dv):
         сущ = rep.get("sushchestvitelnye") or []
         for s in сущ:
             плиток += 1
+            # 16.12 ИСПРАВЛЕНИЕ ОШИБКИ ТОГО ЖЕ ДНЯ: откат на rep["material"]
+            # был НЕВЕРЕН — усуario-a2 проверила код рендера (scenes.py
+            # plan_po_tipu/plan_po_materialu): material НИКОГДА не читается
+            # рендером, это мёртвое поле. Откат на него показывал картинки,
+            # которых в готовом видео нет и не будет — пользователь поймал
+            # как «повтор одной фотографии», а это была ложная тревога от
+            # моего же первого фикса. Настоящий рендер для person без
+            # явного file идёт в базу archiv/foto/persony/<Фамилия> — здесь
+            # повторяем ту же логику, чтобы плитка показывала ПРАВДУ.
             fl = s.get("file")
+            if not fl and s.get("tip") == "person":
+                fl = персона_фото(dv, s.get("kto"))
             img_html = '<img src="/img?f=%s" loading="lazy">' % html.escape(fl, quote=True) if fl else ""
             kto = s.get("kto") or s.get("nazvanie") or s.get("tekst") or s.get("slovo") or ""
             P.append(

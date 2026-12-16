@@ -1563,7 +1563,42 @@ def fmt(t):
 
 
 def load_scenes(scenes_path):
-    return json.load(open(scenes_path, encoding="utf-8"))["scenes"]
+    scenes = json.load(open(scenes_path, encoding="utf-8"))["scenes"]
+    # ДАШБОРД ТЕЛА — БЕЗ ПЕРВОЙ МИНУТЫ (16.12.2026, его прямое слово-запрет:
+    # «дашборд второй части должен приходить без первой минуты. Без первой.
+    # Запрещено с первой минутой»). Когда у темы есть движок, scenes.json
+    # обычного конвейера физически ещё содержит сцены из первых `granica`
+    # секунд (их на сборке заменяет файл движка) — показывать их тут нельзя,
+    # путает каждый раз заново, что реально входит в тело.
+    # ДВИЖОК ДЕЛИТ ТРУБУ НА ВСЕХ (та же мина, что ловили с коллизией shest) —
+    # поэтому сверяем `proekt["name"]` с именем ЭТОГО проекта, а не слепо
+    # доверяем granica из общей папки dvizhok/ (могла остаться от чужой темы).
+    try:
+        proj_dir = os.path.dirname(os.path.abspath(scenes_path))
+        proj_name = os.path.basename(proj_dir)
+        # КАНДИДАТЫ НА dvizhok/, НЕ ТОЛЬКО СОСЕД ПО ПАПКЕ (16.12, живой
+        # случай usuario-8a): часть проектов живёт ВНЕ клона
+        # (~/projects/<тема>, перенесены раньше из-за гонки с раскаткой
+        # sync_assembler.sh) — сосед `dvizhok/` там не существует. Пробуем
+        # соседа, а если его нет — ищем по всем клонам videoryad-cloud-*,
+        # проверка на `name` всё равно не даст взять чужую тему.
+        cands = [os.path.join(os.path.dirname(proj_dir), "dvizhok", "proekt.json")]
+        cands += __import__("glob").glob(
+            os.path.expanduser("~/projects/videoryad-cloud-*/dvizhok/proekt.json"))
+        granica = None
+        for dv_proekt in cands:
+            try:
+                proekt = json.load(open(dv_proekt, encoding="utf-8"))
+            except Exception:
+                continue
+            if proekt.get("name") == proj_name and isinstance(proekt.get("granica"), (int, float)):
+                granica = proekt["granica"]
+                break
+        if granica is not None:
+            scenes = [s for s in scenes if float(s.get("start_sec", 0)) >= granica]
+    except Exception:
+        pass
+    return scenes
 
 
 # ---------------------------------------------------------------- отказы ----
