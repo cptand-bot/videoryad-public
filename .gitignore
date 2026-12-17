@@ -54,3 +54,5 @@ id_rsa*
 *.bak
 *.bak-*
 __pycache__/
+dvizhok/media.tgz
+dvizhok/archiv/

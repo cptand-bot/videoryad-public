@@ -33,6 +33,95 @@ def arg(name, default=None):
     return default
 
 
+def read_text_any(path):
+    """Прочитать текст в любой из наших кодировок (тексты озвучки — Windows-1251)."""
+    raw = open(path, "rb").read()
+    for enc in ("utf-8-sig", "utf-8", "cp1251", "koi8-r"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("cp1251", "replace")
+
+
+def find_original_text(proj):
+    """Содержательный .txt в папке темы — источник абзацев оригинала.
+
+    МИНА 17.12.2026, живой случай (usuario-86, тема СМЕРШ): папка темы к
+    моменту podgotovka уже содержит служебные .txt (links.txt, ЗАДАНИЕ-*.txt)
+    — взятый по алфавиту первый файл оказался `links.txt` (197 символов
+    вместо реального текста ~10 КБ), granica съехала на конец первого же
+    куска. Та же мина, что когда-то ловил сторож озвучки (см.
+    `template/ozvuchka.py` SKIP_TXT и комментарий «берёт самый большой
+    текст») — здесь фильтруем тем же списком служебных слов (`sluzhebnye.py`,
+    путь относительно dvizhok/ — assembler/template/), а из оставшихся
+    берём САМЫЙ БОЛЬШОЙ файл, не первый по алфавиту."""
+    cand = [f for f in os.listdir(proj) if f.lower().endswith(".txt")]
+    try:
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location(
+            "sluzhebnye", os.path.join(HERE, "..", "assembler", "template", "sluzhebnye.py"))
+        _sl = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(_sl)
+        cand = [f for f in cand if not _sl.sluzhebnoe(f)]
+    except Exception:
+        pass
+    if not cand:
+        return None
+    cand.sort(key=lambda f: os.path.getsize(os.path.join(proj, f)), reverse=True)
+    return os.path.join(proj, cand[0])
+
+
+def abzac_kandidaty(text, scenes, lo=30.0, hi=40.0):
+    """Концы ЦЕЛЫХ абзацев оригинала как кандидаты на granica — по накопленному
+    числу слов (абзацы оригинала vs. сцены main_scenes по порядку start_sec).
+    16.12.2026, его слово: граница вступления обязана совпадать с концом абзаца,
+    а не с произвольной секундой — это должен держать код, а не догадка модели."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+    # МИНА 17.12.2026 (usuario-47, тема СМЕРШ): тексты второго канала (после
+    # razlozhit_rerayt) кладутся ОДИН АБЗАЦ — ОДНА СТРОКА, без пустой строки
+    # между ними — split по "\n\s*\n" находит один "абзац" на весь текст
+    # (1330 слов), и granica улетает к концу ролика (632.9 с вместо окна
+    # 30-40с). Если после split остался один блок из нескольких строк —
+    # абзацы на самом деле разделены ОДИНАРНЫМ переводом строки.
+    if len(paras) <= 1 and "\n" in text.strip():
+        paras = [p.strip() for p in text.strip().split("\n") if p.strip()]
+    if not paras:
+        return []
+    cum_para = []
+    acc = 0
+    for p in paras:
+        acc += len(p.split())
+        cum_para.append(acc)
+    scenes_sorted = sorted(scenes, key=lambda s: float(s["start_sec"]))
+    bounds = []  # (слов накоплено по сценам, конец сцены)
+    acc = 0
+    for sc in scenes_sorted:
+        acc += len((sc.get("text") or "").split())
+        bounds.append((acc, float(sc["start_sec"]) + float(sc["duration_sec"])))
+    cands = []
+    for target in cum_para:
+        for words, end in bounds:
+            if words >= target:
+                cands.append(round(end, 3))
+                break
+    return sorted(set(cands))
+
+
+def pick_granica(cands, lo=30.0, hi=40.0):
+    """Конец абзаца внутри окна [lo,hi]; если в окне пусто — ближайший конец
+    абзаца СВЕРХУ (абзац никогда не режем), а не произвольно короче lo."""
+    if not cands:
+        return None
+    okno = [c for c in cands if lo <= c <= hi]
+    if okno:
+        return max(okno)
+    above = [c for c in cands if c > hi]
+    if above:
+        return min(above)
+    return max(c for c in cands if c < lo)
+
+
 def load_scenes(path):
     d = json.load(open(path, encoding="utf-8"))
     return d["scenes"] if isinstance(d, dict) else d
@@ -78,14 +167,66 @@ def main():
     proj = os.path.abspath(sys.argv[1])
     out = os.path.abspath(arg("--out", HERE))
     golova = arg("--golova")
-    granica = float(arg("--granica", "60.6"))
+    granica_arg = arg("--granica")
     do = arg("--do")
     do = float(do) if do else None
     persony_dir = arg("--persony", "/home/andrey/projects/media-library-2/БАЗА/ПЕРСОНЫ")
     name = os.path.basename(proj)
-    main_scenes_path = [p for p in glob.glob(os.path.join(proj, "*.scenes.json")) if ".autofix." not in p and "pervaya" not in p][0]
+    # МИНА 17.12.2026 (живой случай usuario-d8, ЗЕ не уйду): `dvizhok/` общий
+    # НА ТРУБУ, не на тему — anketa.json от ПРЕДЫДУЩЕЙ темы в этой же трубе
+    # (G20/санкции/Макрон) молча пережил переход на новую тему, потому что
+    # анкета пишется только если файла ещё нет. Проверяем ДО всего: если
+    # `out/proekt.json` уже существует и его "name" — ДРУГОЙ проект, отказ.
+    _stale = os.path.join(out, "proekt.json")
+    if os.path.isfile(_stale):
+        try:
+            _stale_name = json.load(open(_stale, encoding="utf-8")).get("name")
+        except Exception:
+            _stale_name = None
+        if _stale_name and _stale_name != name:
+            sys.exit("ОШИБКА: dvizhok/%s — следы ЧУЖОЙ темы (proekt.json: name=%s), а готовим %s. "
+                      "Труба общая, папка движка — нет: убери старые anketa.json/proekt.json/timing.json/"
+                      "voice.srt/golos/archiv (например в _stale_backup/) и запусти podgotovka заново."
+                      % (os.path.basename(out), _stale_name, name))
+    # МИНА 17.12.2026 (живой случай usuario-86): glob возвращал `codex.scenes.json`
+    # (сырой, до accept_scenes/правок) ПЕРВЫМ — порядок файловой системы, не
+    # алфавит — вместо `<проект>.scenes.json` (итоговый). Теперь: сначала точное
+    # имя по папке проекта, и только если его нет — glob с исключением и
+    # `codex.`, и `.autofix.`/`pervaya`, беря САМЫЙ СВЕЖИЙ по mtime (не первый
+    # по glob-порядку).
+    _exact = os.path.join(proj, name + ".scenes.json")
+    if os.path.isfile(_exact):
+        main_scenes_path = _exact
+    else:
+        _cand = [p for p in glob.glob(os.path.join(proj, "*.scenes.json"))
+                 if ".autofix." not in p and "pervaya" not in p
+                 and not os.path.basename(p).startswith("codex.")]
+        main_scenes_path = max(_cand, key=os.path.getmtime)
     main_scenes = load_scenes(main_scenes_path)
     channel = open(os.path.join(proj, ".channel"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(proj, ".channel")) else "5 МИНУТ"
+    # ── granica — ВСЕГДА конец ЦЕЛОГО абзаца оригинала, окно 30-40с (16.12.2026,
+    # его слово). Держит код, не модель: явный --granica сверяется со списком
+    # кандидатов (концы абзацев), без совпадения — отказ с подсказкой.
+    txt_path = find_original_text(proj)
+    cands = []
+    if txt_path and not golova:
+        try:
+            cands = abzac_kandidaty(read_text_any(txt_path), main_scenes)
+        except Exception as e:
+            print("абзацы не разобраны (%s) — считаю без них" % e)
+    if granica_arg is not None:
+        granica = float(granica_arg)
+        if cands and all(abs(granica - c) > 0.5 for c in cands):
+            sys.exit("--granica %.1f не совпадает ни с одним концом абзаца оригинала. "
+                      "Концы абзацев-кандидатов: %s — возьми один из них (ближайший к окну 30-40с) "
+                      "или не передавай --granica вовсе, тогда код выберет сам."
+                      % (granica, ", ".join("%.1f" % c for c in cands)))
+    else:
+        granica = pick_granica(cands)
+        if granica is None:
+            sys.exit("granica не определена автоматически — абзацы оригинала не найдены/не совпали со сценами. "
+                      "Передай --granica <сек> вручную, на конце целого абзаца.")
+        print("granica выбрана по концу абзаца: %.1f с" % granica)
     srt = sorted(glob.glob(os.path.join(proj, "*.srt")))[0]
     mp3 = os.path.join(proj, "narration.mp3")
     assert os.path.exists(mp3), "нет narration.mp3"
@@ -216,6 +357,17 @@ def main():
     print("без материала (анкета обязана закрыть):", bez or "нет")
     print("media.tgz: %.1f МБ" % (os.path.getsize(tgz) / 1048576))
     print("сцены:", json.dumps([s["id"] for s in tm["scenes"]]))
+    # МЕТКА В ПАПКЕ ПРОЕКТА (17.12.2026, его прямое слово: «работаем ВСЕГДА
+    # параллельно, не терять время» — живой случай: 3 из 4 вкладок начали
+    # движок только ПОСЛЕ тела вместо параллельно). podgotovka.py пишет
+    # вывод только в dvizhok/ (труба), а не в саму папку проекта — faza.sh
+    # не мог дёшево проверить, запускался ли движок вообще. Эта метка —
+    # именно в $PROJ, чтобы gate в faza.sh (fetch) мог её увидеть.
+    try:
+        with open(os.path.join(proj, ".pervaya_minuta_podgotovka"), "w", encoding="utf-8") as _f:
+            json.dump({"granica": granica, "replik": len(repl)}, _f, ensure_ascii=False)
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":
