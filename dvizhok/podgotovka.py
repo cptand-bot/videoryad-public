@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -186,7 +187,7 @@ def main():
         if _stale_name and _stale_name != name:
             sys.exit("ОШИБКА: dvizhok/%s — следы ЧУЖОЙ темы (proekt.json: name=%s), а готовим %s. "
                       "Труба общая, папка движка — нет: убери старые anketa.json/proekt.json/timing.json/"
-                      "voice.srt/golos/archiv (например в _stale_backup/) и запусти podgotovka заново."
+                      "voice.srt/golos/archiv/captions.ass (например в _stale_backup/) и запусти podgotovka заново."
                       % (os.path.basename(out), _stale_name, name))
     # МИНА 17.12.2026 (живой случай usuario-86): glob возвращал `codex.scenes.json`
     # (сырой, до accept_scenes/правок) ПЕРВЫМ — порядок файловой системы, не
@@ -333,8 +334,19 @@ def main():
     else:
         shutil.copy2(mp3, gm)
     ass = os.path.join(proj, "captions.ass")
+    _out_ass = os.path.join(out, "captions.ass")
     if os.path.exists(ass):
-        shutil.copy2(ass, os.path.join(out, "captions.ass"))
+        shutil.copy2(ass, _out_ass)
+    elif os.path.exists(_out_ass):
+        # МИНА 17.12.2026 (живой случай usuario-d8, ЗЕ не уйду): у своего
+        # проекта своей captions.ass ещё не было (генерируется позже), а
+        # чужая от ПРЕДЫДУЩЕЙ темы трубы молча пережила смену — subtitles
+        # ударов вступления были про вчерашнюю тему при верном анкетном
+        # тексте. Копии-если-есть мало: убираем чужую, иначе рендер жжёт
+        # не те субтитры поверх своих ударов.
+        _bk = os.path.join(out, "_stale_backup")
+        os.makedirs(_bk, exist_ok=True)
+        shutil.move(_out_ass, os.path.join(_bk, "captions.ass.%d" % int(time.time())))
     proekt = {"name": name, "channel": channel, "granica": granica, "do": do, "repliki": repl}
     json.dump(proekt, open(os.path.join(out, "proekt.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ap = os.path.join(out, "anketa.json")

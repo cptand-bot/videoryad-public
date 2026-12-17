@@ -16,14 +16,17 @@
     },
     {
      "slovo": "жертвы",
-     "tip": "verdict",
-     "tekst": "ГОТОВ НА ЖЕРТВЫ",
-     "pod": ""
+     "tip": "spisok",
+     "title": "ГОТОВ НА",
+     "punkty": [
+      "Порвать тельняшку",
+      "Пойти на жертвы"
+     ]
     },
     {
      "slovo": "зашивать",
      "tip": "verdict",
-     "tekst": "ТЕЛЬНЯШКУ ЗАШИВАТЬ",
+     "tekst": "ПРИДЁТСЯ ЗАШИВАТЬ",
      "pod": "меньше суток спустя"
     }
    ],
@@ -45,19 +48,20 @@
      "tip": "person",
      "kto": "Дональд Трамп",
      "gde": "",
-     "file": "foto/persony/ТРАМП/20261203_SvpFfP_01.mp4"
+     "file": "foto/persony/ТРАМП/20261115_Hz9qiV_01.mp4"
     },
     {
      "slovo": "дальше",
-     "tip": "verdict",
-     "tekst": "ВСЁ ДАЛЬШЕ",
-     "pod": ""
+     "tip": "time",
+     "vid": "sekundomer"
     },
     {
      "slovo": "американцами",
-     "tip": "verdict",
-     "tekst": "КАК ДОГОВАРИВАТЬСЯ?",
-     "pod": ""
+     "tip": "place",
+     "strany": [
+      "США"
+     ],
+     "yarlyk": "как договариваться с Америкой"
     }
    ],
    "udar": null
@@ -70,21 +74,27 @@
    "sushchestvitelnye": [
     {
      "slovo": "агент",
-     "tip": "verdict",
-     "tekst": "АГЕНТ ПУТИНА?",
-     "pod": "обвинение Зеленского"
+     "tip": "doc",
+     "nazvanie": "ОБВИНЕНИЕ",
+     "pod": "агент Путина",
+     "stroki": [
+      "Зеленский",
+      "Трамп"
+     ],
+     "pustaya": "",
+     "shtamp": "АГЕНТ?"
     },
     {
      "slovo": "замечательно",
-     "tip": "verdict",
-     "tekst": "ЗАМЕЧАТЕЛЬНО?",
-     "pod": ""
+     "tip": "object",
+     "chto": "замечательно",
+     "gde": "",
+     "file": "kartochki/zamechatelno.mp4"
     },
     {
      "slovo": "отставкой",
-     "tip": "verdict",
-     "tekst": "ГОТОВ УЙТИ?",
-     "pod": "если Путин остановит войну"
+     "tip": "media",
+     "izdanie": "BFMTV"
     }
    ],
    "udar": {
@@ -109,15 +119,21 @@
     },
     {
      "slovo": "семью",
-     "tip": "verdict",
-     "tekst": "ПРЕДАТЬ СЕМЬЮ?",
-     "pod": ""
+     "tip": "object",
+     "chto": "предательство",
+     "gde": "",
+     "file": "kartochki/semya2.mp4"
     },
     {
      "slovo": "обещал",
-     "tip": "verdict",
-     "tekst": "ОБЕЩАЛ ЛЕНЕ",
-     "pod": "жене"
+     "tip": "doc",
+     "nazvanie": "ОБЕЩАНИЕ",
+     "pod": "не предаст",
+     "stroki": [
+      "Зеленский",
+      "Лена"
+     ],
+     "pustaya": ""
     }
    ],
    "udar": null
@@ -130,15 +146,15 @@
    "sushchestvitelnye": [
     {
      "slovo": "предаст",
-     "tip": "verdict",
-     "tekst": "НЕ ПРЕДАСТ",
-     "pod": ""
+     "tip": "media",
+     "izdanie": "BFMTV"
     },
     {
      "slovo": "сыну",
-     "tip": "verdict",
-     "tekst": "ПРИМЕР СЫНУ",
-     "pod": ""
+     "tip": "object",
+     "chto": "пример сыну",
+     "gde": "",
+     "file": "kartochki/primer_synu.mp4"
     },
     {
      "slovo": "следователя",
