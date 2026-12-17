@@ -63,6 +63,49 @@ def _finish(img, out):
     return img
 
 
+def _foto_otpechatok(photo="", video="", lines=(), w=480, h=460):
+    """Фото/кадр видео на «бумажном отпечатке» с подписью — ТОТ ЖЕ приём,
+    что в video_card (P43), вынесен сюда 17.12.2026, чтобы другие виды
+    добавляли фото-половину ИМЕННО этим, не своим собственным вариантом
+    (его прямое слово: не изобретать по-другому). Возвращает None, если
+    фото/видео не передано или файл не найден — вызывающий код тогда просто
+    не композит ничего (поведение без фото не меняется)."""
+    im = None
+    if photo and os.path.isfile(photo):
+        im = Image.open(photo).convert("RGB")
+    elif video and os.path.isfile(video):
+        try:
+            from moviepy.editor import VideoFileClip
+            clip = VideoFileClip(video)
+            im = Image.fromarray(clip.get_frame(min(1.0, clip.duration / 2))).convert("RGB")
+            clip.close()
+        except Exception:
+            im = None
+    if im is None:
+        return None
+    s_ = 2
+    m = 12 * s_
+    lines = [l for l in lines if l]
+    card = C.paper(w * s_, h * s_, seed=5 + len(lines), tone=(236, 232, 222), dark=0.0).convert("RGB")
+    cap_h = (int(44 * 1.25) * len(lines) + 10) * s_ if lines else 0
+    box = (m, m, w * s_ - m, h * s_ - m - cap_h)
+    bw_, bh_ = box[2] - box[0], box[3] - box[1]
+    r = max(bw_ / im.size[0], bh_ / im.size[1])
+    ph = im.resize((max(1, int(im.size[0] * r)), max(1, int(im.size[1] * r))), Image.LANCZOS)
+    x0 = (ph.size[0] - bw_) // 2
+    y0 = (ph.size[1] - bh_) // 2
+    ph = V.grade(ph.crop((x0, y0, x0 + bw_, y0 + bh_)), 0.6)
+    card.paste(ph, (box[0], box[1]))
+    d = ImageDraw.Draw(card)
+    d.rectangle(box, outline=(120, 110, 95), width=2)
+    if lines:
+        yy = h * s_ - m - cap_h + int(44 * 1.15) * s_
+        for ln in lines:
+            d.text((m + 4 * s_, yy), ln, font=C.font("serif_i", 44 * s_), fill=(74, 66, 58))
+            yy += int(44 * 1.25) * s_
+    return card.resize((w, h), Image.LANCZOS).convert("RGBA")
+
+
 # ─────────────────────────── P30 — бейдж-метка ──────────────────────────
 MARKS_GLYPH = {"mic": "mic", "bars": "bars", "cloud": "cloud"}
 
@@ -274,11 +317,15 @@ def city_polaroid(out=None, t=None, photo="", accent="", kick="", channel="",
 
 # ───────────────────── P35 — монета-символ ───────────────────────────────
 def coin_layer(out=None, t=None, accent="", title="", kick="", channel="",
-               watermark="", dur=3.0, **_):
+               watermark="", photo="", video="", dur=3.0, **_):
     """D16-Ш6. Крупная золотая монета с подписью (--accent — слово в центре,
-    --title — подпись под ней)."""
+    --title — подпись под ней). --photo/--video (необязательно) — фото-
+    отпечаток слева, тем же приёмом, что в video_card (P43)."""
     img = _bg(27)
-    cx, cy, r = W / 2, H / 2, 220
+    insert = _foto_otpechatok(photo, video)
+    if insert is not None:
+        img = Image.alpha_composite(img, V.card_layer(insert, W * 0.24, H * 0.52, scale=0.62, tilt=-2.0, rot=2.0))
+    cx, cy, r = (W * 0.68 if insert is not None else W / 2), H / 2, 220
     lay = C.layer()
     d = ImageDraw.Draw(lay)
     tone, dark = (206, 186, 120), (120, 100, 50)
@@ -295,28 +342,34 @@ def coin_layer(out=None, t=None, accent="", title="", kick="", channel="",
 # ───────────────────── P36 — трещины расползаются ────────────────────────
 # ───────────────────── P38 — пустое досье ────────────────────────────────
 def dossier_empty(out=None, t=None, title="", rows=None, kick="", channel="",
-                   watermark="", dur=3.0, **_):
+                   watermark="", photo="", video="", dur=3.0, **_):
     """D16-Ш8. Карточка-досье с пустыми строками рядом с силуэтом-заглушкой
     и знаком вопроса. --title — шапка («женщина во главе России»), --row
-    «поле=значение» (пусто — просто черта, значение — красным)."""
+    «поле=значение» (пусто — просто черта, значение — красным). --photo/
+    --video (необязательно) — если есть, слева встаёт фото-отпечаток (тот
+    же приём, что в video_card/P43) ВМЕСТО силуэта-заглушки."""
     rows = [tuple((str(r).split("=", 1) + [""])[:2]) for r in (rows or [])] \
         or [("ИМЯ", ""), ("ВОЗРАСТ", ""), ("СЕМЬЯ", ""), ("ГОД", "")]
     acc = _accent(channel)
     img = _bg(33)
-    # силуэт слева
     cx, cy, hgt = W * 0.17, H * 0.52, 420
-    lay = C.layer()
-    d = ImageDraw.Draw(lay)
-    hh = hgt
-    r = hh * 0.17
-    hy = cy - hh * 0.28
-    col = (70, 70, 76, 255)
-    d.ellipse([(cx - r) * SS, (hy - r) * SS, (cx + r) * SS, (hy + r) * SS], fill=col)
-    sw = hh * 0.62
-    d.rounded_rectangle([(cx - sw / 2) * SS, (hy + r * 1.25) * SS, (cx + sw / 2) * SS, (cy + hh * 0.5) * SS],
-                         int(sw * 0.35 * SS), fill=col)
-    C.tracked(d, cx * SS, (hy - r * 0.95) * SS, "?", C.font("head", int(r * 1.5 * SS)), acc + (255,), 0.0, "ms")
-    img = Image.alpha_composite(img, C.done(lay))
+    insert = _foto_otpechatok(photo, video)
+    if insert is not None:
+        img = Image.alpha_composite(img, V.card_layer(insert, cx, cy, scale=0.62, tilt=-2.0, rot=2.0))
+    else:
+        # силуэт слева (фото нет)
+        lay = C.layer()
+        d = ImageDraw.Draw(lay)
+        hh = hgt
+        r = hh * 0.17
+        hy = cy - hh * 0.28
+        col = (70, 70, 76, 255)
+        d.ellipse([(cx - r) * SS, (hy - r) * SS, (cx + r) * SS, (hy + r) * SS], fill=col)
+        sw = hh * 0.62
+        d.rounded_rectangle([(cx - sw / 2) * SS, (hy + r * 1.25) * SS, (cx + sw / 2) * SS, (cy + hh * 0.5) * SS],
+                             int(sw * 0.35 * SS), fill=col)
+        C.tracked(d, cx * SS, (hy - r * 0.95) * SS, "?", C.font("head", int(r * 1.5 * SS)), acc + (255,), 0.0, "ms")
+        img = Image.alpha_composite(img, C.done(lay))
     # карточка справа
     cw, ch = 760, 620
     cx2, cy2 = W * 0.62, H * 0.52
@@ -359,11 +412,15 @@ def glitch(out=None, t=None, photo="", video="", text="", kick="", channel="",
 
 # ───────────────────── P41 — записка печатается ──────────────────────────
 def note_typed(out=None, t=None, text="", author="", kick="", channel="",
-               watermark="", dur=4.0, **_):
+               watermark="", photo="", video="", dur=4.0, **_):
     """D16-Ш10. Рукописная записка на листке, печатается по буквам.
-    --text — строки через «|», --author — подпись в углу."""
+    --text — строки через «|», --author — подпись в углу. --photo/--video
+    (необязательно) — фото-отпечаток слева, тот же приём, что в video_card."""
     img = _bg(41)
-    cx, cy, w, h = W / 2, H / 2, 900, 520
+    insert = _foto_otpechatok(photo, video)
+    if insert is not None:
+        img = Image.alpha_composite(img, V.card_layer(insert, W * 0.24, H * 0.52, scale=0.62, tilt=-2.0, rot=2.0))
+    cx, cy, w, h = (W * 0.68 if insert is not None else W / 2), H / 2, 900, 520
     card = Image.new("RGB", (w, h), (238, 232, 218))
     d = ImageDraw.Draw(card)
     for ln_y in range(60, h - 40, 46):
@@ -498,14 +555,19 @@ def video_card(out=None, t=None, photo="", video="", text="", author="",
 
 # ───────────────────── P44 — пирамида власти ─────────────────────────────
 def piramida(out=None, t=None, sobytiya=None, kick="", channel="", watermark="",
-             dur=3.0, **_):
+             photo="", video="", dur=3.0, **_):
     """D16-Ш13. Три яруса-прямоугольника. --sobytiya «текст» ровно 3 раза
-    (верх/середина/низ), по умолчанию ВЕРХИ/РУКОВОДИТЕЛИ/МИНИСТРЫ."""
+    (верх/середина/низ), по умолчанию ВЕРХИ/РУКОВОДИТЕЛИ/МИНИСТРЫ. --photo/
+    --video (необязательно) — фото-отпечаток слева, тот же приём, что в
+    video_card (P43)."""
     labels = list(sobytiya or [])[:3] or ["ВЕРХИ", "РУКОВОДИТЕЛИ", "МИНИСТРЫ"]
     labels = (labels + ["", "", ""])[:3]
     acc = _accent(channel)
     img = _bg(51)
-    cx, cy = W * 0.5, H * 0.5
+    insert = _foto_otpechatok(photo, video)
+    if insert is not None:
+        img = Image.alpha_composite(img, V.card_layer(insert, W * 0.22, H * 0.52, scale=0.56, tilt=-2.0, rot=2.0))
+    cx, cy = (W * 0.62 if insert is not None else W * 0.5), H * 0.5
     rows = [(labels[0], 420, -170), (labels[1], 620, -10), (labels[2], 820, 150)]
     lay = C.layer()
     d = ImageDraw.Draw(lay)
@@ -606,12 +668,17 @@ def _sentence_sheet(text, hl_words, acc, cx=None, cy=None, w=1600, h=240):
 
 # ───────────────────── P47 — линейка-поиск ───────────────────────────────
 def search_ruler(out=None, t=None, value=0.5, sobytiya=None, kick="", channel="",
-                  watermark="", total=47, dur=3.0, **_):
+                  watermark="", total=47, photo="", video="", dur=3.0, **_):
     """D16-Ш16. Линейка с делениями и курсор-поиском. --value 0..1 — где
     остановился курсор; --sobytiya «слово=число» (1-3 раза) — найденные
-    совпадения рядом."""
+    совпадения рядом. --photo/--video (необязательно) — фото-отпечаток в
+    верхнем левом углу, тот же приём, что в video_card (P43); поставлен
+    отдельно от линейки и слов-совпадений, чтобы не перекрывать их."""
     acc = _accent(channel)
     img = _bg(61)
+    insert = _foto_otpechatok(photo, video)
+    if insert is not None:
+        img = Image.alpha_composite(img, V.card_layer(insert, W * 0.18, H * 0.26, scale=0.42, tilt=-2.0, rot=2.0))
     y, x0, x1 = H * 0.80, SAFE_X, W - SAFE_X
     kk = max(0.0, min(1.0, float(value)))
     lay = C.layer()
