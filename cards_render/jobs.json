@@ -1,0 +1,90 @@
+[
+ {
+  "scene": 3,
+  "view": "badge",
+  "card_view": "badge",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.0,
+   "accent": "АГЕНТ ПУТИНА?",
+   "kick": "обвинение Зеленского",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 10.6,
+  "anim": 10.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "card_012.mp4",
+   "rows": [
+    "Путин хочет сделки",
+    "Европа дала много денег"
+   ],
+   "caption": "Европа дала Зеленскому слишком много денег",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 10.6,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 6.8,
+  "anim": 6.8,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Трамп",
+     "label": "Трамп",
+     "weight": 1.0
+    },
+    {
+     "id": "Путин",
+     "label": "Путин",
+     "weight": 1.0
+    },
+    {
+     "id": "США",
+     "label": "США",
+     "weight": 1.0
+    },
+    {
+     "id": "Россия",
+     "label": "Россия",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Трамп",
+     "to": "Путин",
+     "weight": 1.0
+    },
+    {
+     "from": "США",
+     "to": "Россия",
+     "weight": 1.0
+    }
+   ],
+   "kick": "Кто кого прикрывает",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
