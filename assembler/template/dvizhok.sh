@@ -91,6 +91,35 @@ PY
     if [ "$OTR" != all ]; then
       SCENES="$(python3 -c "import json;print(json.dumps('$OTR'.split(',')))")"
     fi
+    # ЖЁСТКИЙ ЗАПРЕТ: НИ ОДИН sid ЗА ГРАНИЦЕЙ ВСТУПЛЕНИЯ (17.12.2026, живой
+    # случай — вкладка передала «01,...,24» вместо «01,...,04», движок
+    # отрендерил всё тело своим стилем впустую, минуты облака на ветер).
+    # Сверяем КАЖДЫЙ запрошенный sid с proekt.json/timing.json: если хоть
+    # одна реплика внутри sid стартует НЕ РАНЬШЕ granica — отказ, без
+    # исключений. Это и есть то, что раньше запрещало только «render all»
+    # буквально; теперь запрещён и «render 01,...,24» по смыслу.
+    python3 - "$DV" "$SCENES" <<'PY' || exit 1
+import json, os, sys
+dv, scenes_json = sys.argv[1], sys.argv[2]
+req = json.loads(scenes_json)
+proekt = json.load(open(os.path.join(dv, "proekt.json"), encoding="utf-8"))
+gran = proekt["granica"]
+starts = {r["id"]: r["start_sec"] for r in proekt["repliki"]}
+timing = json.load(open(os.path.join(dv, "timing.json"), encoding="utf-8"))
+by_sid = {s["id"]: s["repliki"] for s in timing["scenes"]}
+bad = []
+for sid in req:
+    reps = by_sid.get(sid, [])
+    if any(starts.get(r, 0) >= gran for r in reps):
+        bad.append(sid)
+if bad:
+    ok = sorted(sid for sid, reps in by_sid.items()
+                if reps and all(starts.get(r, 0) < gran for r in reps))
+    sys.exit(
+        "ОТКАЗ: sid %s — ЗА границей вступления (granica=%.1fс), это уже тело "
+        "ролика, движком его рендерить нельзя (его слово: только вступление). "
+        "Разрешённые sid для render: %s" % (", ".join(bad), gran, ", ".join(ok)))
+PY
     # media.tgz и archiv/ — НЕ в git (найдено 16.12, usuario-8a): media.tgz и так уходит
     # отдельным релиз-ассетом (gh release upload ниже), а archiv/ — тяжёлый фетч-кэш
     # (десятки-сотни МБ видео). `git add -A dvizhok` раньше ловил оба — пуш падал
