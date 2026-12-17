@@ -1,0 +1,22 @@
+[
+ {
+  "scene": 3,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 11.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.4,
+   "items": [
+    "Победа=не определён",
+    "Выживание=сейчас"
+   ],
+   "itog": "сроков нет",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
