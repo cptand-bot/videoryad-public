@@ -1518,7 +1518,14 @@ def make_thumb_bytes(asset_path):
     frame_src = asset_path
     tmp = None
     if asset_path.lower().endswith(VID_EXT):
-        tmp = asset_path + ".revframe.jpg"
+        # ИМЯ ОДНО НА СЦЕНУ — ДВА ЗАПРОСА НАСТУПАЮТ ДРУГ ДРУГУ НА tmp
+        # (17.12.2026, живой случай «1-СМЕРШ»: дашборд отдавал пустые
+        # плитки — `os.remove(tmp)` падал FileNotFoundError, потому что
+        # ПАРАЛЛЕЛЬНЫЙ запрос на ту же сцену уже успел убрать файл первым;
+        # дальше каждый запрос этой сцены падал тем же путём). Имя тянем
+        # с PID+ns процесса-потока — два одновременных запроса больше не
+        # делят один путь.
+        tmp = "%s.%d_%d.revframe.jpg" % (asset_path, os.getpid(), time.time_ns())
         subprocess.run(
             ["ffmpeg", "-y", "-ss", _thumb_seek(asset_path), "-i", asset_path,
              "-vframes", "1",

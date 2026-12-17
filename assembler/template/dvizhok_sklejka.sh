@@ -30,14 +30,29 @@ STAMP="$(date -u +%s)"
 INTRO_TAG="sklejka-in-intro-$STAMP"; BODY_TAG="sklejka-in-body-$STAMP"; OUT_TAG="sklejka-out-$STAMP"
 DEST_DIR="$(dirname "$(cd "$(dirname "$BODY")" && pwd)/$(basename "$BODY")")"
 
+# ЗАГРУЗКА ПОД ЛАТИНСКИМ ИМЕНЕМ, НЕ ПОД ИСХОДНЫМ (17.12.2026, живой случай
+# usuario-86): тело конвейера обычно называется с кириллическим суффиксом
+# («…-ВИДЕОРЯД.mp4»), и GitHub при загрузке ассета релиза молча ВЫРЕЗАЕТ
+# кириллицу из имени (get.sh это уже знает и восстанавливает при СКАЧИВАНИИ
+# — здесь же, при ЗАГРУЗКЕ, имя для workflow бралось basename() ДО того,
+# как GitHub его исказил, и `gh release download -p "<то самое имя>"` внутри
+# sklejka.yml не находил ассет вовсе — «no assets match the file pattern»,
+# падение на любом теле с кириллицей в имени, то есть на КАЖДОЙ теме).
+# Тег (ASCII по построению) — надёжное имя и для файла: жёсткая ссылка не
+# тратит место на больших mp4, копия — запасной путь, если тома разные.
+_INTRO_ASC="$DEST_DIR/$INTRO_TAG.mp4"; _BODY_ASC="$DEST_DIR/$BODY_TAG.mp4"
+ln "$INTRO" "$_INTRO_ASC" 2>/dev/null || cp "$INTRO" "$_INTRO_ASC"
+ln "$BODY" "$_BODY_ASC" 2>/dev/null || cp "$BODY" "$_BODY_ASC"
+trap 'rm -f "$_INTRO_ASC" "$_BODY_ASC"' EXIT
+
 echo "загружаю вступление и тело как временные релизы ($REPO)…"
-bash "$VA" "$ACC" gh release create "$INTRO_TAG" "$INTRO" -R "$REPO" -t "$INTRO_TAG" -n "временный вход склейки: вступление" || exit 1
-bash "$VA" "$ACC" gh release create "$BODY_TAG" "$BODY" -R "$REPO" -t "$BODY_TAG" -n "временный вход склейки: тело" || exit 1
+bash "$VA" "$ACC" gh release create "$INTRO_TAG" "$_INTRO_ASC" -R "$REPO" -t "$INTRO_TAG" -n "временный вход склейки: вступление" || exit 1
+bash "$VA" "$ACC" gh release create "$BODY_TAG" "$_BODY_ASC" -R "$REPO" -t "$BODY_TAG" -n "временный вход склейки: тело" || exit 1
 
 echo "запускаю sklejka.yml (granica=$GRANICA)…"
 bash "$VA" "$ACC" gh workflow run sklejka.yml -R "$REPO" \
-  -f intro_tag="$INTRO_TAG" -f intro_asset="$(basename "$INTRO")" \
-  -f body_tag="$BODY_TAG" -f body_asset="$(basename "$BODY")" \
+  -f intro_tag="$INTRO_TAG" -f intro_asset="$(basename "$_INTRO_ASC")" \
+  -f body_tag="$BODY_TAG" -f body_asset="$(basename "$_BODY_ASC")" \
   -f granica="$GRANICA" -f out_tag="$OUT_TAG" || exit 1
 sleep 15
 RUN="$(bash "$VA" "$ACC" gh run list -R "$REPO" --workflow sklejka.yml -L 1 --json databaseId -q '.[0].databaseId')"

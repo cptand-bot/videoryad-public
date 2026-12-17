@@ -356,6 +356,8 @@ def _zoom_workers():
 
 def _zoom_z_at(i, kind, direction):
     """z на кадре i — та же формула, что раньше копилась внутри zoompan."""
+    if kind == "card":
+        return 1.0
     if kind == "narrow":
         return min(1.0 + 0.00025 * i, 1.06)
     if kind == "portrait":
@@ -492,7 +494,18 @@ def build_image_clip(ffmpeg, src, out_path, duration, ffprobe="ffprobe"):
     import shutil as _shutil
     src_im = Image.open(src).convert("RGB")
 
-    if portrait or narrow:
+    # РИСОВАННАЯ КАРТОЧКА — БЕЗ ЗУМА ВООБЩЕ (17.12.2026, живой случай
+    # usuario-47, сцена 55 card:dok_word): CARD_SIDS уже исключает
+    # виньетку/зерно/«дыхание» (см. выше, 2026-10-22) как брак печати, но
+    # САМ зум — отдельный код-путь, этой защитой не прикрытый. Карточка —
+    # законченный кадр с текстом впритык к краю; зум «in» до 1.18× вырезает
+    # середину и текст вылетает ЗА ОБА края. kind="card" держит z=1.0 на
+    # каждом кадре (см. `_zoom_z_at`) — то есть картинка просто стоит, без
+    # «дыхания» камеры, ровно как было задумано для готовой печати.
+    if sid in CARD_SIDS:
+        kind, direction = "card", "in"
+        base_im = _cover_resize(src_im, W, H)
+    elif portrait or narrow:
         # blurred-fill: whole image visible (fit by the frame), sides filled
         # with a darkened, blurred, zoomed copy of the same image. Gentle push
         # on the composite so no edge is ever revealed. Faces never get cut.

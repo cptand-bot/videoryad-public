@@ -117,6 +117,16 @@ def badge(out=None, t=None, accent="", kick="", channel="", watermark="",
     text = (accent or "СКАЗАЛ САМ").strip()
     acc = _accent(channel)
     img = _bg(11)
+    # БОЛЬШАЯ ПРИЗРАЧНАЯ НАДПИСЬ ЗА ПЛАШКОЙ (17.12.2026, его слово: «вот это
+    # вот что за бздюлька, 95% экрана пусто» — у `badge` длительность бывает
+    # 8-10+ с на одну и ту же неподвижную плашку в центре чёрного кадра,
+    # особенно в первой минуте, где «нельзя отпускать взгляд ничем». Сама
+    # плашка по приёму остаётся плашкой (кадр не меняем на другой вид) —
+    # просто фон за ней больше не пустой чёрный лист, а крупное слово ВО ВЕСЬ
+    # КАДР тем же текстом, еле заметное, тем же акцентным цветом.
+    _glay = C.text_layer([text.upper()], "head", int(W * 0.17 / SS), acc,
+                          W / 2, H * 0.5, anchor="mm", track=0.02, a=0.10)
+    img = Image.alpha_composite(img, _glay)
     k = 1.0
     kk = C.out_back(C.clamp(k))
     sc = 1.3 * (0.6 + 0.4 * kk)
@@ -425,10 +435,32 @@ def note_typed(out=None, t=None, text="", author="", kick="", channel="",
     d = ImageDraw.Draw(card)
     for ln_y in range(60, h - 40, 46):
         d.line([(40, ln_y), (w - 40, ln_y)], fill=(210, 200, 182), width=2)
-    lines = (text or "через два года будут|большие события, перемены").split("|")
+    # ПЕРЕНОС ПО ШИРИНЕ, НЕ ГОЛЫЙ split("|") (17.12.2026, живой случай
+    # usuario-86: «Нидерланд» вместо «Нидерланды» — строка рисовалась
+    # ОДНИМ куском от x=70 без замера, при недостатке места буквы просто
+    # срезало краем холста. Предпроверка в card_put.py («~44 знака влезает»)
+    # не совпадает с реальной шириной этого шрифта. `|` в тексте — это
+    # НАМЕРЕННЫЙ разрыв абзаца (автор так расставил), внутри него каждый
+    # кусок переносим по словам, если не влезает.
+    _f_note = C.font("serif_i", 54)
+    _maxw_note = w - 140
+    def _перенос(s):
+        out, cur = [], ""
+        for слово in s.split():
+            проба = (cur + " " + слово).strip()
+            if d.textlength(проба, font=_f_note) <= _maxw_note or not cur:
+                cur = проба
+            else:
+                out.append(cur); cur = слово
+        if cur:
+            out.append(cur)
+        return out or [""]
+    lines = []
+    for raw in (text or "через два года будут|большие события, перемены").split("|"):
+        lines.extend(_перенос(raw))
     y = 90
     for ln in lines:
-        d.text((70, y), ln, font=C.font("serif_i", 54), fill=(54, 48, 44))
+        d.text((70, y), ln, font=_f_note, fill=(54, 48, 44))
         y += 70
     if author:
         d.text((w - 70, h - 90), author, font=C.font("serif_i", 50), fill=(54, 48, 44), anchor="ra")
@@ -596,9 +628,16 @@ def portret_quote(out=None, t=None, photo="", text="", author="", role="",
     acc = _accent(channel)
     qf = C.font("black", 220)
     d = ImageDraw.Draw(img)
-    d.text(((SAFE_X + 620) * SS // SS, H * 0.18), "“", font=qf, fill=acc)
+    _qy = H * 0.18
+    d.text(((SAFE_X + 620) * SS // SS, _qy), "“", font=qf, fill=acc)
+    # ЗАЗОР ПОД РЕАЛЬНЫЙ ГЛИФ, НЕ НА ГЛАЗ (17.12.2026, живой случай
+    # usuario-86: «Пменение» вместо «Применение» — кавычка кеглем 220
+    # реально занимает больше высоты, чем зазор H*0.10 между её y и
+    # началом текста H*0.28). Меряем настоящую нижнюю границу глифа через
+    # getbbox и кладём текст строго под неё, а не угадываем долю экрана.
+    _qbbox = qf.getbbox("“")
+    y = max(H * 0.28, _qy + _qbbox[3] + 20)
     lines = C.wrap(text or "", "serif_i", 54, W - SAFE_X - 700)
-    y = H * 0.28
     for ln in lines:
         d.text((SAFE_X + 620, y), ln, font=C.font("serif_i", 54), fill=C.WHITE)
         y += 70

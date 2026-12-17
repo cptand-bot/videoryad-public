@@ -665,6 +665,17 @@ def _auto(a, data, scenes):
             continue
         if str(s.get("source", "")).startswith("card"):
             continue
+        # ПРЕДЫДУЩАЯ СЦЕНА — ТОЖЕ НЕ КАРТОЧКА (17.12.2026, живой случай
+        # usuario-86: разрушающие переходы tear/panels/mosaic/wipe рвут и
+        # уносят за край кадр ПРЕДЫДУЩЕЙ сцены (`build_trans_clip` берёт его
+        # как «исходящий») — для фото это и есть приём, для карточки с
+        # текстом это читается как «фраза убежала за экран». Выше уже
+        # проверяли source самой `sid` — тот же source у `sid - 1` не
+        # проверяли вовсе, а `photo_like(sid-1)` его не ловит: если карточка
+        # уже отрисована как .jpg (не .mp4), первая ветка `photo_like` по
+        # файлу засчитывает её фотографией.
+        if str(by_id.get(sid - 1, {}).get("source", "")).startswith("card"):
+            continue
         if float(s.get("duration_sec") or 0) < 2.5:
             continue
         if not photo_like(sid) or not photo_like(sid - 1):
