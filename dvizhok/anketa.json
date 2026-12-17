@@ -146,8 +146,13 @@
    "sushchestvitelnye": [
     {
      "slovo": "предаст",
-     "tip": "media",
-     "izdanie": "BFMTV"
+     "tip": "doc",
+     "nazvanie": "ОБЕЩАНИЕ",
+     "pod": "не предаст",
+     "stroki": [
+      "Зеленский"
+     ],
+     "pustaya": ""
     },
     {
      "slovo": "сыну",
