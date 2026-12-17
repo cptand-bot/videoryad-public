@@ -202,16 +202,26 @@ def _restyle_s(lines, total_dur):
     Plate и одну сквозную Dialogue-плашку ПЕРЕД остальными репликами (её
     рисует ПЕРВОЙ, остальные ложатся поверх — порядок строк в [Events]
     и есть порядок отрисовки в ASS)."""
-    _text, _plate = "", ""
+    _text, _plate, _font, _marginv = "", "", "", ""
     for ln in lines:
         if ln.startswith("Style: Caption,"):
             f = ln.split(",")
-            if len(f) > 7:
+            if len(f) > 22:
                 _text, _plate = f[3].strip(), f[6].strip()
+                _font, _marginv = f[1].strip(), f[22].strip()
             break
     cap, plate = _CAPTION_STYLE, _PLATE_STYLE
     if _text and _plate:
-        _c = cap.split(","); _c[3] = _text; cap = ",".join(_c)
+        _c = cap.split(",")
+        _c[3] = _text
+        # шрифт и отступ снизу берём у настоящего канального стиля тоже
+        # (16-17.12.2026, живой случай: копия держала «Roboto Condensed»/86,
+        # канал реально жжёт Arial/75 — текст выше плашки и другим шрифтом)
+        if _font:
+            _c[1] = _font
+        if _marginv:
+            _c[22] = _marginv
+        cap = ",".join(_c)
         _p = plate.split(","); _p[3] = _p[5] = _p[6] = _plate; plate = ",".join(_p)
     out, in_events, plate_done = [], False, False
     for ln in lines:
