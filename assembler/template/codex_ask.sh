@@ -655,7 +655,7 @@ if [ -z "$from_raw" ] && { [ "$_agent_rc" != 0 ] || ! grep -q '^tokens used' "${
 
   # ЛИМИТ. Признак — по ТЕКСТУ ответа, а не по коду возврата: код у агента
   # неинформативен (бывает 1 и на лимите, и на сети, и на ошибке разбора).
-  if _raw_has "usage limit|rate.?limit|hit your (usage|weekly|monthly|plan)|quota|too many requests|\b429\b"; then
+  if _raw_has "usage limit|rate.?limit|hit your (usage|weekly|monthly|plan)|quota|too many requests|\b429([^.0-9]|$)"; then
     _when="$(grep -oiE "try again (at|after|in) [^.,;)]*" "${out}.raw" 2>/dev/null | head -1 || true)"
     [ -n "$_when" ] || _when="$(grep -oiE "(resets?|available again|retry) (at|after|in) [^.,;)]*" "${out}.raw" 2>/dev/null | head -1 || true)"
     echo "!! ЛИМИТ ВНЕШНЕГО АГЕНТА. Аккаунт «$_acc» выбрал своё окно." >&2
@@ -678,11 +678,17 @@ if [ -z "$from_raw" ] && { [ "$_agent_rc" != 0 ] || ! grep -q '^tokens used' "${
   _why=""
   if [ "$_agent_rc" = 124 ] || [ "$_agent_rc" = 137 ]; then
     _why="НЕ УСПЕЛ за ${CODEX_TIMEOUT:-900} с и снят по таймауту. Это наш потолок, а не его отказ: подними CODEX_TIMEOUT или разбей задание."
-  elif _raw_has "not logged in|codex login|unauthorized|\b401\b|invalid api key|no (valid )?auth|missing credentials"; then
+  elif _raw_has "not logged in|codex login|unauthorized|\b401([^.0-9]|$)|invalid api key|no (valid )?auth|missing credentials"; then
     _why="НЕТ ЖИВОЙ АВТОРИЗАЦИИ у аккаунта «$_acc». Разовый вход одной строкой: CODEX_HOME=${CODEX_HOME:-$HOME/.codex} codex login"
-  elif _raw_has "error sending request|dns error|name resolution|connection (refused|reset|closed|error)|failed to connect|unreachable|network error|\b50[234]\b"; then
+  # МИНА 17.12.2026 (usuario-47, тема СМЕРШ): `\b50[234]\b` ловил не только
+  # HTTP-коды, но и ЛЮБОЕ число 502-504 в сыром ответе — в т.ч. таймкод
+  # сцены раскадровки («45 502.700 11.120 | …») — `\b` стоит и перед точкой
+  # десятичной дроби, ложный отказ «сеть недоступна» на полностью рабочем
+  # ответе агента. Та же дыра у 401/413. Фикс: код не должен идти дальше
+  # цифрой/точкой (т.е. не быть частью большего числа/десятичной дроби).
+  elif _raw_has "error sending request|dns error|name resolution|connection (refused|reset|closed|error)|failed to connect|unreachable|network error|\b50[234]([^.0-9]|$)"; then
     _why="СЕТЬ ИЛИ СЕРВИС НЕДОСТУПНЫ. Лимит не потрачен — повтори вызов через минуту."
-  elif _raw_has "too large|exceeds maximum|payload too|\b413\b|request entity too"; then
+  elif _raw_has "too large|exceeds maximum|payload too|\b413([^.0-9]|$)|request entity too"; then
     _why="ВЛОЖЕНИЕ СЛИШКОМ БОЛЬШОЕ. Ужми листы (template/zoom.py) или раздели на два вызова: потолок обёртки — 8 листов."
   elif _raw_has "свободной памяти так и не хватило"; then
     _why="НЕ ХВАТИЛО СВОБОДНОЙ ПАМЯТИ — ворота (CODEX_MIN_MB) не дождались её освобождения. Это НАШ отказ, не его: codex exec даже не запускался, лимит не потрачен. Подожди минуту-две (другой codex exec на машине должен закончить и отпустить память) и повтори тем же вызовом."

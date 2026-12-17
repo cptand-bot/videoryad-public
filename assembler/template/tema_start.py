@@ -134,6 +134,16 @@ def main():
                         a.folder, "--key", a.key, "--channel", a.ch2],
                        check=False)
         задание = os.path.join(a.folder, "ЗАДАНИЕ-РЕРАЙТ.txt")
+        if not os.path.isfile(задание):
+            # С П-0818 rewrite_brief.py по умолчанию пишет задание в
+            # зеркальную папку второго канала, не в папку донора — искать
+            # там же, иначе ложное «задания нет» (bug found 17.12, usuario-47).
+            _sp2 = _ilu.spec_from_file_location(
+                "razlozhit_rerayt", os.path.join(HERE, "razlozhit_rerayt.py"))
+            _rr = _ilu.module_from_spec(_sp2); _sp2.loader.exec_module(_rr)
+            зеркало = _rr.зеркальная_папка(a.folder, ch1 or "", a.ch2)
+            if зеркало:
+                задание = os.path.join(зеркало, "ЗАДАНИЕ-РЕРАЙТ.txt")
         if os.path.isfile(задание):
             запустить("рерайт", ["bash", os.path.join(HERE, "codex_ask.sh"), задание],
                       os.path.join(ЛОГИ, "rewrite-%s-%s.log" % (база, метка)))
@@ -143,9 +153,16 @@ def main():
             # канала стояла, пока кто-то не разложит ответ руками (час
             # простоя на каждой теме). Ждёт ответ в своём процессе, нам
             # ждать нечего.
-            запустить("раскладка 2-го канала",
-                      [sys.executable, os.path.join(HERE, "razlozhit_rerayt.py"),
-                       a.folder, "--channel-2", a.ch2],
+            _раскладка_cmd = [sys.executable, os.path.join(HERE, "razlozhit_rerayt.py"),
+                              a.folder, "--channel-2", a.ch2]
+            if задание != os.path.join(a.folder, "ЗАДАНИЕ-РЕРАЙТ.txt"):
+                # Ответ codex_ask.sh кладёт рядом с заданием — в зеркальную
+                # папку, не в папку донора (та же мина, что у "задание" выше).
+                _раскладка_cmd += [
+                    "--otvet", os.path.join(os.path.dirname(задание),
+                                             "ЗАДАНИЕ-РЕРАЙТ.ОТВЕТ.txt"),
+                    "--brief", задание]
+            запустить("раскладка 2-го канала", _раскладка_cmd,
                       os.path.join(ЛОГИ, "razlozhit-%s-%s.log" % (база, метка)))
         else:
             # МОЛЧАЛИВОГО ПРОВАЛА БОЛЬШЕ НЕТ (правка 10.11): раньше здесь
