@@ -41,7 +41,10 @@ jobs:
         with:
           sparse-checkout: dvizhok
       - name: Библиотеки
-        run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+        # opencv-python-headless — только для поиска лица в портретах (18.12.2026,
+        # vfx.py:_naydi_litso); без него portret() тихо падает на старую обрезку
+        # по фиксированной доле экрана (fallback в коде, прогон не ломается).
+        run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg opencv-python-headless
       - name: ffmpeg
         run: |
           python3 - <<'EOF'

@@ -503,6 +503,46 @@ def big_quote_mark(k, x=SAFE_X - 10, y=H * 0.40 - 40, px=260):
 # ─────────────────────────── портрет-отпечаток (приём Верицы: белое поле, снимок, подпись) ───────────────────────────
 _pt = {}
 
+# ОБРЕЗКА ПО ЛИЦУ, НЕ «В ЛОБ» ГЕОМЕТРИЧЕСКИМ ЦЕНТРОМ (18.12.2026, живой
+# случай usuario-58: cy_crop — фиксированная доля экрана, одна и та же для
+# ЛЮБОГО снимка; на снимке, где человек не в геометрическом центре кадра
+# (широкий план, снимок сбоку), обрезка либо режет лицо пополам, либо
+# выталкивает его к краю — поймано и починено руками один раз, но мина та
+# же сработает на любой следующей теме с неидеально скадрированным снимком).
+# Ищем лицо каскадом Хаара (cv2, лёгкий, без загрузки моделей из сети) и
+# центрируем окно обрезки НА НЁМ; нет лица (графика, профиль, иконка) —
+# падаем ровно на старое поведение (cy_crop, центр по горизонтали) — для
+# таких снимков регрессии нет вообще.
+_face_cascade = None
+
+
+def _naydi_litso(im_rgb):
+    """im_rgb — PIL Image RGB. Возвращает (cx, cy, w, h) самого крупного лица
+    в пикселях ЭТОГО изображения, или None (нет лица/нет cv2 — тихий откат)."""
+    global _face_cascade
+    try:
+        import cv2
+    except Exception:
+        return None
+    if _face_cascade is None:
+        try:
+            _face_cascade = cv2.CascadeClassifier(
+                cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        except Exception:
+            _face_cascade = False
+    if not _face_cascade:
+        return None
+    try:
+        gray = np.array(im_rgb.convert("L"))
+        faces = _face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5,
+                                                minSize=(max(20, gray.shape[1] // 20),) * 2)
+    except Exception:
+        return None
+    if len(faces) == 0:
+        return None
+    fx_, fy_, fw_, fh_ = max(faces, key=lambda f: f[2] * f[3])
+    return (fx_ + fw_ / 2, fy_ + fh_ / 2, fw_, fh_)
+
 
 def portret(name, w, h, lines, bw=False, cy_crop=0.22):
     """фотоотпечаток: белое поле, снимок в кадре, подпись курсивом внизу; name — файл из archiv (как в HRON);
@@ -522,8 +562,16 @@ def portret(name, w, h, lines, bw=False, cy_crop=0.22):
     ph = C.foto(name).convert("RGB")
     r = max(bw_ / ph.size[0], bh_ / ph.size[1])
     ph = ph.resize((max(1, int(ph.size[0] * r)), max(1, int(ph.size[1] * r))), Image.LANCZOS)
-    x0 = (ph.size[0] - bw_) // 2
-    y0 = int((ph.size[1] - bh_) * cy_crop)
+    litso = _naydi_litso(ph)
+    if litso:
+        fcx, fcy, _fw, _fh = litso
+        x0 = int(fcx - 0.5 * bw_)
+        y0 = int(fcy - 0.38 * bh_)   # лицо чуть выше середины — ниже остаётся место на плечи
+        x0 = max(0, min(x0, ph.size[0] - bw_))
+        y0 = max(0, min(y0, ph.size[1] - bh_))
+    else:
+        x0 = (ph.size[0] - bw_) // 2
+        y0 = int((ph.size[1] - bh_) * cy_crop)
     ph = ph.crop((x0, y0, x0 + bw_, y0 + bh_))
     if bw:
         ph = ph.convert("L").convert("RGB")
