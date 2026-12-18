@@ -120,6 +120,11 @@ h1{font-size:18px;margin:0 0 4px}
 .klip video{width:100%;border-radius:4px;background:#000;display:block}
 .klip .nomer{display:inline-block;background:#e0b33a;color:#111;font-weight:700;border-radius:3px;padding:1px 8px;font-size:13px;margin:8px 0 4px}
 .klip .txt{color:#ccc;margin-top:4px}
+.filmstrip{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.filmstrip .kadrik{position:relative;flex:0 0 auto;width:160px}
+.filmstrip .kadrik img{width:160px;height:100px;object-fit:cover;border-radius:4px;display:block;background:#000;border:1px solid #333}
+.filmstrip .kadrik .n{position:absolute;top:3px;left:3px;background:#000c;color:#e0b33a;font-weight:700;font-size:12px;border-radius:3px;padding:1px 6px;white-space:nowrap}
+.filmstrip .kadrik .tip{display:block;color:#999;font-size:11px;text-align:center;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .net{color:#e05a3a;font-size:12px;padding:40px 0;max-width:600px}
 """
 
@@ -233,6 +238,65 @@ def миниатюра_plan(od, sid):
     return out if os.path.isfile(out) else None
 
 
+def миниатюра_plan_kadr(od, sid, t):
+    """Кадр из уже отрендеренного plan_NN.mp4 НА КОНКРЕТНОЙ СЕКУНДЕ t —
+    постер для одного «кадра» внутри реплики (18.12.2026, его прямое слово:
+    «нужно, чтобы я мог сказать — реплика 1, кадр 2, поменять» — без этого
+    на плитке видно только ПЕРВУЮ секунду всей реплики, а она может
+    держать 2-4 разных плана подряд)."""
+    src = os.path.join(od, "plan_%s.mp4" % sid)
+    if not os.path.isfile(src):
+        return None
+    os.makedirs(CACHE, exist_ok=True)
+    key = "plan_%s_%s_%.2f" % (sid, od.replace("/", "_"), max(0.0, t))
+    out = os.path.join(CACHE, key + ".jpg")
+    if os.path.isfile(out) and os.path.getmtime(out) >= os.path.getmtime(src):
+        return out
+    try:
+        subprocess.run(["ffmpeg", "-y", "-ss", "%.2f" % max(0.0, t), "-i", src, "-frames:v", "1",
+                        "-vf", "scale=320:-1", out],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
+    except Exception:
+        return None
+    return out if os.path.isfile(out) else None
+
+
+_SCENES_MOD = None
+
+
+def planы_repliki_bezopasno(dv, r):
+    """[(t0_в_реплике, tip)] реплики — тем же кодом, что рендер (`scenes.plany_repliki`),
+    но БЕЗ самого рендера: функции плана не вызываются, нужны только метки времени
+    и тип для подписи кадра. Падение/нет scenes.py в папке — пустой список, плитка
+    тогда просто без филмстрипа (не валим дашборд целиком)."""
+    global _SCENES_MOD
+    try:
+        if _SCENES_MOD is None:
+            import importlib
+            sys.path.insert(0, dv)
+            _SCENES_MOD = importlib.import_module("scenes")
+        S = _SCENES_MOD
+        anketa = читать(os.path.join(dv, "anketa.json"), {}) or {}
+        S.ANKETA = {int(rr["replika"]): rr for rr in anketa.get("repliki") or []}
+        tipy_by_slovo = {}
+        a = S.ANKETA.get(int(r["id"]))
+        for s in (a or {}).get("sushchestvitelnye", []):
+            tipy_by_slovo[id(s)] = s.get("tip", "?")
+        out = []
+        ss = S.tipy(a)
+        n_ok = [s for s in ss if s.get("tip") != "number"]
+        pl = S.plany_repliki(r)
+        # plany_repliki не отдаёт тип напрямую — сопоставляем по порядку by
+        # номер плана by номер нужного (после авто-разреза планов может стать
+        # больше узлов анкеты: лишним подписываем "скачок").
+        for i, (t0, fn, snd) in enumerate(pl):
+            tip = n_ok[i].get("tip") if i < len(n_ok) else "скачок"
+            out.append((t0, tip))
+        return out
+    except Exception:
+        return []
+
+
 def output_dir(name):
     """Папка `<проект>-dvizhok` с готовыми plan_NN.mp4 — СОСЕД папки проекта
     в ~/projects, не внутри клона трубы (там только код и archiv/media.tgz)."""
@@ -251,6 +315,7 @@ def clips_page(dv, proekt, od):
     них один плеер и у каждой кнопки свой сдвиг по времени внутри него)."""
     name = proekt.get("name") or ""
     gran = proekt.get("granica")
+    rep_full = {r["id"]: r for r in proekt.get("repliki") or []}
     starts = {r["id"]: (float(r["start_sec"]), float(r["duration_sec"]), r.get("text", ""))
               for r in proekt.get("repliki") or []}
     timing = читать(os.path.join(dv, "timing.json"), {}) or {}
@@ -266,18 +331,52 @@ def clips_page(dv, proekt, od):
         if not os.path.isfile(clip):
             continue
         g0 = starts[reps[0]][0]
-        P.append('<div class="klip"><img src="/img?plan=%s" loading="lazy" '
-                  'style="height:80px;object-fit:cover;margin-bottom:4px">'
+        # ВЕРХНЮЮ АФИШУ (постер на 0.3с всего ролика сида) СНЯЛИ (18.12.2026,
+        # его прямое слово «зачем ещё эти картинки сверху» — дублировала
+        # филмстрип ниже, только мельче и без номера). Плеер остаётся один.
+        P.append('<div class="klip">'
                   '<video controls preload="metadata" '
                   'id="v%s" src="/clip?sid=%s"></video>'
-                  % (html.escape(sid), html.escape(sid), html.escape(sid)))
+                  % (html.escape(sid), html.escape(sid)))
         for rid in reps:
             t0, dur, text = starts[rid]
             P.append(
                 '<div class="nomer" style="cursor:pointer" '
                 'onclick="var v=document.getElementById(\'v%s\');v.currentTime=%.2f;v.play();">'
-                '▶ реплика %s</div><div class="txt">%s</div>'
-                % (html.escape(sid), t0 - g0, html.escape(str(rid)), html.escape(text)))
+                '▶ реплика %s</div>'
+                % (html.escape(sid), t0 - g0, html.escape(str(rid))))
+            # ФИЛМСТРИП ВСЕХ ПЛАНОВ РЕПЛИКИ, НУМЕРОВАННЫЙ (18.12.2026, его
+            # прямое слово: «реплика 1, кадр 2» — должен быть виден каждый
+            # кусок реплики отдельно, не только первая секунда всей склейки).
+            r_full = rep_full.get(rid)
+            kadry = planы_repliki_bezopasno(dv, r_full) if r_full else []
+            if kadry:
+                row = ['<div class="filmstrip">']
+                n_kadry = len(kadry)
+                for i, (t_in_rep, tip) in enumerate(kadry):
+                    t_next = kadry[i + 1][0] if i + 1 < n_kadry else dur
+                    # КАДР БЕРЁМ НЕ В САМЫЙ МОМЕНТ СМЕНЫ, А НЕМНОГО ПОЗЖЕ
+                    # (18.12.2026, его слово «в тумане, не вижу, что там») —
+                    # на самом стыке ещё идёт выезд/затухание предыдущего
+                    # плана, кадр читается смазанным. Берём +0.5с (или
+                    # середину, если планы чаще) — там анимация уже осела.
+                    t_show = t_in_rep + min(0.5, max(0.15, (t_next - t_in_rep) / 2))
+                    t_abs_show = t0 - g0 + t_show
+                    t_abs_play = t0 - g0 + t_in_rep
+                    # ДЛИТЕЛЬНОСТЬ ПОД НОМЕРОМ (18.12.2026, его слово: «сделай
+                    # под ID 1,2,3,4 сколько продолжительность, время») —
+                    # сколько реально держится ИМЕННО этот план, не вся
+                    # реплика целиком.
+                    dlit = max(0.0, t_next - t_in_rep)
+                    row.append(
+                        '<div class="kadrik" style="cursor:pointer" '
+                        'onclick="var v=document.getElementById(\'v%s\');v.currentTime=%.2f;v.play();">'
+                        '<img src="/planframe?sid=%s&t=%.2f" loading="lazy">'
+                        '<span class="n">%d · %.1fс</span><span class="tip">%s</span></div>'
+                        % (html.escape(sid), t_abs_play, html.escape(sid), t_abs_show, i + 1, dlit, html.escape(tip)))
+                row.append('</div>')
+                P.append("".join(row))
+            P.append('<div class="txt">%s</div>' % html.escape(text))
         P.append('</div>')
     return "".join(P)
 
@@ -337,6 +436,31 @@ def make_handler(dv):
                 else:
                     relpath = (qs.get("f") or [""])[0]
                     thumb = миниатюра(dv, relpath)
+                if not thumb:
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                data = open(thumb, "rb").read()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/jpeg")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            if self.path.startswith("/planframe"):
+                # ОДИН КАДР ВНУТРИ РЕПЛИКИ, ПО НОМЕРУ (18.12.2026, его слово:
+                # «реплика 1, кадр 2» — должен быть виден филмстрип всех
+                # планов реплики, не только первая секунда).
+                import urllib.parse as up
+                qs = up.parse_qs(up.urlparse(self.path).query)
+                sid = (qs.get("sid") or [""])[0]
+                try:
+                    t = float((qs.get("t") or ["0"])[0])
+                except ValueError:
+                    t = 0.0
+                proekt = читать(os.path.join(dv, "proekt.json"), {}) or {}
+                od = output_dir(proekt.get("name") or "")
+                thumb = миниатюра_plan_kadr(od, sid, t) if od and sid else None
                 if not thumb:
                     self.send_response(404)
                     self.end_headers()

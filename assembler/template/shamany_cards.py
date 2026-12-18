@@ -198,14 +198,60 @@ def _page_card(photo, outlet, date, head, line, size=(1280, 760)):
     return card
 
 
+def _page_card_s_foto(photo, outlet, date, head, line, size=(1280, 760)):
+    """Та же газетная карточка, что `_page_card`, НО с фото: раньше --photo
+    у card_in ПОЛНОСТЬЮ заменяло газетный текст одним кадром без единой
+    подписи (18.12.2026, живой случай: его прямое слово «вставить фото,
+    обогатить» — а карточка вместо этого осталась БЕЗ заголовка вообще).
+    Теперь фото — верхние ~42% карты, снизу та же шапка издания + заголовок
+    + строка текста, что и в типографском варианте."""
+    cw, ch = size
+    card = Image.new("RGB", (cw, ch), (244, 242, 238))
+    d = ImageDraw.Draw(card)
+    ph = int(ch * 0.42)
+    if photo and os.path.isfile(photo):
+        im = Image.open(photo).convert("RGB")
+        iw, ih = im.size
+        hh = iw * ph / cw
+        crop = im.crop((0, 0, iw, int(min(ih, hh))))
+        card.paste(crop.resize((cw, ph), Image.LANCZOS), (0, 0))
+    d.rectangle([0, ph, cw, ph + 92], fill=(22, 22, 26))
+    d.text((48, ph + 46), outlet or "ИСТОЧНИК", font=C.font("black", 44), fill=(245, 245, 245), anchor="lm")
+    d.text((cw - 48, ph + 46), (date or "").upper(), font=C.font("head_l", 30), fill=(190, 190, 190), anchor="rm")
+    y = ph + 92 + 48
+    for ln in C.wrap(head or "", "sans_b", 48, cw - 96):
+        d.text((48, y), ln, font=C.font("sans_b", 48), fill=(20, 20, 24))
+        y += 58
+    y += 20
+    d.rectangle([48, y, cw - 48, y + 2], fill=(200, 200, 200))
+    y += 30
+    for ln in C.wrap(line or "", "serif", 36, cw - 96):
+        if y > ch - 40:
+            break
+        d.text((48, y), ln, font=C.font("serif", 36), fill=(40, 40, 44))
+        y += 46
+    return card
+
+
 def card_in(out=None, t=None, text="", title="", author="", kick="", source="",
             photo="", channel="", watermark="", dur=3.0, **_):
     """D16-Ш2. Карточка публикации на весь кадр: --author — издание,
     --kick — дата, --title — заголовок, --text — первая строка текста,
-    --photo — настоящий скрин (необязательно, без него — типографская копия)."""
+    --photo — настоящий скрин/тематическое фото (необязательно; ЕСТЬ фото —
+    карта делится на фото сверху + ту же шапку/заголовок/строку снизу, а не
+    голый кадр без единой подписи)."""
     img = _bg(13)
-    card = _page_card(photo, author, kick, title, text)
-    lay = V.card_layer(card, W / 2, H / 2, scale=0.62, tilt=-0.4, rot=2.0, a=1.0)
+    if photo and os.path.isfile(photo):
+        card = _page_card_s_foto(photo, author, kick, title, text)
+    else:
+        card = _page_card(photo, author, kick, title, text)
+    # УКРУПНЕНО 18.12.2026 (его прямое слово: «карточка маленькая, сделай
+    # больше, укрупни шрифты») — было scale=0.62 (карточка читалась как
+    # маленькая вкладка браузера посреди тёмного кадра). 0.92 — почти во
+    # всю безопасную ширину кадра, текст внутри растёт вместе с размером
+    # холста (шрифты в _page_card не трогаем — они уже крупнее вместе с
+    # картой).
+    lay = V.card_layer(card, W / 2, H / 2, scale=0.92, tilt=-0.4, rot=2.0, a=1.0)
     img = Image.alpha_composite(img, lay)
     if source:
         acc = _accent(channel)

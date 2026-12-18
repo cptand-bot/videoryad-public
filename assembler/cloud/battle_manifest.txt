@@ -248,6 +248,7 @@ template/tema_start.py
 template/tg_media.py
 template/tg_overlay_fill.py
 template/tikho.sh
+template/uderzhanie.py
 template/unikalizaciya.py
 template/upakovka.py
 template/upakovka_dash.py

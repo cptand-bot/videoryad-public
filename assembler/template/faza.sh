@@ -409,6 +409,38 @@ final)
     step "качество фото"    python3 "$T/photo_quality.py" "$SCENES" images
     step "клейма (лист)"    python3 "$T/wm_sheet.py" images
     step "перекрытие слоёв" python3 "$T/check_overlay_overlap.py" "$PROJ"
+    # УДЕРЖАНИЕ — ОТЗЫВ YOUTUBE STUDIO ПО ИСТОРИИ ЕГО ЖЕ КАНАЛА (18.12.2026,
+    # его прямое слово: «очень ценная находка и фича... лепить дальше наш
+    # движок на её основе»). У темы в режиме первой минуты сцены ДО granica
+    # движок подменяет своим файлом при склейке — проверять их тут нечего,
+    # поэтому ищем настоящую granica в proekt.json той трубы, что ведёт эту
+    # тему (имя проекта внутри файла сверяем, т.к. dvizhok/-папка общая на
+    # трубу и могла уже уйти на следующую тему). Не нашли — проверяем с 0с,
+    # это только предупреждение, не отказ.
+    _OT=0
+    if [ -f "$PROJ/.pervaya_minuta_rezhim" ]; then
+        _OT="$(python3 - "$(basename "$PROJ")" ~/projects/videoryad-cloud-*/dvizhok/proekt.json <<'PYG'
+import json, sys
+
+
+def gol(x):
+    return x[:-6] if x.endswith("-cloud") else x  # имя в proekt.json бывает с "-cloud" (имя клона трубы), имя папки проекта — без
+
+
+name, *files = sys.argv[1:]
+name = gol(name)
+for f in files:
+    try:
+        d = json.load(open(f, encoding="utf-8"))
+        if gol(d.get("name", "")) == name and "granica" in d:
+            print(d["granica"]); break
+    except (OSError, ValueError):
+        continue
+PYG
+)"
+        [ -n "$_OT" ] || { _OT=0; echo "  (граница движка не найдена в proekt.json — проверяю удержание с 0с)"; }
+    fi
+    step "удержание"        python3 "$T/uderzhanie.py" "$SCENES" --ot "$_OT"
     summary
     ;;
 
@@ -1287,6 +1319,15 @@ PYEOF
         python3 "$T/take_folder.py" "$td" "$CAND" >> "$LOG" 2>&1; TFRC=$?
         if [ "$TFRC" -eq 0 ] || [ "$TFRC" -eq 1 ]; then
             TAKEN="$td"; PRJ="$CAND"; CHANNEL="$CH"
+            # ГЕЙТ ДВИЖКА ПЕРВОЙ МИНУТЫ — ТЕПЕРЬ И НА СТАРТЕ (18.12.2026,
+            # его прямое слово, зло: «во всём, куда только можно»). Раньше
+            # метку `.pervaya_minuta_rezhim` ставила вкладка РУКАМИ отдельным
+            # шагом — тема могла стартовать и дойти до заказа раскадровки
+            # внешним агентом (реальный расход лимита) по старой схеме, не
+            # получив метку вовсе, и упиралась в отказ только на `fetch`.
+            # Теперь метка пишется ЗДЕСЬ САМИМ КОДОМ, в тот же момент, что и
+            # папка проекта — старой схемы без метки больше не бывает вообще.
+            touch "$PRJ/.pervaya_minuta_rezhim"
             echo "[ОК]    тема взята: $CH · $TNAME (день $DAY)"
             [ "$TFRC" -eq 1 ] && echo "        комплект пока неполный — полную сборку не начинать, сторож догонит"
             break
@@ -1508,6 +1549,8 @@ PYEOF
         python3 "$T/take_folder.py" "$td" "$CAND" >> "$LOG" 2>&1; TFRC=$?
         if [ "$TFRC" -eq 0 ] || [ "$TFRC" -eq 1 ]; then
             TAKEN="$td"; PRJ="$CAND"
+            # см. тот же гейт и тот же повод в case `start)` выше (18.12.2026).
+            touch "$PRJ/.pervaya_minuta_rezhim"
             echo "[ОК]    взята тема: $TNAME → $PRJ"
             [ "$TFRC" -eq 1 ] && echo "        комплект пока неполный — полную сборку не начинать, сторож догонит"
             break
