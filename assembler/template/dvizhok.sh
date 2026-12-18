@@ -216,10 +216,11 @@ PY
     [ -f "$F" ] || { echo "ОТКАЗ: готового файла нет — сначала render"; exit 1; }
     mkdir -p "$DPATH"
     OUTF="$DPATH/$(basename "$PROJ")_ВСТУПЛЕНИЕ.mp4"
-    dd if="$F" of="$OUTF" bs=1M conv=fsync 2>&1 | tail -3
-    M1="$(md5sum "$F" | cut -d' ' -f1)"; M2="$(md5sum "$OUTF" | cut -d' ' -f1)"
-    [ "$M1" = "$M2" ] || { echo "ОШИБКА: md5 НЕ совпал после dd — $M1 vs $M2, файл НЕ считается сданным, повтори"; exit 1; }
-    echo "СДАНО: $OUTF (md5 $M1 совпал у источника и копии)"
-    bash "$SK/cloud/notify.sh" "Видеоряд доставлен" "$(basename "$PROJ"): вступление на D:" 2>/dev/null || true;;
+    # dd+сверка хэша+оповещение — ЧЕРЕЗ ОБЩИЙ cloud/dd_na_d.sh (18.12.2026,
+    # его же находка: свой dd+notify.sh здесь был ВТОРЫМ отдельным местом,
+    # которое она искала и не нашла сама; `2>/dev/null || true` у старого
+    # notify.sh-вызова вдобавок глушил любой его отказ молча).
+    bash "$SK/cloud/dd_na_d.sh" "$F" "$OUTF" \
+        "Видеоряд доставлен" "$(basename "$PROJ"): вступление на D: $OUTF" || exit 1;;
   *) echo "podgotovka | material | deti | proverka | proba | render | odobreno | sdat"; exit 1;;
 esac

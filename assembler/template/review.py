@@ -5452,14 +5452,22 @@ def main():
     try:
         _ksv = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "kadry_sverka.py")
+        # ПАПКА ПРОЕКТА — ОТ scenes_path, НЕ os.getcwd() (18.12.2026, живой
+        # случай usuario-c2/olga-pub: review.py запущен через нескольких
+        # шагов Bash-тулы у субагента, где cwd фонового процесса откатывается
+        # на домашнюю папку сессии — гейт звал kadry_sverka не по той папке
+        # и ОТКАЗЫВАЛ на уже пройденной сверке). scenes_path всегда указывает
+        # внутрь папки проекта, её dirname — надёжный якорь независимо от cwd
+        # вызова.
+        _proj_dir = os.path.dirname(os.path.abspath(scenes_path)) or os.getcwd()
         _rc = subprocess.run(
-            [sys.executable, _ksv, os.getcwd(), "--status", scenes_path],
+            [sys.executable, _ksv, _proj_dir, "--status", scenes_path],
             capture_output=True, text=True).returncode
         if _rc != 0:
             print("!! ДАШБОРД НЕ ПОДНИМАЮ: визуальная сверка кадров с "
                   "поиска не пройдена (его слово 11.12 — делать её ДО "
                   "дашборда, после запрещено).", file=sys.stderr)
-            print("   python3 %s %s --status %s" % (_ksv, os.getcwd(), scenes_path),
+            print("   python3 %s %s --status %s" % (_ksv, _proj_dir, scenes_path),
                   file=sys.stderr)
             sys.exit(1)
     except Exception as _e:

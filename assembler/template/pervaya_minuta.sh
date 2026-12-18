@@ -12,6 +12,15 @@ SK="$(cd "$(dirname "$0")/.." && pwd)"; T="$SK/template"
 PROJ="${1:?полный проект}"; PIPE="${2:?труба}"; SEC="${3:-60.6}"; MODE="${4:-}"
 case "$SEC" in --proba|--osmotreno) MODE="$SEC"; SEC=60.6;; esac
 PROJ="$(cd "$PROJ" && pwd)"
+# ТРУБА ЭКСПОРТИРУЕТСЯ ЗДЕСЬ, А НЕ СНАРУЖИ (18.12.2026, тот же вечер, тот же
+# класс дыры, что и П-0927/0928): скрипт берёт `$PIPE` аргументом, но сам
+# НИКОГДА не делал `export VIDEORYAD_ACCOUNT` — вызовы `dvizhok.sh` внутри
+# молча полагались на то, что снаружи уже экспортировано ТО ЖЕ САМОЕ
+# значение. Если снаружи ничего не экспортировано или экспортировано другое
+# — `dvizhok.sh` либо падает по `:?`, либо (хуже) рендерит не в ту трубу
+# согласованно на всех шагах, и гейт сверки с `proekt.json` внутри
+# `dvizhok.sh` этого НЕ ловит (там же `podgotovka`, там же и совпадёт).
+export VIDEORYAD_ACCOUNT="$PIPE"
 export VIDEORYAD_PERVAYA_MINUTA="$SEC"
 GOLOVA=""; [ -f "$PROJ-pm/$(basename "$PROJ")-pm.scenes.json" ] && GOLOVA="--golova $PROJ-pm/$(basename "$PROJ")-pm.scenes.json"
 case "$MODE" in
@@ -23,7 +32,13 @@ case "$MODE" in
     bash "$T/dvizhok.sh" "$PROJ" proba || exit 1
     echo "Лист посмотрен и чист → bash $T/pervaya_minuta.sh $PROJ $PIPE $SEC --osmotreno";;
   --osmotreno)
-    DV="$HOME/projects/videoryad-cloud-shest/dvizhok"
+    # ТРУБА — ИЗ АРГУМЕНТА $PIPE, НЕ "shest" (18.12.2026, живой случай
+    # usuario-58: на andiv-pub эта строка молча читала чужую dvizhok-папку
+    # трубы shest — вкладка поймала и обошла весь скрипт руками, из-за чего
+    # ушло отдельно и оповещение "файл на диске" ниже). "shest" был ЕДИНСТВЕННОЙ
+    # трубой движка до раскатки 16.12 (см. dvizhok.sh — он сам уже берёт
+    # VIDEORYAD_ACCOUNT динамически), эта обёртка тогда не обновилась следом.
+    DV="$HOME/projects/videoryad-cloud-$PIPE/dvizhok"
     SC="$(python3 - "$DV/timing.json" "$SEC" <<'PY'
 import json,sys
 t=json.load(open(sys.argv[1]))['scenes']; g=float(sys.argv[2])
@@ -34,9 +49,12 @@ PY
     OUT="$PROJ-dvizhok"; F="$(ls -t "$OUT"/dvizhok-film-*.mp4 2>/dev/null | head -1)"
     DST="$(cat "$PROJ/.source_dir" 2>/dev/null)"; [ -d "$DST" ] || { echo "ОТКАЗ: папка темы на D: не найдена (.source_dir)"; exit 1; }
     TEMA="$(basename "$DST" | sed 's/^[0-9]*-//')"
-    dd if="$F" of="$DST/ПЕРВАЯ-МИНУТА-$TEMA.mp4" bs=1M conv=fsync 2>/dev/null || exit 1
+    # dd+сверка хэша+оповещение — ОДНИМ ОБЩИМ СКРИПТОМ, не своим dd (18.12.2026,
+    # см. cloud/dd_na_d.sh: та же причина, что и труба выше — свой dd здесь
+    # означало отдельный, легко забываемый путь мимо оповещения).
+    bash "$SK/cloud/dd_na_d.sh" "$F" "$DST/ПЕРВАЯ-МИНУТА-$TEMA.mp4" \
+        "файл на диске" "ПЕРВАЯ МИНУТА (движок по образцу) — $TEMA: $DST/ПЕРВАЯ-МИНУТА-$TEMA.mp4" || exit 1
     echo "ФАЙЛ: $DST/ПЕРВАЯ-МИНУТА-$TEMA.mp4 ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F" | cut -c1-5) с) · листы: $OUT/list_*.jpg"
-    bash "$SK/cloud/notify.sh" "файл на диске" "ПЕРВАЯ МИНУТА (движок по образцу) — $TEMA: $DST/ПЕРВАЯ-МИНУТА-$TEMA.mp4" 2>&1 | tail -1
     echo "ДАЛЬШЕ: ничего. Стой и жди его просмотра.";;
   *) echo "режимы: (пусто) | --proba | --osmotreno"; exit 1;;
 esac

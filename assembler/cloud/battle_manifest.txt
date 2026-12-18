@@ -38,6 +38,7 @@ cloud/cloud_pipeline.py
 cloud/config.sh
 cloud/dash.sh
 cloud/dash_watch.sh
+cloud/dd_na_d.sh
 cloud/fetch_report.py
 cloud/fetch_shard.py
 cloud/get.sh
