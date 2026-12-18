@@ -114,12 +114,19 @@ def parse_srt(path):
     return cues
 
 
-def find_start(cues, phrase, after=0.0):
+def find_start(cues, phrase, after=0.0, before=None):
+    """before — верхняя граница t0 (18.12.2026, живой случай pyat/5min-3: без неё
+    поиск слова-привязки внутри реплики, не найдя его ЛОКАЛЬНО, молча уезжал
+    вперёд по всему ролику и цеплялся за случайное совпадение за сотни секунд —
+    план висел статично до конца реплики. None — без границы, как раньше
+    (нужно соседям вроде main() ниже, которые ищут начало сцены по всему файлу)."""
     want = norm(phrase).split()
     n = len(want)
     for i, (t0, t1, txt) in enumerate(cues):
         if t1 < after:
             continue
+        if before is not None and t0 > before:
+            break
         words = norm(" ".join(c[2] for c in cues[i:i + 3])).split()
         head = norm(txt).split()
         for off in range(0, len(head)):

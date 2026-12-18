@@ -618,14 +618,19 @@ def scene_info(sid):
     raise KeyError(sid)
 
 
-def cue(sid, phrase, default=None):
-    """время (с от начала сцены sid), когда диктор начинает фразу phrase"""
+def cue(sid, phrase, default=None, after_abs=None, before_abs=None):
+    """время (с от начала сцены sid), когда диктор начинает фразу phrase.
+    after_abs/before_abs — необязательная АБСОЛЮТНАЯ (по voice.srt) граница поиска
+    (18.12.2026: слово-привязка реплики должна искаться только в её собственном
+    окне — без before_abs поиск слова, отсутствующего локально, уезжал на сотни
+    секунд вперёд по всему ролику, план висел статично, см. find_start)."""
     info = scene_info(sid)
     _, cues = _load_timing()
     if not cues:
         return default if default is not None else 0.0
     import razbivka
-    t, _ = razbivka.find_start(cues, phrase, info["voice_start"] - 0.2)
+    a = after_abs if after_abs is not None else info["voice_start"] - 0.2
+    t, _ = razbivka.find_start(cues, phrase, a, before=before_abs)
     if t is None:
         return default if default is not None else 0.0
     return t - info["voice_start"] + info["insert"]
