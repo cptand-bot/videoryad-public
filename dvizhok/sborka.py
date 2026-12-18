@@ -21,6 +21,12 @@ import core as C          # noqa: E402
 
 FF = C.ffmpeg()
 
+# ГРОМКОСТЬ ГОЛОСА ПО КАНАЛУ (его прямое слово 18.12.2026, проект ДИПЛОМАТИЯ
+# СИЛЫ: «на канал Дипломатия Силы нужно не 100%, а на 120% громкость голоса»).
+# Множитель на амплитуду (ffmpeg volume=1.2), не дБ — проще мерить на слух.
+VOICE_GAIN = {"ДИПЛОМАТИЯ СИЛЫ": 1.2}
+
+
 # откуда брать звук оригинала для вставок: (файл в большом архиве, секунда)
 # «Эдгар Кейси 2027»: (файл врезки в archiv, секунда, целевая средняя громкость дБ — «без слов» значит тихо)
 # «Эдгар Кейси 2027»: голос Кейси (A.R.E. 2008, фонограф 1934, чтение 442-2) — в хуке 3 с после 1 с тишины
@@ -414,7 +420,13 @@ def main():
     alist = os.path.join(tmp, "alist.txt")
     open(alist, "w", encoding="utf-8").write("".join("file '%s'\n" % p for p in parts))
     audio = os.path.join(tmp, "audio.wav")
-    run([FF, "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", alist, "-c", "copy", audio])
+    _channel = json.load(open(os.path.join(HERE, "proekt.json"), encoding="utf-8")).get("channel")
+    _gain = VOICE_GAIN.get(_channel, 1.0)
+    if _gain != 1.0:
+        run([FF, "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", alist,
+             "-af", "volume=%.3f" % _gain, "-c:a", "pcm_s16le", audio])
+    else:
+        run([FF, "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", alist, "-c", "copy", audio])
     # 3. субтитры — СНЯТЫ его решением 19.11 (журнал п.43); вернуть: KINO_SUBS=1
     vf = []
     # ДВИЖОК: субтитры канала (captions.ass из проекта news-video, стиль по палитре канала) — KINO_ASS=<файл>;
