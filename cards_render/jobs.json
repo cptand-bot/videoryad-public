@@ -1,0 +1,24 @@
+[
+ {
+  "scene": 38,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.1,
+  "anim": 9.1,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "card_038.jpg",
+   "rows": [
+    "Закручивание гаек с бронированием"
+   ],
+   "caption": "Именно ради этого и закручивают гайки с бронированием",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.1,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
