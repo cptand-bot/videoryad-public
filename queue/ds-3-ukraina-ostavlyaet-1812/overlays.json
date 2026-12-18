@@ -1,0 +1,46 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "БУХГАЛТЕРИЯ ВОЙНЫ",
+      "at": 1.0,
+      "sound": "whoosh"
+    }
+  },
+  "19": {
+    "text": {
+      "words": "РАЗВЕДГРУППА",
+      "color": "orange",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "43": {
+    "text": {
+      "words": "ПРОЛОМ 2,5 МЕТРА",
+      "color": "green",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "51": {
+    "text": {
+      "words": "ПУТИН И ДОНБАСС",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
