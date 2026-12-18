@@ -480,11 +480,20 @@ fetch)
     # узнавала о старом коде на трубе ПОСРЕДИ ролика. Теперь труба либо
     # совпадает с боевым кодом, либо её догоняет раскатка — автоматически.
     if [ "${VIDEORYAD_NO_SVERKA:-0}" != "1" ]; then
-        if ! python3 "$SK/cloud/scripts/sverka_celey.py" --cel "$PIPE" >/tmp/sverka-$PIPE.txt 2>&1; then
+        # `cloud/scripts/` НАРОЧНО НЕ ЕДЕТ В `assembler/` (см. докстринг
+        # sverka_celey.py) — если ЭТА копия faza.sh запущена изнутри клона
+        # трубы (`assembler/template/faza.sh`, тоже боевой файл и тоже едет
+        # туда — см. тот же приём у notify.sh ниже по файлу), `$SK` укажет
+        # на `assembler/`, и `$SK/cloud/scripts/sverka_celey.py` не найдётся
+        # физически. Берём канонический путь, если рядом с исполняемым
+        # файлом его нет (живой случай 18.12.2026, usuario-c2).
+        _sverka="$SK/cloud/scripts/sverka_celey.py"
+        [ -f "$_sverka" ] || _sverka="$HOME/.claude/skills/news-video/cloud/scripts/sverka_celey.py"
+        if ! python3 "$_sverka" --cel "$PIPE" >/tmp/sverka-$PIPE.txt 2>&1; then
             echo "[СМОТРИ] труба $PIPE отстала от боевого кода — догоняю раскаткой:"
             sed -n '1,8p' /tmp/sverka-$PIPE.txt | sed 's/^/         /'
             bash "$SK/cloud/va.sh" "$PIPE" bash "$SK/cloud/sync_assembler.sh" 2>&1 | tail -2 | sed 's/^/         /'
-            if ! python3 "$SK/cloud/scripts/sverka_celey.py" --cel "$PIPE" >/tmp/sverka-$PIPE.txt 2>&1; then
+            if ! python3 "$_sverka" --cel "$PIPE" >/tmp/sverka-$PIPE.txt 2>&1; then
                 echo "ОШИБКА: труба $PIPE ВСЁ ЕЩЁ отстала от боевого кода — фетч не отправляю, иначе ролик соберётся старым кодом:"
                 sed -n '1,10p' /tmp/sverka-$PIPE.txt | sed 's/^/         /'
                 echo "         скажи координатору; обойти можно только VIDEORYAD_NO_SVERKA=1 и только по его слову"

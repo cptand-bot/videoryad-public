@@ -27,6 +27,29 @@ export VIDEORYAD_ACCOUNT="$ACC"
 CLONE="$CLOUD_REPO_DIR"; DV="$CLONE/dvizhok"
 REPO="$(echo "$CLOUD_REPO_URL" | sed -E 's#^https://github.com/([^/]+/[^/.]+)(\.git)?$#\1#')"
 VA="$SK/cloud/va.sh"; NAME="$(basename "$PROJ")"; OUT="$PROJ-dvizhok"; mkdir -p "$OUT"
+
+# ТРУБА СВЕРЯЕТСЯ С PROEKT.JSON, НЕ ПРИНИМАЕТСЯ НА СЛОВО (18.12.2026, живой
+# случай usuario-58: делегировала `render` агенту mehanika без явного
+# `export VIDEORYAD_ACCOUNT=<труба>` в самой команде — агент сам подставил
+# ПОСТОРОННИЙ аккаунт, рендер ушёл в ЧУЖОЙ репозиторий молча (`ACC` было
+# НЕПУСТЫМ, просто неверным — проверка `:?` выше такое не ловит), и отчёт
+# «ошибок 0» выглядел убедительно; поймала только сверкой run id руками.
+# `dvizhok/proekt.json` пишет САМА `podgotovka` для ЭТОГО проекта — если
+# труба, которую ты сейчас назвал в VIDEORYAD_ACCOUNT, уже занята ЧУЖИМ
+# proekt.json, это и есть точный признак подмены, без всякого gh run list.
+if [ "$CMD" != "podgotovka" ] && [ -f "$DV/proekt.json" ]; then
+    _CHEY="$(python3 -c "import json,sys
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+print(d.get('name',''))" "$DV/proekt.json" 2>/dev/null)"
+    _GOL_SVOY="${NAME%-cloud}"; _GOL_CHUZHOY="${_CHEY%-cloud}"
+    if [ -n "$_CHEY" ] && [ "$_GOL_CHUZHOY" != "$_GOL_SVOY" ]; then
+        echo "ОТКАЗ: труба '$ACC' сейчас числится за ДРУГИМ проектом ('$_CHEY' в $DV/proekt.json)," >&2
+        echo "       а ты просишь '$NAME'. Это не твоя труба — проверь VIDEORYAD_ACCOUNT," >&2
+        echo "       не полагайся на то, что агент/контекст подставит верный сам." >&2
+        exit 1
+    fi
+fi
+
 case "$CMD" in
   podgotovka)
     python3 "$DV/podgotovka.py" "$PROJ" "$@" || exit 1
