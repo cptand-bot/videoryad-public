@@ -11,8 +11,9 @@
     python3 material.py check                   # гейт: 0 — бан пуст и вердикт свежий, 1 — нет (зовёт proverka.py)
 
 Что проверяется: все файлы, на которые ссылаются анкета и реплики ВСТУПЛЕНИЯ (kadry/, dossier/, foto/persony/). Кадры тела
-из kadry/ уже прошли гейты конвейера (selfcheck/deti) в проекте news-video. Вердикт привязан к составу файлов: изменилась
-анкета — лист собирается заново и вердикт нужен новый.
+из kadry/ уже прошли гейты конвейера (selfcheck/deti) в проекте news-video. Бан и вердикт — ПОФАЙЛЬНО, по отпечатку
+содержимого (md5), не по составу всего списка (19.12.2026): правка анкеты, которая добавляет/меняет ОДИН файл, требует
+новой проверки только ЭТОГО файла — старые бан-находки и вердикт по не тронутым файлам остаются в силе.
 """
 import glob
 import hashlib
@@ -99,11 +100,20 @@ def krop_po_ankete():
             cr = s.get("crop")
             if not cr or not s.get("file") or not os.path.exists(apath(s["file"])):
                 continue
-            side, _, pct = cr.partition(":")
-            pct = float(pct or 16) / 100.0
+            side, _, pct_s = cr.partition(":")
+            pct_n = float(pct_s or 16)
+            pct = pct_n / 100.0
             src = apath(s["file"])
             base, ext = os.path.splitext(s["file"])
-            dst_rel = base + "__cut" + ext
+            # ИМЯ КЭША ЗАВИСИТ ОТ ПАРАМЕТРОВ КРОПА, НЕ ТОЛЬКО ОТ ИСХОДНИКА
+            # (17.12.2026, живой случай usuario-d8): раньше `dst_rel` был
+            # всегда `base + "__cut" + ext` вне зависимости от side/pct —
+            # смена side (top→bottom) или pct (20→35) на том же исходнике
+            # находила уже существующий __cut-файл от ПРЕЖНИХ параметров и
+            # тихо отдавала его как есть, не пересчитывая. Теперь side/pct
+            # — часть имени, разные параметры = разные файлы, старый
+            # просто не найдётся и посчитается заново.
+            dst_rel = base + "__cut_%s%g" % (side or "bottom", pct_n) + ext
             dst = apath(dst_rel)
             if not os.path.exists(dst):
                 vf = {"bottom": "crop=iw:ih*(1-%.3f):0:0" % pct, "top": "crop=iw:ih*(1-%.3f):0:ih*%.3f" % (pct, pct),
@@ -233,18 +243,47 @@ def listy(files):
     return len(tiles)
 
 
-def sostav_hash(files):
-    return hashlib.md5("|".join(sorted(f for f, _ in files)).encode()).hexdigest()
+def _otpechatki(files):
+    """{относительный файл: md5 содержимого} — ПО СОДЕРЖИМОМУ, не по составу списка целиком
+    (19.12.2026, его слово, зло: «правка одной сцены/карточки не должна заставлять
+    пересматривать всё с нуля» — живой случай: раньше один общий sostav_hash от СПИСКА ИМЁН
+    менялся при добавлении ХОТЬ ОДНОГО нового файла и сбрасывал бан/вердикт для ВСЕХ файлов
+    разом, включая давно и честно просмотренные без единой правки. Тот же класс бага и то
+    же лекарство, что в kadry_sverka.py этим же вечером — отпечаток по содержимому, храним
+    ПОФАЙЛЬНО, новая/изменённая правка затрагивает только свои файлы, не весь комплект)."""
+    return {f: md5_of(apath(f)) for f, _ in files}
+
+
+def _nuzhno_proverit(files, zapis):
+    """файлы из текущего списка, которых нет в уже записанных отпечатках или чьё содержимое
+    разошлось — то, что РЕАЛЬНО требует новой проверки; остальное уже учтено, второй раз не
+    трогаем."""
+    old = (zapis or {}).get("отпечатки") or {}
+    cur = _otpechatki(files)
+    return {f: h for f, h in cur.items() if old.get(f) != h}
 
 
 def cmd_prepare():
     krop_po_ankete()
     files = spisok_failov()
-    nah, n_md5, n_ph = proverit_bany(files)
+    bp = os.path.join(PR, "ban.json")
+    stary = json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else {}
+    novye = _nuzhno_proverit(files, stary)
+    if novye:
+        nah_novye, n_md5, n_ph = proverit_bany([(f, w) for f, w in files if f in novye])
+    else:
+        nah_novye, n_md5, n_ph = [], 0, 0
     n = listy(files)
-    json.dump({"sostav": sostav_hash(files), "files": [f for f, _ in files], "ban": nah, "ts": time.strftime("%Y-%m-%d %H:%M")},
-              open(os.path.join(PR, "ban.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("материал: файлов %d · кадров на листе %d · бан-лист md5 %d · отпечатков %d" % (len(files), n, n_md5, n_ph))
+    # сливаем: старые находки по файлам, которые остались в текущем списке и не менялись,
+    # + свежие находки только по новым/изменившимся
+    cur_files = {f for f, _ in files}
+    nah_stary = [rec for rec in (stary.get("ban") or []) if rec[0] in cur_files and rec[0] not in novye]
+    nah = nah_stary + nah_novye
+    json.dump({"отпечатки": _otpechatki(files), "files": [f for f, _ in files], "ban": nah,
+               "ts": time.strftime("%Y-%m-%d %H:%M")},
+              open(bp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("материал: файлов %d (новых/изменившихся %d) · кадров на листе %d · бан-лист md5 %d · отпечатков %d"
+          % (len(files), len(novye), n, n_md5, n_ph))
     for rel, who, why in nah:
         print("ОШИБКА · %s (%s): %s" % (rel, who, why))
     print("ЛИСТЫ: %s (весь кадр: дети/площадки, клейма, чужая графика) и %s (нижняя полоса: бегущие строки, логотипы)"
@@ -261,9 +300,17 @@ def cmd_verdikt(args):
     elif "--vse-chisto" not in args:
         print("нужно --vse-chisto или --bad \"файл,файл\"")
         return 1
-    json.dump({"sostav": sostav_hash(files), "bad": bad, "ts": time.strftime("%Y-%m-%d %H:%M")},
-              open(os.path.join(PR, "verdikt.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("вердикт записан: %s" % ("чисто" if not bad else "брак: " + ", ".join(bad)))
+    vp = os.path.join(PR, "verdikt.json")
+    stary = json.load(open(vp, encoding="utf-8")) if os.path.exists(vp) else {}
+    cur_files = {f for f, _ in files}
+    # старый брак остаётся в силе для файлов, которые всё ещё в списке и не менялись;
+    # для новых/изменившихся — то, что сказали СЕЙЧАС (bad из аргументов)
+    novye = _nuzhno_proverit(files, stary)
+    bad_stary = [b for b in (stary.get("bad") or []) if b in cur_files and b not in novye]
+    bad_all = sorted(set(bad_stary) | set(bad))
+    json.dump({"отпечатки": _otpechatki(files), "bad": bad_all, "ts": time.strftime("%Y-%m-%d %H:%M")},
+              open(vp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("вердикт записан: %s" % ("чисто" if not bad_all else "брак: " + ", ".join(bad_all)))
     return 0
 
 
@@ -271,18 +318,19 @@ def check():
     """→ (ошибки[], заметки[]) для proverka.py"""
     err, note = [], []
     files = spisok_failov()
-    sh = sostav_hash(files)
     bp = os.path.join(PR, "ban.json")
     vp = os.path.join(PR, "verdikt.json")
-    if not os.path.exists(bp) or json.load(open(bp, encoding="utf-8")).get("sostav") != sh:
-        err.append("материал не проверен на баны (или состав файлов изменился) → python3 material.py prepare")
+    ban_zapis = json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else {}
+    if _nuzhno_proverit(files, ban_zapis):
+        err.append("материал не проверен на баны (есть новые/изменившиеся файлы) → python3 material.py prepare")
     else:
-        for rel, who, why in json.load(open(bp, encoding="utf-8")).get("ban", []):
+        for rel, who, why in ban_zapis.get("ban", []):
             err.append("%s (%s): %s → замени файл в анкете" % (rel, who, why))
-    if not os.path.exists(vp) or json.load(open(vp, encoding="utf-8")).get("sostav") != sh:
+    ver_zapis = json.load(open(vp, encoding="utf-8")) if os.path.exists(vp) else {}
+    if _nuzhno_proverit(files, ver_zapis):
         err.append("лист материала не осмотрен (дети/площадки, клейма, чужие плашки) → листы в .proverka/, затем material.py verdikt")
     else:
-        for b in json.load(open(vp, encoding="utf-8")).get("bad", []):
+        for b in ver_zapis.get("bad", []):
             if any(b == f for f, _ in files):
                 err.append("файл %s помечен браком на осмотре, но ещё стоит в анкете → замени" % b)
     return err, note
