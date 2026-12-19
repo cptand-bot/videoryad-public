@@ -2135,7 +2135,11 @@ def card_html(s, t, live, images_dir, needs=None, overlays=None, sfx=None, ticke
     _txt_on0 = bool(str(_tw0.get("words") or _tw0.get("text") or "").strip())
     _photo_on0 = bool(ov_cur.get("photo")) or (bool(ov_cur) and not _txt_on0)
     ov_add_btn = (f'<button id="ovadd{sid}" onclick="ovAdd({sid},{d:.1f})"'
-                  f'{"" if (live and not _photo_on0) else " hidden"}>➕ всплывашка</button>'
+                  # фото/видео-всплывашки запрещены (его слово, месяц назад) —
+                  # кнопка скрыта ВСЕГДА, не по условию "уже есть всплывашка"
+                  # (19.12.2026, живой случай: кнопка оставалась активной,
+                  # потому что условие проверяло только это)
+                  f' hidden>➕ всплывашка</button>'
                   f'<button id="txtadd{sid}" onclick="txtAdd({sid})"'
                   f'{"" if (live and not _txt_on0) else " hidden"}>➕ текст</button>'
                   ) if live else ""
@@ -2510,7 +2514,7 @@ def build_page(scenes, project, live, images_dir):
             pv = (f'<button class="pvbtn" id="pvbtn{sid}" onclick="previewScene({sid},event)" '
                   f'title="собрать и посмотреть этот кусок как в финале">▶ превью</button>'
                   ) if live else ""
-            ovadd = (f'<button id="ovadd{sid}" onclick="ovAdd({sid},{d:.1f})">➕ всплывашка</button>'
+            ovadd = (f'<button id="ovadd{sid}" onclick="ovAdd({sid},{d:.1f})" hidden>➕ всплывашка</button>'
                      f'<button id="txtadd{sid}" onclick="txtAdd({sid})">➕ текст</button>') if live else ""
             search = (f'<div class="ovrow ovfind imgfind">'
                       f'<input type="text" id="imgq{sid}" placeholder="найти кадр в интернете — ключевые слова" '
