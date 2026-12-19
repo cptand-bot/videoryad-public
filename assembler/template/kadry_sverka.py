@@ -48,6 +48,7 @@ perevod-vret-kak-sivyy-merin-1112): сцена с запросом «Путин 
 """
 import argparse
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -74,9 +75,20 @@ def _файл_сцены(проект, sid):
 
 
 def _отпечаток(path):
+    # ПО СОДЕРЖИМОМУ (md5), А НЕ mtime+размер (19.12.2026, его слово — живой
+    # случай сразу на трёх темах: fetch перезаписывает ВСЕ файлы images/ при
+    # каждом новом фетче, даже те, что по содержимому не менялись, а mtime у
+    # перезаписанного файла всегда новый — отпечаток расходился у ВСЕХ сцен
+    # разом, и --status требовал полную пересверку всего комплекта вместо
+    # только реально подменённых кадров. Тот же приём, что уже доверен в
+    # cloud/ship.sh для .fetch_md5.json — отпечаток по содержимому не меняется
+    # от простого перекопирования тех же байт.
     try:
-        st = os.stat(path)
-        return "%d:%d" % (int(st.st_mtime), st.st_size)
+        h = hashlib.md5()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
     except OSError:
         return None
 

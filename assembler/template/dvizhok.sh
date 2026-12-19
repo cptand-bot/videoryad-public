@@ -222,5 +222,10 @@ PY
     # notify.sh-вызова вдобавок глушил любой его отказ молча).
     bash "$SK/cloud/dd_na_d.sh" "$F" "$OUTF" \
         "Видеоряд доставлен" "$(basename "$PROJ"): вступление на D: $OUTF" || exit 1;;
-  *) echo "podgotovka | material | deti | proverka | proba | render | odobreno | sdat"; exit 1;;
+  archiv)
+    # ТОЧЕЧНОЕ ДОБАВЛЕНИЕ В АРХИВ, БЕЗ ПОЛНОГО podgotovka ЗАНОВО (19.12.2026,
+    # его слово — живой случай usuario-ae: карточка §14/восстановленный файл
+    # стоили полного цикла podgotovka, хотя proekt.json/anketa.json уже готовы).
+    python3 "$DV/archiv_dobavit.py" "$DV" "$@";;
+  *) echo "podgotovka | material | deti | proverka | proba | render | odobreno | sdat | archiv <файл> [--kak kadry|kartochki|dossier|persony/<Фамилия>]"; exit 1;;
 esac
