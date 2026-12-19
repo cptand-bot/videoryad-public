@@ -1,0 +1,83 @@
+{
+ "anchor": "top",
+ "1": {
+  "text": {
+   "words": "ПУТИН И ЛУКА",
+   "sub": "первая реакция на НАТО",
+   "style": "mask_plate",
+   "pos": "ml",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "9": {
+  "text": {
+   "words": "СЕВЕР ОБЪЕДИНЯЕТСЯ",
+   "sub": "ВВС четырёх стран",
+   "style": "mask_plate",
+   "pos": "tl",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "26": {
+  "text": {
+   "words": "ПОЛЬША ГОТОВИТСЯ",
+   "sub": "сто миллиардов злотых на убежища",
+   "style": "mask_plate",
+   "pos": "ml",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "36": {
+  "text": {
+   "words": "ГЕРМАНИЯ В КИЕВЕ",
+   "sub": "военные атташе",
+   "style": "mask_plate",
+   "pos": "bl",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "41": {
+  "text": {
+   "words": "ПАКТ С ЕС",
+   "sub": "Брюссель, 17 декабря",
+   "style": "mask_plate",
+   "pos": "tl",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "48": {
+  "text": {
+   "words": "РОССИЯ ГОТОВИТСЯ",
+   "sub": "коллегия Минобороны",
+   "style": "mask_plate",
+   "pos": "ml",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "53": {
+  "text": {
+   "words": "КАЛИНИНГРАД",
+   "sub": "второй фронт?",
+   "style": "mask_plate",
+   "pos": "bl",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ },
+ "60": {
+  "text": {
+   "words": "ОТВЕТ МОСКВЫ",
+   "sub": "Сармат и Ярс",
+   "style": "mask_plate",
+   "pos": "tl",
+   "at": 0.5,
+   "sound": "whoosh"
+  }
+ }
+}
