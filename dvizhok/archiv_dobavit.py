@@ -5,7 +5,7 @@
 восстановленный после раскатки файл стоили ПОЛНОГО цикла podgotovka заново, хотя сцены,
 proekt.json и anketa.json уже собраны и трогать их не нужно).
 
-    python3 archiv_dobavit.py <dvizhok-папка> <файл> [--kak kadry|dossier|persony/<Фамилия>]
+    python3 archiv_dobavit.py <dvizhok-папка> <файл> [--kak kadry|kartochki|dossier|persony/<Фамилия>]
 
 По умолчанию кладёт в archiv/kadry/ под исходным именем файла (не перезаписывает, если уже
 есть файл того же размера). Пересобирает media.tgz ЦЕЛИКОМ из уже лежащего archiv/+golos+
