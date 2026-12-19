@@ -45,6 +45,42 @@ PRIORITET_VIDY = {
 PRIORITET_PODSTROKI = ("shard",)
 
 
+def _slova_podskazka(S, r):
+    """слова ЭТОЙ реплики → секунда по voice.srt, и готовый набор под лимит ≤4с — считается на
+    месте, без рендера (19.12.2026, его слово: вместо перебора слов кругами проб в облако —
+    посчитать текст заранее, бесплатно и мгновенно). Заменяет ручной перебор кандидатов тем же
+    S.slovo_t, которым рендерит сам движок — не гадание, а точный ответ с первого раза."""
+    dur = float(r["duration_sec"])
+    seen, cand = set(), []
+    for w in re.findall(r"[А-Яа-яЁё]{4,}", r.get("text", "")):
+        wl = w.lower()
+        if wl in seen:
+            continue
+        seen.add(wl)
+        t = S.slovo_t(r, w)
+        if t is not None:
+            cand.append((round(t, 1), w))
+    if not cand:
+        return "  слова этой реплики не нашлись в voice.srt ни одно — проверь, тот ли voice.srt/golos лежит в dvizhok/"
+    cand.sort()
+    lines = ["  слова этой реплики по месту в voice.srt (секунда внутри реплики):"]
+    lines += ["    %.1fс — %s" % (t, w) for t, w in cand]
+    pick, last = [], 0.0
+    for t, w in cand:
+        if 1.0 <= t - last <= 4.0:
+            pick.append((t, w))
+            last = t
+    if dur - last > 4.0:
+        lines.append("  ВНИМАНИЕ: даже лучший набор оставляет хвост %.1fс без слова-привязки — "
+                      "нужно слово ближе к концу реплики, которого нет в списке выше" % (dur - last))
+    if pick:
+        lines.append("  предлагаемый порядок под лимит ≤4с (первому — всегда 0.0): " +
+                      ", ".join("%s(%.1fс)" % (w, t) for t, w in pick))
+    else:
+        lines.append("  готового набора под лимит ≤4с нет — слов с нужным разбросом по времени в этой реплике не нашлось")
+    return "\n".join(lines)
+
+
 def err(r, msg, fix):
     ERR.append("ОШИБКА · реплика %s: %s\n      → %s" % (r, msg, fix))
 
@@ -123,7 +159,7 @@ def main():
                         % gap,
                         "слово-привязка одного из sushchestvitelnye не найдено ВНУТРИ этой реплики (чужой/устаревший voice.srt "
                         "или опечатка слова) — план уехал/слился; проверь slovo ТОЧНО по voice.srt и что voice.srt/golos "
-                        "действительно от ЭТОЙ темы, не чужой из общей папки dvizhok/")
+                        "действительно от ЭТОЙ темы, не чужой из общей папки dvizhok/\n" + _slova_podskazka(S, r))
             except Exception as e:
                 warn(rid, "не удалось промерить фактическую плотность (%s)" % e, "сообщи координатору — возможно, сломан материал/анкета реплики")
         for s in a["sushchestvitelnye"]:
