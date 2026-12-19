@@ -156,6 +156,15 @@
      "slovo": "Путин",
      "tip": "person",
      "kto": "Путин"
+    },
+    {
+     "slovo": "не хочет",
+     "tip": "time",
+     "vid": "shkala",
+     "marks": [
+      "СЕЙЧАС",
+      "?"
+     ]
     }
    ],
    "udar": {

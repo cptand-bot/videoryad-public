@@ -66,49 +66,21 @@
    "para": 4,
    "insert": 0.0,
    "voice_start": 42.5,
-   "voice_end": 50.3,
+   "voice_end": 76.4,
    "film_start": 42.5,
-   "film_end": 50.3,
-   "dur": 7.8,
+   "film_end": 76.4,
+   "dur": 33.9,
    "first": "Что какой нибудь инцидент запу",
    "repliki": [
-    5
+    5,
+    6,
+    7
    ]
   },
   {
    "id": "06",
    "part": "01",
    "para": 5,
-   "insert": 0.0,
-   "voice_start": 50.3,
-   "voice_end": 64.8,
-   "film_start": 50.3,
-   "film_end": 64.8,
-   "dur": 14.5,
-   "first": "Ещё недавно стратегическое пор",
-   "repliki": [
-    6
-   ]
-  },
-  {
-   "id": "07",
-   "part": "01",
-   "para": 6,
-   "insert": 0.0,
-   "voice_start": 64.8,
-   "voice_end": 76.4,
-   "film_start": 64.8,
-   "film_end": 76.4,
-   "dur": 11.6,
-   "first": "Подписывайтесь на канал, будем",
-   "repliki": [
-    7
-   ]
-  },
-  {
-   "id": "08",
-   "part": "01",
-   "para": 7,
    "insert": 0.0,
    "voice_start": 76.4,
    "voice_end": 111.4,
@@ -123,9 +95,9 @@
    ]
   },
   {
-   "id": "09",
+   "id": "07",
    "part": "01",
-   "para": 8,
+   "para": 6,
    "insert": 0.0,
    "voice_start": 111.4,
    "voice_end": 144.1,
@@ -140,9 +112,9 @@
    ]
   },
   {
-   "id": "10",
+   "id": "08",
    "part": "01",
-   "para": 9,
+   "para": 7,
    "insert": 0.0,
    "voice_start": 144.1,
    "voice_end": 163.2,
@@ -156,9 +128,9 @@
    ]
   },
   {
-   "id": "11",
+   "id": "09",
    "part": "01",
-   "para": 10,
+   "para": 8,
    "insert": 0.0,
    "voice_start": 163.2,
    "voice_end": 198.6,
@@ -173,9 +145,9 @@
    ]
   },
   {
-   "id": "12",
+   "id": "10",
    "part": "01",
-   "para": 11,
+   "para": 9,
    "insert": 0.0,
    "voice_start": 198.6,
    "voice_end": 228.8,
@@ -190,9 +162,9 @@
    ]
   },
   {
-   "id": "13",
+   "id": "11",
    "part": "01",
-   "para": 12,
+   "para": 10,
    "insert": 0.0,
    "voice_start": 228.8,
    "voice_end": 264.0,
@@ -207,9 +179,9 @@
    ]
   },
   {
-   "id": "14",
+   "id": "12",
    "part": "01",
-   "para": 13,
+   "para": 11,
    "insert": 0.0,
    "voice_start": 264.0,
    "voice_end": 288.6,
@@ -223,9 +195,9 @@
    ]
   },
   {
-   "id": "15",
+   "id": "13",
    "part": "01",
-   "para": 14,
+   "para": 12,
    "insert": 0.0,
    "voice_start": 288.6,
    "voice_end": 314.6,
@@ -239,9 +211,9 @@
    ]
   },
   {
-   "id": "16",
+   "id": "14",
    "part": "01",
-   "para": 15,
+   "para": 13,
    "insert": 0.0,
    "voice_start": 314.6,
    "voice_end": 336.3,
@@ -255,9 +227,9 @@
    ]
   },
   {
-   "id": "17",
+   "id": "15",
    "part": "01",
-   "para": 16,
+   "para": 14,
    "insert": 0.0,
    "voice_start": 336.3,
    "voice_end": 362.5,
@@ -271,9 +243,9 @@
    ]
   },
   {
-   "id": "18",
+   "id": "16",
    "part": "01",
-   "para": 17,
+   "para": 15,
    "insert": 0.0,
    "voice_start": 362.5,
    "voice_end": 386.3,
@@ -287,9 +259,9 @@
    ]
   },
   {
-   "id": "19",
+   "id": "17",
    "part": "01",
-   "para": 18,
+   "para": 16,
    "insert": 0.0,
    "voice_start": 386.3,
    "voice_end": 422.0,
@@ -304,9 +276,9 @@
    ]
   },
   {
-   "id": "20",
+   "id": "18",
    "part": "01",
-   "para": 19,
+   "para": 17,
    "insert": 0.0,
    "voice_start": 422.0,
    "voice_end": 453.7,
@@ -321,9 +293,9 @@
    ]
   },
   {
-   "id": "21",
+   "id": "19",
    "part": "01",
-   "para": 20,
+   "para": 18,
    "insert": 0.0,
    "voice_start": 453.7,
    "voice_end": 478.5,
@@ -337,9 +309,9 @@
    ]
   },
   {
-   "id": "22",
+   "id": "20",
    "part": "01",
-   "para": 21,
+   "para": 19,
    "insert": 0.0,
    "voice_start": 478.5,
    "voice_end": 504.4,
@@ -353,9 +325,9 @@
    ]
   },
   {
-   "id": "23",
+   "id": "21",
    "part": "01",
-   "para": 22,
+   "para": 20,
    "insert": 0.0,
    "voice_start": 504.4,
    "voice_end": 539.1,
@@ -370,9 +342,9 @@
    ]
   },
   {
-   "id": "24",
+   "id": "22",
    "part": "01",
-   "para": 23,
+   "para": 21,
    "insert": 0.0,
    "voice_start": 539.1,
    "voice_end": 565.4,
@@ -386,9 +358,9 @@
    ]
   },
   {
-   "id": "25",
+   "id": "23",
    "part": "01",
-   "para": 24,
+   "para": 22,
    "insert": 0.0,
    "voice_start": 565.4,
    "voice_end": 597.8,
@@ -403,9 +375,9 @@
    ]
   },
   {
-   "id": "26",
+   "id": "24",
    "part": "01",
-   "para": 25,
+   "para": 23,
    "insert": 0.0,
    "voice_start": 597.8,
    "voice_end": 629.8,
@@ -420,9 +392,9 @@
    ]
   },
   {
-   "id": "27",
+   "id": "25",
    "part": "01",
-   "para": 26,
+   "para": 24,
    "insert": 0.0,
    "voice_start": 629.8,
    "voice_end": 663.4,
@@ -437,9 +409,9 @@
    ]
   },
   {
-   "id": "28",
+   "id": "26",
    "part": "01",
-   "para": 27,
+   "para": 25,
    "insert": 0.0,
    "voice_start": 663.4,
    "voice_end": 691.9,
@@ -453,9 +425,9 @@
    ]
   },
   {
-   "id": "29",
+   "id": "27",
    "part": "01",
-   "para": 28,
+   "para": 26,
    "insert": 0.0,
    "voice_start": 691.9,
    "voice_end": 725.7,
@@ -470,9 +442,9 @@
    ]
   },
   {
-   "id": "30",
+   "id": "28",
    "part": "01",
-   "para": 29,
+   "para": 27,
    "insert": 0.0,
    "voice_start": 725.7,
    "voice_end": 761.3,
@@ -487,9 +459,9 @@
    ]
   },
   {
-   "id": "31",
+   "id": "29",
    "part": "01",
-   "para": 30,
+   "para": 28,
    "insert": 0.0,
    "voice_start": 761.3,
    "voice_end": 773.85,
