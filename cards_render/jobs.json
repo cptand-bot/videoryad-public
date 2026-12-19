@@ -1,0 +1,29 @@
+[
+ {
+  "scene": 6,
+  "view": "charts.map_dist",
+  "card_view": "map_dist",
+  "dur": 14.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Москва",
+     "lat": 55.75,
+     "lon": 37.62,
+     "accent": false
+    },
+    {
+     "label": "Брюссель",
+     "lat": 50.85,
+     "lon": 4.35,
+     "accent": false
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
