@@ -44,6 +44,22 @@ images_dir = _pos[1] if len(_pos) > 1 else "images"
 out_dir = _out_key or (_pos[2] if len(_pos) > 2 else os.path.join(
     os.path.dirname(os.path.abspath(scenes_path)) or ".", "thumbs"))
 ONLY = _only
+# ЗАЩИТА: НЕ ПИСАТЬ ЛИСТЫ ВНУТРЬ ОБЩЕЙ ПАПКИ СКИЛЛА (19.12.2026, живой случай
+# дважды за день: subagent звал скрипт без scenes.json рядом/без cd в папку
+# проекта, scenes_path молча резолвился в template/*.scenes.json ЭТОГО
+# скилла — thumbs/ уезжал в ~/.claude/skills/news-video/template/thumbs/ и
+# блокировал раскатку всем шести трубам ("файлов нет в манифесте"). Старый
+# фикс 13.11 (папка рядом со scenes_path, не с cwd) не спасает именно этот
+# случай — сам scenes_path уже внутри скилла. Отказ открыт: не нашли явного
+# пути — редирект в /tmp, не молчаливая запись в боевую папку.
+_SKILL_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if os.path.abspath(out_dir).startswith(_SKILL_ROOT + os.sep) and "/dvizhok" not in os.path.abspath(out_dir):
+    import tempfile
+    _safe = os.path.join(tempfile.gettempdir(), "contact_sheet_thumbs")
+    print("ЗАЩИТА ПУТЕЙ: %s — внутри общей папки скилла, не боевая папка темы. "
+          "Пишу вместо этого в %s — дай --out <папка проекта> явно в следующий раз."
+          % (out_dir, _safe), file=sys.stderr)
+    out_dir = _safe
 os.makedirs(out_dir, exist_ok=True)
 
 TW, TH, COLS, PER = 300, 205, 5, 20   # 2026-10-12: было 380x260 — ужато на 21% по стороне (-38% площади, -38% токенов на лист). Номер сцены и явный брак читаются так же; мелкие детали всё равно смотрят в полном файле.

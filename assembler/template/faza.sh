@@ -764,23 +764,16 @@ print(1 if any(str(s.get('source','')) == 'local_donor' for s in sc) else 0)
     # ТЕМА С ДВИЖКОМ ПЕРВОЙ МИНУТЫ — БЕЗ СКЛЕЙКИ НЕ СДАЁМ МОЛЧА (16.12.2026,
     # ДВИЖОК-ИНСТРУКЦИЯ.md §9 «МИНА»: этот же шаг сам доставляет тело на D: и
     # сам метит «сдано», хотя первой минуты в файле нет — живой случай трижды
-    # за один день, 17-12, ДС-1/5МИНУТ-2/5МИНУТ-3). Тема опознаётся по
-    # dvizhok/proekt.json на ТРУБЕ ($PIPE), поле name совпадает с именем
-    # очереди; готовая склейка — по метке .dvizhok_sklejka_gotovo рядом с
-    # проектом (её пишет template/dvizhok_sklejka.sh).
-    _DV_PROEKT="$HOME/projects/videoryad-cloud-$PIPE/dvizhok/proekt.json"
-    _DV_TEMA=0
-    if [ -f "$_DV_PROEKT" ]; then
-        _DV_TEMA="$(python3 -c "
-import json
-try:
-    d = json.load(open('$_DV_PROEKT', encoding='utf-8'))
-    print(1 if d.get('name') == '$QNAME' else 0)
-except Exception:
-    print(0)
-" 2>/dev/null || echo 0)"
-    fi
-    if [ "$_DV_TEMA" = "1" ] && [ ! -f "$PROJ/.dvizhok_sklejka_gotovo" ] \
+    # за один день, 17-12, ДС-1/5МИНУТ-2/5МИНУТ-3; ЧЕТВЁРТЫЙ раз 19.12,
+    # ДС-Путин-ЛУКА — сдала ДВА отдельных файла, его слово «преступление»).
+    # БЫЛО: тема опознавалась по dvizhok/proekt.json НА ТРУБЕ (общий, мутирует
+    # при каждой раскатке/сбросе другой темой на той же трубе — его же сброс
+    # «name» на чужую тему в этот самый день СНЯЛ гейт молча, потому что имя
+    # перестало совпадать). СТАЛО: опознаём по `.pervaya_minuta_rezhim` —
+    # стабильной метке В ПАПКЕ ПРОЕКТА, которую `faza.sh start/tema` пишут
+    # САМИ один раз при создании темы и которую ничья чужая раскатка не
+    # трогает (не на трубе, не мутирует).
+    if [ -f "$PROJ/.pervaya_minuta_rezhim" ] && [ ! -f "$PROJ/.dvizhok_sklejka_gotovo" ] \
        && [ "${VIDEORYAD_SDACHA_BEZ_DVIZHKA:-0}" != "1" ]; then
         echo "ОТКАЗ: у темы «$QNAME» есть движок первой минуты (dvizhok/proekt.json),"
         echo "        а склейки ещё не было (.dvizhok_sklejka_gotovo нет в $PROJ)."
