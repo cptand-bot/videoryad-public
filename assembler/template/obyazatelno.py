@@ -1958,6 +1958,15 @@ def _melkiy_ne_ispolzovan(scenes_path):
                     and str(s.get("source", "")) in ("card:video_okno", "card:video_okno_dannye")])
     if _сколько >= _нужно:
         return []
+    # ПРОПУСК ЧЕРЕЗ propuski.json — ЭТОТ ГЕЙТ ЕГО НЕ ПОДДЕРЖИВАЛ ВООБЩЕ
+    # (19.12.2026, живой случай usuario-ac: 7 из 9 вложений темы — чужие
+    # вотермарки на весь кадр, честно чистых меньше нужного, обхода не было
+    # ни одного — ни руками, ни флагом). Тот же паттерн, что у всех
+    # остальных «обязательных» проверок в этом файле: пропуск только с
+    # VIDEORYAD_PROPUSKI_OK=1 И внятной причиной (≥10 символов) в
+    # propuski.json под ключом "georadar_melkiy".
+    if _причина_пропуска(scenes_path, "georadar_melkiy"):
+        return []
     return ["МЕЛКИЙ МАТЕРИАЛ ГЕОРАДАРА (%d вложений, нужно сцен card:video_okno/"
             "video_okno_dannye хотя бы %d, стоит %d) — НЕ ВЕСЬ ИСПОЛЬЗОВАН. "
             "`dossier_otbor.py tg.json` печатает готовые команды на каждое "

@@ -773,6 +773,20 @@ print(1 if any(str(s.get('source','')) == 'local_donor' for s in sc) else 0)
     # стабильной метке В ПАПКЕ ПРОЕКТА, которую `faza.sh start/tema` пишут
     # САМИ один раз при создании темы и которую ничья чужая раскатка не
     # трогает (не на трубе, не мутирует).
+    # СКЛЕЙКА (dvizhok_sklejka.sh) МОЖЕТ ПОЛОЖИТЬ МЕТКУ И ГОТОВЫЙ ФАЙЛ В
+    # "<проект>-cloud", А СДАЧА ИЩЕТ ТОЛЬКО В ОБЫЧНОЙ ПАПКЕ (19.12.2026, тот
+    # же класс бага, что уже чинили для .utverzhdeno.json выше в этой же
+    # фазе — пара папок обычная/-cloud, см. obyazatelno.py:_пары_папок()).
+    # Живой случай usuario-ac: отказ «склейки не было» на уже реально
+    # склеенном ролике, метку копировала руками.
+    if [ ! -f "$PROJ/.dvizhok_sklejka_gotovo" ]; then
+        _SKL_OTHER="$PWD-cloud"
+        [[ "$PWD" == *-cloud ]] && _SKL_OTHER="${PWD%-cloud}"
+        if [ -f "$_SKL_OTHER/.dvizhok_sklejka_gotovo" ]; then
+            cp "$_SKL_OTHER/.dvizhok_sklejka_gotovo" "$PROJ/.dvizhok_sklejka_gotovo"
+            echo "[ОК]    .dvizhok_sklejka_gotovo найден в $_SKL_OTHER, скопирован сюда"
+        fi
+    fi
     if [ -f "$PROJ/.pervaya_minuta_rezhim" ] && [ ! -f "$PROJ/.dvizhok_sklejka_gotovo" ] \
        && [ "${VIDEORYAD_SDACHA_BEZ_DVIZHKA:-0}" != "1" ]; then
         echo "ОТКАЗ: у темы «$QNAME» есть движок первой минуты (dvizhok/proekt.json),"
