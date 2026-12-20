@@ -1,0 +1,19 @@
+[
+ {
+  "scene": 910,
+  "view": "note_typed",
+  "card_view": "note_typed",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "channel": "",
+   "dur": 3.0,
+   "text": "Владимир Александрович объясняет, почему это будет выигрыш",
+   "author": "из обращения",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
