@@ -58,3 +58,5 @@ assembler/cloud/va.sh
 *.bak
 *.bak-*
 __pycache__/
+dvizhok/media.tgz
+dvizhok/archiv/

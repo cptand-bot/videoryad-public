@@ -1,0 +1,475 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 9.64,
+   "film_start": 0.0,
+   "film_end": 9.64,
+   "dur": 9.64,
+   "first": "У Зеленского, похоже, появилис",
+   "repliki": [
+    1
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 9.64,
+   "voice_end": 21.321,
+   "film_start": 9.64,
+   "film_end": 21.321,
+   "dur": 11.681,
+   "first": "раньше за такие разговоры в Ки",
+   "repliki": [
+    2
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 21.32,
+   "voice_end": 31.319,
+   "film_start": 21.32,
+   "film_end": 31.319,
+   "dur": 9.999,
+   "first": "Зеленский готов встретиться с ",
+   "repliki": [
+    3
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 31.32,
+   "voice_end": 41.0,
+   "film_start": 31.32,
+   "film_end": 41.0,
+   "dur": 9.68,
+   "first": "назвал окончанием горячей стад",
+   "repliki": [
+    4
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 41.0,
+   "voice_end": 50.743,
+   "film_start": 41.0,
+   "film_end": 50.743,
+   "dur": 9.743,
+   "first": "прекращения огня и удержать эт",
+   "repliki": [
+    5
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 50.74,
+   "voice_end": 62.197,
+   "film_start": 50.74,
+   "film_end": 62.197,
+   "dur": 11.457,
+   "first": "её подавали чуть ли не как кап",
+   "repliki": [
+    6
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 62.2,
+   "voice_end": 93.75,
+   "film_start": 62.2,
+   "film_end": 93.75,
+   "dur": 31.55,
+   "first": "там хоть кто нибудь поинтересо",
+   "repliki": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 93.75,
+   "voice_end": 127.83,
+   "film_start": 93.75,
+   "film_end": 127.83,
+   "dur": 34.08,
+   "first": "сколько с самим соглашением. О",
+   "repliki": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 127.83,
+   "voice_end": 159.701,
+   "film_start": 127.83,
+   "film_end": 159.701,
+   "dur": 31.871,
+   "first": "тут я бы задал простой вопрос.",
+   "repliki": [
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 159.7,
+   "voice_end": 189.774,
+   "film_start": 159.7,
+   "film_end": 189.774,
+   "dur": 30.074,
+   "first": "которому ещё недавно говорили ",
+   "repliki": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 189.78,
+   "voice_end": 221.496,
+   "film_start": 189.78,
+   "film_end": 221.496,
+   "dur": 31.716,
+   "first": "что Киеву нужны более современ",
+   "repliki": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 221.5,
+   "voice_end": 254.38,
+   "film_start": 221.5,
+   "film_end": 254.38,
+   "dur": 32.88,
+   "first": "что с победой мы вроде разобра",
+   "repliki": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 254.38,
+   "voice_end": 279.176,
+   "film_start": 254.38,
+   "film_end": 279.176,
+   "dur": 24.796,
+   "first": "ещё одна занятная затея. Предл",
+   "repliki": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 279.18,
+   "voice_end": 304.27,
+   "film_start": 279.18,
+   "film_end": 304.27,
+   "dur": 25.09,
+   "first": "Законопроект внёс конгрессмен ",
+   "repliki": [
+    27,
+    28
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 304.27,
+   "voice_end": 329.71,
+   "film_start": 304.27,
+   "film_end": 329.71,
+   "dur": 25.44,
+   "first": "Зеленского Сергей Бескрестнов ",
+   "repliki": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 329.71,
+   "voice_end": 364.801,
+   "film_start": 329.71,
+   "film_end": 364.801,
+   "dur": 35.091,
+   "first": "В российских военных сообществ",
+   "repliki": [
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 364.8,
+   "voice_end": 400.0,
+   "film_start": 364.8,
+   "film_end": 400.0,
+   "dur": 35.2,
+   "first": "Есть ещё одна история о предпо",
+   "repliki": [
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 400.0,
+   "voice_end": 432.85,
+   "film_start": 400.0,
+   "film_end": 432.85,
+   "dur": 32.85,
+   "first": "на столе слишком много того, с",
+   "repliki": [
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 432.85,
+   "voice_end": 467.084,
+   "film_start": 432.85,
+   "film_end": 467.084,
+   "dur": 34.234,
+   "first": "чтобы они не разделили судьбу ",
+   "repliki": [
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 467.09,
+   "voice_end": 492.817,
+   "film_start": 467.09,
+   "film_end": 492.817,
+   "dur": 25.727,
+   "first": "И попробуйте ответить ему слов",
+   "repliki": [
+    43,
+    44
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 492.82,
+   "voice_end": 517.939,
+   "film_start": 492.82,
+   "film_end": 517.939,
+   "dur": 25.119,
+   "first": "Речь идёт о направлении на нуж",
+   "repliki": [
+    45,
+    46
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 517.94,
+   "voice_end": 553.139,
+   "film_start": 517.94,
+   "film_end": 553.139,
+   "dur": 35.199,
+   "first": "Потому что у других подразделе",
+   "repliki": [
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 553.13,
+   "voice_end": 578.38,
+   "film_start": 553.13,
+   "film_end": 578.38,
+   "dur": 25.25,
+   "first": "с которыми закончить разговор ",
+   "repliki": [
+    50,
+    51
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 578.38,
+   "voice_end": 613.9,
+   "film_start": 578.38,
+   "film_end": 613.9,
+   "dur": 35.52,
+   "first": "западные страны помогают Киеву",
+   "repliki": [
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 613.9,
+   "voice_end": 649.53,
+   "film_start": 613.9,
+   "film_end": 649.53,
+   "dur": 35.63,
+   "first": "европейцам тоже есть над чем п",
+   "repliki": [
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "id": "26",
+   "part": "01",
+   "para": 25,
+   "insert": 0.0,
+   "voice_start": 649.53,
+   "voice_end": 674.489,
+   "film_start": 649.53,
+   "film_end": 674.489,
+   "dur": 24.959,
+   "first": "которую назвал Герасимов, озна",
+   "repliki": [
+    58,
+    59
+   ]
+  },
+  {
+   "id": "27",
+   "part": "01",
+   "para": 26,
+   "insert": 0.0,
+   "voice_start": 674.49,
+   "voice_end": 699.049,
+   "film_start": 674.49,
+   "film_end": 699.049,
+   "dur": 24.559,
+   "first": "которые дождутся своих, это де",
+   "repliki": [
+    60,
+    61
+   ]
+  },
+  {
+   "id": "28",
+   "part": "01",
+   "para": 27,
+   "insert": 0.0,
+   "voice_start": 699.05,
+   "voice_end": 724.383,
+   "film_start": 699.05,
+   "film_end": 724.383,
+   "dur": 25.333,
+   "first": "Допустим, договорятся. Только ",
+   "repliki": [
+    62,
+    63
+   ]
+  },
+  {
+   "id": "29",
+   "part": "01",
+   "para": 28,
+   "insert": 0.0,
+   "voice_start": 724.38,
+   "voice_end": 747.978,
+   "film_start": 724.38,
+   "film_end": 747.978,
+   "dur": 23.598,
+   "first": "будут решать, за что готовы от",
+   "repliki": [
+    64,
+    65
+   ]
+  }
+ ]
+}
