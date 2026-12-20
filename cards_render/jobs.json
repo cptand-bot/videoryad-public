@@ -1,0 +1,975 @@
+[
+ {
+  "scene": 2,
+  "view": "cinematic.dossier",
+  "card_view": "dossier",
+  "dur": 11.68,
+  "anim": 11.68,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "rows": [
+    "Владимир Александрович — президент Украины",
+    "Тема — победа",
+    "Суть — прекращение огня — выигрыш",
+    "Источник — Осташко, 19.12.2026"
+   ],
+   "title": "ДОСЬЕ",
+   "photo": "card_002.jpg",
+   "stamp": "ЦИТАТА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 5,
+  "view": "zal_shkala",
+  "card_view": "zal_shkala",
+  "dur": 9.74,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.74,
+   "sheets": [],
+   "text": "ГОДА разговоров о заморозке",
+   "value": "3",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 11.46,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Заморозку подавали чуть ли не как капитуляцию. Теперь остановиться на нынешнем этапе называют выигрышем",
+   "struck": "капитуляцию",
+   "fix": "ПОБЕДА?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 9,
+  "view": "charts.map_dist",
+  "card_view": "map_dist",
+  "dur": 9.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "points": [
+    {
+     "label": "Киев",
+     "lat": 50.45,
+     "lon": 30.52,
+     "accent": false
+    },
+    {
+     "label": "Москва",
+     "lat": 55.75,
+     "lon": 37.62,
+     "accent": false
+    }
+   ],
+   "kick": "нейтральная площадка?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 10,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 11.99,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Трамп предложил Зеленскому поехать в Москву",
+   "accent": "Зеленскому",
+   "kick": "ВАШИНГТОН, 11.12.2026",
+   "title": "ФАЙНЭНШЛ ТАЙМС: СОМНЕНИЯ В ИСКРЕННОСТИ КИЕВА",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 11,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 12.33,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.33,
+   "accent": "ПАУЗА В УДАРАХ",
+   "value": "1",
+   "kick": "24-26 декабря, инициатива Трампа",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 12.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Расхождение позиций",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.0,
+    "pary": [
+     "Украина>считает себя победителем",
+     "Россия>считает себя сильнее"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Расхождение позиций",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.0,
+   "pary": [
+    "Украина>считает себя победителем",
+    "Россия>считает себя сильнее"
+   ]
+  }
+ },
+ {
+  "scene": 14,
+  "view": "pereskaz",
+  "card_view": "pereskaz",
+  "dur": 9.95,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.95,
+   "items": [
+    "каждый идёт к своим людям",
+    "каждому объяснять согласие на условия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 15,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 9.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.92,
+   "text": "что в Киеве теперь готовы считать победой",
+   "sobytiya": [
+    "победа"
+   ],
+   "rows": [
+    "что изменилось?=риторика Киева"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.36,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 9.36,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Пилотов уже больше, чем самолётов",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 9.36,
+    "sobytiya": [
+     "пилотов больше",
+     "самолётов меньше",
+     "F-16 не хватает"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Пилотов уже больше, чем самолётов",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 9.36,
+   "sobytiya": [
+    "пилотов больше",
+    "самолётов меньше",
+    "F-16 не хватает"
+   ]
+  }
+ },
+ {
+  "scene": 20,
+  "view": "polosy",
+  "card_view": "polosy",
+  "dur": 9.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.92,
+   "items": [
+    "Запрос Сеника=0=ответа нет",
+    "Ожидание=3 недели"
+   ],
+   "kick": "Пентагон молчит",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "cheklist",
+  "card_view": "cheklist",
+  "dur": 10.28,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.28,
+   "items": [
+    "+пилоты обучены",
+    "-самолётов не хватает"
+   ],
+   "kick": "арифметика Сеника",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 9.52,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "С победой мы вроде разобрались",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "А самолёта надо ещё подождать",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 12.16,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "В американском Конгрессе внесли законопроект об ответственности поставщиков спутниковой связи, ограничивавших обслуживание Украины",
+   "mark": "поставщиков спутниковой связи",
+   "stamp": "ЗАКОНОПРОЕКТ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 11.2,
+  "anim": 11.2,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Маск",
+     "label": "Маск",
+     "weight": 2.0
+    },
+    {
+     "id": "Конгресс",
+     "label": "Конгресс",
+     "weight": 1.0
+    },
+    {
+     "id": "Трамп",
+     "label": "Трамп",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Маск",
+     "to": "Конгресс",
+     "weight": 1.0
+    },
+    {
+     "from": "Трамп",
+     "to": "Маск",
+     "weight": 1.0
+    }
+   ],
+   "kick": "кто ограничил Старлинк?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "devices.device_scene",
+  "card_view": "device",
+  "dur": 11.85,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "content_path": "card_025.jpg",
+   "items": [
+    "Старлинк=ограничен",
+    "Старшилд=ограничен"
+   ],
+   "source": "администрация Трампа?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 12.95,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.95,
+   "text": "Кого будем|санкциями обкладывать?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.56,
+  "anim": 12.56,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "card_028.mp4",
+   "rows": [
+    "законопроект — Конгресс США"
+   ],
+   "title": "СВЯЗЬ",
+   "caption": "Украинцам же связь нужна без перерыва",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.56,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 13.12,
+  "anim": 13.12,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "card_029.mp4",
+   "rows": [
+    "советник Зеленского по ПВО"
+   ],
+   "title": "ИИ-ДРОН",
+   "caption": "Сергей Бескрестнов заговорил о применении искусственного интеллекта беспилотниками",
+   "channel": "5 МИНУТ",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 13.12,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 11.12,
+  "anim": 11.12,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "video": "card_031.mp4",
+   "rows": [
+    "кадры подтверждают"
+   ],
+   "title": "НАВЕДЕНИЕ",
+   "caption": "Украинский советник признал: автоматическое наведение работает точно",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 11.12,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 10.77,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.77,
+   "items": [
+    "Переговоры",
+    "Горячая стадия"
+   ],
+   "itog": "сроков нет",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.2,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 13.2,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Внимательнее следить за происходящим",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.2,
+    "role": "советник по ПВО"
+   }
+  },
+  "kwargs": {
+   "text": "Внимательнее следить за происходящим",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.2,
+   "role": "советник по ПВО"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "hronologiya",
+  "card_view": "hronologiya",
+  "dur": 11.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.6,
+   "items": [
+    "Сейчас=мосты?",
+    "Дальше=что взамен?",
+    "Итог=пока неизвестно"
+   ],
+   "kick": "что Киев вынесет отдельно",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 10.88,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.88,
+   "items": [
+    "на столе слишком много разногласий",
+    "короткий вопрос: да или нет"
+   ],
+   "kick": "логика отдельной сделки",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 10.72,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Компания теряет торговые центры, вложенные годы труда",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 11.12,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.12,
+   "text": "РАСПРОДАЖА",
+   "accent": "Эпицентр теряет центры",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "shtamp_lestnica",
+  "card_view": "shtamp_lestnica",
+  "dur": 12.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.1,
+   "kick": "хозяину бизнеса",
+   "accent": "ВОПРОСЫ",
+   "items": [
+    "Сколько вложишь в сезон?",
+    "Что будет с предприятием?"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "dok_word",
+  "card_view": "dok_word",
+  "dur": 12.96,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "СЛОВАМИ НЕ РАСПЛАТИШЬСЯ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "tezisy_kartinka",
+  "card_view": "tezisy_kartinka",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "меморандум",
+   "items": [
+    {
+     "text": "коррупция",
+     "photo": "card_045.jpg"
+    },
+    {
+     "text": "контроль НАБУ",
+     "photo": ""
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "charts.line",
+  "card_view": "line",
+  "dur": 12.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "x_labels": [
+    "кто распоряжается",
+    "как распределят",
+    "ответа нет"
+   ],
+   "series": [
+    {
+     "name": "",
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "source": "меморандум НАБУ-САП",
+   "sobytiya": true,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.04,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 11.04,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Справедливое распределение",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.04,
+    "tezisy": [
+     "у других подразделений нужды тоже есть",
+     "кому должны достаться деньги"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Справедливое распределение",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.04,
+   "tezisy": [
+    "у других подразделений нужды тоже есть",
+    "кому должны достаться деньги"
+   ]
+  }
+ },
+ {
+  "scene": 48,
+  "view": "poisk_naydeno",
+  "card_view": "poisk_naydeno",
+  "dur": 11.12,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.12,
+   "text": "имущество по уголовному делу",
+   "accent": "решение суда",
+   "kick": "кто распорядится",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "shkala_vremeni",
+  "card_view": "shkala_vremeni",
+  "dur": 13.04,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "а теперь к цифрам",
+   "marks": [
+    "2026=меморандум подписан",
+    "2027=кто получит деньги?"
+   ],
+   "spans": [],
+   "thumbs": [],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.16,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 13.16,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Безвозвратные потери ВСУ — 222 000 человек",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.16,
+    "region": "Россия"
+   }
+  },
+  "kwargs": {
+   "text": "Безвозвратные потери ВСУ — 222 000 человек",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.16,
+   "region": "Россия"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "charts.pie",
+  "card_view": "pie",
+  "dur": 12.0,
+  "anim": 12.0,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "прибыли",
+     "value": 25.0
+    },
+    {
+     "label": "погибли",
+     "value": 22.0
+    },
+    {
+     "label": "покинули ряды",
+     "value": 19.0
+    },
+    {
+     "label": "прочие",
+     "value": 34.0
+    }
+   ],
+   "kick": "наёмники ВСУ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "zal_schetchik",
+  "card_view": "zal_schetchik",
+  "dur": 11.92,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 11.92,
+   "sheets": [],
+   "text": "покинули ряды",
+   "value": "7 000",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 12.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.56,
+   "items": [
+    "Арсеналы=Британии и Франции"
+   ],
+   "kick": "Россия об условиях контроля над вооружениями",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 12.24,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "items": [
+    {
+     "label": "пропавшие",
+     "from": 275.0,
+     "to": 315.0
+    },
+    {
+     "label": "погибли",
+     "from": 180.0,
+     "to": 190.0
+    }
+   ],
+   "left_label": "сентябрь",
+   "right_label": "ноябрь",
+   "unit": "человек",
+   "source": "Красный Крест",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "zal_g44",
+  "card_view": "zal_g44",
+  "dur": 12.72,
+  "anim": 12.72,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 12.72,
+   "sheets": [],
+   "text": "1700 — большая победа",
+   "accent": "победа",
+   "value": "1 700",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.91,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 12.91,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Зеленскому — объяснять своим",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.91,
+    "soobshcheniya": [
+     "Зеленский — своим",
+     "Путин — своим"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Зеленскому — объяснять своим",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.91,
+   "soobshcheniya": [
+    "Зеленский — своим",
+    "Путин — своим"
+   ]
+  }
+ },
+ {
+  "scene": 64,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.77,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 11.77,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Одна победа, два объяснения",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.77,
+    "repliki_": [
+     "Зеленский|покажет соглашение как победу",
+     "Путин|то же самое своим"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Одна победа, два объяснения",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.77,
+   "repliki_": [
+    "Зеленский|покажет соглашение как победу",
+    "Путин|то же самое своим"
+   ]
+  }
+ },
+ {
+  "scene": 65,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 11.83,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Когда я узнаю, где мой сын? Вот с этим ответом никакая победная речь торопиться не поможет",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
