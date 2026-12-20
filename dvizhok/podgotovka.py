@@ -202,6 +202,10 @@ def main():
         _cand = [p for p in glob.glob(os.path.join(proj, "*.scenes.json"))
                  if ".autofix." not in p and "pervaya" not in p
                  and not os.path.basename(p).startswith("codex.")]
+        if not _cand:
+            sys.exit("ОШИБКА: нет файла раскадровки (*.scenes.json) в %s — раскадровка у Кодекса ещё "
+                      "не заказана/не принята (accept_scenes.py). Сначала раскадровка, потом podgotovka."
+                      % proj)
         main_scenes_path = max(_cand, key=os.path.getmtime)
     main_scenes = load_scenes(main_scenes_path)
     channel = open(os.path.join(proj, ".channel"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(proj, ".channel")) else "5 МИНУТ"
