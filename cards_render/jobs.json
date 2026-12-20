@@ -1,0 +1,131 @@
+[
+ {
+  "scene": 4,
+  "view": "bars",
+  "dur": 9.68,
+  "anim": 9.68,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "ТРИ ПУТИ",
+   "caption": "",
+   "seconds": 9.68,
+   "bars": [
+    {
+     "label": "ПЕРВЫЙ ПУТЬ",
+     "value": 0.33,
+     "color": "EABD23"
+    },
+    {
+     "label": "ВТОРОЙ ПУТЬ",
+     "value": 0.33,
+     "color": "B92526"
+    },
+    {
+     "label": "ТРЕТИЙ ПУТЬ",
+     "value": 0.34,
+     "color": "84848A"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 22,
+  "view": "charts.radar",
+  "card_view": "radar",
+  "dur": 9.52,
+  "anim": 9.52,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "axes": [
+    "Терпение",
+    "Самолёты",
+    "Пилоты"
+   ],
+   "series": [
+    {
+     "label": "",
+     "values": [
+      2.0,
+      1.0,
+      4.0
+     ]
+    }
+   ],
+   "kick": "в Вашингтоне устали ждать",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.53,
+  "anim": 12.53,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_027.jpg",
+   "rows": [
+    "Конгресс США"
+   ],
+   "title": "ЗАКОНОПРОЕКТ",
+   "caption": "Законопроект об ответственности поставщиков связи",
+   "channel": "5 МИНУТ",
+   "side": "left",
+   "map_span": 14.0,
+   "dur": 12.527,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.77,
+  "anim": 12.77,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_044.jpg",
+   "rows": [
+    "Андрей Билецкий"
+   ],
+   "title": "МЕМОРАНДУМ",
+   "caption": "НАБУ и САП подписали меморандум с Третьим штурмовым корпусом",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.767,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 13.28,
+  "anim": 13.28,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "США"
+   ],
+   "kick": "гарантии безопасности",
+   "accent": [
+    "США"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
