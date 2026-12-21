@@ -1,0 +1,873 @@
+[
+ {
+  "scene": 3,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "card_003.mp4",
+   "rows": [
+    "Мэр Славянска Вадим Лях"
+   ],
+   "kick": "24 декабря",
+   "title": "ОБРАЩЕНИЕ",
+   "caption": "Видео из Telegram-канала",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.7,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "sortirovka",
+  "card_view": "sortirovka",
+  "dur": 9.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.9,
+   "left": "ПОВЕЗЛО",
+   "right": "НЕ ПОВЕЗЛО",
+   "items": [
+    "Доехал",
+    "Попал под обстрел",
+    "Застрял в пробке",
+    "Повернул назад"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 5,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 9.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.8,
+   "text": "ЛОТЕРЕЯ",
+   "accent": "жизнью",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "dok_word",
+  "card_view": "dok_word",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "10-12 километров до фронта",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 7,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 9.6,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "безопасно выехать, говорит он, появится двадцать четвёртого декабря, когда начнётся рождественское перемирие",
+   "mark": "РОЖДЕСТВЕНСКОЕ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 8,
+  "view": "hronologiya",
+  "card_view": "hronologiya",
+  "dur": 9.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.9,
+   "items": [
+    "24 декабря=рождественское перемирие"
+   ],
+   "kick": "Единственное безопасное окно",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 11,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.0,
+   "items": [
+    "Аренда жилья на западе Украины=не всем по карману",
+    "Госпомощь переселенцам=не покрывает расходы"
+   ],
+   "kick": "Цена эвакуации",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "charts.waterfall",
+  "card_view": "waterfall",
+  "dur": 11.4,
+  "anim": 11.4,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "start": {
+    "label": "что не каждый работающий",
+    "value": 1.0
+   },
+   "steps": [
+    {
+     "label": "А тут приезжает семья",
+     "value": 1.0
+    },
+    {
+     "label": "Государственная помощь",
+     "value": 1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "title": "что не каждый работающий человек может",
+   "sobytiya": true,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.4,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 12.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Выбор без хорошего варианта",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 12.4,
+    "soobshcheniya": [
+     "Остаться опасно",
+     "Уехать — остаться без жилья"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Выбор без хорошего варианта",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.4,
+   "soobshcheniya": [
+    "Остаться опасно",
+    "Уехать — остаться без жилья"
+   ]
+  }
+ },
+ {
+  "scene": 23,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.4,
+   "text": "Мэр сам ощутил,|насколько опасной стала дорога",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "charts.cartogram",
+  "card_view": "map_regions",
+  "dur": 11.7,
+  "anim": 11.7,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "data": [
+    "Донецкая область",
+    "Запорожская область"
+   ],
+   "level": "region",
+   "admin": "Украина",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.1,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 12.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Оборона города продолжается",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 12.1,
+    "tezisy": [
+     "Оборона идёт",
+     "Эвакуация идёт"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Оборона города продолжается",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.1,
+   "tezisy": [
+    "Оборона идёт",
+    "Эвакуация идёт"
+   ]
+  }
+ },
+ {
+  "scene": 26,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 11.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Триста пятнадцать тысяч человек пропали без вести",
+   "kick": "315 000",
+   "title": "МЕЖДУНАРОДНЫЙ КОМИТЕТ КРАСНОГО КРЕСТА",
+   "author": "Мирьяна Сполярич-Эггер",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "schetchik_let",
+  "card_view": "schetchik_let",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.7,
+   "value": "315000",
+   "accent": "ПРОПАВШИХ БЕЗ ВЕСТИ",
+   "kick": "Почти население города",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "pismo",
+  "card_view": "pismo",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.4,
+   "text": "Сколько детей ждут сейчас ответа о своих отцах?|Цифра Красного Креста включает обе стороны",
+   "author": "детям пропавших без вести",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.7,
+   "items": [
+    "Может быть жив",
+    "В плену",
+    "В госпитале",
+    "Просто не нашли"
+   ],
+   "kick": "Пропавший без вести — не значит погибший",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.1,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 12.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Дома его нет, и семья ничего о нём не знает",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 12.1,
+    "role": "цена, которую платят семьи"
+   }
+  },
+  "kwargs": {
+   "text": "Дома его нет, и семья ничего о нём не знает",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.1,
+   "role": "цена, которую платят семьи"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "tv_v_komnate",
+  "card_view": "tv_v_komnate",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "kick": "Дмитрий Корчинский",
+   "title": "Украинцам лучше терпеть коррупционеров",
+   "video": "card_036.mp4",
+   "caption": "",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 11.4,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "чем позволять им воровать",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "Чудесная формула",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "shtamp_lestnica",
+  "card_view": "shtamp_lestnica",
+  "dur": 12.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.1,
+   "kick": "Логика круговой поруки",
+   "items": [
+    "Вернуть украденное в бюджет=раскачиваешь лодку",
+    "Посадить чиновника=почти враг государства"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "cheklist",
+  "card_view": "cheklist",
+  "dur": 11.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.9,
+   "items": [
+    "?Зеленский выстроил систему круговой поруки",
+    "+Лояльность покупается возможностью наживаться"
+   ],
+   "kick": "Обвинения",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.4,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Лояльность за власть",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 11.4,
+    "pary": [
+     "ЧИНОВНИКИ=ВЛАСТЬ"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Лояльность за власть",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.4,
+   "pary": [
+    "ЧИНОВНИКИ=ВЛАСТЬ"
+   ]
+  }
+ },
+ {
+  "scene": 43,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 12.4,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Рядовые сотрудники ТЦК — просто бюджетники",
+   "kick": "ОБВИНЕНИЕ",
+   "struck": "просто бюджетники",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.7,
+   "items": [
+    "ДОМ",
+    "РАБОТА",
+    "ЗДОРОВЬЕ",
+    "ГОДЫ ОЖИДАНИЯ ВЕСТЕЙ"
+   ],
+   "itog": "а кто-то на этом наживается",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 12.1,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Корчинский нашёл удобное применение слову государство",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 11.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.9,
+   "text": "Что именно предлагается спасать?",
+   "sobytiya": [
+    "страну",
+    "тех, кто на ней зарабатывает"
+   ],
+   "rows": [
+    "Кому не достанется помощь?=Тем, кому советуют потерпеть"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 11.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.4,
+   "accent": "Европейский военный мыслитель",
+   "kick": "Кристиан Фройдинг, Германия",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "split",
+  "card_view": "split",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Кристиан Фройдинг|будущий генеральный инспектор бундесвера",
+   "photo": "card_048.jpg",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "polosy",
+  "card_view": "polosy",
+  "dur": 11.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.7,
+   "items": [
+    "Начало боевых действий=1 500 000",
+    "Сейчас=1 600 000"
+   ],
+   "kick": "Численность армии РФ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.1,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 12.1,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Российская армия заметно выросла",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 12.1,
+    "sobytiya": [
+     "Качество выросло"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Российская армия заметно выросла",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.1,
+   "sobytiya": [
+    "Качество выросло"
+   ]
+  }
+ },
+ {
+  "scene": 51,
+  "view": "charts.radar",
+  "card_view": "radar",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "axes": [
+    "Численность",
+    "Технологии",
+    "Зависимость от поставок",
+    "Потери"
+   ],
+   "series": [
+    {
+     "label": "",
+     "values": [
+      7.0,
+      6.0,
+      3.0,
+      2.0
+     ]
+    }
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "pereskaz",
+  "card_view": "pereskaz",
+  "dur": 11.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.4,
+   "items": [
+    "Мощь заимствованная",
+    "Страна зависит от внешних поставок",
+    "Экономика раздута войной",
+    "Потери никуда не делись"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "poisk_naydeno",
+  "card_view": "poisk_naydeno",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.4,
+   "text": "Авиабомбы бьют по позициям",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.9,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 11.9,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Чем больше воронок, тем слабее враг",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 11.9,
+    "repliki_": [
+     "Фройдинг=Россия не вечна",
+     "Фройдинг=Помогать и дальше"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Чем больше воронок, тем слабее враг",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.9,
+   "repliki_": [
+    "Фройдинг=Россия не вечна",
+    "Фройдинг=Помогать и дальше"
+   ]
+  }
+ },
+ {
+  "scene": 57,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 11.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "И вот теперь поставьте рядом с этим заявлением",
+   "accent": "заявлением",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 12.4,
+  "anim": 12.4,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Два взгляда",
+     "label": "Два взгляда",
+     "weight": 2.0
+    },
+    {
+     "id": "Фройдинг — Россия слаба",
+     "label": "Фройдинг — Россия слаба",
+     "weight": 1.0
+    },
+    {
+     "id": "Мэр Ляха — стало опаснее",
+     "label": "Мэр Ляха — стало опаснее",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Два взгляда",
+     "to": "Фройдинг — Россия слаба",
+     "weight": 1.0
+    },
+    {
+     "from": "Два взгляда",
+     "to": "Мэр Ляха — стало опаснее",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.7,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 11.7,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Рост армии — признак слабости?",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 11.7,
+    "region": "RU"
+   }
+  },
+  "kwargs": {
+   "text": "Рост армии — признак слабости?",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.7,
+   "region": "RU"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 12.1,
+  "anim": 12.1,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "card_060.mp4",
+   "rows": [
+    "ДЕКАБРЬ 2026|мэр призвал к эвакуации"
+   ],
+   "kick": "Вадим Лях",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "dur": 12.1,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 11.2,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "А вот чем дольше человека заставляют ждать и терпеть, тем дороже обходится ему каждое промедление",
+   "accent": "промедление",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
