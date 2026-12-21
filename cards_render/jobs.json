@@ -1,0 +1,45 @@
+[
+ {
+  "scene": 36,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "card_036.mp4",
+   "rows": [
+    "ДЕКАБРЬ 2026|терпеть коррупционеров"
+   ],
+   "kick": "Дмитрий Корчинский",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "left",
+   "dur": 11.9,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.4,
+  "anim": 12.4,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "card_048.jpg",
+   "rows": [
+    "будущий глава бундесвера"
+   ],
+   "title": "КРИСТИАН ФРОЙДИНГ",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 12.4,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
