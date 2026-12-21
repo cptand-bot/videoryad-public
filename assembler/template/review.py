@@ -35,6 +35,21 @@ import tempfile
 import threading
 import time
 
+
+def _imgrel(path):
+    """Путь к файлу images/ ДЛЯ БРАУЗЕРА — всегда относительный (20.12.2026,
+    живой случай pyat-1-rasplata-prishla-2112: images_dir пришёл абсолютным
+    путём на запуске, `full` считался через os.path.relpath и работал, а
+    `thumb`/`_css_preview`/`_video_preview_path` подставляли images_dir сырым
+    f-строкой — браузер получал путь диска вида /home/andrey/... и показывал
+    битую плитку у ВСЕХ карточек сразу, не только у новых). Один хелпер на
+    все точки сборки URL картинки/видео — не полагаемся на то, что каждый
+    вызов сам не забудет relpath."""
+    try:
+        return os.path.relpath(path).replace(os.sep, "/")
+    except ValueError:
+        return str(path).replace(os.sep, "/")
+
 # ─────────────────────────────────────────────────────────────────────────────
 # ПАМЯТЬ ДАШБОРДА: ЕЁ ЕЛИ АРЕНЫ glibc, А НЕ КАРТИНКИ (09.11, замерено)
 #
@@ -946,12 +961,12 @@ def _css_preview(sid, images_dir, scenes_path):
     for ext in (".mp4", ".jpg", ".jpeg", ".png", ".webp"):
         cand = os.path.join(images_dir, f"scene_{int(sid):03d}{ext}")
         if os.path.exists(cand):
-            img = f"{images_dir}/scene_{int(sid):03d}{ext}"
+            img = _imgrel(os.path.join(images_dir, f"scene_{int(sid):03d}{ext}"))
             break
     if img is None:
         rev = os.path.join(images_dir, ".rev", f"{int(sid):03d}.jpg")
         if os.path.exists(rev):
-            img = f"{images_dir}/.rev/{int(sid):03d}.jpg"
+            img = _imgrel(os.path.join(images_dir, ".rev", f"{int(sid):03d}.jpg"))
     ov = load_overlays().get(str(sid)) or {}
     ov_img = ov.get("photo") if isinstance(ov, dict) else None
     if ov_img and not os.path.exists(ov_img):
@@ -982,10 +997,10 @@ def build_scene_preview(sid, images_dir, scenes_path):
     _rev0 = os.path.join(images_dir, ".rev")
     _ready = os.path.join(_rev0, f"preview_{int(sid):03d}.mp4")
     if os.path.exists(_ready) and os.path.getsize(_ready) > 1024:
-        return f"{images_dir}/.rev/preview_{int(sid):03d}.mp4"
+        return _imgrel(os.path.join(images_dir, ".rev", f"preview_{int(sid):03d}.mp4"))
     _clip = os.path.join(images_dir, f"scene_{int(sid):03d}.mp4")
     if os.path.exists(_clip) and os.path.getsize(_clip) > 1024:
-        return f"{images_dir}/scene_{int(sid):03d}.mp4"
+        return _imgrel(os.path.join(images_dir, f"scene_{int(sid):03d}.mp4"))
     if os.environ.get("VIDEORYAD_LOCAL_OK") != "1":
         raise RuntimeError(
             "превью на машине пользователя не считается (запрет 23.10): "
@@ -1063,7 +1078,7 @@ def build_scene_preview(sid, images_dir, scenes_path):
             os.remove(f)
         except OSError:
             pass
-    return f"{images_dir}/.rev/preview_{int(sid):03d}.mp4"
+    return _imgrel(os.path.join(images_dir, ".rev", f"preview_{int(sid):03d}.mp4"))
 
 
 # --- текстовая всплывашка: рендер слова в прозрачный PNG ----------------
@@ -4105,7 +4120,7 @@ def run_live(scenes_path, images_dir, port):
                 row["is_video"] = is_vid
                 if os.path.exists(tp):
                     label, cls = badge_for(s.get("source", ""), is_vid)
-                    row.update(thumb=f"{images_dir}/.rev/{sid:03d}.jpg",
+                    row.update(thumb=_imgrel(os.path.join(images_dir, ".rev", f"{sid:03d}.jpg")),
                                v=int(os.path.getmtime(tp)),
                                badge=cls, badge_label=label)
                 # ИСХОДНЫЙ ФАЙЛ ДЛЯ ОКНА «РАССМОТРЕТЬ» (2026-10-29). Плитка —
