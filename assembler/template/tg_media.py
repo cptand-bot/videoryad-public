@@ -95,7 +95,50 @@ def download_all(all_res, куда):
                 print("   скачано: %s (%d байт)" % (out_path, len(data)))
             except Exception as e:
                 print("   НЕ СКАЧАЛОСЬ (видео %d, %s): %s" % (j, r.get("url"), e))
+        # КРУПНОЕ ВИДЕО, КОТОРОЕ ВЕБ-ПРЕВЬЮ НЕ ОТДАЁТ (21.12.2026) — пробуем
+        # настоящий клиент (Telethon), если на машине есть сессия/ключи.
+        # Молча пропускаем, если их нет (другая труба/облако без настройки) —
+        # это ДОПОЛНЕНИЕ, не замена рабочего пути, ничего не должно падать.
+        if r.get("video_no_file"):
+            p = _client_fetch_video(r.get("channel"), r.get("id"), куда, chan_id)
+            if p:
+                сохранено.append((p, r.get("url")))
     return сохранено
+
+
+def _client_fetch_video(chan, mid, куда, chan_id):
+    """Резерв для крупного видео, которое веб-превью не отдаёт — см.
+    `tg_client_fetch.py`. Требует TG_API_ID/TG_API_HASH в окружении и файл
+    сессии `tg_client.session` рядом с этим скриптом (разовый вход через
+    `tg_client_login.py`). Без них — тихо отказываемся, это резерв, не
+    обязательное условие работы download_all()."""
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    api_id, api_hash = os.environ.get("TG_API_ID"), os.environ.get("TG_API_HASH")
+    if not api_id or not api_hash:
+        _env_file = os.path.join(HERE, ".env")
+        if os.path.exists(_env_file):
+            for line in open(_env_file, encoding="utf-8"):
+                line = line.strip()
+                if line.startswith("TG_API_ID="):
+                    api_id = line.split("=", 1)[1].strip()
+                elif line.startswith("TG_API_HASH="):
+                    api_hash = line.split("=", 1)[1].strip()
+    session = os.path.join(HERE, "tg_client")
+    if not api_id or not api_hash or not os.path.exists(session + ".session"):
+        return None
+    try:
+        from telethon.sync import TelegramClient
+        with TelegramClient(session, int(api_id), api_hash) as client:
+            msg = client.get_messages(chan, ids=int(mid))
+            if not msg or not msg.media:
+                return None
+            out = client.download_media(msg, file=os.path.join(куда, "%s_vid_client" % chan_id))
+    except Exception as e:
+        print("   НЕ СКАЧАЛОСЬ через клиент (%s/%s): %s" % (chan, mid, e))
+        return None
+    if out:
+        print("   скачано через клиент: %s (%d байт)" % (out, os.path.getsize(out)))
+    return out
 
 
 def _block(html, chan, mid):
@@ -200,6 +243,10 @@ def post(url):
             "видео в посте ЕСТЬ (%s), а файла нет: телеграм не публикует "
             "крупное видео в веб-превью. Круги на ?embed=1 не тратить."
             % (dur.group(1) if dur else "длительность не указана"))
+        # ФЛАГ ДЛЯ --download (21.12.2026): веб-превью не отдаёт файл, но
+        # настоящий клиент (tg_client_fetch.py/Telethon) видит пост целиком —
+        # download_all() сам попробует этот путь, если есть сессия/ключи.
+        res["video_no_file"] = True
     # РАЗМЕР КАЖДОГО ВЛОЖЕНИЯ — ОТДЕЛЬНЫМ ПОЛЕМ, А НЕ ТОЛЬКО В ПЕЧАТИ (05.11,
     # улов `usuario-e1`, стоил сцены и круга правок). Вкладка и координатор
     # собирали таблицу «ярлык → размер» РАЗБОРОМ СТРОК `notes` — а там на

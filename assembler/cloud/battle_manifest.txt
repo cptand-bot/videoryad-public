@@ -246,6 +246,8 @@ template/sverka_kartochek.py
 template/svyazka.py
 template/take_folder.py
 template/tema_start.py
+template/tg_client_fetch.py
+template/tg_client_login.py
 template/tg_media.py
 template/tg_overlay_fill.py
 template/tikho.sh
@@ -272,3 +274,4 @@ template/pervaya_minuta.sh
 template/dvizhok.sh
 template/dvizhok_sklejka.sh
 template/pervaya_minuta_kartochki.sh
+template/truba_ochistka.sh

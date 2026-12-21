@@ -1,6 +1,7 @@
 # ключи — только в GitHub Secrets, в репозитории их быть не должно
 .env
 .env.local
+*.session
 # учётные данные любого вида — вторым слоем защиты поверх rsync-excludes
 # и pre-push хука (16.12.2026, повод: ключ GeoRadar в olga-pub)
 secrets/
@@ -58,7 +59,3 @@ assembler/cloud/va.sh
 *.bak
 *.bak-*
 __pycache__/
-assembler/cloud/*.sh
-assembler/cloud/README-CLOUD.md
-dvizhok/media.tgz
-dvizhok/archiv/
