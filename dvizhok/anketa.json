@@ -11,12 +11,12 @@
      "slovo": "Мэр города",
      "tip": "person",
      "kto": "Вадим Лях",
-     "file": "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/ZeRada1_33442_video0.mp4"
+     "file": "dossier/ZeRada1_33442_video0.mp4"
     },
     {
      "slovo": "Славянска",
      "tip": "object",
-     "file": "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/infantmilitario_203591_photo0.jpg",
+     "file": "dossier/infantmilitario_203591_photo0.jpg",
      "chto": "кадр видеообращения",
      "gde": "Славянск"
     },
@@ -46,7 +46,7 @@
     {
      "slovo": "Особенно",
      "tip": "object",
-     "file": "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/OstashkoNews_231572_photo0.jpg",
+     "file": "dossier/OstashkoNews_231572_photo0.jpg",
      "chto": "кадр видеообращения",
      "gde": "Славянск"
     },
@@ -81,12 +81,12 @@
      "slovo": "Вадим Лях",
      "tip": "person",
      "kto": "Вадим Лях",
-     "file": "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/OstashkoNews_231572_video0.mp4"
+     "file": "dossier/OstashkoNews_231572_video0.mp4"
     },
     {
      "slovo": "Славянск",
      "tip": "object",
-     "file": "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/ZeRada1_33442_photo0.jpg",
+     "file": "dossier/ZeRada1_33442_photo0.jpg",
      "chto": "кадр видеообращения",
      "gde": "Славянск"
     }
@@ -107,7 +107,7 @@
      "slovo": "мэр",
      "tip": "person",
      "kto": "Вадим Лях",
-     "file": "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/infantmilitario_203591_video0.mp4"
+     "file": "dossier/infantmilitario_203591_video0.mp4"
     },
     {
      "slovo": "квест",

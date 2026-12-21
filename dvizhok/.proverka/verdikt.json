@@ -1,12 +1,12 @@
 {
  "отпечатки": {
-  "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/ZeRada1_33442_video0.mp4": "3fc07926531923471ad53f60ef14ffee",
-  "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/infantmilitario_203591_photo0.jpg": "cd92e869191e6986652cea71d620e10b",
-  "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/OstashkoNews_231572_photo0.jpg": "6670c9a88b2196fc62f4a8c7f4df9bf2",
-  "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/OstashkoNews_231572_video0.mp4": "231205f8b2fccd7689bcc9de1e14af8b",
-  "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/ZeRada1_33442_photo0.jpg": "6252cf05b1ebcd0f57bbc5e154d151f1",
-  "/home/andrey/projects/ds-2-ze-sdaet-2212/dossier/infantmilitario_203591_video0.mp4": "327c2c18b3c4529f011a61bc45cb60d9"
+  "dossier/ZeRada1_33442_video0.mp4": "3fc07926531923471ad53f60ef14ffee",
+  "dossier/infantmilitario_203591_photo0.jpg": "cd92e869191e6986652cea71d620e10b",
+  "dossier/OstashkoNews_231572_photo0.jpg": "6670c9a88b2196fc62f4a8c7f4df9bf2",
+  "dossier/OstashkoNews_231572_video0.mp4": "231205f8b2fccd7689bcc9de1e14af8b",
+  "dossier/ZeRada1_33442_photo0.jpg": "6252cf05b1ebcd0f57bbc5e154d151f1",
+  "dossier/infantmilitario_203591_video0.mp4": "327c2c18b3c4529f011a61bc45cb60d9"
  },
  "bad": [],
- "ts": "2026-12-21 12:24"
+ "ts": "2026-12-21 12:30"
 }
