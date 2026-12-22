@@ -21,6 +21,9 @@ on:
       shots:
         description: "снимки страниц изданий: имя=URL через пробел (пусто — нет)"
         default: ""
+      proba:
+        description: "пробные кадры: сцена:секунда через запятую (01:2.5,01:6,02:1) — лист plитками (пусто — нет)"
+        default: ""
 concurrency:
   group: vanga2-${{ github.run_id }}
   cancel-in-progress: false
@@ -61,6 +64,55 @@ jobs:
         with:
           name: vanga2-${{ matrix.scene }}
           path: vanga2_${{ matrix.scene }}.mp4
+          retention-days: 2
+  proba:
+    if: github.event.inputs.proba != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: vanga2
+      - run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Пробные кадры
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/vanga2/archiv
+          PROBA: ${{ github.event.inputs.proba }}
+        run: |
+          cd vanga2
+          mkdir -p "$GITHUB_WORKSPACE/proba"
+          python3 timing.py | tail -3
+          IFS=',' read -ra ITEMS <<< "$PROBA"
+          for it in "${ITEMS[@]}"; do
+            s="${it%%:*}"; tm="${it##*:}"
+            python3 shard.py "$s" "$GITHUB_WORKSPACE/proba/p_${s}_${tm}.jpg" --frame "$tm" || echo "ПАДЕНИЕ $s $tm"
+          done
+          python3 - <<'EOF'
+          import glob, os
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob(os.environ["GITHUB_WORKSPACE"] + "/proba/p_*.jpg"))
+          cols = 3; tw = 640; th = 360
+          rows = (len(fs) + cols - 1) // cols
+          sheet = Image.new("RGB", (cols * tw, max(1, rows) * (th + 28)), (20, 20, 22))
+          d = ImageDraw.Draw(sheet)
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB").resize((tw, th))
+              x, y = (i % cols) * tw, (i // cols) * (th + 28)
+              sheet.paste(im, (x, y + 28)); d.text((x + 8, y + 6), os.path.basename(f), fill=(230, 230, 230))
+          sheet.save(os.environ["GITHUB_WORKSPACE"] + "/proba/LIST.jpg", quality=88)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vanga2-proba
+          path: proba/*
           retention-days: 2
   shots:
     if: github.event.inputs.shots != ''

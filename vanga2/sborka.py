@@ -24,59 +24,12 @@ FF = C.ffmpeg()
 # откуда брать звук оригинала для вставок: (файл в большом архиве, секунда)
 # «Верица»: (файл врезки в archiv, секунда, целевая средняя громкость дБ — «без слов» значит тихо)
 INSERT_AUDIO = {
-    # блоки 5-6 «ПРЕЕМНИК»+«ВОСЬМОЙ» (29.11): куски Косторного k_ko_* (реальные начала в CUTS.tsv)
-    "59": {"layers": [{"file": "k_ko_0020.mp4", "start": 11.7, "at": 2.5, "dur": 7.0, "target": -30.0, "fade_in": 0.3, "fade_out": 0.5}]},
-    "60": {"layers": [{"file": "k_ko_0020.mp4", "start": 17.2, "at": 0.0, "dur": 6.0, "target": -30.0, "fade_in": 0.3, "fade_out": 0.5}]},
-    "61": {"layers": [{"file": "k_ko_0540.mp4", "start": 9.5, "at": 0.0, "dur": 23.0, "target": -18.0, "fade_in": 0.15, "fade_out": 0.5}]},
-    "65": {"layers": [{"file": "k_ko_0650.mp4", "start": 8.6, "at": 0.0, "dur": 15.5, "target": -18.0, "fade_in": 0.15, "fade_out": 0.5}]},
-    "68": {"layers": [{"file": "k_ko_0805.mp4", "start": 8.6, "at": 0.0, "dur": 7.5, "target": -18.0, "fade_in": 0.15, "fade_out": 0.5}]},
-    "97": {"layers": [{"file": "k_ko_1838.mp4", "start": 14.27, "at": 0.0, "dur": 17.0, "target": -18.0, "fade_in": 0.15, "fade_out": 0.5}]},   # К4 18:50–19:07
-    # блоки 9-10 (седьмой кусок)
-    "105": {"layers": [{"file": "b_fe_1556.mp4", "start": 62.0, "at": 0.0, "dur": 5.0, "target": -30.0, "fade_in": 0.3, "fade_out": 0.6}]},
-    "109": {"layers": [{"file": "v0_g2_1103.mp4", "start": 87.0, "at": 1.0, "dur": 4.0, "target": -30.0, "fade_in": 0.5, "fade_out": 0.6}]},
-    "119": {"layers": [{"file": "k_ko_0000.mp4", "start": 13.0, "at": 0.0, "dur": 9.0, "target": -18.0, "fade_in": 0.15, "fade_out": 0.3},
-                       {"file": "k_ko_0000.mp4", "start": 41.0, "at": 9.0, "dur": 7.5, "target": -18.0, "fade_in": 0.15, "fade_out": 0.5}]},   # К5 0:13–0:22 + 0:41–0:48,5
-    # блоки 11-14 (восьмой и девятый куски)
-    "128": {"layers": [{"file": "v0_g2_1103.mp4", "start": 13.3, "at": 0.0, "dur": 2.2, "target": -24.0, "fade_in": 0.2, "fade_out": 0.5}]},
-    "146": {"layers": [{"file": "b_g2_2110.mp4", "start": 9.0, "at": 0.0, "dur": 3.5, "target": -30.0, "fade_in": 0.3, "fade_out": 0.4},
-                       {"file": "b_g2_2110.mp4", "start": 16.5, "at": 3.5, "dur": 3.0, "target": -30.0, "fade_in": 0.3, "fade_out": 0.5}]},
-    # «Ванга 2027», блок 0. Кортеж (файл, старт в куске, дБ) или словарь слоёв (см. insert_mix).
-    "04": ("b_g1_2438.mp4", 1484.0 - 1473.08, -30.0),       # Ванга без слов, чб 1974 — оригинальный звук тихо
-    # В0: Горещо 2, 11:43–11:52 — оригинал 2 с −19 дБ, под Ольгу −13 дБ, после Ольги оригинал обратно, потом тишина (пауза 1,5 с)
-    "09": {"layers": [
-        {"file": "v0_g2_1103.mp4", "start": 703.0 - 660.16, "at": 0.0, "dur": 9.0, "target": -19.0, "fade_in": 0.25, "fade_out": 0.6,
-         "duck": [(2.0, 2.5, -13.0), (7.7, 8.2, 7.0)]},
-        {"file": "olga_v0.mp3", "start": 0.0, "at": 2.3, "dur": 5.3, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1},
-    ]},
-    # блок 1 «ВОЙНА». Куски: v0 с 660,16 · v3 с 575,68 · v2 с 1848,16 · b_g1_0920 с 559,64 · b_g1_2115 с 1272,44 · b_g1_2755 с 1673,72
-    "12": {"layers": [{"file": "b_g1_0920.mp4", "start": 587.0 - 559.64, "at": 11.75, "dur": 4.2, "target": -30.0, "fade_in": 0.3, "fade_out": 0.3}]},
-    "14": {"layers": [{"file": "v0_g2_1103.mp4", "start": 673.5 - 660.16, "at": 0.0, "dur": 7.4, "target": -19.0, "fade_in": 0.2, "fade_out": 0.4, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b1a.mp3", "start": 0.0, "at": 2.3, "dur": 4.65, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "15": {"layers": [{"file": "v0_g2_1103.mp4", "start": 687.0 - 660.16, "at": 1.3, "dur": 9.0, "target": -19.0, "fade_in": 0.2, "fade_out": 0.4, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b1b.mp3", "start": 0.0, "at": 3.6, "dur": 6.24, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "16": {"layers": [{"file": "v0_g2_1103.mp4", "start": 725.0 - 660.16, "at": 1.3, "dur": 15.4, "target": -19.0, "fade_in": 0.2, "fade_out": 0.6, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b1v.mp3", "start": 0.0, "at": 3.6, "dur": 12.62, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "17": {"layers": [{"file": "hronika/Invasion_of_Yugoslavia_and_Greece.ogv", "start": 171.6, "at": 2.15, "dur": 4.0, "target": -24.0, "fade_in": 0.3, "fade_out": 0.4}]},
-    "18": {"layers": [{"file": "b_g1_2755.mp4", "start": 1680.5 - 1673.72, "at": 1.0, "dur": 3.4, "target": -30.0, "fade_in": 0.3, "fade_out": 0.3}]},
-    "19": {"layers": [{"file": "v3_g2_0938.mp4", "start": 592.5 - 575.68, "at": 0.0, "dur": 11.0, "target": -19.0, "fade_in": 0.2, "fade_out": 0.6, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b3.mp3", "start": 0.0, "at": 2.3, "dur": 9.48, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "22": {"layers": [{"file": "v2_g2_3050.mp4", "start": 1865.0 - 1848.16, "at": 0.0, "dur": 4.0, "target": -19.0, "fade_in": 0.2, "fade_out": 0.3, "duck": [(3.0, 3.5, -13.0)]},
-                      {"file": "v2_g2_3050.mp4", "start": 1860.0 - 1848.16, "at": 4.0, "dur": 6.0, "target": -32.0, "fade_in": 0.3, "fade_out": 0.6},
-                      {"file": "olga_b2.mp3", "start": 0.0, "at": 3.3, "dur": 6.01, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "25": {"layers": [{"file": "v3_g2_0938.mp4", "start": 612.0 - 575.68, "at": 1.5, "dur": 8.7, "target": -19.0, "fade_in": 0.2, "fade_out": 0.5, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b4.mp3", "start": 0.0, "at": 3.8, "dur": 5.93, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "29": {"layers": [{"file": "b_g1_2115.mp4", "start": 1276.0 - 1272.44, "at": 0.0, "dur": 7.9, "target": -30.0, "fade_in": 0.3, "fade_out": 0.5}]},
-    # блок 2 «ЗАПРЕТНАЯ ДВЕРЬ». v5 с 2460,28 · v7 с 2639,80 · b_g2_2110 с 1267,36
-    "33": {"layers": [{"file": "v5_g1_4105.mp4", "start": 2469.0 - 2460.28, "at": 3.0, "dur": 12.6, "target": -19.0, "fade_in": 0.2, "fade_out": 0.5, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b5a.mp3", "start": 0.0, "at": 5.3, "dur": 10.14, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "34": {"layers": [{"file": "v5_g1_4105.mp4", "start": 2507.0 - 2460.28, "at": 0.0, "dur": 10.0, "target": -19.0, "fade_in": 0.2, "fade_out": 0.3, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b5b.mp3", "start": 0.0, "at": 2.3, "dur": 7.42, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1},
-                      {"file": "v5_g1_4105.mp4", "start": 2549.0 - 2460.28, "at": 10.0, "dur": 6.5, "target": -19.0, "fade_in": 0.1, "fade_out": 0.5, "duck": [(1.7, 2.2, -13.0)]},
-                      {"file": "olga_b5c.mp3", "start": 0.0, "at": 12.0, "dur": 3.92, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
-    "35": {"layers": [{"file": "b_g1_2115.mp4", "start": 1293.0 - 1272.44, "at": 0.0, "dur": 2.6, "target": -30.0, "fade_in": 0.3, "fade_out": 0.3}]},
-    "38": {"layers": [{"file": "v7_g1_4400.mp4", "start": 2653.0 - 2639.8, "at": 0.0, "dur": 7.5, "target": -19.0, "fade_in": 0.2, "fade_out": 0.5, "duck": [(2.0, 2.5, -13.0)]},
-                      {"file": "olga_b7a.mp3", "start": 0.0, "at": 2.3, "dur": 1.07, "target": -18.0, "fade_in": 0.0, "fade_out": 0.05},
-                      {"file": "olga_b7b.mp3", "start": 0.0, "at": 3.7, "dur": 3.11, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
+    # «Ванга 2». Сцена 07: Ванга «помнете Прага» (Горещо 2, 30:50) — оригинал 2,2 с в полный голос, дальше тихо; Ольга поверх.
+    "07": {"layers": [{"file": "v2_g2_3050.mp4", "start": 2.34, "at": 0.0, "dur": 2.2, "target": -18.0, "fade_in": 0.2, "fade_out": 0.4},
+                      {"file": "v2_g2_3050.mp4", "start": 4.54, "at": 2.2, "dur": 6.6, "target": -31.0, "fade_in": 0.3, "fade_out": 0.6},
+                      {"file": "olga_1.mp3", "start": 0.0, "at": 2.4, "dur": 6.0, "target": -17.0, "fade_in": 0.05, "fade_out": 0.2}]},
+    # сцена 14: тот же кусок без слов, тихо, 2 с
+    "14": {"layers": [{"file": "v2_g2_3050.mp4", "start": 4.84, "at": 0.0, "dur": 2.0, "target": -30.0, "fade_in": 0.3, "fade_out": 0.5}]},
 }
 
 
