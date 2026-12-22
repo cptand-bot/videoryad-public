@@ -65,7 +65,7 @@ SCENES = [
     ("37", "А потом она задала вопрос", 1.0, None),                # [пауза 1] Стоянов
     ("38", None, 19.5, None),                                      # [СТОЯНОВ 20:05–20:24 своим голосом]
     ("39", "Россию делить уже начали Так она спросила", 0.0, None),  # вопрос → Россия поднимется
-    ("40", "девяносто шестого Ей остаётся жить", 1.5, None),       # [пауза 1,5 газета] «Дума» (первое слово реплики может смениться: Апрель/Август)
+    ("40", "Август девяносто шестого На следующий день", 1.5, None),  # [пауза 1,5 газета] «Дума»
     ("41", "А Сидорову она сказала ещё одно", 1.5, None),          # [пауза 1,5] господарь
     ("42", "И в той же главе рядом", 1.0, None),                   # [пауза 1] имя — конец блока 2
     # ── блок 3 «ЧЕЛОВЕК В КРЕМЛЕ»
@@ -189,6 +189,21 @@ def _estimate_starts():
     return starts, t
 
 
+def _srt_find(cues, phrase, after):
+    """начало фразы в .srt: реплика может начинаться в конце предыдущей строки субтитров,
+    поэтому ищем со сдвигом назад и берём первое вхождение не раньше after"""
+    import razbivka
+    for ph in (phrase, " ".join(phrase.split()[:3])):
+        for back in (0.0, 4.0, 8.0):
+            t, _ = razbivka.find_start(cues, ph, max(0.0, after - back))
+            while t is not None and t < after - 0.05:
+                t2, _ = razbivka.find_start(cues, ph, t + 0.3)
+                t = t2
+            if t is not None:
+                return t
+    return None
+
+
 def _est_find(est, phrase, after):
     """оценка: фраза ищется внутри абзаца, время — по знакам до неё"""
     want = " ".join(_norm(phrase).split())
@@ -218,9 +233,7 @@ def main():
             starts.append((sid, None, ins, tail))
             continue
         if use_srt:
-            t, _ = razbivka.find_start(cues, phrase, after)
-            if t is None:
-                t, _ = razbivka.find_start(cues, " ".join(phrase.split()[:3]), after)
+            t = _srt_find(cues, phrase, after)
             if t is None:
                 raise SystemExit("не нашёл начало сцены %s: «%s»" % (sid, phrase))
         else:
@@ -232,7 +245,7 @@ def main():
     # конец последней размеченной сцены — начало следующего блока сценария, а не конец всего голоса
     if LAST_END_PHRASE:
         if use_srt:
-            te, _ = razbivka.find_start(cues, LAST_END_PHRASE, after)
+            te = _srt_find(cues, LAST_END_PHRASE, after)
         else:
             te = _est_find(est, LAST_END_PHRASE, after)
         if te is not None:

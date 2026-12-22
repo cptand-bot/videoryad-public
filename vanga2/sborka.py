@@ -209,7 +209,9 @@ def main():
     missing = []
     with open(lst, "w", encoding="utf-8") as f:
         for sc in scenes:
-            p = os.path.join(clips, "vanga_%s.mp4" % sc["id"])
+            p = os.path.join(clips, "vanga2_%s.mp4" % sc["id"])
+            if not os.path.exists(p):
+                p = os.path.join(clips, "vanga_%s.mp4" % sc["id"])
             if not os.path.exists(p):
                 p = os.path.join(clips, "%s.mp4" % sc["id"])
             if not os.path.exists(p):
@@ -277,10 +279,11 @@ def main():
         print("проба: звук собран в", tmp)
         return
     # 4. склейка видео + звук
+    # клипы одного кодека (shard.py: libx264 crf19 yuv420p 30 к/с) — сшиваем БЕЗ пережатия (урок первого фильма: 62 мин на 27 мин)
+    vcodec = ["-c:v", "copy"] if not vf else ["-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p"]
     run([FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
-         "-f", "concat", "-safe", "0", "-i", lst, "-i", audio] + vf + [
-         "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "12M", "-bufsize", "24M",
-         "-pix_fmt", "yuv420p", "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
+         "-f", "concat", "-safe", "0", "-i", lst, "-i", audio] + vf + vcodec + [
+         "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     print("готово:", out, os.path.getsize(out) // (1024 * 1024), "МБ")
 
 

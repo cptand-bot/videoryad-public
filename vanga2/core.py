@@ -618,7 +618,18 @@ def cue(sid, phrase, default=None):
     if not cues:
         return default if default is not None else 0.0
     import razbivka
-    t, _ = razbivka.find_start(cues, phrase, info["voice_start"] - 0.2)
+    after = info["voice_start"] - 0.2
+    t = None
+    for ph in (phrase, " ".join(phrase.split()[:3])):
+        for back in (0.0, 4.0, 8.0):   # фраза может начинаться в хвосте предыдущей строки субтитров
+            t, _ = razbivka.find_start(cues, ph, max(0.0, after - back))
+            while t is not None and t < after:
+                t, _ = razbivka.find_start(cues, ph, t + 0.3)
+            if t is not None and t <= info["voice_end"] + 0.5:
+                break
+            t = None
+        if t is not None:
+            break
     if t is None:
         return default if default is not None else 0.0
     return t - info["voice_start"] + info["insert"]
