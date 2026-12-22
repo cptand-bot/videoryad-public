@@ -460,7 +460,7 @@ def oscillo(tracks, tt, y, h, x0, x1, window=4.0, sr=50):
     return C.done(lay)
 
 
-def golos_okno(sid, tt, k=1.0, y=H - 330, h=30, x0=SAFE_X, x1=W - SAFE_X, window=4.0):
+def golos_okno(sid, tt, k=1.0, y=H - 300, h=13, x0=SAFE_X, x1=W - SAFE_X, window=4.0):
     """D5 библиотеки / «как в первой Ванге»: осциллограмма живого голоса из вставки sborka.INSERT_AUDIO[sid]
     (оригинал — красный, перевод Ольги — серый). Его слово 22.12: «когда Ванга говорит — как из осциллографа»."""
     if k <= 0:
@@ -478,9 +478,8 @@ def golos_okno(sid, tt, k=1.0, y=H - 330, h=30, x0=SAFE_X, x1=W - SAFE_X, window
         col = C.GREY if L["file"].startswith("olga") else C.RED
         tracks.append((env, L["at"], col))
     lay = oscillo(tracks, tt, y, h, x0, x1, window)
-    if k < 1.0:
-        kk = C.smoother(k)
-        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * kk)))
+    kk = 0.8 * (C.smoother(k) if k < 1.0 else 1.0)   # тонкая полупрозрачная линия, не плашка (проба 22.12: толстая лезла на лицо)
+    lay.putalpha(lay.getchannel("A").point(lambda v: int(v * kk)))
     return lay
 
 

@@ -749,7 +749,7 @@ def s14(t, dur):
     fn, tt, d = shots(t, [(0.0, a_vanga), (c_pomnite, b_word), (c_pomnite + 0.6, c_tanks)], dur)
     img = fn(tt, d)
     if t < c_pomnite:
-        img = C.over(img, V.golos_okno("14", t, C.seg(t, 0.2, 0.7) * (1 - C.seg(t, c_pomnite - 0.4, c_pomnite)), y=H - 230)).convert("RGB")
+        img = C.over(img, V.golos_okno("14", t, C.seg(t, 0.2, 0.7) * (1 - C.seg(t, c_pomnite - 0.4, c_pomnite)), y=H - 195)).convert("RGB")
     return C.finish(img, t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
 
 

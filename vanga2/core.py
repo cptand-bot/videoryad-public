@@ -304,7 +304,7 @@ def in_out_fade(img, t, dur, fi=0.6, fo=0.8):
     return fade(img, smoother(k))
 
 
-def kb(im, t, zoom=0.06, cx=0.5, cy=0.5, size=(W, H)):
+def kb(im, t, zoom=0.09, cx=0.5, cy=0.5, size=(W, H)):   # 0,06 → 0,09: фото живее (его слово 22.12 «статичные картинки»)
     """медленный наезд: кадр заполняет окно size, центр интереса cx,cy"""
     w, h = size
     iw, ih = im.size
