@@ -314,7 +314,7 @@ def s03(t, dur):
 
     def a_sum(tt, d):
         img = black()
-        k = C.seg(tt, 0.1, 1.3)
+        k = C.seg(tt, 0.0, 0.6)
         img = C.over(img, sum_line("1979 + 6 = 1985", k, H * 0.5, 170, t=t)).convert("RGB")
         return img
 
@@ -681,7 +681,7 @@ def s12(t, dur):
         lays.append(word(ln, k, H * 0.40 + i * 120, px, "head", col, 0.08, rise=30, maxw=W - 2 * SAFE_X))
     lays.append(red_line(C.seg(t, 4.2, 4.9), W / 2 - 120, W / 2 + 120, H * 0.40 + 2 * 120 + 50, 4))
     img = C.over(img, *lays).convert("RGB")
-    return C.finish(img, t, dur, fi=0.0, fo=0.8, grain_k=0.03, vig=0.0)
+    return C.finish(img, t, dur, fi=0.0, fo=0.3, grain_k=0.03, vig=0.0)
 
 
 # ═════════════════════════ 13 · титр УЖЕ СЛУЧИЛОСЬ · карта точек ═════════════════════════
@@ -924,22 +924,21 @@ def s19(t, dur):
     c_data = cue("19", "Одиннадцатое сентября", 80)
     c_bashni = cue("19", "Башни-близнецы", 130)
 
-    def a_black(tt, d):
-        return black()
-
     def b_iss(tt, d):
+        # без чёрного перед Манхэттеном: снимок проявляется из темноты за полсекунды (листы куска 1 v2)
         img = C.kb(foto("11sentyabrya*.jpg"), C.clamp(tt / max(d, 1.0)), 0.35, 0.55, 0.45)
-        lays = [cap("Манхэттен", "11 сентября 2001", "снимок с МКС · NASA", C.seg(tt, 0.4, 1.0))]
-        kp = C.seg(tt, c_ptitsy - c_samoe, c_ptitsy - c_samoe + 0.6)
+        img = C.fade(img, 0.25 + 0.75 * C.seg(tt, 0.0, 0.6))
+        lays = [cap("Манхэттен", "11 сентября 2001", "снимок с МКС · NASA", C.seg(tt, c_samoe + 0.1, c_samoe + 0.7))]
+        kp = C.seg(tt, c_ptitsy, c_ptitsy + 0.6)
         if kp > 0:
             img = C.fade(img, 1 - 0.3 * kp)
             lays.append(word("ЖЕЛЕЗНЫЕ ПТИЦЫ", kp, H * 0.52, 120, "head", C.WHITE, 0.08, rise=40))
-        kd = C.seg(tt, c_data - c_samoe, c_data - c_samoe + 0.5)
+        kd = C.seg(tt, c_data, c_data + 0.5)
         lays.append(K.date_tag("11 СЕНТЯБРЯ 2001", kd, px=56))
-        lays.append(label("ПРИПИСЫВАЮТ", C.seg(tt, c_bashni - c_samoe, c_bashni - c_samoe + 0.5), H - 150, 30, C.WHITE))
+        lays.append(label("ПРИПИСЫВАЮТ", C.seg(tt, c_bashni, c_bashni + 0.5), H - 150, 30, C.WHITE))
         return C.over(img, *lays).convert("RGB")
 
-    fn, tt, d = shots(t, [(0.0, a_black), (c_samoe - 0.3, b_iss)], dur)
+    fn, tt, d = shots(t, [(0.0, b_iss)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
 
 

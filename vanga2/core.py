@@ -366,10 +366,11 @@ def caption(place, date=None, source=None, k=1.0, y=H - 92, x=96):
 def act_title(num, name, t, dur):
     img = Image.new("RGB", (W, H), (6, 6, 7))
     # подложка-документ в тумане
-    k = smoother(seg(t, 0.2, 1.6)) * (1 - smoother(seg(t, dur - 1.0, dur)))
+    r = min(0.35, dur * 0.3)      # титул акта вспыхивает быстро, без секунды черноты (листы куска 1 v2)
+    k = smoother(seg(t, 0.0, r)) * (1 - smoother(seg(t, dur - r, dur)))
     doc = paper(W, H, seed=11, tone=(70, 66, 60), dark=0.0)
     doc = doc.filter(ImageFilter.GaussianBlur(5))
-    doc = fade(doc, 0.22 * k)
+    doc = fade(doc, 0.36 * k)
     img = Image.blend(img, doc, 1.0)
     lay = layer()
     d = ImageDraw.Draw(lay)
