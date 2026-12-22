@@ -301,7 +301,9 @@ def main():
     # вообще — визуально это ровно та же «одна и та же карточка», просто с
     # другим типом в анкете. Живой случай: несколько `object` без фото/карты
     # подряд — голый текст на тёмном фоне, один и тот же приём многократно.
-    _МАТЕРИАЛЬНЫЕ_ВИДЫ = {"person", "persony", "place", "doc", "media", "object"}
+    # persony и place сюда НЕ входят (22.12.2026, его добро, мина mv-2312-1): у них файла не бывает по устройству —
+    # persony берёт портреты из archiv/foto/persony по фамилиям (своя проверка «≥2 фото» выше), place рисует карту.
+    _МАТЕРИАЛЬНЫЕ_ВИДЫ = {"person", "doc", "media", "object"}
     _голый_текст = []
     for r in repl:
         rid = int(r["id"])
@@ -355,6 +357,17 @@ def main():
         _sq = ((r.get("source") or "") + " " + (r.get("source_query") or "")).lower()
         if any(v in _sq for v in PRIORITET_VIDY) or any(p in _sq for p in PRIORITET_PODSTROKI):
             prioritet_hits += 1
+        else:
+            # карточка §14, поставленная ФАЙЛОМ плана из archiv/kartochki (22.12.2026, его добро, мина ds-2312-1/-2):
+            # вид файла — из archiv/kartochki/index.json, который пишет конвейер при заготовке (tema.sh minuta podgotovka)
+            try:
+                _idx = json.load(open(os.path.join(HERE, "archiv", "kartochki", "index.json"), encoding="utf-8"))
+            except Exception:
+                _idx = {}
+            _a = anketa.get(rid) or {}
+            _files = [_a.get("material") or ""] + [(s.get("file") or "") for s in (_a.get("sushchestvitelnye") or [])]
+            if any(_idx.get(os.path.basename(f), "") in PRIORITET_VIDY for f in _files if f.startswith("kartochki/")):
+                prioritet_hits += 1
         pl = S.plany_repliki(r)
         plans += len(pl)
         for _, _, snd in pl:
