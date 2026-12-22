@@ -307,7 +307,7 @@ def s101(t, dur):
         return C.act_title("7", "Все мы", tt, 1.5)
 
     def b_ice(tt, d):
-        img = V.vanga("ice", "hronika2/arctic_ice_1984_2019.webm", tt, 5.0, push=0.02, hand=0.0, k_grade=0.9, zoom=1.45, cx=0.5, cy=0.62)
+        img = V.vanga("ice", "hronika2/arctic_ice_1984_2019.webm", tt, 5.0, push=0.02, hand=0.0, k_grade=0.9, zoom=1.7, cx=0.5, cy=0.55)
         kl = C.seg(tt, c_led - 1.5, c_led - 1.0)
         return C.over(img, band(k=kl), word("ЛЕДЯНУЮ ЗЕМЛЮ БУДУТ ДЕЛИТЬ", kl, H * 0.56, 96, "head", C.WHITE, 0.06, rise=30, maxw=W - 2 * SAFE_X),
                       cap("Арктика", "льды · NASA", None, C.seg(tt, 0.3, 0.8)),

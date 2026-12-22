@@ -436,11 +436,11 @@ FIN = "c_cf_5825.mp4"
 @scene("130")
 def s130(t, dur):
     # 2 с пауза на её лице, затем кадр с 58:30: вопрос за кадром (оригинал 2 с → тихо), перевод вопроса; её ответ 58:35–58:38 в оригинале; перевод ответа; 3 с тишины
-    img = V.vanga("cf_fin", FIN, t, src(FIN, 3508.0), push=0.015, hand=0.8, k_grade=0.9, **CF_FACE)
+    img = V.vanga("cf_fin", FIN, t, src(FIN, 3510.0), push=0.015, hand=0.8, k_grade=0.9, **CF_FACE)
     lays = [cap(*CAP_CF, k=C.seg(t, 0.5, 1.2))]
-    kq = C.seg(t, 3.2, 6.2)
-    ka = C.seg(t, 9.6, 11.4)
-    if kq > 0 and t < 9.0:
+    kq = C.seg(t, 2.6, 5.0)
+    ka = C.seg(t, 8.6, 10.4)
+    if kq > 0 and t < 8.3:
         lays += perevod(OLGA_3Q, kq, t)
     if ka > 0:
         lays += perevod(OLGA_3A, ka, t, px=56)
@@ -455,7 +455,7 @@ def s131(t, dur):
     c_ros = cue("131", "Россия", 76)
     c_ame = cue("131", "Америка", 84)
     c_evr = cue("131", "Или Европа", 93)
-    img = V.vanga("cf_fin2", FIN, t + 15.0, src(FIN, 3508.0), push=0.0, hand=0.5, k_grade=0.8, **CF_FACE)
+    img = V.vanga("cf_fin2", FIN, t + 2.0, src(FIN, 3510.0), push=0.0, hand=0.5, k_grade=0.8, **CF_FACE)
     img = C.fade(img, 0.35)
     lays = [label("НАПИШИТЕ В КОММЕНТАРИЯХ ОДНО СЛОВО", C.seg(t, c_nap, c_nap + 0.6), H * 0.22, 40, C.WHITE, track=0.3)]
     for txt, cc, x in (("РОССИЯ", c_ros, 0.22), ("АМЕРИКА", c_ame, 0.5), ("ЕВРОПА", c_evr, 0.78)):

@@ -46,12 +46,12 @@ INSERT_AUDIO = {
                        {"file": "c_cf_3700.mp4", "start": 12.5, "at": 2.2, "dur": 19.8, "target": -31.0, "fade_in": 0.3, "fade_out": 0.8},
                        {"file": "olga_2.mp3", "start": 0.0, "at": 2.4, "dur": 9.0, "target": -17.0, "fade_in": 0.05, "fade_out": 0.2}]},
     # 130: финал 58:28–58:43: вопрос за кадром (58:30,5–58:32,5 оригинал), тихо, её ответ 58:35–58:38 в оригинале, тишина
-    "130": {"layers": [{"file": "c_cf_5825.mp4", "start": 4.0, "at": 0.0, "dur": 2.5, "target": -30.0, "fade_in": 0.3, "fade_out": 0.2},
-                       {"file": "c_cf_5825.mp4", "start": 6.5, "at": 2.5, "dur": 2.0, "target": -18.0, "fade_in": 0.1, "fade_out": 0.3},
-                       {"file": "c_cf_5825.mp4", "start": 8.5, "at": 4.5, "dur": 2.4, "target": -31.0, "fade_in": 0.2, "fade_out": 0.2},
-                       {"file": "olga_3.mp3", "start": 0.0, "at": 3.2, "dur": 3.2, "target": -17.0, "fade_in": 0.05, "fade_out": 0.2},
-                       {"file": "c_cf_5825.mp4", "start": 10.9, "at": 6.9, "dur": 3.2, "target": -18.0, "fade_in": 0.1, "fade_out": 0.3},
-                       {"file": "olga_4.mp3", "start": 0.0, "at": 9.8, "dur": 2.5, "target": -17.0, "fade_in": 0.05, "fade_out": 0.2}]},
+    # кадр с 58:30 (6,0 с куска) в t=0: вопрос 58:30,3–58:32,5 громко, дальше тихо, её ответ 58:35–58:38 громко (t 5,0–8,2), потом тишина
+    "130": {"layers": [{"file": "c_cf_5825.mp4", "start": 6.0, "at": 0.0, "dur": 2.5, "target": -18.0, "fade_in": 0.2, "fade_out": 0.3},
+                       {"file": "c_cf_5825.mp4", "start": 8.5, "at": 2.5, "dur": 2.5, "target": -31.0, "fade_in": 0.2, "fade_out": 0.2},
+                       {"file": "olga_3.mp3", "start": 0.0, "at": 2.7, "dur": 2.6, "target": -17.0, "fade_in": 0.05, "fade_out": 0.2},
+                       {"file": "c_cf_5825.mp4", "start": 11.0, "at": 5.0, "dur": 3.3, "target": -18.0, "fade_in": 0.1, "fade_out": 0.4},
+                       {"file": "olga_4.mp3", "start": 0.0, "at": 8.7, "dur": 2.2, "target": -17.0, "fade_in": 0.05, "fade_out": 0.2}]},
 }
 
 

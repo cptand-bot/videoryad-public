@@ -244,7 +244,7 @@ def s01(t, dur):
 
     def c_crowd(tt, d):
         u = tt
-        fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 245.5), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
+        fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 248.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
         img = okno(fr, u, 0.78, push=0.04)
         return C.over(img, cap(*CAP_FE, k=C.seg(u, 0.1, 0.5))).convert("RGB")
 
