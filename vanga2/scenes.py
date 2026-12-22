@@ -577,6 +577,33 @@ def stopki(k_left, k_right, k_cards=0.0, y=H * 0.5):
     return C.over(*lays) if len(lays) > 1 else lays[0]
 
 
+STOPKA_L = [("gorbachev_1985*.jpg", "Горбачёв · книга 1992"), ("Yeltsin_1996_portrait*.jpg", "сердце Ельцина · 2008"), ("zelensky*.jpg", "Украина · 2019"),
+            ("indira_gandhi*.jpg", "Индира Ганди · ?"), ("10_Soviet_Invasion*.jpg", "Прага · записано позже")]
+STOPKA_R = [("shot_fontanka2013.png", "Сирия · 2013"), ("putin_si_modi*.jpg", "три страны · 1992"), ("sidorov_*oblozhka*.jpg", "слава Владимира · 1992")]
+
+
+def stopki_rich(tt, kl, kr, k_cards=1.0, y=H * 0.52):
+    """две стопки с реальными миниатюрами: слева «РАССКАЗАНО ПОСЛЕ», справа «НАПЕЧАТАНО ДО»"""
+    lays = []
+    for side, k, items in ((-1, kl, STOPKA_L), (1, kr, STOPKA_R)):
+        if k <= 0:
+            continue
+        cx = W / 2 + side * 440
+        n = len(items)
+        for i, (pat, sub) in enumerate(items):
+            ki = C.seg(k_cards, i / n, i / n + 1.0 / n)
+            if ki <= 0:
+                continue
+            kk = C.out_cubic(ki)
+            try:
+                pt = V.portret(os.path.relpath(F(pat), C.ARCHIV), 300, 230, [sub], bw=False, cy_crop=0.3)
+            except Exception:
+                continue
+            lays.append(V.portret_layer(pt, cx + side * (1 - kk) * 400 + (i - n / 2) * 14, y + 40 - i * 26 - (1 - kk) * 200, 1.0, ang=side * (2.5 - i * 1.2), rise=0, a=min(1.0, ki * 2)))
+        lays.append(C.text_layer(["РАССКАЗАНО ПОСЛЕ" if side < 0 else "НАПЕЧАТАНО ДО"], "head", 40, C.WHITE, cx, y - 200, "ms", 0.2, a=k))
+    return lays
+
+
 @scene("11")
 def s11(t, dur):
     c_seg = cue("11", "Сегодня соберём", 0)
@@ -617,10 +644,13 @@ def s11(t, dur):
 
     def g_stopki(tt, d):
         img = C.kb(dark_bg(31, (12, 12, 15)), tt / max(d, 0.5), 0.03, 0.5, 0.5)
-        kl = C.seg(tt, 0.0, 0.6)
-        kr = C.seg(tt, 0.4, 1.0)
-        kc = C.seg(tt, 0.6, d)
-        return C.over(img, stopki(kl, kr, kc)).convert("RGB")
+        kl = C.seg(tt, 0.0, 0.4)
+        kr = C.seg(tt, 0.3, 0.7)
+        kc = C.seg(tt, 0.2, min(d, 4.5))
+        lays = stopki_rich(tt, kl, kr, kc)
+        kp = C.seg(tt, c_perv - c_otd, c_perv - c_otd + 0.5)
+        lays.append(label("ПЕРВЫХ МАЛО · НО ОНИ ЕСТЬ", kp, H - 110, 36, C.WHITE, track=0.3))
+        return C.over(img, *lays).convert("RGB")
 
     def h_2039(tt, d):
         k = C.seg(tt, 0.0, 0.8)
@@ -842,6 +872,13 @@ def s17(t, dur):
 
 
 # ═════════════════════════ 18 · 31 октября 1984 ═════════════════════════
+def _first_existing(*pats):
+    for p in pats:
+        if os.path.exists(F(p)):
+            return p
+    return pats[-1]
+
+
 @scene("18")
 def s18(t, dur):
     c_data = cue("18", "Тридцать первое октября", 0)
@@ -849,6 +886,8 @@ def s18(t, dur):
     c_sari = cue("18", "На ней шафрановое сари", 110)
     c_bron = cue("18", "Бронежилет", 135)
     c_rasstrel = cue("18", "Её расстреливают", 175)
+    MESTO = _first_existing("indira_mesto_1*.jpg", "indira_memorial*.jpg", "indira_gandhi*.jpg")
+    MESTO2 = _first_existing("indira_mesto_2*.jpg", "indira_shakti*.jpg", "indira_pohorony*.jpg", MESTO)
 
     def a_garden(tt, d):
         img = photo_move("indira_gandhi*.jpg", tt, d, 0.08, 0.5, 0.30, k_bw=1.0, pan=0.03)
@@ -859,13 +898,20 @@ def s18(t, dur):
         img = photo_move("indira_gandhi*.jpg", tt, d, 0.10, 0.5, 0.22, k_bw=0.3)
         ks = C.seg(tt, c_sari - c_idet, c_sari - c_idet + 1.0)
         lays = [saffron(ks, 1.0), K.date_tag("31 ОКТЯБРЯ 1984", 1.0, px=56)]
-        kr = C.seg(tt, c_rasstrel - c_idet, c_rasstrel - c_idet + 0.4)
-        img = C.over(img, *lays).convert("RGB")
-        if kr > 0:
-            img = C.fade(img, 1 - kr)
-        return img
+        return C.over(img, *lays).convert("RGB")
 
-    fn, tt, d = shots(t, [(0.0, a_garden), (c_idet, b_portret)], dur)
+    def c_mesto(tt, d):
+        # вместо чёрного экрана — место покушения: сад резиденции, дорожка (его слово 22.12), без крови
+        half = max(1.5, d / 2)
+        if tt < half:
+            img = photo_move(MESTO, tt, half, 0.12, 0.5, 0.5, k_bw=0.8, dark=0.25, pan=0.05)
+            img = C.over(img, saffron(1 - C.seg(tt, 0.0, 0.8), 1.0)).convert("RGB") if tt < 0.8 else img
+            return C.over(img, cap("Нью-Дели", "сад резиденции · место покушения", None, C.seg(tt, 0.4, 0.9))).convert("RGB")
+        u = tt - half
+        img = photo_move(MESTO2, u, max(1.0, d - half), 0.10, 0.5, 0.45, k_bw=0.8, dark=0.3, pan=-0.05)
+        return C.over(img, cap("Нью-Дели", "1984", None, 1.0)).convert("RGB")
+
+    fn, tt, d = shots(t, [(0.0, a_garden), (c_idet, b_portret), (c_rasstrel, c_mesto)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
 
 

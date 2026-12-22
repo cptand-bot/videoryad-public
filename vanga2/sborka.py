@@ -308,6 +308,13 @@ def main():
         # голос до начала этой сцены — срез по тишине ПОСЛЕ последнего слова (его замечание 22.12: «Прага» обрывалась);
         # разницу поглощает длина вставки, видео не сдвигается
         ps = precise_start(sc.get("phrase"), sc["voice_start"])
+        if ps is None:
+            # сцена без реплики (врезка/титр): точка среза та же, что у следующей озвученной сцены с той же voice_start
+            for sc2 in scenes:
+                if sc2.get("phrase") and abs(sc2["voice_start"] - sc["voice_start"]) < 0.02:
+                    ps = precise_start(sc2["phrase"], sc2["voice_start"])
+                    if ps is not None:
+                        break
         vs = (ps - 0.08) if ps is not None else snap_cut(sc["voice_start"], SIL)
         delta = vs - sc["voice_start"]
         ins_len = max(0.3, sc["insert"] - delta)

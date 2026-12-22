@@ -50,13 +50,34 @@ def shtamp(text, k, cx, cy, angle=-8.0, color=C.RED, px=72):
     return C.done(lay)
 
 
+THUMBS = {"Шесть лет и Горбачёв": "gorbachev_1985*.jpg", "Сердце Ельцина": "Yeltsin_1996_portrait*.jpg", "Украина": "zelensky*.jpg",
+          "Ганди · Ливан · Никарагуа": "indira_gandhi*.jpg", "Прага": "10_Soviet_Invasion*.jpg", "Чёрный президент": "obama_prisyaga*.jpg",
+          "«Курск»": "kursk_podlodka*.jpg", "Курская область": "kremlin_night*.jpg", "Мировая война 2010": None, "Пустая Европа к 2016": "evropa_pustye_ulicy*.jpg",
+          "Чечня кончится с Ельциным": "yeltsin_1996_april*.jpg", "Сирия": "damask_portret*.jpg", "Китай · Индия · Москва": "putin_si_modi*.jpg",
+          "Слава Владимира": "putin_inaugur*.jpg", "2039": None}
+_kart = {}
+
+
 def kartochka(title, sub, w=560, h=150):
+    """карточка стопки: миниатюра слева (реальное фото), заголовок и подпись"""
+    key = (title, sub, w, h)
+    if key in _kart:
+        return _kart[key]
     im = Image.new("RGB", (w * 2, h * 2), (236, 232, 222))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w * 2 - 1, h * 2 - 1], outline=(120, 116, 110), width=3)
-    d.text((28 * 2, 26 * 2), title, font=C.font("sans_b", 36 * 2), fill=(24, 24, 28))
-    d.text((28 * 2, 80 * 2), sub, font=C.font("serif", 28 * 2), fill=(70, 70, 74))
-    return im.resize((w, h), Image.LANCZOS)
+    x0 = 28 * 2
+    pat = THUMBS.get(title)
+    if pat:
+        p = F(pat)
+        if os.path.exists(p):
+            th = C.kb(Image.open(p).convert("RGB"), 0.0, 0.0, 0.5, 0.3, size=(h * 2 - 28, h * 2 - 28))
+            im.paste(th, (14, 14))
+            x0 = h * 2 + 20
+    d.text((x0, 26 * 2), title, font=C.font("sans_b", 34 * 2), fill=(24, 24, 28))
+    d.text((x0, 80 * 2), sub, font=C.font("serif", 26 * 2), fill=(70, 70, 74))
+    _kart[key] = im.resize((w, h), Image.LANCZOS)
+    return _kart[key]
 
 
 def stack_frame(tt, left, right, k_left_stamp=1.0, k_right_stamp=0.0, k_items_l=0, k_items_r=0, fourth=0.0, big_stamp=None):
@@ -409,7 +430,7 @@ def s129(t, dur):
         img = map_base(EUR, "Russia", tt, 0.05, 0.5, 0.45, bright=1.6)
         return C.over(img, band(k=1.0), word("ИМЯ НА КАРТЕ?", 1.0, H * 0.56, 110, "head", C.WHITE, 0.08, rise=0)).convert("RGB")
 
-    def c_vera(tt, d):
+    def c_ver(tt, d):
         img = photo_move("Rupite_Church*.jpg", tt, d, 0.14, 0.5, 0.4)
         return C.over(img, band(k=1.0), word("ВЕРА?", 1.0, H * 0.56, 110, "head", C.WHITE, 0.08, rise=0)).convert("RGB")
 
@@ -423,7 +444,7 @@ def s129(t, dur):
         img = okno(fr, tt, 0.78, push=0.03)
         return C.over(img, cap(*CAP_FE, k=C.seg(tt, 0.3, 0.8)), label("ГОВОРИЛА И ЗАМОЛКАЛА", C.seg(tt, c_molch - c_ne, c_molch - c_ne + 0.5), H - 150, 44, C.WHITE, track=0.4)).convert("RGB")
 
-    fn, tt, d = shots(t, [(0.0, a_q), (c_imya, b_map), (c_vera, c_vera), (c_gran, d_gran), (c_ne, e_vanga)], dur)
+    fn, tt, d = shots(t, [(0.0, a_q), (c_imya, b_map), (c_vera, c_ver), (c_gran, d_gran), (c_ne, e_vanga)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.3)
 
 

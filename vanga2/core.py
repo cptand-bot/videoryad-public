@@ -150,7 +150,11 @@ def tracked(d, x, y, text, fnt, fill, track=0.0, anchor="ls"):
     elif anchor[0] == "r":
         x -= tw
     for ch in text:
-        d.text((x, y), ch, font=fnt, fill=fill, anchor="ls")
+        if not ch.isspace():
+            try:
+                d.text((x, y), ch, font=fnt, fill=fill, anchor="ls")
+            except ValueError:      # глиф нулевого размера (нет в шрифте) — пропускаем, не роняем рендер
+                pass
         x += d.textlength(ch, font=fnt) + track * fnt.size
     return tw
 
