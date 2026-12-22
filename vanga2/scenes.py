@@ -162,7 +162,7 @@ def digits(text, k, t, px=440, a=1.0, glow=0.6):
 
 
 # ── кропы архивного видео
-CF = dict(zoom=1.32, cx=0.45, cy=0.30)       # «Человек и феномен» 720p: логотипы справа — срез вправо
+CF = dict(zoom=1.42, cx=0.45, cy=0.24)       # «Человек и феномен» 720p: логотипы справа — срез вправо
 CF_FACE = dict(zoom=1.45, cx=0.50, cy=0.42)
 NOVA = dict(zoom=1.25, cx=0.5, cy=0.30)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
 MV = dict(zoom=1.12, cx=0.5, cy=0.45)        # «Мир видимый и невидимый» 640×480
@@ -434,8 +434,8 @@ OLGA_1 = "Голос сказал мне: запомните Прагу. Зап�
 
 @scene("07")
 def s07(t, dur):
-    img = V.vanga("g2_3050", "v2_g2_3050.mp4", t, src("v2_g2_3050.mp4", 1853.5), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
-    k_tr = C.seg(t, 2.2, 5.8)
+    img = V.vanga("g2_3050", "v2_g2_3050.mp4", t, src("v2_g2_3050.mp4", 1862.0), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
+    k_tr = C.seg(t, 5.8, 10.2)
     lays = [cap(*CAP_G2, k=C.seg(t, 0.4, 1.0))] + perevod(OLGA_1, k_tr, t)
     img = C.over(img, *lays).convert("RGB")
     return C.finish(img, t, dur, fi=0.3, fo=0.3, grain_k=0.035, vig=0.25)
@@ -565,9 +565,9 @@ def stopki(k_left, k_right, k_cards=0.0, y=H * 0.5):
         cx = W / 2 + side * 420
         a = int(255 * C.clamp(k))
         for i in range(int(n * C.clamp(k_cards)) if k_cards > 0 else 0):
-            yy = y + 60 - i * 14
-            d.rectangle([(cx - cw / 2) * SS, (yy - ch / 2) * SS, (cx + cw / 2) * SS, (yy + ch / 2) * SS],
-                        fill=(26, 26, 30, a), outline=C.GREY2 + (a,), width=2 * SS)
+            yy = y + 60 - i * 20
+            d.rectangle([(cx - cw / 2 + 12) * SS, (yy - ch / 2 + 12) * SS, (cx + cw / 2 - 12) * SS, (yy + ch / 2 - 12) * SS],
+                        fill=(214, 208, 196, a), outline=(120, 116, 110, a), width=2 * SS)
         d.rectangle([(cx - cw / 2) * SS, (y - ch / 2 + 60) * SS, (cx + cw / 2) * SS, (y + ch / 2 + 60) * SS],
                     outline=C.GREY_L + (a,), width=3 * SS)
     lays = [C.done(lay)]
@@ -792,7 +792,7 @@ def s16(t, dur):
         return C.over(img, K.date_tag("6 ИЮНЯ 1982", C.seg(tt, 0.0, 0.5), px=56),
                       cap("Бейрут", "июнь 1982", None, 1.0)).convert("RGB")
 
-    fn, tt, d = shots(t, [(0.0, a_map), (c_nebo - 0.8, b_green), (c_shestogo, c_army)], dur)
+    fn, tt, d = shots(t, [(0.0, a_map), (min(c_nebo - 0.8, c_livan + 1.6), b_green), (c_shestogo, c_army)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
 
 

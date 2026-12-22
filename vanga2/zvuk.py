@@ -228,7 +228,9 @@ def main():
             filters.append("[%d:a]volume=%.1fdB,adelay=%d|%d,aresample=48000[s%d]" % (n, SFX_DB, int(t * 1000), int(t * 1000), n))
             mixes.append("[s%d]" % n)
             n += 1
-    fc = ";".join(filters + ["%samix=inputs=%d:normalize=0:duration=first[aout]" % ("".join(mixes), len(mixes))])
+    # итоговая громкость −17…−18 LUFS (его правило): нормализация после сведения
+    fc = ";".join(filters + ["%samix=inputs=%d:normalize=0:duration=first[mix]" % ("".join(mixes), len(mixes)),
+                             "[mix]loudnorm=I=-17.5:LRA=11:TP=-1.5[aout]"])
     cmd = [FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y"] + inputs + \
           ["-filter_complex", fc, "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
            "-movflags", "+faststart", out]
