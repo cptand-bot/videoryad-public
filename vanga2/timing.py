@@ -230,7 +230,7 @@ def main():
     after = 0.0
     for sid, phrase, ins, tail in SCENES:
         if phrase is None:
-            starts.append((sid, None, ins, tail))
+            starts.append((sid, None, ins, tail, None))
             continue
         if use_srt:
             t = _srt_find(cues, phrase, after)
@@ -240,7 +240,7 @@ def main():
             t = _est_find(est, phrase, after)
             if t is None:
                 raise SystemExit("в тексте нет реплики сцены %s: «%s»" % (sid, phrase))
-        starts.append((sid, t, ins, tail))
+        starts.append((sid, t, ins, tail, phrase))
         after = t + 0.5
     # конец последней размеченной сцены — начало следующего блока сценария, а не конец всего голоса
     if LAST_END_PHRASE:
@@ -252,7 +252,7 @@ def main():
             total = te
     # сцены без голоса получают voice_start = voice_end = конец голоса предыдущей
     out, film = [], 0.0
-    for i, (sid, v0, ins, tail) in enumerate(starts):
+    for i, (sid, v0, ins, tail, phrase) in enumerate(starts):
         nxt = next((s[1] for s in starts[i + 1:] if s[1] is not None), total)
         if v0 is None:
             v0 = v1 = (out[-1]["voice_end"] if out else nxt)
@@ -260,7 +260,7 @@ def main():
             v1 = nxt
         mid = MID.get(sid, [])
         dur = ins + (v1 - v0) + sum(m for _, m in mid) + (tail or 0.0)
-        out.append({"id": sid, "voice_start": round(v0, 3), "voice_end": round(v1, 3), "insert": ins, "mid": mid,
+        out.append({"id": sid, "phrase": phrase, "voice_start": round(v0, 3), "voice_end": round(v1, 3), "insert": ins, "mid": mid,
                     "tail": tail or 0.0, "dur": round(dur, 3), "film_start": round(film, 3), "film_end": round(film + dur, 3)})
         film += dur
     json.dump({"voice_end": total, "cuts": CUTS, "estimated": not use_srt, "scenes": out},

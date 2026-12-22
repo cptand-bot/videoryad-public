@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 import core as C          # noqa: E402
 
 FF = C.ffmpeg()
+SIL = []
 
 # откуда брать звук оригинала для вставок: (файл в большом архиве, секунда)
 # «Верица»: (файл врезки в archiv, секунда, целевая средняя громкость дБ — «без слов» значит тихо)
@@ -193,6 +194,75 @@ def mid_pauses(sc, mp3, cursor, parts, tmp, cuts):
     return cursor
 
 
+def silences(mp3, n_db=-36, d=0.12):
+    """тишины в голосе: [(start, end)] — чтобы резать перед вставкой ПОСЛЕ конца слова, а не внутри него"""
+    err = subprocess.run([FF, "-nostdin", "-i", mp3, "-af", "silencedetect=n=%ddB:d=%.2f" % (n_db, d), "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    ss = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
+    se = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    return list(zip(ss, se))
+
+
+WORDS = None
+
+
+def _norm(s):
+    s = s.lower().replace("ё", "е")
+    return re.sub(r"[^а-яa-z0-9 ]+", " ", s).split()
+
+
+def load_words():
+    """слова с временами из облачной расшифровки голоса (transcribe2.py, word_timestamps) — golos/words.json"""
+    global WORDS
+    p = os.path.join(HERE, "golos", "words.json")
+    WORDS = []
+    if os.path.exists(p):
+        for seg in json.load(open(p, encoding="utf-8")):
+            for w in seg.get("words", []):
+                ww = _norm(w["w"])
+                if ww:
+                    WORDS.append((w["t0"], w["t1"], ww[0]))
+    print("слов whisper:", len(WORDS))
+
+
+def precise_start(phrase, approx, win=2.5):
+    """точное начало фразы: первое совпадение 2–3 первых слов фразы среди слов whisper в окне approx±win"""
+    if not WORDS or not phrase:
+        return None
+    want = _norm(phrase)
+    for n in (3, 2, 1):
+        w = want[:n]
+        if len(w) < n:
+            continue
+        best = None
+        for i in range(len(WORDS) - n + 1):
+            t0 = WORDS[i][0]
+            if t0 < approx - win or t0 > approx + win:
+                continue
+            if [x[2] for x in WORDS[i:i + n]] == w:
+                if best is None or abs(t0 - approx) < abs(best - approx):
+                    best = t0
+        if best is not None:
+            return best
+    return None
+
+
+def snap_cut(t, sil, back=1.0, fwd=0.6):
+    """точка среза: конец тишины, ближайшей к t (в окне t-back … t+fwd), минус 0,1 с — следующее слово не задето;
+    если тишины нет — t как есть"""
+    best = None
+    for a, b in sil:
+        if a > t + fwd or b < t - back:
+            continue
+        # тишина должна начинаться до t+fwd и заканчиваться не раньше t-back
+        cand = max(a + 0.05, min(b - 0.1, t)) if a <= t <= b else (b - 0.1 if b < t else a + 0.05)
+        # предпочитаем тишину, в которую t попадает; иначе ближайшую
+        dist = 0.0 if a <= t <= b else min(abs(a - t), abs(b - t))
+        if best is None or dist < best[0]:
+            best = (dist, cand)
+    return t if best is None else best[1]
+
+
 def main():
     clips, mp3, srt, out = sys.argv[1:5]
     tm = json.load(open(os.path.join(HERE, "timing.json"), encoding="utf-8"))
@@ -205,6 +275,10 @@ def main():
         print("отрезок:", ", ".join(sc["id"] for sc in scenes))
     tmp = os.path.join(HERE, "sborka_tmp")
     os.makedirs(tmp, exist_ok=True)
+    global SIL
+    SIL = silences(mp3)
+    print("тишин в голосе:", len(SIL))
+    load_words()
     # 1. список клипов по порядку; проверяем, что все есть
     lst = os.path.join(tmp, "list.txt")
     missing = []
@@ -231,12 +305,20 @@ def main():
         if sc["insert"] <= 0:
             cursor = mid_pauses(sc, mp3, cursor, parts, tmp, cuts)   # только паузы внутри сцены (сцена 14)
             continue
-        # голос до начала этой сцены
+        # голос до начала этой сцены — срез по тишине ПОСЛЕ последнего слова (его замечание 22.12: «Прага» обрывалась);
+        # разницу поглощает длина вставки, видео не сдвигается
+        ps = precise_start(sc.get("phrase"), sc["voice_start"])
+        vs = (ps - 0.08) if ps is not None else snap_cut(sc["voice_start"], SIL)
+        delta = vs - sc["voice_start"]
+        ins_len = max(0.3, sc["insert"] - delta)
+        if abs(delta) > 0.02:
+            print("сцена %s: срез перед вставкой %.2f → %.2f (вставка %.2f → %.2f)" % (sc["id"], sc["voice_start"], vs, sc["insert"], ins_len))
+        sc = dict(sc, insert=ins_len)
         seg = os.path.join(tmp, "v_%s.wav" % sc["id"])
-        if sc["voice_start"] - cursor > 0.02:      # пауза в самом начале отрезка — голоса до неё нет
-            if voice_piece(mp3, cursor, sc["voice_start"], seg, cuts):
+        if vs - cursor > 0.02:      # пауза в самом начале отрезка — голоса до неё нет
+            if voice_piece(mp3, cursor, vs, seg, cuts):
                 parts.append(seg)
-        cursor = sc["voice_start"]
+        cursor = vs
         # оригинал на длину вставки
         spec = INSERT_AUDIO.get(sc["id"], (None, 0.0, -20.0))
         ins = os.path.join(tmp, "i_%s.wav" % sc["id"])
