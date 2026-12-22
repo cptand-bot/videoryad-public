@@ -162,7 +162,7 @@ def digits(text, k, t, px=440, a=1.0, glow=0.6):
 
 
 # ── кропы архивного видео
-CF = dict(zoom=1.28, cx=0.45, cy=0.35)       # «Человек и феномен» 720p: логотипы справа — срез вправо
+CF = dict(zoom=1.32, cx=0.45, cy=0.30)       # «Человек и феномен» 720p: логотипы справа — срез вправо
 CF_FACE = dict(zoom=1.45, cx=0.50, cy=0.42)
 NOVA = dict(zoom=1.25, cx=0.5, cy=0.30)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
 MV = dict(zoom=1.12, cx=0.5, cy=0.45)        # «Мир видимый и невидимый» 640×480
@@ -244,7 +244,7 @@ def s01(t, dur):
 
     def c_crowd(tt, d):
         u = tt
-        fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 250.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
+        fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 245.5), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
         img = okno(fr, u, 0.78, push=0.04)
         return C.over(img, cap(*CAP_FE, k=C.seg(u, 0.1, 0.5))).convert("RGB")
 
@@ -924,5 +924,6 @@ import scenes3  # noqa: E402
 import scenes4  # noqa: E402
 import scenes5  # noqa: E402
 import scenes6  # noqa: E402
-for _m in (scenes2, scenes3, scenes4, scenes5, scenes6):
+import scenes8  # noqa: E402
+for _m in (scenes2, scenes3, scenes4, scenes5, scenes6, scenes8):
     SCENES.update(_m.SCENES)

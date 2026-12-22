@@ -79,7 +79,7 @@ def s91(t, dur):
         ks = [C.seg(tt, 0.0, 0.5), C.seg(tt, 0.5, 1.0), C.seg(tt, 1.0, 1.5)]
         lays = [band(k=ks[0])]
         for i, (w_, k) in enumerate(zip(["ХОЛОДНАЯ", "ПУСТАЯ", "ЕВРОПА"], ks)):
-            lays.append(word(w_, k, H * 0.56, 120, "head", C.WHITE, 0.1, x=W * (0.22 + 0.28 * i), rise=30))
+            lays.append(word(w_, k, H * 0.56, 92, "head", C.WHITE, 0.08, x=W * (0.20 + 0.30 * i), rise=30))
         lays.append(label("ПЕЧАТАЛИ ПОД ЕЁ ИМЕНЕМ ЕЩЁ В ДЕВЯНОСТЫХ", C.seg(tt, c_pech - c_hol, c_pech - c_hol + 0.6), H - 120, 30, C.WHITE))
         return C.over(img, *lays).convert("RGB")
 
@@ -108,9 +108,9 @@ def s92(t, dur):
 def s93(t, dur):
     c_i = cue("93", "И совсем горькое", 0)
     c_rozh = cue("93", "Рожать в Европе будет некому", 18)
-    img = photo_move("italia_lockdown*.jpg", t, dur, 0.08, 0.5, 0.5, pan=0.04, dark=0.2)
+    img = photo_move("evropa_pustye_champ*.jpg", t, dur, 0.10, 0.4, 0.6, pan=0.06, dark=0.35, k_bw=0.8)
     kr = C.seg(t, c_rozh, c_rozh + 0.6)
-    lays = [cap("Италия", "2020", None, C.seg(t, 0.3, 0.8)), band(k=kr), word("РОЖАТЬ БУДЕТ НЕКОМУ", kr, H * 0.56, 110, "head", C.WHITE, 0.08, rise=40, maxw=W - 2 * SAFE_X)]
+    lays = [cap("Париж", "2020", None, C.seg(t, 0.3, 0.8)), band(k=kr), word("РОЖАТЬ БУДЕТ НЕКОМУ", kr, H * 0.56, 110, "head", C.WHITE, 0.08, rise=40, maxw=W - 2 * SAFE_X)]
     return C.finish(C.over(img, *lays).convert("RGB"), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.35)
 
 
@@ -232,7 +232,7 @@ def s98(t, dur):
         return C.over(img, *lays).convert("RGB")
 
     def c_wh(tt, d):
-        img = photo_move("white_house*.jpg", tt, d, 0.10, 0.5, 0.45)
+        img = photo_move("white_house*.jpg", tt, d, 0.10, 0.5, 0.22)
         kb_ = C.seg(tt, c_bd - c_god, c_bd - c_god + 0.6)
         return C.over(img, K.date_tag("10 НОЯБРЯ 2025", kb_, px=56), band(k=kb_),
                       word("БЕЛЫЙ ДОМ", kb_, H * 0.56, 150, "head", C.WHITE, 0.1, rise=40),
@@ -307,7 +307,7 @@ def s101(t, dur):
         return C.act_title("7", "Все мы", tt, 1.5)
 
     def b_ice(tt, d):
-        img = V.vanga("ice", "hronika2/arctic_ice_1984_2019.webm", tt, 5.0, push=0.02, hand=0.0, k_grade=0.9, zoom=1.05)
+        img = V.vanga("ice", "hronika2/arctic_ice_1984_2019.webm", tt, 5.0, push=0.02, hand=0.0, k_grade=0.9, zoom=1.45, cx=0.5, cy=0.62)
         kl = C.seg(tt, c_led - 1.5, c_led - 1.0)
         return C.over(img, band(k=kl), word("ЛЕДЯНУЮ ЗЕМЛЮ БУДУТ ДЕЛИТЬ", kl, H * 0.56, 96, "head", C.WHITE, 0.06, rise=30, maxw=W - 2 * SAFE_X),
                       cap("Арктика", "льды · NASA", None, C.seg(tt, 0.3, 0.8)),
@@ -582,7 +582,7 @@ def s110(t, dur):
     c_ona = cue("110", "Она говорила другое", 0)
     c_voyny = cue("110", "когда войны прекратятся", 48)
     c_sovsem = cue("110", "Совсем", 72)
-    img = V.vanga("cf3706", "c_cf_3700.mp4", t, src("c_cf_3700.mp4", 2225.0), push=0.03, hand=1.2, k_grade=0.9, **CF)
+    img = V.vanga("cf3706", "c_cf_3700.mp4", t, src("c_cf_3700.mp4", 2232.0), push=0.03, hand=1.2, k_grade=0.9, **CF)
     kv = C.seg(t, c_voyny, c_voyny + 0.6)
     if kv > 0:
         img = C.fade(img, 1 - 0.35 * kv)

@@ -127,7 +127,7 @@ def s76(t, dur):
         return C.over(img, label("СОРОК ПЯТЬ ЧЕЛОВЕК · СОРОК СЕМЬ ПРЕЗИДЕНТСТВ", C.seg(tt, 0.4, 0.9), H - 120, 30)).convert("RGB")
 
     def c_white(tt, d):
-        img = photo_move("white_house*.jpg", tt, d, 0.10, 0.5, 0.45, k_bw=0.3, dark=0.3)
+        img = photo_move("white_house*.jpg", tt, d, 0.10, 0.5, 0.22, k_bw=0.3, dark=0.3)
         ks = [C.seg(tt, 0.0, 0.5), C.seg(tt, c_44 - c_bely, c_44 - c_bely + 0.5), C.seg(tt, c_posl - c_bely, c_posl - c_bely + 0.5)]
         lays = V.quote_lines(["В Белый дом придёт чёрный человек.", "Он будет сорок четвёртым президентом.", "И последним."], ks, y0=H * 0.30, px=66, lead=1.5)
         lays.append(cap("Белый дом", "Вашингтон", None, C.seg(tt, 0.2, 0.7)))
@@ -366,7 +366,7 @@ def s84(t, dur):
     def a_tick(tt, d):
         img = C.kb(dark_bg(251, (10, 10, 12)), (tt + 5) / 12.0, 0.02, 0.5, 0.5)
         k = C.seg(tt, 0.0, 0.8)
-        pt = prez_print(43, 440, 560, "44-й человек · 45-й и 47-й номер")
+        pt = prez_print(43, 440, 560, "44-й человек · номера 45 и 47")
         lays = schetchiki(1.0, k, 45, 44, stall=True)
         lays.append(V.portret_layer(pt, W * 0.5, H * 0.42, k, ang=0.0, rise=60))
         return C.over(img, *lays).convert("RGB")
