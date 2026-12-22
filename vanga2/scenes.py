@@ -153,9 +153,9 @@ def digits(text, k, t, px=440, a=1.0, glow=0.6):
 
 
 # ── кропы архивного видео
-CF = dict(zoom=1.28, cx=0.45, cy=0.45)       # «Человек и феномен» 720p: логотипы справа — срез вправо
+CF = dict(zoom=1.28, cx=0.45, cy=0.40)       # «Человек и феномен» 720p: логотипы справа — срез вправо
 CF_FACE = dict(zoom=1.45, cx=0.50, cy=0.42)
-NOVA = dict(zoom=1.25, cx=0.5, cy=0.40)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
+NOVA = dict(zoom=1.25, cx=0.5, cy=0.30)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
 MV = dict(zoom=1.12, cx=0.5, cy=0.45)        # «Мир видимый и невидимый» 640×480
 
 K.CITIES.update({"Петрич": (23.21, 41.40), "София": (23.32, 42.70), "Москва": (37.62, 55.75), "Прага": (14.42, 50.09),
@@ -238,9 +238,9 @@ def s01(t, dur):
             img = photo_move("petrich_gorod*.jpg", tt, 1.3, 0.16, 0.5, 0.45, pan=0.06)
             return C.over(img, cap("Петрич", "Болгария", None, C.seg(tt, 0.1, 0.5))).convert("RGB")
         u = tt - 1.3
-        fr = V.vanga("fe35", "f_fe_0035.mp4", u, src("f_fe_0035.mp4", 76.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
+        fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 250.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
         img = okno(fr, u, 0.78, push=0.04)
-        return C.over(img, cap("Петрич", "у дома Ванги · 1976", "фильм «Феномен»", C.seg(u, 0.1, 0.5))).convert("RGB")
+        return C.over(img, cap(*CAP_FE, k=C.seg(u, 0.1, 0.5))).convert("RGB")
 
     def d_face(tt, d):
         img = V.vanga("cf145", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 112.0), push=0.04, hand=1.5, k_grade=0.9, **CF_FACE)
@@ -342,7 +342,7 @@ def s04(t, dur):
         return digits("1985", 1.0, t, a=a, glow=0.3 * a) if a > 0 else black()
 
     def b_vanga(tt, d):
-        img = V.vanga("cf128", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 128.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
+        img = V.vanga("cf4935", "c_cf_4825.mp4", tt, src("c_cf_4825.mp4", 2935.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
         lays = [cap(*CAP_CF, k=C.seg(tt, 0.2, 0.7))]
         kt = C.seg(tt, c_trizhdy - c_vtoroy, c_trizhdy - c_vtoroy + 0.9)
         if kt > 0:
@@ -586,7 +586,7 @@ def s11(t, dur):
         return black()
 
     def b_vanga(tt, d):
-        img = V.vanga("cf2435", "c_cf_2435.mp4", tt, src("c_cf_2435.mp4", 1482.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
+        img = V.vanga("cf4912", "c_cf_4825.mp4", tt, src("c_cf_4825.mp4", 2912.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
         return C.over(img, cap(*CAP_CF, k=C.seg(tt, 0.3, 0.8))).convert("RGB")
 
     def c_kreml(tt, d):
@@ -602,11 +602,11 @@ def s11(t, dur):
         return C.over(img, C.done(lay), word("УКРАИНА", C.seg(tt, 0.1, 0.4), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def e_ame(tt, d):
-        img = photo_move("kapitoliy*.jpg", tt, d, 0.14, 0.5, 0.3, dark=0.4)
+        img = photo_move("kapitoliy*.jpg", tt, d, 0.14, 0.5, 0.3, dark=0.5)
         return C.over(img, word("АМЕРИКА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def f_evr(tt, d):
-        img = photo_move("evropa_pustye_ulicy*.jpg", tt, d, 0.10, 0.5, 0.5, pan=0.1, dark=0.45)
+        img = photo_move("evropa_pustye_ulicy*.jpg", tt, d, 0.10, 0.5, 0.5, pan=0.1, dark=0.6)
         return C.over(img, word("ЕВРОПА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def g_stopki(tt, d):
@@ -745,7 +745,10 @@ def s15(t, dur):
         return C.over(img, rings(WORLD, "Манагуа", tt), K.date_tag("1978", C.seg(tt, 0.2, 0.6))).convert("RGB")
 
     def b_foto(tt, d):
-        img = photo_move("*icarag*.jpg", tt, d, 0.14, 0.5, 0.4, pan=0.05)
+        if os.path.exists(F("*icarag*.jpg")):
+            img = photo_move("*icarag*.jpg", tt, d, 0.14, 0.5, 0.4, pan=0.05)
+        else:
+            img = C.over(world_dots(tt + 2.0, [1.0, 1.0, 0, 0, 0]), rings(WORLD, "Манагуа", tt)).convert("RGB")
         lays = [cap("Никарагуа", "1979", None, C.seg(tt, 0.2, 0.7)),
                 label("ТАК ПЕРЕСКАЗЫВАЮТ", C.seg(tt, 0.6, 1.0), H - 150, 30, C.WHITE)]
         kb_ = C.seg(tt, c_voyna - c_gost, c_voyna - c_gost + 1.2)
@@ -816,7 +819,7 @@ def s17(t, dur):
 
     def b_indira(tt, d):
         img = C.kb(dark_bg(41, (12, 12, 15)), tt / max(d, 0.5), 0.03, 0.5, 0.5)
-        pt = V.portret(os.path.basename(F("*ndira*.jpg")), 520, 680, ["Индира Ганди", "премьер-министр Индии"], bw=True, cy_crop=0.18)
+        pt = V.portret(os.path.relpath(F("indira_gandhi*.jpg"), C.ARCHIV), 520, 680, ["Индира Ганди", "премьер-министр Индии"], bw=True, cy_crop=0.18)
         k = C.seg(tt, 0.0, 0.6)
         img = C.over(img, V.portret_layer(pt, W * 0.30, H * 0.5, k, ang=-2.0, rise=50)).convert("RGB")
         ks = [C.seg(tt, c_vizhu - c_ind + 0.1 - 0.8, c_vizhu - c_ind + 0.6 - 0.8),
@@ -842,12 +845,12 @@ def s18(t, dur):
     c_rasstrel = cue("18", "Её расстреливают", 175)
 
     def a_garden(tt, d):
-        img = photo_move("*memorial*.jpg", tt, d, 0.12, 0.5, 0.5, pan=0.08)
+        img = photo_move("indira_gandhi*.jpg", tt, d, 0.08, 0.5, 0.30, k_bw=1.0, pan=0.03)
         return C.over(img, K.date_tag("31 ОКТЯБРЯ 1984", C.seg(tt, 0.1, 0.5), px=56),
-                      cap("Нью-Дели", "сад резиденции", None, C.seg(tt, 0.3, 0.8))).convert("RGB")
+                      cap("Индира Ганди", "Нью-Дели · 31 октября 1984", None, C.seg(tt, 0.3, 0.8))).convert("RGB")
 
     def b_portret(tt, d):
-        img = photo_move("*ndira*.jpg", tt, d, 0.10, 0.5, 0.25, k_bw=0.3)
+        img = photo_move("indira_gandhi*.jpg", tt, d, 0.10, 0.5, 0.22, k_bw=0.3)
         ks = C.seg(tt, c_sari - c_idet, c_sari - c_idet + 1.0)
         lays = [saffron(ks, 1.0), K.date_tag("31 ОКТЯБРЯ 1984", 1.0, px=56)]
         kr = C.seg(tt, c_rasstrel - c_idet, c_rasstrel - c_idet + 0.4)
