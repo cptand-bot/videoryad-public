@@ -239,7 +239,11 @@ jobs:
         run: |
           cd vanga2
           python3 sborka.py "$GITHUB_WORKSPACE/clips" golos/golos.mp3 golos/golos.srt "$GITHUB_WORKSPACE/film_golos.mp4"
-          python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film.mp4"
+          python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film_raw.mp4"
+          # клипы crf19 с зерном дают ~64 Мбит/с (22 мин ≈ 10 ГБ — не влезает в артефакт); сдаточный файл пережимаем здесь, не на его ПК
+          FF="$HOME/.local/bin/ffmpeg"; [ -x "$FF" ] || FF=ffmpeg
+          "$FF" -nostdin -loglevel error -y -i "$GITHUB_WORKSPACE/film_raw.mp4" -c:v libx264 -preset veryfast -crf 20 -maxrate 16M -bufsize 32M -pix_fmt yuv420p -movflags +faststart -c:a copy "$GITHUB_WORKSPACE/film.mp4"
+          ls -la "$GITHUB_WORKSPACE"/film*.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: vanga2-film
