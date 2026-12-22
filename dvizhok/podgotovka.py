@@ -232,6 +232,17 @@ def main():
             sys.exit("granica не определена автоматически — абзацы оригинала не найдены/не совпали со сценами. "
                       "Передай --granica <сек> вручную, на конце целого абзаца.")
         print("granica выбрана по концу абзаца: %.1f с" % granica)
+    # ГРАНИЦА СНАПИТСЯ К СТАРТУ СЦЕНЫ (22.12.2026, его слово по ДС «Кушнер Мерц»: «на стыке повторение идёт»): granica 48.583 (конец абзаца)
+    # против старта сцены 48.58 (округление в scenes.json) — сцена попадала и во вступление (<granica), и в хвост тела (рез по granica).
+    # Берём ближайший старт сцены в пределах 0,1 с — тогда «start < granica» и рез тела дают один и тот же набор.
+    try:
+        _starts = [float(sc["start_sec"]) for sc in main_scenes]
+        _near = min(_starts, key=lambda x: abs(x - granica))
+        if abs(_near - granica) <= 0.1 and _near != granica:
+            print("granica %.3f → %.3f (старт ближайшей сцены, чтобы стык не дублировал реплику)" % (granica, _near))
+            granica = _near
+    except Exception:
+        pass
     srt = sorted(glob.glob(os.path.join(proj, "*.srt")))[0]
     mp3 = os.path.join(proj, "narration.mp3")
     assert os.path.exists(mp3), "нет narration.mp3"
