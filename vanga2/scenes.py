@@ -27,6 +27,22 @@ from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, bl
 SCENES = {}
 
 
+def _no_label_placeholder(label, size=(W, H)):
+    """заглушка отсутствующего файла БЕЗ надписи (техметок на экране не бывает)"""
+    return dark_bg(17, (18, 18, 21)).resize(size) if size != (W, H) else dark_bg(17, (18, 18, 21))
+
+
+C.placeholder = _no_label_placeholder
+
+
+def perevod(text, k, t, y=H - 214, px=46):
+    """перевод Ольги поверх видео — белым с тенью, ярлык тоже белый (серый только на чёрном)"""
+    if k <= 0:
+        return []
+    return [C.text_layer(["ПЕРЕВОД"], "head_l", 24, C.WHITE, SAFE_X, y - 56, "ls", 0.3, a=C.clamp(k * 3), halo=0.9),
+            fx.typed(text, k, "head_r", px, C.WHITE, SAFE_X, y, 0.02, True, t)]
+
+
 def scene(sid):
     def deco(fn):
         SCENES[sid] = fn
@@ -137,9 +153,9 @@ def digits(text, k, t, px=440, a=1.0, glow=0.6):
 
 
 # ── кропы архивного видео
-CF = dict(zoom=1.28, cx=0.40, cy=0.45)       # «Человек и феномен» 720p: логотипы справа — срез вправо
-CF_FACE = dict(zoom=1.45, cx=0.40, cy=0.42)
-NOVA = dict(zoom=1.42, cx=0.5, cy=0.46)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
+CF = dict(zoom=1.28, cx=0.45, cy=0.45)       # «Человек и феномен» 720p: логотипы справа — срез вправо
+CF_FACE = dict(zoom=1.45, cx=0.50, cy=0.42)
+NOVA = dict(zoom=1.25, cx=0.5, cy=0.40)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
 MV = dict(zoom=1.12, cx=0.5, cy=0.45)        # «Мир видимый и невидимый» 640×480
 
 K.CITIES.update({"Петрич": (23.21, 41.40), "София": (23.32, 42.70), "Москва": (37.62, 55.75), "Прага": (14.42, 50.09),
@@ -218,9 +234,13 @@ def s01(t, dur):
         return img
 
     def c_crowd(tt, d):
-        fr = V.vanga("fe35", "f_fe_0035.mp4", tt, src("f_fe_0035.mp4", 36.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
-        img = okno(fr, tt, 0.78, push=0.04)
-        return C.over(img, cap("Петрич", "очередь к дому Ванги · 1976", "фильм «Феномен»", C.seg(tt, 0.2, 0.7))).convert("RGB")
+        if tt < 1.3:
+            img = photo_move("petrich_gorod*.jpg", tt, 1.3, 0.16, 0.5, 0.45, pan=0.06)
+            return C.over(img, cap("Петрич", "Болгария", None, C.seg(tt, 0.1, 0.5))).convert("RGB")
+        u = tt - 1.3
+        fr = V.vanga("fe35", "f_fe_0035.mp4", u, src("f_fe_0035.mp4", 76.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
+        img = okno(fr, u, 0.78, push=0.04)
+        return C.over(img, cap("Петрич", "у дома Ванги · 1976", "фильм «Феномен»", C.seg(u, 0.1, 0.5))).convert("RGB")
 
     def d_face(tt, d):
         img = V.vanga("cf145", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 112.0), push=0.04, hand=1.5, k_grade=0.9, **CF_FACE)
@@ -294,11 +314,11 @@ def s03(t, dur):
 
     def b_gorb(tt, d):
         if tt < 1.6:
-            fr = V.vanga("g88", "gorbachev_moscow_1988.webm", tt, 2.0, push=0.04, hand=1.0, k_grade=0.85, zoom=1.15, cx=0.5, cy=0.4)
+            fr = V.vanga("g88", "hronika/gorbachev_moscow_1988.webm", tt, 2.0, push=0.04, hand=1.0, k_grade=0.85, zoom=1.15, cx=0.5, cy=0.4)
             img = C.over(fr, cap("Горбачёв", "Кремль · 1988", None, C.seg(tt, 0.2, 0.6))).convert("RGB")
             return img
         u = tt - 1.6
-        img = photo_move("*orbachev_198*.jpg", u, max(0.5, d - 1.6), 0.12, 0.5, 0.35)
+        img = photo_move("gorbachev_1985*.jpg", u, max(0.5, d - 1.6), 0.10, 0.5, 0.22)
         return C.over(img, cap("Михаил Горбачёв", "11 марта 1985", "избран генеральным секретарём", C.seg(u, 0.1, 0.6)),
                       K.date_tag("1985", C.seg(u, 0.0, 0.4))).convert("RGB")
 
@@ -322,7 +342,7 @@ def s04(t, dur):
         return digits("1985", 1.0, t, a=a, glow=0.3 * a) if a > 0 else black()
 
     def b_vanga(tt, d):
-        img = V.vanga("cf1505", "c_cf_1505.mp4", tt, src("c_cf_1505.mp4", 907.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
+        img = V.vanga("cf128", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 128.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
         lays = [cap(*CAP_CF, k=C.seg(tt, 0.2, 0.7))]
         kt = C.seg(tt, c_trizhdy - c_vtoroy, c_trizhdy - c_vtoroy + 0.9)
         if kt > 0:
@@ -408,9 +428,9 @@ OLGA_1 = "Голос сказал мне: запомните Прагу. Зап�
 
 @scene("07")
 def s07(t, dur):
-    img = V.vanga("g2_3050", "v2_g2_3050.mp4", t, src("v2_g2_3050.mp4", 1850.5), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
+    img = V.vanga("g2_3050", "v2_g2_3050.mp4", t, src("v2_g2_3050.mp4", 1853.5), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
     k_tr = C.seg(t, 2.2, 5.8)
-    lays = [cap(*CAP_G2, k=C.seg(t, 0.4, 1.0))] + V.perevod(OLGA_1, k_tr, t)
+    lays = [cap(*CAP_G2, k=C.seg(t, 0.4, 1.0))] + perevod(OLGA_1, k_tr, t)
     img = C.over(img, *lays).convert("RGB")
     return C.finish(img, t, dur, fi=0.3, fo=0.3, grain_k=0.035, vig=0.25)
 
@@ -427,7 +447,7 @@ def s08(t, dur):
                       cap("Прага", "август 1968", None, C.seg(tt, 0.2, 0.6))).convert("RGB")
 
     def b_t2(tt, d):
-        pat = "praga_1968*.jpg" if os.path.exists(F("praga_1968*.jpg")) else "10_Soviet_Invasion*.jpg"
+        pat = "praga_1968_b*.jpg" if os.path.exists(F("praga_1968_b*.jpg")) else "10_Soviet_Invasion*.jpg"
         img = photo_move(pat, tt, d, 0.22, 0.62, 0.35, pan=-0.08) if pat.startswith("praga") else \
             photo_move(pat, tt, d, 0.30, 0.70, 0.30, pan=-0.12, k_bw=0.0)
         img = C.over(img, K.date_tag("21 АВГУСТА 1968", 1.0, px=56), cap("Прага", "август 1968", None, 1.0)).convert("RGB")
@@ -566,12 +586,12 @@ def s11(t, dur):
         return black()
 
     def b_vanga(tt, d):
-        img = V.vanga("fe3630", "f_fe_3630.mp4", tt, src("f_fe_3630.mp4", 2192.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
-        return C.over(okno(img, tt, 0.78, push=0.04), cap(*CAP_FE, k=C.seg(tt, 0.3, 0.8))).convert("RGB")
+        img = V.vanga("cf2435", "c_cf_2435.mp4", tt, src("c_cf_2435.mp4", 1482.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
+        return C.over(img, cap(*CAP_CF, k=C.seg(tt, 0.3, 0.8))).convert("RGB")
 
     def c_kreml(tt, d):
-        img = photo_move("kremlin_night*.jpg", tt, d, 0.14, 0.5, 0.5)
-        return C.over(img, flash(img, tt, 0.06, 0.2) and word("РОССИЯ", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
+        img = photo_move("kremlin_night*.jpg", tt, d, 0.14, 0.5, 0.5, dark=0.35)
+        return C.over(img, word("РОССИЯ", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def d_ukr(tt, d):
         img = map_base(UA, "Ukraine", tt / max(d, 0.5), 0.06)
@@ -582,11 +602,11 @@ def s11(t, dur):
         return C.over(img, C.done(lay), word("УКРАИНА", C.seg(tt, 0.1, 0.4), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def e_ame(tt, d):
-        img = photo_move("kapitoliy*.jpg", tt, d, 0.14, 0.5, 0.3)
+        img = photo_move("kapitoliy*.jpg", tt, d, 0.14, 0.5, 0.3, dark=0.4)
         return C.over(img, word("АМЕРИКА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def f_evr(tt, d):
-        img = photo_move("evropa_pustye_ulicy*.jpg", tt, d, 0.10, 0.5, 0.5, pan=0.1)
+        img = photo_move("evropa_pustye_ulicy*.jpg", tt, d, 0.10, 0.5, 0.5, pan=0.1, dark=0.45)
         return C.over(img, word("ЕВРОПА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def g_stopki(tt, d):
@@ -672,7 +692,7 @@ def s14(t, dur):
     c_vnoch = cue("14", "В ночь на", 133)
 
     def a_vanga(tt, d):
-        img = V.vanga("g2b", "v2_g2_3050.mp4", tt, src("v2_g2_3050.mp4", 1853.0), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
+        img = V.vanga("g2b", "v2_g2_3050.mp4", tt, src("v2_g2_3050.mp4", 1856.0), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
         return C.over(img, cap(*CAP_G2, k=C.seg(tt, 0.3, 0.8)),
                       label("ПО РАССКАЗУ ПЛЕМЯННИЦЫ ВАНГИ", C.seg(tt, 1.0, 1.5), H - 150, 30, C.WHITE)).convert("RGB")
 
@@ -684,7 +704,7 @@ def s14(t, dur):
         step = max(1.6, d / 2)
         i = min(1, int(tt / step))
         u = tt - i * step
-        pat = "10_Soviet_Invasion*.jpg" if (i == 0 or not os.path.exists(F("praga_1968*.jpg"))) else "praga_1968*.jpg"
+        pat = "10_Soviet_Invasion*.jpg" if (i == 0 or not os.path.exists(F("praga_1968_b*.jpg"))) else "praga_1968_b*.jpg"
         img = photo_move(pat, u, step, 0.2 if i == 0 else 0.3, 0.45 if i == 0 else 0.7, 0.5 if i == 0 else 0.3, pan=-0.05 if i == 0 else -0.1)
         kd = C.seg(tt, c_vnoch - c_pomnite - 0.6, c_vnoch - c_pomnite)
         return C.over(img, K.date_tag("21 АВГУСТА 1968", kd, px=56), cap("Прага", "август 1968", None, 1.0),
