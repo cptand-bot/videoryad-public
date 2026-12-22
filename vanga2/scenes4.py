@@ -78,7 +78,7 @@ def split_screen(tt, k_seam, k_left, k_right, k_hl=0.0, k_hr=0.0, vanga_k=0.0):
     lays.append(C.done(seam))
     img = C.over(img, *lays).convert("RGB")
     if vanga_k > 0:
-        fr = V.vanga("cf_seam", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 114.0), push=0.0, hand=0.0, k_grade=0.9, **CF_FACE)
+        fr = V.vanga("cf_seam", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 116.0), push=0.0, hand=0.0, k_grade=0.9, **CF_FACE)
         wv = int(60 + 200 * vanga_k)
         strip = fr.crop((W // 2 - wv // 2, 0, W // 2 + wv // 2, H))
         img.paste(strip, (W // 2 - wv // 2, 0))
@@ -352,7 +352,7 @@ def s74(t, dur):
         return split_screen(tt + 8, 1.0, 1.0, 1.0, 1.0, 1.0, vanga_k=C.seg(tt, 0.0, 2.0))
 
     def b_face(tt, d):
-        img = V.vanga("cf_face2", "c_cf_0145.mp4", tt + 2.0, src("c_cf_0145.mp4", 114.0), push=0.03, hand=1.2, k_grade=0.9, **CF_FACE)
+        img = V.vanga("cf_face2", "c_cf_0145.mp4", tt + 2.0, src("c_cf_0145.mp4", 116.0), push=0.03, hand=1.2, k_grade=0.9, **CF_FACE)
         lays = [cap(*CAP_CF, k=C.seg(tt, 0.5, 1.0)),
                 label("ОДНА ЖЕНЩИНА · ОДНИ И ТЕ ЖЕ ГОДЫ", C.seg(tt, 0.1, 0.6), H - 150, 36, C.WHITE, track=0.3),
                 label("ДВА ПРОТИВОПОЛОЖНЫХ КОНЦА", C.seg(tt, c_dva - c_odna, c_dva - c_odna + 0.5), H - 105, 36, C.WHITE, track=0.3)]

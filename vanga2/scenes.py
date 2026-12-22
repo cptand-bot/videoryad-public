@@ -249,7 +249,7 @@ def s01(t, dur):
         return C.over(img, cap(*CAP_FE, k=C.seg(u, 0.1, 0.5))).convert("RGB")
 
     def d_face(tt, d):
-        img = V.vanga("cf145", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 112.0), push=0.04, hand=1.5, k_grade=0.9, **CF_FACE)
+        img = V.vanga("cf145", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 115.0), push=0.04, hand=1.5, k_grade=0.9, **CF_FACE)
         lays = [cap(*CAP_CF, k=C.seg(tt, 0.3, 0.9))]
         k6 = C.seg(tt, c_shest - c_slep, c_shest - c_slep + 0.35)
         k60 = C.seg(tt, c_60 - c_slep, c_60 - c_slep + 0.35)
@@ -264,7 +264,7 @@ def s01(t, dur):
                 img = flash(img, tt - (c - c_slep), 0.1, 0.35)
         return img
 
-    fn, tt, d = shots(t, [(0.0, a_1979), (c_leto, b_map), (c_gorod + 0.9, c_crowd), (c_slep, d_face)], dur)
+    fn, tt, d = shots(t, [(0.0, a_1979), (c_leto, b_map), (c_gorod + 0.3, c_crowd), (c_slep + 0.9, d_face)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.2)
 
 
@@ -279,7 +279,7 @@ def s02(t, dur):
     c_pridut = cue("02", "Придут новые", 70)
 
     def a_face(tt, d):
-        img = V.vanga("cf145b", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 118.0), push=0.03, hand=1.5, k_grade=0.9, **CF_FACE)
+        img = V.vanga("cf145b", "c_cf_0145.mp4", tt, src("c_cf_0145.mp4", 119.0), push=0.03, hand=1.5, k_grade=0.9, **CF_FACE)
         kw = C.seg(tt, c_cherez + 0.05, c_cherez + 0.5)
         if kw > 0:
             img = C.fade(img, 1 - 0.3 * kw)
