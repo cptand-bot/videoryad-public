@@ -262,7 +262,7 @@ def s70(t, dur):
     c_2019 = cue("70", "две тысячи девятнадцатом", 62)
     c_zapisey = cue("70", "Записей девяностых нет", 100)
     c_chetvert = cue("70", "Через четверть века", 150)
-    img = C.kb(dark_bg(171, (12, 12, 15)), t / max(dur, 1), 0.03, 0.5, 0.5)
+    img = photo_move("chernozem*.jpg", t, dur, 0.06, 0.5, 0.5, dark=0.72, k_bw=0.7)   # чёрная земля в темноте вместо чёрного (листы 22.12)
     lays = [shkala(["1993", "1995", "1996", "2019"], C.seg(t, c_vse, c_2019 + 0.5), y=H * 0.40, px=52)]
     ks = C.seg(t, c_zapisey, c_zapisey + 1.4)
     if ks > 0:
@@ -333,7 +333,7 @@ def s73(t, dur):
     c_ukr = cue("73", "Откройте украинские", 139)
     c_slava = cue("73", "слава Украины возродится", 183)
     k_seam = C.seg(t, 0.0, 1.2)
-    k_l = C.seg(t, c_ros - 0.3, c_ros + 1.2)
+    k_l = C.seg(t, 0.5, 2.0)      # левая половина сразу, не 4 с пустого экрана (листы 22.12)
     k_r = C.seg(t, c_ukr - 0.3, c_ukr + 1.2)
     img = split_screen(t, k_seam, k_l, k_r, k_hl=C.seg(t, c_tam, c_tam + 0.8), k_hr=C.seg(t, c_slava, c_slava + 0.8))
     lays = [label("УКРАИНА ВОЙДЁТ В СОСТАВ РОССИИ", C.seg(t, c_tam + 0.3, c_tam + 0.8), H - 110, 30, C.WHITE, x=W * 0.26),

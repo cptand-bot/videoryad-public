@@ -215,8 +215,8 @@ def s98(t, dur):
         ka = C.seg(tt, c_amer - c_kto, c_amer - c_kto + 0.6)
         kr = C.seg(tt, c_ros - c_kto, c_ros - c_kto + 0.6)
         lays = [word("КТО ПОБЕДИТЕЛЬ?", C.seg(tt, 0.0, 0.5), H * 0.16, 84, "head", C.WHITE, 0.08, rise=30),
-                label("АМЕРИКА · В ДАМАСК НЕ ВОШЛА", ka, H - 190, 40, C.GREY_L, x=W * 0.3, track=0.3),
-                label("РОССИЯ · ПОТЕРЯЛА СОЮЗНИКА", kr, H - 190, 40, C.GREY_L, x=W * 0.7, track=0.3),
+                label("АМЕРИКА · В ДАМАСК НЕ ВОШЛА", ka, H - 240, 40, C.GREY_L, track=0.3),
+                label("РОССИЯ · ПОТЕРЯЛА СОЮЗНИКА", kr, H - 180, 40, C.GREY_L, track=0.3),
                 dot(WLD, "Дамаск", 1.0)]
         return C.over(img, *lays).convert("RGB")
 
@@ -432,7 +432,9 @@ def s104(t, dur):
     img = voda_ogon(t, C.seg(t, c_voda, c_voda + 2.0), C.seg(t, c_ogon, c_ogon + 2.0))
     ks = [C.seg(t, c_35, c_35 + 0.4), C.seg(t, c_36, c_36 + 0.4), C.seg(t, c_37, c_37 + 0.4)]
     lays = [label("ПО СЛОВАМ ПЕРЕВОДЧИКА", C.seg(t, c_gl + 0.5, c_gl + 1.0), H - 120, 30, C.WHITE)]
+    kg = C.seg(t, 0.3, 1.0)
     for i, (yr, k) in enumerate(zip(["2035", "2036", "2037"], ks)):
+        lays.append(word(yr, kg, H * 0.50, 200, "head", C.GREY3, 0.04, x=W * (0.22 + 0.28 * i), rise=0))   # призраки лет сразу — без чёрного
         lays.append(word(yr, k, H * 0.50, 200, "head", C.WHITE, 0.04, x=W * (0.22 + 0.28 * i), rise=40))
     lays.append(label("МНОГО ВОДЫ", C.seg(t, c_voda, c_voda + 0.5), H * 0.78, 48, C.WHITE, x=W * 0.3, track=0.4))
     lays.append(label("МНОГО ОГНЯ", C.seg(t, c_ogon, c_ogon + 0.5), H * 0.78, 48, C.WHITE, x=W * 0.7, track=0.4))
@@ -450,7 +452,7 @@ def s105(t, dur):
             C.text_layer(["2036"], "head", int(200 + 60 * C.seg(t, c_36, c_36 + 0.5) * (0.5 + 0.5 * math.sin(t * 3))), C.WHITE, W * 0.5, H * 0.50 + 72, "ms", 0.04, a=1.0)]
     ke = C.seg(t, c_eto, c_eto + 0.6)
     if ke > 0:
-        lays += dve_daty(ke, 0.0, left="2036", right="", sub_l="Конституция с поправками 2020", k_sub=ke)
+        lays.append(C.text_layer(["Конституция с поправками 2020"], "head_l", 30, C.GREY_L, W * 0.5, H * 0.50 + 120, "ms", 0.3, a=ke))   # без второго «2036» поверх (листы 22.12)
         lays.append(label("ЭТОТ ГОД СЕГОДНЯ УЖЕ ЗВУЧАЛ", ke, H * 0.84, 40, C.WHITE, track=0.3))
     return C.finish(C.over(img, *lays).convert("RGB"), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.0)
 
@@ -562,7 +564,7 @@ def s109(t, dur):
     c_bliz = cue("109", "Её близкие отвечают", 71)
     c_nikogda = cue("109", "этого она не говорила никогда", 92)
     img = zvezdy(t + 20)
-    img = C.fade(img, 0.5)
+    img = C.fade(img, 0.9)
     k = C.seg(t, c_5079, c_5079 + 0.8)
     kr = C.seg(t, c_bliz, c_bliz + 1.5)
     lays = [word("КОНЕЦ СВЕТА?", C.seg(t, c_a, c_a + 0.5), H * 0.20, 84, "head", C.GREY_L, 0.08, rise=30)]
@@ -607,13 +609,14 @@ def s111(t, dur):
 # ═════════════════════════ 112 · вы услышали всё · контуры стопок ═════════════════════════
 @scene("112")
 def s112(t, dur):
-    from scenes import stopki
+    from scenes import stopki_rich
     c_vy = cue("112", "Вы услышали всё", 0)
     c_teper = cue("112", "Теперь то что мы обещали", 18)
     c_kto = cue("112", "Кто это слышал", 55)
     c_chto = cue("112", "И что напечатано раньше", 72)
-    img = C.kb(dark_bg(391, (8, 8, 10)), t / max(dur, 1), 0.02, 0.5, 0.5)
+    img = photo_move("vanga_dom_petrich*.jpg", t, dur, 0.06, 0.5, 0.45, dark=0.7, k_bw=0.9)   # дом Ванги в темноте, не чёрный
     kl = C.seg(t, c_kto, c_kto + 0.8)
     kr = C.seg(t, c_chto, c_chto + 0.8)
-    lays = [label("ВЫ УСЛЫШАЛИ ВСЁ", C.seg(t, c_vy, c_vy + 0.5), H * 0.18, 56, C.WHITE, track=0.4), stopki(kl * 0.6, kr * 0.6, 0.0)]
+    lays = [label("ВЫ УСЛЫШАЛИ ВСЁ", C.seg(t, c_vy, c_vy + 0.5), H * 0.18, 56, C.WHITE, track=0.4)]
+    lays += stopki_rich(t, kl, kr, k_cards=max(C.seg(t, c_kto, c_kto + 2.5), C.seg(t, c_chto, c_chto + 2.5)))   # стопки с фото, не пустые контуры
     return C.finish(C.over(img, *lays).convert("RGB"), t, dur, fi=0.0, fo=0.6, grain_k=0.03, vig=0.0)

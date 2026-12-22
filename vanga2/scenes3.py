@@ -344,11 +344,11 @@ def s51(t, dur):
     c_boris = cue("51", "Ваш Борис победит", 40)
     c_serdcem = cue("51", "Но заплатит за это сердцем", 59)
 
-    def a_black(tt, d):
-        return black()
+    def a_black(tt, d):      # не чёрный: рука Ванги (фонд, 1994) в темноте — листы 22.12
+        return photo_move("fondacia_vanga_ruka*.jpg", t, dur, 0.06, 0.5, 0.4, dark=0.55, k_bw=0.9)
 
     def b_words(tt, d):
-        img = black()
+        img = photo_move("fondacia_vanga_ruka*.jpg", t, dur, 0.06, 0.5, 0.4, dark=0.72, k_bw=0.9)
         ks = C.seg(tt, 0.0, 0.5)
         kser = C.seg(tt, c_serdcem - c_boris, c_serdcem - c_boris + 0.6)
         lays = [word("ВАШ БОРИС ПОБЕДИТ", ks, H * 0.40, 110, "head", C.WHITE, 0.08, x=W * 0.40, rise=40)]
@@ -373,7 +373,7 @@ def s52(t, dur):
     c_shunt = cue("52", "вшивают пять шунтов", 112)
 
     def a_pulse(tt, d):
-        img = black()
+        img = C.kb(dark_bg(131), tt / 6.0, 0.02, 0.5, 0.5)
         return C.over(img, kardio(tt + 5, a=0.6)).convert("RGB")
 
     def b_vybory(tt, d):
@@ -382,7 +382,15 @@ def s52(t, dur):
                       cap("Борис Ельцин", "второй тур · победа", None, C.seg(tt, 0.3, 0.8))).convert("RGB")
 
     def c_heart(tt, d):
-        img = black()
+        img = C.kb(dark_bg(132), tt / 10.0, 0.02, 0.5, 0.5)
+        # сетка кардиомонитора — чтобы кадр не был чёрным (листы 22.12)
+        grid = C.layer()
+        gd = ImageDraw.Draw(grid)
+        for gx in range(0, W, 80):
+            gd.line([(gx * SS, 0), (gx * SS, H * SS)], fill=(60, 70, 64, 90), width=1 * SS)
+        for gy in range(0, H, 80):
+            gd.line([(0, gy * SS), (W * SS, gy * SS)], fill=(60, 70, 64, 90), width=1 * SS)
+        img = C.over(img, C.done(grid)).convert("RGB")
         kf = C.seg(tt, c_ostan - c_pyatogo, c_ostan - c_pyatogo + 0.8)
         lays = [K.date_tag("5 НОЯБРЯ 1996", C.seg(tt, 0.0, 0.5), px=56), kardio(tt + 8, k_flat=kf)]
         ks = C.seg(tt, c_shunt - c_pyatogo, c_shunt - c_pyatogo + 1.0)
@@ -517,7 +525,7 @@ def s59(t, dur):
     c_smerti = cue("59", "До самой смерти", 50)
 
     def a_words(tt, d):
-        img = black()
+        img = photo_move("parad_rakety*.jpg", tt, d, 0.08, 0.5, 0.45, dark=0.7, k_bw=0.9)   # парад на Красной площади в темноте, не чёрный
         return C.over(img, word("БУДЕТ ПРАВИТЬ ДОЛГО", C.seg(tt, c_dolgo - c_tot, c_dolgo - c_tot + 0.5), H * 0.46, 120, "head", C.WHITE, 0.08, rise=40),
                       word("ДО САМОЙ СМЕРТИ", C.seg(tt, c_smerti - c_tot, c_smerti - c_tot + 0.5), H * 0.64, 120, "head", C.GREY_L, 0.08, rise=40)).convert("RGB")
 
@@ -569,7 +577,11 @@ def s60(t, dur):
             x = W / 2 + side * 420
             a = int(255 * C.seg(tt, 0.2 + 0.3 * (side > 0), 0.8 + 0.3 * (side > 0)))
             dd.rectangle([(x - 260) * SS, (H * 0.52 - 150) * SS, (x + 260) * SS, (H * 0.52 + 110) * SS], outline=C.GREY_L + (a,), width=3 * SS)
-        return C.over(img, C.done(lay), label("НАШ СЧЁТ", C.seg(tt, 0.8, 1.3), H - 120, 30)).convert("RGB")
+        # плашки не пустые: «ПЕРВАЯ» / «ВТОРАЯ» серым внутри (листы 22.12)
+        lays = [C.done(lay)]
+        for side, txt in ((-1, "ПЕРВАЯ"), (1, "ВТОРАЯ")):
+            lays.append(C.text_layer([txt], "head_l", 54, C.GREY, W / 2 + side * 420, H * 0.52 + 10, "ms", 0.4, a=C.seg(tt, 0.5 + 0.3 * (side > 0), 1.1 + 0.3 * (side > 0))))
+        return C.over(img, *lays, label("НАШ СЧЁТ", C.seg(tt, 0.8, 1.3), H - 120, 30)).convert("RGB")
 
     def b_daty(tt, d):
         img = C.kb(dark_bg(121, (12, 12, 15)), (tt + 2) / 12.0, 0.03, 0.5, 0.5)

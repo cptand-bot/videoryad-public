@@ -58,7 +58,7 @@ THUMBS = {"Шесть лет и Горбачёв": "gorbachev_1985*.jpg", "Се�
 _kart = {}
 
 
-def kartochka(title, sub, w=560, h=150):
+def kartochka(title, sub, w=700, h=190):
     """карточка стопки: миниатюра слева (реальное фото), заголовок и подпись"""
     key = (title, sub, w, h)
     if key in _kart:
@@ -74,8 +74,8 @@ def kartochka(title, sub, w=560, h=150):
             th = C.kb(Image.open(p).convert("RGB"), 0.0, 0.0, 0.5, 0.3, size=(h * 2 - 28, h * 2 - 28))
             im.paste(th, (14, 14))
             x0 = h * 2 + 20
-    d.text((x0, 26 * 2), title, font=C.font("sans_b", 34 * 2), fill=(24, 24, 28))
-    d.text((x0, 80 * 2), sub, font=C.font("serif", 26 * 2), fill=(70, 70, 74))
+    d.text((x0, 30 * 2), title, font=C.font("sans_b", 42 * 2), fill=(24, 24, 28))
+    d.text((x0, 100 * 2), sub, font=C.font("serif", 30 * 2), fill=(70, 70, 74))
     _kart[key] = im.resize((w, h), Image.LANCZOS)
     return _kart[key]
 
@@ -94,7 +94,7 @@ def stack_frame(tt, left, right, k_left_stamp=1.0, k_right_stamp=0.0, k_items_l=
             k = 1.0 if i < n_full else C.out_cubic(frac)
             title, sub = items[i]
             card = kartochka(title, sub)
-            y = base_y - i * 22 - (1 - k) * 420
+            y = base_y - i * 26 - (1 - k) * 420
             lays.append(V.card_layer(card, cx + side * (1 - k) * 300, y, scale=1.0, rot=side * (1.5 - i * 0.4), a=min(1.0, k * 2)))
         if k_stamp > 0:
             lays.append(shtamp(txt, k_stamp, cx, H * 0.30, angle=-7 if side < 0 else 6))
@@ -163,7 +163,7 @@ def s113(t, dur):
         return polka(tt, ks)
 
     def c_vanga(tt, d):
-        img = V.vanga("cf1510", "c_cf_1505.mp4", tt, src("c_cf_1505.mp4", 912.0), push=0.03, hand=1.2, k_grade=0.9, **CF)
+        img = V.vanga("cf1510", "c_cf_1505.mp4", tt, src("c_cf_1505.mp4", 912.0), push=0.03, hand=1.2, k_grade=0.9, **dict(CF, zoom=1.62, cy=0.20))   # вшитая подпись источника — срезаем
         kz = C.seg(tt, c_zap - c_fond, c_zap - c_fond + 0.6)
         if kz > 0:
             img = C.fade(img, 1 - 0.4 * kz)
@@ -511,10 +511,10 @@ TITRY = [
 def s132(t, dur):
     a = 1 - C.seg(t, 2.5, 4.0)
     img = digits("2039", 1.0, t, a=a, glow=0.8 * a) if a > 0 else black()
-    k = C.seg(t, 3.0, dur - 2.0)
+    k = C.seg(t, 2.2, dur - 1.5)
     lay = C.layer()
     d = ImageDraw.Draw(lay)
-    y0 = H + 40 - (H + 40 + len(TITRY) * 52 + 200) * k
+    y0 = H + 40 - (H + 40 - (H * 0.92 - len(TITRY) * 52)) * k      # титры доезжают до верха и останавливаются — без чёрного хвоста (листы 22.12)
     for i, ln in enumerate(TITRY):
         y = y0 + i * 52
         if -80 < y < H + 40:

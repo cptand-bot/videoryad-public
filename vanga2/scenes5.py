@@ -408,7 +408,7 @@ def s85(t, dur):
         return img
 
     def c_joke(tt, d):
-        img = C.kb(dark_bg(261, (10, 10, 12)), tt / max(d, 1), 0.02, 0.5, 0.5)
+        img = photo_move("trump_prisyaga*.jpg", tt, d, 0.08, 0.6, 0.3, dark=0.78, k_bw=0.9)   # присяга в темноте, не чёрный
         kt = C.seg(tt, 0.0, 0.6)
         lays = [label("ТРАМП ГОВОРИТ О ТРЕТЬЕМ СРОКЕ", kt, H * 0.34, 40, C.WHITE, track=0.3),
                 label("ЖУРНАЛИСТЫ ПЕРЕСПРАШИВАЮТ", C.seg(tt, c_otv - c_tramp - 1.5, c_otv - c_tramp - 1.0), H * 0.44, 34)]
@@ -533,7 +533,7 @@ def s88(t, dur):
 def s89(t, dur):
     c_otv = cue("89", "Ответа у нас нет", 0)
     c_srok = cue("89", "Его срок кончается", 18)
-    img = C.kb(dark_bg(281, (10, 10, 12)), t / max(dur, 1), 0.02, 0.5, 0.5)
+    img = ryad(t + 14, 1.0, start=31, speed=0.6, a=0.35)      # ряд президентов продолжается притушенным — без чёрного
     lays = [label("НАШ СЧЁТ", C.seg(t, 0.3, 0.8), H - 120, 30),
             word("ОТВЕТА У НАС НЕТ", C.seg(t, c_otv, c_otv + 0.5), H * 0.40, 110, "head", C.WHITE, 0.08, rise=40)]
     ks = C.seg(t, c_srok, c_srok + 1.2)
