@@ -436,7 +436,7 @@ OLGA_1 = "Голос сказал мне: запомните Прагу. Зап�
 def s07(t, dur):
     img = V.vanga("g2_3050", "v2_g2_3050.mp4", t, src("v2_g2_3050.mp4", 1862.0), push=0.03, hand=1.5, k_grade=0.85, **NOVA)
     k_tr = C.seg(t, 5.8, 10.2)
-    lays = [cap(*CAP_G2, k=C.seg(t, 0.4, 1.0))] + perevod(OLGA_1, k_tr, t)
+    lays = [cap(*CAP_G2, k=C.seg(t, 0.4, 1.0)), V.golos_okno("07", t, C.seg(t, 0.2, 0.8))] + perevod(OLGA_1, k_tr, t)
     img = C.over(img, *lays).convert("RGB")
     return C.finish(img, t, dur, fi=0.3, fo=0.3, grain_k=0.035, vig=0.25)
 
@@ -747,7 +747,10 @@ def s14(t, dur):
                       label("ПО РАССКАЗУ ПЛЕМЯННИЦЫ ВАНГИ", 1.0, H - 150, 30, C.WHITE)).convert("RGB")
 
     fn, tt, d = shots(t, [(0.0, a_vanga), (c_pomnite, b_word), (c_pomnite + 0.6, c_tanks)], dur)
-    return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
+    img = fn(tt, d)
+    if t < c_pomnite:
+        img = C.over(img, V.golos_okno("14", t, C.seg(t, 0.2, 0.7) * (1 - C.seg(t, c_pomnite - 0.4, c_pomnite)), y=H - 230)).convert("RGB")
+    return C.finish(img, t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
 
 
 # ═════════════════════════ 15 · Никарагуа ═════════════════════════

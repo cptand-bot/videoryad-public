@@ -601,7 +601,7 @@ OLGA_2 = "Чтобы быть счастливым, нужно быть живы
 def s111(t, dur):
     img = V.vanga("cf3710", "c_cf_3700.mp4", t, src("c_cf_3700.mp4", 2230.0), push=0.02, hand=1.0, k_grade=0.9, **CF)
     k_tr = C.seg(t, 2.2, 9.0)
-    lays = [cap(*CAP_CF, k=C.seg(t, 0.3, 0.9))] + perevod(OLGA_2, k_tr, t)
+    lays = [cap(*CAP_CF, k=C.seg(t, 0.3, 0.9)), V.golos_okno("111", t, C.seg(t, 0.2, 0.8))] + perevod(OLGA_2, k_tr, t)
     img = C.over(img, *lays).convert("RGB")
     return C.finish(img, t, dur, fi=0.3, fo=1.2, grain_k=0.035, vig=0.3)
 

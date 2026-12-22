@@ -387,6 +387,8 @@ def act_title(num, name, t, dur):
     d.rectangle([(W / 2 - 40) * SS, (H / 2 + 150) * SS, (W / 2 + 40) * SS, (H / 2 + 153) * SS],
                 fill=RED + (a,))
     img = over(img, lay).convert("RGB")
+    # блик через номер акта (C16): полоса разъезжается с появлением титула
+    img = flare(img, W / 2, H / 2 - 100, k * 0.8)
     return grain(img, t, 0.03)
 
 
@@ -578,13 +580,50 @@ def overlay_list(items, t, start=0.0, step=1.2, x=120, y=200, px=40, hold=None):
     return done(im)
 
 
-def finish(img, t, dur, fi=0.5, fo=0.6, grain_k=0.035, vig=0.0):
-    """финальная обработка кадра сцены"""
+def camera(img, t, dur, push=0.045, drift=4.0, seed=0):
+    """«живая камера» на каждой сцене: медленный наезд за всю сцену + микродрейф
+    (его слово 22.12: «статичные какие-то картинки» — статики в кадре быть не должно)"""
+    u = t / max(0.5, dur)
+    z = 1.0 + push * u
+    dx = drift * math.sin(t * 0.41 + seed * 1.7)
+    dy = drift * 0.7 * math.sin(t * 0.31 + 1.1 + seed)
+    zw, zh = int(W * z + 0.5) + 2, int(H * z + 0.5) + 2
+    big = img.resize((zw, zh), Image.BICUBIC)
+    x0 = int((zw - W) / 2 + dx)
+    y0 = int((zh - H) / 2 + dy)
+    x0 = max(0, min(zw - W, x0))
+    y0 = max(0, min(zh - H, y0))
+    return big.crop((x0, y0, x0 + W, y0 + H))
+
+
+def flare(img, cx, cy, k, lx=900, ly=14, warm=90):
+    """анаморфный блик (C16 библиотеки): холодная горизонтальная полоса через источник с тёплым ядром"""
+    if k <= 0:
+        return img
+    a = np.asarray(img.convert("RGB"), np.float32)
+    ys = np.arange(H, dtype=np.float32)[:, None]
+    xs = np.arange(W, dtype=np.float32)[None, :]
+    lxk = 250 + lx * k
+    streak = np.exp(-((xs - cx) / lxk) ** 2 * 2.0) * np.exp(-((ys - cy) / ly) ** 2) * k
+    core_ = np.exp(-(((xs - cx) / warm) ** 2 + ((ys - cy) / warm) ** 2)) * k * 0.55
+    a[:, :, 0] += streak * 110 + core_ * 255
+    a[:, :, 1] += streak * 160 + core_ * 225
+    a[:, :, 2] += streak * 255 + core_ * 175
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
+
+def finish(img, t, dur, fi=0.5, fo=0.6, grain_k=0.035, vig=0.0, cam=1.0, flash=0.25, seed=0):
+    """финальная обработка кадра сцены: живая камера → виньетка → зерно → засвет на склейке → фейды"""
     img = img.convert("RGB")
+    if cam > 0 and not os.environ.get("KINO_NO_CAM"):
+        img = camera(img, t, dur, push=0.045 * cam, drift=4.0 * cam, seed=seed)
     if vig > 0:
         img = vignette(img, vig)
     if grain_k > 0:
         img = grain(img, t, grain_k)
+    # засвет на склейке (D4 библиотеки): жёсткий стык без фейда получает белую вспышку на 3 кадра
+    if flash > 0 and fi <= 0 and t < 0.1:
+        img = Image.blend(img, Image.new("RGB", img.size, (255, 250, 240)), flash * (1.0 - t / 0.1))
     return in_out_fade(img, t, dur, fi, fo)
 
 

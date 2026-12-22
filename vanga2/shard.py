@@ -55,7 +55,11 @@ def main():
         print("кадр:", out)
         return
     workers = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else (os.cpu_count() or 2)
-    n = int(round(dur * C.FPS))
+    try:   # кадры по сетке всего фильма: сумма клипов = round(total·FPS), ошибка округления не копится (его слово 22.12: «видеоряд чуть впереди»)
+        si = C.scene_info(sid)
+        n = int(round(si["film_end"] * C.FPS)) - int(round(si["film_start"] * C.FPS))
+    except Exception:
+        n = int(round(dur * C.FPS))
     tmp = os.path.join(HERE, "frames_" + sid)
     os.makedirs(tmp, exist_ok=True)
     for f in os.listdir(tmp):

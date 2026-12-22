@@ -315,7 +315,7 @@ def main():
                     ps = precise_start(sc2["phrase"], sc2["voice_start"])
                     if ps is not None:
                         break
-        vs = (ps - 0.08) if ps is not None else snap_cut(sc["voice_start"], SIL)
+        vs = (ps - 0.04) if ps is not None else snap_cut(sc["voice_start"], SIL)
         delta = vs - sc["voice_start"]
         ins_len = max(0.3, sc["insert"] - delta)
         if abs(delta) > 0.02:

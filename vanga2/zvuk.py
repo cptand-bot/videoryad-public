@@ -204,8 +204,10 @@ def main():
             bounds.append((t0, t1, mood))
     for t0, t1, mood in bounds:
         path = os.path.join(MUS, mood + ".mp3")
-        if not os.path.exists(path):
+        if mood == "tishina":
             continue
+        if not os.path.exists(path):
+            raise SystemExit("НЕТ ТРЕКА МУЗЫКИ: %s (22.12 музыка молча выпала из всего фильма — больше не молчим)" % path)
         dur = t1 - t0
         gain = MUSIC_DB + (-17.0 - MEAN.get(mood, -17.0))
         inputs += ["-stream_loop", "-1", "-i", path]

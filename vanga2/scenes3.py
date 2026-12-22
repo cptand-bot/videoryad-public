@@ -243,7 +243,7 @@ MED_START = 262.0   # секунда исходника (04:22): «…свои �
 def s47(t, dur):
     fr = V.vanga("med2", MVF, t, src(MVF, MED_START), push=0.0, hand=1.0, k_grade=0.9, **MV)
     img = okno(fr, t, 0.80, push=0.02)
-    return C.finish(C.over(img, cap(*CAP_MED, k=C.seg(t, 0.3, 0.9))).convert("RGB"), t, dur, fi=0.3, fo=0.3, grain_k=0.03, vig=0.25)
+    return C.finish(C.over(img, cap(*CAP_MED, k=C.seg(t, 0.3, 0.9)), V.golos_okno("47", t, C.seg(t, 0.2, 0.8), y=H - 230)).convert("RGB"), t, dur, fi=0.3, fo=0.3, grain_k=0.03, vig=0.25)
 
 
 # ═════════════════════════ 48 · летит сам · тайно · ночью ═════════════════════════
@@ -507,14 +507,15 @@ def s57(t, dur):
         return C.over(img, cap("Ванга и Сергей Косторной", None, "из его архива", C.seg(tt, c_kost - c_o, c_kost - c_o + 0.6))).convert("RGB")
 
     fn, tt, d = shots(t, [(0.0, a_reels), (c_o, b_ko)], dur)
-    return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.25)
+    img = C.over(fn(tt, d), V.golos_okno("57", t, C.seg(t, 1.8, 2.6), y=H - 230)).convert("RGB")
+    return C.finish(img, t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.25)
 
 
 # ═════════════════════════ 58 · КОСТОРНОЙ 05:56–06:09 своим голосом ═════════════════════════
 @scene("58")
 def s58(t, dur):
     img = V.vanga("ko540", "k_ko_0540.mp4", t, src("k_ko_0540.mp4", 356.0), push=0.02, hand=1.0, k_grade=0.9, zoom=1.08, cx=0.5, cy=0.45)
-    return C.finish(C.over(img, cap(*CAP_KO, k=C.seg(t, 0.3, 0.9))).convert("RGB"), t, dur, fi=0.3, fo=0.3, grain_k=0.03, vig=0.25)
+    return C.finish(C.over(img, cap(*CAP_KO, k=C.seg(t, 0.3, 0.9)), V.golos_okno("58", t, C.seg(t, 0.2, 0.8), y=H - 230)).convert("RGB"), t, dur, fi=0.3, fo=0.3, grain_k=0.03, vig=0.25)
 
 
 # ═════════════════════════ 59 · править долго · 31.12.1999 ═════════════════════════

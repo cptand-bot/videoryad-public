@@ -204,6 +204,53 @@ def _srt_find(cues, phrase, after):
     return None
 
 
+_WORDS = None
+
+
+def _words():
+    global _WORDS
+    if _WORDS is None:
+        _WORDS = []
+        p = os.path.join(HERE, "golos", "words.json")
+        if os.path.exists(p):
+            for seg_ in json.load(open(p, encoding="utf-8")):
+                for w in seg_.get("words", []):
+                    ww = _norm(w["w"]).split()
+                    if ww:
+                        _WORDS.append((w["t0"], w["t1"], ww[0]))
+    return _WORDS
+
+
+def _word_snap(t, phrase, win=1.5):
+    """стык по словам whisper (его слово 22.12: «аккуратней со словами, со стыками»):
+    начало сцены — в паузе перед первым словом реплики, не раньше конца предыдущего слова.
+    Субтитры дают начало «по доле слов» (±0,5 с) — отсюда хвосты и обрывы на стыках."""
+    words = _words()
+    if not words or not phrase:
+        return t
+    want = _norm(phrase).split()
+    for n in (3, 2, 1):
+        w = want[:n]
+        if len(w) < n:
+            continue
+        best = None
+        for i in range(len(words) - n + 1):
+            t0 = words[i][0]
+            if abs(t0 - t) > win:
+                continue
+            if [x[2] for x in words[i:i + n]] == w and (best is None or abs(t0 - t) < abs(words[best][0] - t)):
+                best = i
+        if best is not None:
+            t0 = words[best][0]
+            prev = words[best - 1][1] if best > 0 else 0.0
+            gap = t0 - prev
+            # whisper обрезает конец слова рано — режем у самого начала нового слова, чтобы хвост предыдущего не ушёл в новую сцену
+            if gap >= 0.10:
+                return max(prev + 0.05, t0 - 0.06)
+            return max(prev, t0 - gap * 0.4)
+    return t
+
+
 def _est_find(est, phrase, after):
     """оценка: фраза ищется внутри абзаца, время — по знакам до неё"""
     want = " ".join(_norm(phrase).split())
@@ -236,6 +283,7 @@ def main():
             t = _srt_find(cues, phrase, after)
             if t is None:
                 raise SystemExit("не нашёл начало сцены %s: «%s»" % (sid, phrase))
+            t = _word_snap(t, phrase)
         else:
             t = _est_find(est, phrase, after)
             if t is None:

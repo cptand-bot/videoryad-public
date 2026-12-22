@@ -556,7 +556,7 @@ def s37(t, dur):
 def s38(t, dur):
     # 20:05 (1205 с) → 20:24 «Вы почему начали делить Россию?» ; затем 20:37–20:46 «Придёт время…»
     img = V.vanga("st4", ST, t, src(ST, 1205.0), push=0.02, hand=1.2, k_grade=0.9, **CF)
-    lays = [cap(*CAP_ST, k=C.seg(t, 0.3, 0.9))]
+    lays = [cap(*CAP_ST, k=C.seg(t, 0.3, 0.9)), V.golos_okno("38", t, C.seg(t, 0.2, 0.8), y=H - 240)]
     k1 = C.seg(t, 13.0, 13.6)
     if k1 > 0:
         lays.append(label("РОССИЮ ДЕЛИТЬ УЖЕ НАЧАЛИ?", k1, H - 160, 44, C.WHITE, track=0.3))
