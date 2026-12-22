@@ -139,6 +139,15 @@ def cap(place, date=None, source=None, k=1.0):
     return C.caption(place, date, source, k=k)
 
 
+def band(y=H * 0.56, h=230, a=0.55, k=1.0):
+    """тёмная полоса под крупным словом поверх светлого фото"""
+    if k <= 0:
+        return None
+    lay = C.layer()
+    ImageDraw.Draw(lay).rectangle([0, (y - h * 0.72) * SS, W * SS, (y + h * 0.28) * SS], fill=(0, 0, 0, int(255 * a * C.clamp(k))))
+    return C.done(lay).filter(__import__("PIL.ImageFilter", fromlist=["GaussianBlur"]).GaussianBlur(18))
+
+
 def sum_line(text, k, y=H * 0.5, px=170, color=C.WHITE, t=0.0, click=True):
     """белая строка-сумма «1979 + 6 = 1985» набирается по знаку, по центру"""
     n = int(round(len(text) * C.clamp(k)))
@@ -235,8 +244,8 @@ def s01(t, dur):
 
     def c_crowd(tt, d):
         if tt < 1.3:
-            img = photo_move("petrich_gorod*.jpg", tt, 1.3, 0.16, 0.5, 0.45, pan=0.06)
-            return C.over(img, cap("Петрич", "Болгария", None, C.seg(tt, 0.1, 0.5))).convert("RGB")
+            img = photo_move("vanga_dom_petrich*.jpg", tt, 1.3, 0.16, 0.5, 0.45, pan=0.06)
+            return C.over(img, cap("Петрич", "дом Ванги", None, C.seg(tt, 0.1, 0.5))).convert("RGB")
         u = tt - 1.3
         fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 250.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
         img = okno(fr, u, 0.78, push=0.04)
@@ -586,12 +595,12 @@ def s11(t, dur):
         return black()
 
     def b_vanga(tt, d):
-        img = V.vanga("cf4912", "c_cf_4825.mp4", tt, src("c_cf_4825.mp4", 2912.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
+        img = V.vanga("cf4912", "c_cf_4825.mp4", tt, src("c_cf_4825.mp4", 2945.0), push=0.04, hand=1.5, k_grade=0.9, **CF)
         return C.over(img, cap(*CAP_CF, k=C.seg(tt, 0.3, 0.8))).convert("RGB")
 
     def c_kreml(tt, d):
-        img = photo_move("kremlin_night*.jpg", tt, d, 0.14, 0.5, 0.5, dark=0.35)
-        return C.over(img, word("РОССИЯ", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
+        img = photo_move("kremlin_night*.jpg", tt, d, 0.14, 0.5, 0.5, dark=0.2)
+        return C.over(img, band(k=C.seg(tt, 0.0, 0.3)), word("РОССИЯ", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def d_ukr(tt, d):
         img = map_base(UA, "Ukraine", tt / max(d, 0.5), 0.06)
@@ -599,15 +608,15 @@ def s11(t, dur):
         lay = C.layer()
         dd = ImageDraw.Draw(lay)
         dd.rectangle([(W / 2 - 4) * SS, 0, (W / 2 + 4) * SS, H * SS * k], fill=C.WHITE + (230,))
-        return C.over(img, C.done(lay), word("УКРАИНА", C.seg(tt, 0.1, 0.4), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
+        return C.over(img, C.done(lay), band(k=C.seg(tt, 0.1, 0.4)), word("УКРАИНА", C.seg(tt, 0.1, 0.4), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def e_ame(tt, d):
-        img = photo_move("kapitoliy*.jpg", tt, d, 0.14, 0.5, 0.3, dark=0.5)
-        return C.over(img, word("АМЕРИКА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
+        img = photo_move("kapitoliy*.jpg", tt, d, 0.14, 0.5, 0.3, dark=0.2)
+        return C.over(img, band(k=C.seg(tt, 0.0, 0.3)), word("АМЕРИКА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def f_evr(tt, d):
-        img = photo_move("evropa_pustye_ulicy*.jpg", tt, d, 0.10, 0.5, 0.5, pan=0.1, dark=0.6)
-        return C.over(img, word("ЕВРОПА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
+        img = photo_move("evropa_pustye_ulicy*.jpg", tt, d, 0.10, 0.5, 0.5, pan=0.1, dark=0.25)
+        return C.over(img, band(k=C.seg(tt, 0.0, 0.3)), word("ЕВРОПА", C.seg(tt, 0.0, 0.3), H * 0.56, 150, "head", C.WHITE, 0.1, rise=40)).convert("RGB")
 
     def g_stopki(tt, d):
         img = C.kb(dark_bg(31, (12, 12, 15)), tt / max(d, 0.5), 0.03, 0.5, 0.5)
@@ -910,3 +919,10 @@ def s20(t, dur):
 
     fn, tt, d = shots(t, [(0.0, a_dots), (c_no, b_russia)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=1.0, grain_k=0.03, vig=0.2)
+
+
+# ── остальные блоки
+import scenes2  # noqa: E402
+import scenes3  # noqa: E402
+SCENES.update(scenes2.SCENES)
+SCENES.update(scenes3.SCENES)
