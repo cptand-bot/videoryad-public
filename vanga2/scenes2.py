@@ -13,7 +13,7 @@ import karta as K
 import vfx as V
 from core import W, H, SS
 from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, black
-from scenes import (scene, cue, src, F, foto, bw, okno, photo_move, cap, digits, CF, CF_FACE, NOVA, MV,
+from scenes import (scene, cue, src, F, foto, bw, okno, photo_move, cap, digits, CF, CF_FACE, NOVA, MV, band,
                     CAP_CF, CAP_FE, CAP_MV, map_base, rings, dot, world_dots, WORLD, EURASIA, BALKAN, VOZHDI, perevod)
 
 SCENES = {}
@@ -104,8 +104,8 @@ def s22(t, dur):
         return C.over(img, cap("Леонид Брежнев", "1979", None, C.seg(tt, 0.2, 0.7))).convert("RGB")
 
     def b_parad(tt, d):
-        img = photo_move("parad_rakety*.jpg", tt, d, 0.16, 0.5, 0.5, pan=0.08, k_bw=0.4)
-        return C.over(img, cap("Красная площадь", "парад", None, C.seg(tt, 0.2, 0.7)),
+        img = photo_move("parad_tribuna_1976*.jpg", tt, d, 0.16, 0.5, 0.45, pan=0.08, k_bw=0.6)
+        return C.over(img, cap("Красная площадь", "парад · 1976", None, C.seg(tt, 0.2, 0.7)),
                       K.date_tag("1979", C.seg(tt, c_mir - c_rakety, c_mir - c_rakety + 0.5))).convert("RGB")
 
     def c_net(tt, d):
@@ -253,9 +253,9 @@ def s27(t, dur):
         ks = C.seg(tt, 0.0, 0.5)
         kp = C.seg(tt, c_potom - c_seychas, c_potom - c_seychas + 0.6)
         kr = C.seg(tt, c_rus - c_seychas, c_rus - c_seychas + 0.4)
-        lays = [word("СОЮЗ", ks * (1 - 0.8 * kr), H * 0.50 if kr <= 0 else H * 0.36, 200, "head", C.GREY_L if kr > 0 else C.WHITE, 0.1, rise=40)]
+        lays = [word("СОЮЗ", ks * (1 - 0.8 * kr), H * 0.50 if kr <= 0 else H * 0.28, 200, "head", C.GREY_L if kr > 0 else C.WHITE, 0.1, rise=40)]
         if kp > 0:
-            lays.append(label("КАК ПРИ СВЯТОМ СЕРГИИ", kp, H * 0.62, 34))
+            lays.append(label("КАК ПРИ СВЯТОМ СЕРГИИ", kp, H * 0.44 if kr > 0 else H * 0.62, 34))
         if kr > 0:
             lays.append(word("РУСЬ", kr, H * 0.78, 260, "head", C.WHITE, 0.12, rise=60))
         img = C.over(img, *lays).convert("RGB")
@@ -345,7 +345,7 @@ def s29(t, dur):
         img = photo_move("kremlin_night*.jpg", tt, d, 0.08, 0.5, 0.45, dark=0.25)
         kd = C.seg(tt, c_flag - c_25, c_flag - c_25 + 2.2)
         kt = C.seg(tt, c_flag - c_25 + 1.4, c_flag - c_25 + 3.2)
-        lays = [flag_layer(tt, red=1.0 - 0.3 * kd, tri=kt, pos=1.0 - kd),
+        lays = [flag_layer(tt, red=1.0 - kd, tri=kt, pos=1.0 - kd),
                 K.date_tag("25 ДЕКАБРЯ 1991", C.seg(tt, 0.0, 0.5), px=56, sub="19:38")]
         kn = C.seg(tt, c_net - c_25, c_net - c_25 + 0.5)
         if kn > 0:
@@ -469,7 +469,7 @@ def s33(t, dur):
     def c_crop(tt, d):
         img = photo_move("putin_si_modi*.jpg", tt, d, 0.10, 0.55, 0.30, pan=-0.05)
         img = C.kb(img, 0.0, 0.0)
-        lays = [cap("Тяньцзинь", "1 сентября 2025", None, 1.0),
+        lays = [cap("Тяньцзинь", "1 сентября 2025", None, 1.0), band(y=H - 150, h=120, k=C.seg(tt, c_foto - c_smeyutsya, c_foto - c_smeyutsya + 0.5)),
                 label("ЭТУ ФОТОГРАФИЮ ПЕЧАТАЕТ ВЕСЬ МИР", C.seg(tt, c_foto - c_smeyutsya, c_foto - c_smeyutsya + 0.5), H - 150, 36, C.WHITE, track=0.3)]
         return C.over(img, *lays).convert("RGB")
 
@@ -507,11 +507,11 @@ def s35(t, dur):
 
     def b_reagan(tt, d):
         img = photo_move("reykjavik_1986*.jpg", tt, d, 0.10, 0.5, 0.35, k_bw=0.2)
-        return C.over(img, cap("Рейган и Горбачёв", "Рейкьявик · 11–12 октября 1986", None, C.seg(tt, 0.2, 0.7))).convert("RGB")
+        return C.over(img, cap("Михаил Горбачёв", "Рейкьявик · 11–12 октября 1986", None, C.seg(tt, 0.2, 0.7))).convert("RGB")
 
     def c_vanga_(tt, d):
         img = V.vanga("st2", ST, tt, src(ST, 1159.0), push=0.03, hand=1.5, k_grade=0.9, **CF)
-        img = C.over(img, cap(*CAP_ST, k=C.seg(tt, 0.2, 0.7))).convert("RGB")
+        img = C.over(img, cap("Ванга", "у дома в Петриче", "«Ванга. Человек и феномен» · Первый канал", C.seg(tt, 0.2, 0.7))).convert("RGB")
         return img
 
     def d_rano(tt, d):
@@ -607,8 +607,8 @@ def s40(t, dur):
     def b_lines(tt, d):
         img = C.kb(dark_bg(91, (14, 14, 17)), (tt + 3) / 10.0, 0.03, 0.5, 0.5)
         card = V.page_card("duma")
-        lay = V.card_layer(card, W * 0.5, H * 0.5 - 60, scale=1.05, rot=0.0, a=1.0)
-        img = V.top_shade(C.over(img, lay).convert("RGB"), 240, 0.5)
+        lay = V.card_layer(card, W * 0.5, H * 0.33, scale=0.78, rot=0.0, a=1.0)
+        img = C.over(img, lay).convert("RGB")
         ks = [C.seg(tt, 0.0, 0.5), C.seg(tt, c_te - c_ros, c_te - c_ros + 0.5), C.seg(tt, c_nov - c_ros, c_nov - c_ros + 0.5)]
         lays = V.quote_lines(["Россия — праматерь всех славянских держав.", "Те, кто от неё отвернулся, вернутся.", "В новом обличье."],
                              ks, y0=H * 0.66, px=58, lead=1.4, src="газета «Дума» · 12 августа 1996 · цитата по «АиФ», 2010", src_k=C.seg(tt, c_nov - c_ros + 0.8, c_nov - c_ros + 1.3))

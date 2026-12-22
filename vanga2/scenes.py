@@ -139,7 +139,7 @@ def cap(place, date=None, source=None, k=1.0):
     return C.caption(place, date, source, k=k)
 
 
-def band(y=H * 0.56, h=230, a=0.55, k=1.0):
+def band(y=H * 0.56, h=230, a=0.72, k=1.0):
     """тёмная полоса под крупным словом поверх светлого фото"""
     if k <= 0:
         return None
@@ -162,7 +162,7 @@ def digits(text, k, t, px=440, a=1.0, glow=0.6):
 
 
 # ── кропы архивного видео
-CF = dict(zoom=1.28, cx=0.45, cy=0.40)       # «Человек и феномен» 720p: логотипы справа — срез вправо
+CF = dict(zoom=1.28, cx=0.45, cy=0.35)       # «Человек и феномен» 720p: логотипы справа — срез вправо
 CF_FACE = dict(zoom=1.45, cx=0.50, cy=0.42)
 NOVA = dict(zoom=1.25, cx=0.5, cy=0.30)      # «Горещо» (Nova): логотип сверху слева, субтитры снизу
 MV = dict(zoom=1.12, cx=0.5, cy=0.45)        # «Мир видимый и невидимый» 640×480
@@ -243,10 +243,7 @@ def s01(t, dur):
         return img
 
     def c_crowd(tt, d):
-        if tt < 1.3:
-            img = photo_move("vanga_dom_petrich*.jpg", tt, 1.3, 0.16, 0.5, 0.45, pan=0.06)
-            return C.over(img, cap("Петрич", "дом Ванги", None, C.seg(tt, 0.1, 0.5))).convert("RGB")
-        u = tt - 1.3
+        u = tt
         fr = V.vanga("fe400a", "f_fe_0400.mp4", u, src("f_fe_0400.mp4", 250.0), push=0.0, hand=0.0, k_grade=0.8, zoom=1.0)
         img = okno(fr, u, 0.78, push=0.04)
         return C.over(img, cap(*CAP_FE, k=C.seg(u, 0.1, 0.5))).convert("RGB")
@@ -924,5 +921,8 @@ def s20(t, dur):
 # ── остальные блоки
 import scenes2  # noqa: E402
 import scenes3  # noqa: E402
-SCENES.update(scenes2.SCENES)
-SCENES.update(scenes3.SCENES)
+import scenes4  # noqa: E402
+import scenes5  # noqa: E402
+import scenes6  # noqa: E402
+for _m in (scenes2, scenes3, scenes4, scenes5, scenes6):
+    SCENES.update(_m.SCENES)

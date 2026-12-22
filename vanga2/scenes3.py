@@ -27,7 +27,7 @@ def scene(sid):
     return deco
 
 
-MVF = "m_mv_0430.mp4"   # Медведев, «Мир видимый и невидимый» 04:30–05:55 (640×480)
+MVF = "m_mv_0415.mp4"   # Медведев, «Мир видимый и невидимый» 04:15–05:55 (640×480)
 CAP_MED = ("Сергей Медведев", "пресс-секретарь президента России, 1995–1996", "«Ванга. Мир видимый и невидимый» · Первый канал")
 CAP_KO = ("Сергей Косторной", "называет себя кумом Ванги", "интервью, 2022")
 NIGHT = K.Okno(lon=(12.0, 48.0), lat=(38.0, 60.0))
@@ -236,7 +236,7 @@ def s46(t, dur):
 
 
 # ═════════════════════════ 47 · МЕДВЕДЕВ своим голосом ═════════════════════════
-MED_START = 322.0   # секунда исходника (05:22) — уточняется по расшифровке m_mv_0430
+MED_START = 262.0   # секунда исходника (04:22): «…свои часы я не дам… полетели в Болгарию… прилетели в Софию ночью» (по расшифровке: 268,8 + 0–10,4)
 
 
 @scene("47")
@@ -351,11 +351,11 @@ def s51(t, dur):
         img = black()
         ks = C.seg(tt, 0.0, 0.5)
         kser = C.seg(tt, c_serdcem - c_boris, c_serdcem - c_boris + 0.6)
-        lays = [word("ВАШ БОРИС ПОБЕДИТ", ks, H * 0.40, 120, "head", C.WHITE, 0.08, rise=40)]
+        lays = [word("ВАШ БОРИС ПОБЕДИТ", ks, H * 0.40, 110, "head", C.WHITE, 0.08, x=W * 0.40, rise=40)]
         if kser > 0:
             pt = V.portret(os.path.relpath(F("Yeltsin_1996_portrait*.jpg"), C.ARCHIV), 360, 460, ["Борис Ельцин", "1996"], bw=True, cy_crop=0.12)
-            lays.append(V.portret_layer(pt, W * 0.80, H * 0.62, kser, ang=3.0, rise=40))
-            lays.append(word("НО ЗАПЛАТИТ СЕРДЦЕМ", kser, H * 0.58, 110, "head", C.WHITE, 0.08, x=W * 0.40, rise=40))
+            lays.append(V.portret_layer(pt, W * 0.86, H * 0.40, kser, ang=3.0, rise=40))
+            lays.append(word("НО ЗАПЛАТИТ СЕРДЦЕМ", kser, H * 0.56, 100, "head", C.WHITE, 0.08, x=W * 0.40, rise=40))
             lays.append(kardio(tt, a=kser))
         return C.over(img, *lays).convert("RGB")
 
@@ -409,7 +409,7 @@ def s53(t, dur):
     c_pochti = cue("53", "Почти теми же словами", 0)
     c_borisu = cue("53", "Борису надо беречь сердце", 110)
     img = V.vanga("st5", ST, t, src(ST, 1300.0), push=0.03, hand=1.5, k_grade=0.9, **CF)
-    lays = [cap(*CAP_ST, k=C.seg(t, c_pochti, c_pochti + 0.6))]
+    lays = [cap("Огнян Стоянов, родственник Ванги", "рассказ", "«Ванга. Человек и феномен» · Первый канал", C.seg(t, c_pochti, c_pochti + 0.6))]
     kb_ = C.seg(t, c_borisu, c_borisu + 0.6)
     if kb_ > 0:
         img = C.fade(img, 1 - 0.4 * kb_)
