@@ -1,0 +1,61 @@
+{
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "scenes": [
+  {
+   "id": 2,
+   "source": "local_library",
+   "source_query": "БАЗА/ПЕРСОНЫ/ЗЕЛЕНСКИЙ",
+   "duration_sec": 9.0,
+   "text": "Зеленского уже считают, кто первым займёт место за столом.",
+   "sloy": [
+    {
+     "vid": "tret",
+     "title": "Владимир Зеленский",
+     "sub": "президент Украины",
+     "stem": "зеленск"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "source": "local_library",
+   "source_query": "БАЗА/ПЕРСОНЫ/ПУТИН",
+   "duration_sec": 9.0,
+   "text": "Путин в Москве.",
+   "fx": "wipe",
+   "sloy": [
+    {
+     "vid": "karta",
+     "label": "Москва",
+     "country": "Russia",
+     "lon": 37.62,
+     "lat": 55.75,
+     "span": 22,
+     "t_in": 2.0
+    },
+    {
+     "vid": "tret",
+     "title": "Владимир Путин",
+     "sub": "президент России",
+     "stem": "путин",
+     "t_in": 2.0
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "source": "press_photo",
+   "source_query": "Трамп",
+   "duration_sec": 9.0,
+   "text": "тридцать процентов",
+   "sloy": [
+    {
+     "vid": "chislo",
+     "val": 30,
+     "unit": "%",
+     "kind": "число"
+    }
+   ]
+  }
+ ]
+}
