@@ -594,6 +594,18 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
                     вид, зн, _tekst_sceny(scenes, ном))
                 if беда_текста:
                     return argv, отброшено, беда_текста, замечания
+                # ТЕКСТ КАРТОЧКИ — ТОЛЬКО ЦЕЛОЕ ПРЕДЛОЖЕНИЕ (его кадр 23.12, mv-2412 сц. 21 card:pismo «…после завершения»):
+                # сцена режется по фразам SRT, и Codex отдаёт обрывок как есть; дверь срезает до последнего знака конца
+                # предложения, а если целого предложения нет — самоотвод, карточку формулирует круг правок
+                _з = " ".join(str(зн).split())
+                if _з and not re.search(r"[.!?…»\"]$", _з):
+                    _mm = list(re.finditer(r"[.!?…]", _з))
+                    if _mm and _mm[-1].end() >= 25:
+                        зн = _з[:_mm[-1].end()].strip(); правилась = True
+                        замечания.append("--text срезан до целого предложения (был обрывок)")
+                    else:
+                        return argv, отброшено, ("--text обрывок без конца предложения: «…%s» — дай целую мысль"
+                                                 % _з[-40:]), замечания
                 if правилась:
                     замечания.append("--text подогнан под ёмкость вида «%s» "
                                      "(иначе дверь отбила бы «не влезает»)" % вид)
@@ -630,6 +642,12 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
         elif "photo" in стоит and "video" in обязательные:
             стоит.add("video")
 
+    # ── ДОБОР ВОЗМОЖНОСТЕЙ ВИДА — ДО проверки обязательного (его слово 23.12): фото персоны из базы закрывает и обязательное photo ──
+    try:
+        argv, _доб0 = _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, _tekst_sceny(scenes, ном), корень, set(обязательные))
+        замечания += _доб0
+    except Exception as _e:
+        замечания.append("добор возможностей не отработал: %s" % _e)
     # ── ДОБОР ОБЯЗАТЕЛЬНОГО ИЗ ТЕКСТА ТОЙ ЖЕ СЦЕНЫ ──
     нехватка = [к for к in обязательные if к not in стоит]
     if нехватка:
@@ -647,6 +665,64 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
         return argv, отброшено, ("не хватает обязательного: %s — из текста "
                                  "сцены не выводится" % ", ".join(нехватка)), замечания
     return argv, отброшено, "", замечания
+
+
+def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, корень, obyaz=None):
+    """Необязательные ключи вида, под которые материал есть в тексте/базе: карта места, фото персоны, подпись."""
+    доб = []
+    kl = {}
+    try:
+        kl = json.load(open(os.path.expanduser("~/.claude/skills/konveyer/vidy_klyuchi.json"), encoding="utf-8"))
+    except Exception:
+        pass
+    params = set(kl.get(вид) or []) | set(obyaz or [])
+    flag = {d: f for f, d in dest_po_flagu.items()}
+    т = " ".join(str(текст or "").split())
+    # 1. карта места: ключи map_lon/map_lat есть у вида, город из текста есть в словаре движка
+    if "map_lon" in params and "map_lon" not in стоит and т:
+        try:
+            src = open(os.path.expanduser("~/projects/videoryad-cloud-rezerv/dvizhok/karta.py"), encoding="utf-8").read()
+            cities = dict(re.findall(r'"([А-ЯЁ][а-яёА-ЯЁ\- ]+)":\s*\(([-\d.]+,\s*[-\d.]+)\)', src))
+            tl = т.lower(); hit = None; best = 10 ** 9
+            for name in cities:   # ПЕРВЫЙ по тексту город — место события; не самый длинный по имени
+                stem = name.lower()[:-1] if len(name) > 5 else name.lower()
+                mm = re.search(r"\b" + re.escape(stem), tl)
+                if mm and mm.start() < best:
+                    best = mm.start(); hit = name
+            if hit:
+                lon, lat = [float(x) for x in cities[hit].split(",")]
+                for d, v in (("map_lon", lon), ("map_lat", lat), ("map_point_lon", lon), ("map_point_lat", lat), ("map_kick", hit)):
+                    f = flag.get(d) or "--" + d.replace("_", "-")
+                    if d not in стоит:
+                        argv += [f, str(v)]; стоит.add(d)
+                доб.append("карта места добрана: %s" % hit)
+        except Exception as e:
+            доб.append("карта места не добрана: %s" % e)
+    # 2. фото персоны из базы: у вида есть поле photo, оно пустое, в тексте есть фамилия с папкой в БАЗА/ПЕРСОНЫ
+    if "photo" in params and "photo" not in стоит and "video" not in стоит and т and вид not in ("video_okno", "tv_v_komnate", "video_okno_dannye"):
+        base = os.path.join(os.environ.get("MEDIA_LIBRARY_DIR") or "/mnt/i/media-library", "БАЗА", "ПЕРСОНЫ")
+        try:
+            folders = os.listdir(base) if os.path.isdir(base) else []
+            tl = т.lower(); best = None
+            for fo in folders:
+                stem = fo.split("-")[0].lower()
+                if len(stem) >= 4 and re.search(r"\b" + re.escape(stem[:-1]), tl):
+                    best = fo; break
+            if best:
+                files = sorted(f for f in os.listdir(os.path.join(base, best)) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+                if files:
+                    p = os.path.join(base, best, files[0])
+                    argv += [flag.get("photo") or "--photo", p]; стоит.add("photo")
+                    доб.append("фото персоны добрано из базы: %s" % best)
+        except Exception as e:
+            доб.append("фото персоны не добрано: %s" % e)
+    # 3. подпись под материалом (caption) — первое целое предложение сцены, если поле есть и пусто
+    if "caption" in params and "caption" not in стоит and т:
+        m = re.match(r"(.{20,140}?[.!?…])\s", т + " ")
+        if m:
+            argv += [flag.get("caption") or "--caption", m.group(1)]; стоит.add("caption")
+            доб.append("подпись добрана из текста")
+    return argv, доб
 
 
 def _soderzhatelnye(виды):
