@@ -667,6 +667,9 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
     return argv, отброшено, "", замечания
 
 
+_KICK_USED = set()   # кикеры, уже выданные в этом прогоне (ротация §2.1)
+
+
 def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, корень, obyaz=None):
     """Необязательные ключи вида, под которые материал есть в тексте/базе: карта места, фото персоны, подпись."""
     доб = []
@@ -740,6 +743,72 @@ def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, к
         if m:
             argv += [flag.get("caption") or "--caption", m.group(1)]; стоит.add("caption")
             доб.append("подпись добрана из текста")
+    # 4. ЗАГОЛОВОК/КИКЕР (план КАРТОЧКИ-ПЛАН-2412 §2.1, его слово 23.12 «добери функционал, который сидит в движке»):
+    #    kick — 2–4 слова ЗАГЛАВНЫМИ: персона → место → источник → слова с большой буквы внутри первого предложения; иначе не ставим
+    #    (выдуманный кикер хуже пустого). title — первое целое предложение ≤60 знаков, иначе его начало до запятой; обрывков не ставим.
+    #    Только если у ДВЕРИ есть такой флаг (`flag`) — ключ рисовалки без флага двери сломал бы вызов.
+    _nado_kick = "kick" in params and "kick" not in стоит and "kick" in flag
+    _nado_title = "title" in params and "title" not in стоит and "title" in flag
+    if т and (_nado_kick or _nado_title):
+        try:
+            sys.path.insert(0, os.path.expanduser("~/projects/videoryad-cloud-rezerv/sloy"))
+            import pravila as _pr
+            первое = re.split(r"(?<=[.!?…])\s", т, maxsplit=1)[0].strip()
+            if _nado_kick:
+                # кандидаты по порядку: персоны → места → издания; в пределах одного прогона (темы) один и тот же кикер
+                # не повторяем, пока есть другой кандидат — иначе на теме про Зеленского все карточки кричат одно имя
+                tl = т.lower()
+                канд = [n for n, _r, _s in _pr.persony(т)] + [m[0] for m in _pr.mesta(т)] + \
+                       [name.strip("«»") for stem, (name, _r) in _pr.ISTOCHNIKI.items() if stem in tl]
+                kick = next((k for k in канд if k.upper() not in _KICK_USED), канд[0] if канд else None)
+                if not kick:
+                    слова = re.findall(r"[А-ЯЁа-яёA-Za-z][А-ЯЁа-яёA-Za-z\-]{2,}", первое)
+                    caps = [w for w in слова[1:] if w[0].isupper()]
+                    kick = " ".join(caps[:3]) if caps else ""
+                kick = " ".join(kick.replace("«", "").replace("»", "").split()[:4]).upper()
+                if kick:
+                    _KICK_USED.add(kick)
+                    argv += [flag["kick"], kick]; стоит.add("kick"); доб.append("кикер добран: %s" % kick)
+                else:
+                    доб.append("кикер не добран: в сцене нет персоны/места/источника")
+            if _nado_title:
+                # сцены режутся по субтитрам и часто начинаются с середины фразы («плана украинцам предъявить…») —
+                # берём первое предложение, которое НАЧИНАЕТСЯ с заглавной и ЦЕЛИКОМ влезает в 60 знаков; иначе не ставим
+                предл = [x.strip() for x in re.split(r"(?<=[.!?…])\s", т) if x.strip()]
+                title = next((x for x in предл if re.match(r"[А-ЯЁA-Z«]", x) and re.search(r"[.!?…]$", x)
+                              and 8 <= len(x) <= 60), None)
+                if title:
+                    title = re.sub(r"\.$", "", title)
+                    argv += [flag["title"], title]; стоит.add("title"); доб.append("заголовок добран: %s" % title)
+                else:
+                    доб.append("заголовок не добран: нет целого предложения ≤60 знаков")
+        except Exception as e:
+            доб.append("кикер/заголовок не добран: %s" % e)
+    # 5. ИСТОЧНИК (§2.2): издание из pravila.ISTOCHNIKI в тексте сцены, иначе канал поста досье, откуда взято фото/видео
+    #    (имя файла досье начинается с <channel>_<id>, см. lica_dosye.py).
+    if "source" in params and "source" not in стоит and "source" in flag and т:
+        try:
+            sys.path.insert(0, os.path.expanduser("~/projects/videoryad-cloud-rezerv/sloy"))
+            import pravila as _pr
+            src = None; tl = т.lower()
+            for stem, (name, _r) in _pr.ISTOCHNIKI.items():
+                if stem in tl:
+                    src = name; break
+            if not src:
+                for i, a in enumerate(argv[:-1]):
+                    if a in (flag.get("photo"), flag.get("video")) and "dossier" in str(argv[i + 1]):
+                        m = re.match(r"([A-Za-z][A-Za-z0-9_]{2,})_\d{3,}", os.path.basename(str(argv[i + 1])))
+                        if m:
+                            src = "t.me/" + m.group(1); break
+            if src:
+                argv += [flag["source"], src]; стоит.add("source"); доб.append("источник добран: %s" % src)
+        except Exception as e:
+            доб.append("источник не добран: %s" % e)
+    # 6. ПРИМЕЧАНИЕ (§2.2, note у диаграмм/карт) — ВТОРОЕ целое предложение сцены (первое уходит в title, не дублировать)
+    if "note" in params and "note" not in стоит and "note" in flag and т:
+        предл = [x.strip() for x in re.split(r"(?<=[.!?…])\s", т) if x.strip()]
+        if len(предл) >= 2 and 20 <= len(предл[1]) <= 140:
+            argv += [flag["note"], предл[1]]; стоит.add("note"); доб.append("примечание добрано из текста")
     return argv, доб
 
 
