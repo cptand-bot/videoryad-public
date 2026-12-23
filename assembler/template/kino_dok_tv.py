@@ -191,7 +191,10 @@ def tv_v_komnate(out=None, t=None, video="", photo="", kick="", title="",
     import video_okno as vo
     box_w, box_h = 1180, 664
     if photo:
-        frame = vo._photo_frame(photo, (box_w, box_h))
+        # ФОТО НА ЭКРАНЕ ЦЕЛИКОМ, НЕ ОБРЕЗКОЙ (его слово 23.12 по кадру ds-2412-1: вертикальный скрин статьи на экране резался до
+        # «Explosion in Serbien hat wo»): геометрия экрана телевизора фиксирована, поэтому фото вписывается целиком с тёмными
+        # полями по краям — как настоящая картинка на экране; обрезать нижние 10% у фото нечего (чужие субтитры бывают у видео).
+        frame = vo._photo_contain(photo, (box_w, box_h))
     else:
         v = vo._video_for(video, (box_w, box_h), dur=float(dur or 6.0), fps=30)
         frame = v.at(real_t).convert("RGB")
@@ -201,8 +204,9 @@ def tv_v_komnate(out=None, t=None, video="", photo="", kick="", title="",
     # падали в нашу полосу субтитров. Обрезаем нижние 10% кадра ДО вставки
     # в рамку телевизора и растягиваем остаток назад на box_h — чужой текст
     # просто не попадает в кадр, пропорции экрана (box_w×box_h) не меняются.
-    _crop_h = int(box_h * 0.90)
-    frame = frame.crop((0, 0, box_w, _crop_h)).resize((box_w, box_h))
+    if not photo:   # фото уже вписано целиком (23.12) — срез низа только у видео
+        _crop_h = int(box_h * 0.90)
+        frame = frame.crop((0, 0, box_w, _crop_h)).resize((box_w, box_h))
 
     img = room()
     img = _tv(img, frame, k=k)
