@@ -1,0 +1,349 @@
+[
+ {
+  "scene": 3,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "data": [
+    "Россия"
+   ],
+   "accent": [
+    "Россия"
+   ],
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.7,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 9.7,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "КАК ЭТО СОВМЕСТИТЬ",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "dur": 9.7,
+    "sobytiya": [
+     "дружелюбный тон",
+     "годы противостояния"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "КАК ЭТО СОВМЕСТИТЬ",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.7,
+   "sobytiya": [
+    "дружелюбный тон",
+    "годы противостояния"
+   ]
+  }
+ },
+ {
+  "scene": 7,
+  "view": "dok_word",
+  "card_view": "dok_word",
+  "dur": 9.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "НЕ ПОТЕРЯТЬ ВЛАСТЬ",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 9,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Кремля",
+     "label": "Кремля",
+     "weight": 1.0
+    },
+    {
+     "id": "Трампа",
+     "label": "Трампа",
+     "weight": 2.0
+    },
+    {
+     "id": "Трамп",
+     "label": "Трамп",
+     "weight": 2.0
+    },
+    {
+     "id": "Москва",
+     "label": "Москва",
+     "weight": 2.0
+    },
+    {
+     "id": "Одно",
+     "label": "Одно",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Кремля",
+     "to": "Трампа",
+     "weight": 1.0
+    },
+    {
+     "from": "Трампа",
+     "to": "Трамп",
+     "weight": 1.0
+    },
+    {
+     "from": "Трамп",
+     "to": "Москва",
+     "weight": 1.0
+    },
+    {
+     "from": "Москва",
+     "to": "Одно",
+     "weight": 1.0
+    }
+   ],
+   "title": "как есть. У Кремля в отношении Трампа",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 15,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 12.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 12.0,
+   "text": "Друзья, подписывайтесь на канал, если ещё не подписались",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 12.0,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "отвечает ли предоставление гарантий американским национальным интересам",
+   "accent": "предоставление",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 11.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "СНАЧАЛА ДОГОВОРИТЕСЬ С РОССИЕЙ",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "photo": "card_025.jpg",
+   "rows": [
+    "европейский чиновник назвал условия пустой болтовнёй",
+    "гарантии безопасности под вопросом"
+   ],
+   "kick": "ЕВРОПА",
+   "title": "ОТВЕРГЛИ УСЛОВИЯ КУШНЕРА",
+   "caption": "Высокопоставленный чиновник ЕС о предложении США",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 11.9,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "charts.cartogram",
+  "card_view": "map_regions",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "data": [
+    "Донецкая область"
+   ],
+   "kick": "РАСХОДЯТСЯ РАСЧЁТЫ",
+   "level": "region",
+   "admin": "Украина",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 11.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "items": [
+    {
+     "label": "границы 1991 года",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "линия соприкосновения"
+    },
+    {
+     "label": "войска за Уралом",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "просто выжили"
+    }
+   ],
+   "left_label": "БЫЛО",
+   "right_label": "СТАЛО",
+   "source": "наблюдатели",
+   "sobytiya": true,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.9,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.9,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "РАСЧЁТЫ ЕВРОПЫ И РОССИИ РАСХОДЯТСЯ",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "dur": 11.9,
+    "pary": [
+     "Европа>Киев",
+     "Россия>Киев"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "РАСЧЁТЫ ЕВРОПЫ И РОССИИ РАСХОДЯТСЯ",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 11.9,
+   "pary": [
+    "Европа>Киев",
+    "Россия>Киев"
+   ]
+  }
+ },
+ {
+  "scene": 50,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.9,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 11.9,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "УСЛОВИЯ ДЛЯ УКРАИНЫ МЕНЯЮТСЯ",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "dur": 11.9,
+    "repliki_": [
+     "США|Зеленский станет сговорчивее",
+     "The Independent|зима меняет условия",
+     "наблюдатели|время работает против Киева"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "УСЛОВИЯ ДЛЯ УКРАИНЫ МЕНЯЮТСЯ",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 11.9,
+   "repliki_": [
+    "США|Зеленский станет сговорчивее",
+    "The Independent|зима меняет условия",
+    "наблюдатели|время работает против Киева"
+   ]
+  }
+ },
+ {
+  "scene": 58,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "photo": "card_058.jpg",
+   "rows": [
+    "Европейцы и американцы уже сцепились",
+    "Киеву предстоит решить вопрос ожидания"
+   ],
+   "title": "Будущие гарантии",
+   "caption": "Сколько ещё ждать Киеву?",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 11.9,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ }
+]
