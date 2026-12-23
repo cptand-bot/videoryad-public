@@ -2219,7 +2219,9 @@ def card_html(s, t, live, images_dir, needs=None, overlays=None, sfx=None, ticke
             "vydelenie": "🎯 ВЫДЕЛЕНИЕ МАРКЕРОМ",
             # шесть новых переходов конвейера (23.12.2026)
             "marker": "🎯 ЖЁЛТЫЙ МАРКЕР", "tablo": "🎯 ПЕРЕКИДНОЕ ТАБЛО", "kub": "🎯 КУБ", "zum": "🎯 НАЕЗД В ТОЧКУ",
-            "lupa": "🎯 ЛУПА", "razrez": "🎯 РАЗРЕЗ"}
+            "lupa": "🎯 ЛУПА", "razrez": "🎯 РАЗРЕЗ",
+            "shtamp": "🎯 ШТАМП", "ciferblat": "🎯 ЦИФЕРБЛАТ", "prozhektor": "🎯 ПРОЖЕКТОР", "domino": "🎯 ДОМИНО",
+            "komok": "🎯 СМИНАНИЕ", "steklo": "🎯 СТЕКЛО", "marshrut": "🎯 МАРШРУТ"}
     _fxk = str(s.get("fx", "")).strip().lower()
     fx_badge = ('<span class="fxb">%s</span>' % _FXL[_fxk]) if _fxk in _FXL else ""
     if live:
@@ -2772,7 +2774,8 @@ poll();
                "inset", "mosaic", "panels", "wipe", "depth", "tear",
                "subscribe", "subscribe2",
                "proyavka", "raspad", "vydelenie",
-               "marker", "tablo", "kub", "zum", "lupa", "razrez")]
+               "marker", "tablo", "kub", "zum", "lupa", "razrez",
+               "shtamp", "ciferblat", "prozhektor", "domino", "komok", "steklo", "marshrut")]
     # СЧЁТ В ШАПКЕ — ПО ВИДАМ, А НЕ «N из 3» (05.11). Потолок три — на КАЖДЫЙ
     # вид (его уточнение 04.11), а видов уже пять, поэтому строка «12 из 3»
     # читалась как перебор нормы там, где норма соблюдена.

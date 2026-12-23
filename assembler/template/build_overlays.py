@@ -126,7 +126,9 @@ FX_TRANS_SEC = {"mosaic": 1.6, "panels": 1.3, "wipe": 0.7,
                 # `fx_trans.TRANS_SEC`.
                 "proyavka": 1.8, "raspad": 1.2, "vydelenie": 1.0,
                 # шесть новых переходов конвейера, 23.12.2026 — числа как в `fx_trans6.TRANS_SEC`
-                "marker": 1.5, "tablo": 1.6, "kub": 1.4, "zum": 1.2, "lupa": 1.6, "razrez": 1.3}
+                "marker": 1.5, "tablo": 1.6, "kub": 1.4, "zum": 1.2, "lupa": 1.6, "razrez": 1.3,
+                # вторая волна 24.12.2026 — как в `fx_trans7.TRANS_SEC`
+                "shtamp": 1.2, "ciferblat": 1.3, "prozhektor": 1.5, "domino": 1.5, "komok": 1.4, "steklo": 1.4, "marshrut": 1.5}
 FX_MIN_AT = {}             # sid -> не раньше этой секунды; заполняется в do_overlay
 
 
@@ -1140,9 +1142,11 @@ def do_sfx(scenes_path, ov_path, sfx_dir, in_mp4, out_mp4, factor=1.0, ffmpeg="f
     try:
         _SLOY_SND = {"tret": "pshik", "karta": "ding", "chislo": "mashinka", "citata": "pop"}
         _TRANS_FX = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "player", "curl", "slides", "stamps", "torn", "filmwin",
-                     "proyavka", "raspad", "vydelenie", "marker", "tablo", "kub", "zum", "lupa", "razrez")
+                     "proyavka", "raspad", "vydelenie", "marker", "tablo", "kub", "zum", "lupa", "razrez",
+                     "shtamp", "ciferblat", "prozhektor", "domino", "komok", "steklo", "marshrut")
         # звук по характеру приёма (23.12): табло — машинка, разрез/наезд — затвор, лупа/маркер/куб — вжух
-        _TRANS_SND = {"tablo": "mashinka", "razrez": "zatvor", "zum": "zatvor", "raspad": "pshik"}
+        _TRANS_SND = {"tablo": "mashinka", "razrez": "zatvor", "zum": "zatvor", "raspad": "pshik",
+                      "shtamp": "pop", "ciferblat": "mashinka", "domino": "mashinka", "komok": "pshik", "steklo": "zatvor", "marshrut": "ding"}
         for s in scenes:
             sid = s.get("id")
             if sid not in starts:
