@@ -1516,6 +1516,40 @@ def main():
             else:
                 _строки.append("  сцена %d, вид «%s»: %s"
                                % (_ном_c, _вид_c, _т_c))
+        # МАТЕРИАЛ ДЛЯ photo/video ВНУТРЬ КАРТОЧЕК (его слово 23.12: ключи фото/видео у чек-листа, строк фактов, тезисов,
+        # сплита ни разу не заполнялись — Codex не знал, что есть досье и база персон). Пути — слово в слово.
+        try:
+            _mat = []
+            _dd = os.path.join(_proj_c, "dossier")
+            _posts = {}
+            for _tp in (os.path.join(_proj_c, "tg.json"), os.path.join(_proj_c, ".konveyer", "tg.json")):
+                if os.path.exists(_tp):
+                    try:
+                        for _e in json.load(open(_tp, encoding="utf-8")):
+                            _u = str(_e.get("url", "")).rstrip("/")
+                            _posts["%s_%s" % (_e.get("channel") or _u.split("/")[-2], _e.get("id") or _u.rsplit("/", 1)[-1])] = str(_e.get("text", ""))
+                    except Exception:
+                        pass
+                    break
+            if os.path.isdir(_dd):
+                for _f in sorted(os.listdir(_dd)):
+                    if _f.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov")):
+                        _key = next((k for k in sorted(_posts, key=len, reverse=True) if _f.startswith(k)), "")
+                        _mat.append("  dossier/%s — %s" % (_f, " ".join(_posts.get(_key, "").split())[:90] or "вложение поста"))
+            _base = os.path.join(os.environ.get("MEDIA_LIBRARY_DIR") or "/mnt/i/media-library", "БАЗА", "ПЕРСОНЫ")
+            _txt_all = " ".join(str(_s.get("text", "")) for _s in _scenes_c).lower()
+            if os.path.isdir(_base):
+                for _fo in sorted(os.listdir(_base)):
+                    _stem = _fo.split("-")[0].lower()
+                    if len(_stem) >= 4 and _stem[:-1] in _txt_all:
+                        _fs = sorted(x for x in os.listdir(os.path.join(_base, _fo)) if x.lower().endswith((".jpg", ".jpeg", ".png")))
+                        if _fs:
+                            _mat.append("  %s — портрет %s (база персон)" % (os.path.join(_base, _fo, _fs[0]), _fo))
+            if _mat:
+                _строки += ["", "МАТЕРИАЛ ДЛЯ --photo/--video ВНУТРЬ КАРТОЧЕК (только эти пути, слово в слово; файл — в ОДНУ карточку, "
+                            "и только если он про то же, что текст сцены; обложки с надписями уже отсеяны):"] + _mat
+        except Exception as _e:
+            _строки += ["", "(материал для фото/видео не собрался: %s)" % _e]
         _путь_c = os.path.join(a.dest, _dest_file or "ЗАДАНИЕ-КАРТОЧКИ.txt")
         with open(_путь_c, "w", encoding="utf-8") as _fh:
             _fh.write("\n".join(_строки) + "\n")

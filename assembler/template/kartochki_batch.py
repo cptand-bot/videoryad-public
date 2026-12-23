@@ -716,6 +716,24 @@ def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, к
                     доб.append("фото персоны добрано из базы: %s" % best)
         except Exception as e:
             доб.append("фото персоны не добрано: %s" % e)
+    # 2б. автор и роль у цитатных видов (split/portret_quote/pull/doc/quote…): персона с глаголом речи в тексте сцены
+    if ("author" in params or "role" in params) and "author" not in стоит and т:
+        try:
+            sys.path.insert(0, os.path.expanduser("~/projects/videoryad-cloud-rezerv/sloy"))
+            import pravila as _pr
+            tl = т.lower(); who = None
+            if re.search(r"сказа|заяви|написа|назва|по словам|по мнению|отмети|подчеркн|добави|уверя|счита|предупред|сообщ", tl):
+                for stem, (name, role) in _pr.PERSONY.items():
+                    if re.search(r"\b" + stem, tl):
+                        who = (name, role); break
+            if who:
+                if "author" in params and "author" not in стоит:
+                    argv += [flag.get("author") or "--author", who[0]]; стоит.add("author")
+                if "role" in params and "role" not in стоит:
+                    argv += [flag.get("role") or "--role", who[1]]; стоит.add("role")
+                доб.append("автор цитаты добран: %s" % who[0])
+        except Exception as e:
+            доб.append("автор цитаты не добран: %s" % e)
     # 3. подпись под материалом (caption) — первое целое предложение сцены, если поле есть и пусто
     if "caption" in params and "caption" not in стоит and т:
         m = re.match(r"(.{20,140}?[.!?…])\s", т + " ")
