@@ -644,7 +644,7 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
 
     # ── ДОБОР ВОЗМОЖНОСТЕЙ ВИДА — ДО проверки обязательного (его слово 23.12): фото персоны из базы закрывает и обязательное photo ──
     try:
-        argv, _доб0 = _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, _tekst_sceny(scenes, ном), корень, set(обязательные))
+        argv, _доб0 = _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, _tekst_sceny(scenes, ном), корень, set(обязательные), многократные, ном)
         замечания += _доб0
     except Exception as _e:
         замечания.append("добор возможностей не отработал: %s" % _e)
@@ -670,7 +670,17 @@ def _sobrat(ном, вид, ключи, scenes, корень, виды):
 _KICK_USED = set()   # кикеры, уже выданные в этом прогоне (ротация §2.1)
 
 
-def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, корень, obyaz=None):
+# ВИДЫ ПОД МАТЕРИАЛ, которые Codex не берёт «потому что нечего положить» (КАРТОЧКИ-ПЛАН-2412 §2.7): dest → откуда (konveyer/material.py)
+МАТЕРИАЛ_ВИДЫ = {"kto_est_kto": "lica", "oskolki": "kadry", "stena_ulik": "items", "dok_mosaic": "okna"}
+
+
+def _material():
+    sys.path.insert(0, os.path.expanduser("~/.claude/skills/konveyer"))
+    import material
+    return material
+
+
+def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, корень, obyaz=None, mnogo=None, nom=None):
     """Необязательные ключи вида, под которые материал есть в тексте/базе: карта места, фото персоны, подпись."""
     доб = []
     kl = {}
@@ -701,24 +711,47 @@ def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, к
                 доб.append("карта места добрана: %s" % hit)
         except Exception as e:
             доб.append("карта места не добрана: %s" % e)
-    # 2. фото персоны из базы: у вида есть поле photo, оно пустое, в тексте есть фамилия с папкой в БАЗА/ПЕРСОНЫ
+    # 2. фото персоны из базы — ТОЛЬКО по фамилии из sloy/pravila.PERSONY (material.portrety). Было: первое слово имени папки
+    #    по корню без последней буквы — «АЛЕКСАНДР-СТУББ» ловился на «Владимир Александрович» и Стубб ехал в сцену про Зеленского
+    #    (сухая проба 23.12 22:50). Один портрет — одна карточка (foto_ispolzovano).
     if "photo" in params and "photo" not in стоит and "video" not in стоит and т and вид not in ("video_okno", "tv_v_komnate", "video_okno_dannye"):
-        base = os.path.join(os.environ.get("MEDIA_LIBRARY_DIR") or "/mnt/i/media-library", "БАЗА", "ПЕРСОНЫ")
         try:
-            folders = os.listdir(base) if os.path.isdir(base) else []
-            tl = т.lower(); best = None
-            for fo in folders:
-                stem = fo.split("-")[0].lower()
-                if len(stem) >= 4 and re.search(r"\b" + re.escape(stem[:-1]), tl):
-                    best = fo; break
-            if best:
-                files = sorted(f for f in os.listdir(os.path.join(base, best)) if f.lower().endswith((".jpg", ".jpeg", ".png")))
-                if files:
-                    p = os.path.join(base, best, files[0])
-                    argv += [flag.get("photo") or "--photo", p]; стоит.add("photo")
-                    доб.append("фото персоны добрано из базы: %s" % best)
+            _mt = _material(); pp = _mt.portrety(т, _mt.Ispolzovano(корень), 1, корень)
+            if pp:
+                argv += [flag.get("photo") or "--photo", pp[0][0]]; стоит.add("photo")
+                доб.append("фото персоны добрано из базы: %s" % pp[0][1])
         except Exception as e:
             доб.append("фото персоны не добрано: %s" % e)
+        # 2а. персоны в базе нет — файл досье ТОГО ЖЕ ПОСТА (lica_dosye: люди поста ∩ люди сцены) или папка медиатеки по словам
+        #     сцены (§2.3); один файл — одна карточка (.konveyer/foto_ispolzovano.json, в т.ч. кадры тела)
+        if "photo" not in стоит:
+            try:
+                m = _material().material_dlya_sceny(корень, т, n=1)
+                if m:
+                    argv += [flag.get("photo") or "--photo", m[0][0]]; стоит.add("photo")
+                    доб.append("фото добрано из %s: %s" % ("досье" if "/dossier/" in m[0][0] else "медиатеки", os.path.basename(m[0][0])))
+            except Exception as e:
+                доб.append("материал сцены не добран: %s" % e)
+    # 7. ВИДЫ ПОД МАТЕРИАЛ (§2.7): пустые lica/kadry/items/okna — собрать из базы персон, досье, медиатеки; нет ≥2 (окон 4) — не ставим
+    if вид in МАТЕРИАЛ_ВИДЫ and МАТЕРИАЛ_ВИДЫ[вид] not in стоит and т:
+        try:
+            m = _material().material_dlya_vida(вид, корень, т)
+            for d, vals in m.items():
+                f = flag.get(d) or "--" + d.replace("_", "-")
+                if d in стоит or not vals:
+                    continue
+                if f in (mnogo or ()):
+                    for v in vals:
+                        argv += [f, v]
+                else:
+                    argv += [f] + list(vals)
+                стоит.add(d)
+            if m:
+                доб.append("материал вида «%s» собран: %d шт." % (вид, len(m.get(МАТЕРИАЛ_ВИДЫ[вид]) or [])))
+            else:
+                доб.append("материал вида «%s» не найден (база/досье/медиатека) — вид не поставить" % вид)
+        except Exception as e:
+            доб.append("материал вида не собран: %s" % e)
     # 2б. автор и роль у цитатных видов (split/portret_quote/pull/doc/quote…): персона с глаголом речи в тексте сцены
     if ("author" in params or "role" in params) and "author" not in стоит and т:
         try:
@@ -809,6 +842,24 @@ def _dobor_vozmozhnostey(вид, argv, стоит, dest_po_flagu, текст, к
         предл = [x.strip() for x in re.split(r"(?<=[.!?…])\s", т) if x.strip()]
         if len(предл) >= 2 and 20 <= len(предл[1]) <= 140:
             argv += [flag["note"], предл[1]]; стоит.add("note"); доб.append("примечание добрано из текста")
+    # 8. ДИАГРАММЫ И КАРТЫ (§2.4): единица из текста (--unit), страна по-русски (--region у globus_map); ряды не выдумываем
+    #    (его правило). labels/show_values/legend у рисовалок без флага двери — не трогаем (мина: ключи без CLI).
+    if т:
+        try:
+            if "unit" in params and "unit" not in стоит and "unit" in flag:
+                u = _material().edinica(т)
+                if u:
+                    argv += [flag["unit"], u]; стоит.add("unit"); доб.append("единица добрана: %s" % u.strip())
+            if "region" in params and "region" not in стоит and "region" in flag:
+                r = _material().strana(т)
+                if r:
+                    argv += [flag["region"], r]; стоит.add("region"); доб.append("регион добран: %s" % r)
+        except Exception as e:
+            доб.append("единица/регион не добраны: %s" % e)
+    # 9. ОФОРМЛЕНИЕ (§2.5): сторона окна чередуется по чётности сцены (video_okno/split) — подряд одинаковых окон не бывает
+    if "side" in params and "side" not in стоит and "side" in flag and nom is not None:
+        st = "left" if int(nom) % 2 else "right"
+        argv += [flag["side"], st]; стоит.add("side"); доб.append("сторона: %s" % st)
     return argv, доб
 
 

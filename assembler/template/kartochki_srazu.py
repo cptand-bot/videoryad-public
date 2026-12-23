@@ -1068,7 +1068,40 @@ def _klyuchi_drugoy_dveri(вид, фраза, текст):
     return None
 
 
+МАТЕРИАЛ_ВИДЫ = {"kto_est_kto": ("lica", "--lica"), "oskolki": ("kadry", "--kadry"),
+                 "stena_ulik": ("items", "--item"), "dok_mosaic": ("okna", "--okno")}
+
+
 def _klyuchi(вид, фраза, текст, card_args=None):
+    """Обёртка (23.12, КАРТОЧКИ-ПЛАН-2412 §2.7): виды под материал получают lica/kadry/items/okna из konveyer/material.py
+    (база персон → досье того же поста → медиатека), если Codex их не дал. Материала нет — вид честно не ставится."""
+    арг = _klyuchi0(вид, фраза, текст, card_args)
+    if вид not in МАТЕРИАЛ_ВИДЫ:
+        return арг
+    dest, флаг = МАТЕРИАЛ_ВИДЫ[вид]
+    if (card_args or {}).get(dest) or (арг and (флаг in арг or "--shot" in арг)):   # oskolki старым путём кладёт --shot
+        return арг
+    try:
+        sys.path.insert(0, os.path.expanduser("~/.claude/skills/konveyer"))
+        import material
+        m = material.material_dlya_vida(вид, os.getcwd(), текст)
+    except Exception:
+        m = {}
+    if not m.get(dest):
+        return None
+    арг = list(арг or [])
+    for d, vals in m.items():
+        f = {"lica": "--lica", "kto": "--kto", "roli": "--roli", "kadry": "--kadry", "items": "--item", "okna": "--okno",
+             "photo": "--photo"}.get(d, "--" + d)
+        if f in ("--item", "--okno"):
+            for v in vals:
+                арг += [f, v]
+        else:
+            арг += [f] + list(vals)
+    return арг
+
+
+def _klyuchi0(вид, фраза, текст, card_args=None):
     """Ключи card_put для вида или None, если честно вывести их нельзя.
 
     `card_args` — параметры вида, уже доставленные внешним агентом
