@@ -1,0 +1,15 @@
+{
+ "scene": 12,
+ "view": "film.film_single",
+ "card_view": "film_frame",
+ "dur": 11.5,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО",
+ "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+ "kwargs": {
+  "photo": "cards/photo/card_012.jpg",
+  "title": "РОССИИ",
+  "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО"
+ }
+}
