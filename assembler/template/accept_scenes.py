@@ -615,7 +615,8 @@ def main():
             _ok_fx = set(_fx_mod.KINDS)
             _trans = set(_fx_mod.TRANS)
         except Exception:
-            _five = {"player", "curl", "slides", "stamps", "torn", "filmwin"}
+            _five = {"player", "curl", "slides", "stamps", "torn", "filmwin",
+                     "marker", "tablo", "kub", "zum", "lupa", "razrez"}   # + шесть новых, 23.12.2026
             _ok_fx = {"inset", "mosaic", "panels", "wipe", "depth", "tear",
                       "flash", "subscribe", "subscribe2",
                       "proyavka", "raspad", "vydelenie"} | _five

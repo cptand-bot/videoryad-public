@@ -151,6 +151,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # Шесть приёмов канала «5 МИНУТ» (06.11) рисует ДРУГОЙ модуль — `fx_trans5.py`.
 # Принятые приёмы ПЛАНЕТЫ в нём не трогаются вовсе, регрессии невозможны.
 FX_FIVE = ("player", "curl", "slides", "stamps", "torn", "filmwin")
+FX_SIX = ("marker", "tablo", "kub", "zum", "lupa", "razrez")   # fx_trans6.py, 23.12.2026
 # `sticker` — G13 «наклейка влетает с перелётом», принят им 11.11 и заведён
 # в бой на ПЛАНЕТУ и «5 МИНУТ» (гамма у каждого своя). Эти ДВА списка живут
 # здесь отдельно от `fx_put.KINDS`, и забытый в них вид молча отбрасывается
@@ -158,9 +159,9 @@ FX_FIVE = ("player", "curl", "slides", "stamps", "torn", "filmwin")
 # ровно та мина, что была 06.11 с шестью приёмами «5 МИНУТ».
 FX_KINDS = ("inset", "mosaic", "panels", "wipe", "depth", "tear", "flash",
             "sticker", "subscribe", "subscribe2",
-            "proyavka", "raspad", "vydelenie") + FX_FIVE
+            "proyavka", "raspad", "vydelenie") + FX_FIVE + FX_SIX
 FX_TRANS = ("mosaic", "panels", "wipe", "depth", "tear", "flash",
-            "sticker", "proyavka", "raspad", "vydelenie") + FX_FIVE
+            "sticker", "proyavka", "raspad", "vydelenie") + FX_FIVE + FX_SIX
 FX_MAX = 3
 FX_OF = {}                  # sid -> вид эффекта (уже с потолком и каналом)
 INSET_SIDS = set()          # из них те, что «врезка» (для совместимости)
@@ -225,7 +226,7 @@ def build_trans_clip(ffmpeg, ffprobe, src, out_path, duration, sid, kind,
             prev = tmpf if (r.returncode == 0 and os.path.isfile(tmpf)) else "-"
         except subprocess.TimeoutExpired:
             prev = "-"
-    mod = "fx_trans5.py" if kind in FX_FIVE else "fx_trans.py"
+    mod = "fx_trans5.py" if kind in FX_FIVE else ("fx_trans6.py" if kind in FX_SIX else "fx_trans.py")
     cmd = [sys.executable, os.path.join(HERE, mod), prev, src,
            out_path, "--kind", kind, "--seconds", f"{float(duration):.3f}",
            "--channel", CHANNEL or "ПЛАНЕТА", "--ffmpeg", ffmpeg]

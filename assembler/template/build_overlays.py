@@ -124,7 +124,9 @@ FX_TRANS_SEC = {"mosaic": 1.6, "panels": 1.3, "wipe": 0.7,
                 "sticker": 1.8,
                 # P5/P6/P7 из «Верицы», 08.12.2026 — те же числа, что в
                 # `fx_trans.TRANS_SEC`.
-                "proyavka": 1.8, "raspad": 1.2, "vydelenie": 1.0}
+                "proyavka": 1.8, "raspad": 1.2, "vydelenie": 1.0,
+                # шесть новых переходов конвейера, 23.12.2026 — числа как в `fx_trans6.TRANS_SEC`
+                "marker": 1.5, "tablo": 1.6, "kub": 1.4, "zum": 1.2, "lupa": 1.6, "razrez": 1.3}
 FX_MIN_AT = {}             # sid -> не раньше этой секунды; заполняется в do_overlay
 
 
@@ -1137,13 +1139,16 @@ def do_sfx(scenes_path, ov_path, sfx_dir, in_mp4, out_mp4, factor=1.0, ffmpeg="f
     # Переход (fx из списка) — whoosh на старте сцены. Любая ошибка здесь — просто без этих звуков, микс не ломаем.
     try:
         _SLOY_SND = {"tret": "pshik", "karta": "ding", "chislo": "mashinka", "citata": "pop"}
-        _TRANS_FX = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "player", "curl", "slides", "stamps", "torn", "filmwin")
+        _TRANS_FX = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "player", "curl", "slides", "stamps", "torn", "filmwin",
+                     "proyavka", "raspad", "vydelenie", "marker", "tablo", "kub", "zum", "lupa", "razrez")
+        # звук по характеру приёма (23.12): табло — машинка, разрез/наезд — затвор, лупа/маркер/куб — вжух
+        _TRANS_SND = {"tablo": "mashinka", "razrez": "zatvor", "zum": "zatvor", "raspad": "pshik"}
         for s in scenes:
             sid = s.get("id")
             if sid not in starts:
                 continue
             if str(s.get("fx", "")).strip().lower() in _TRANS_FX:
-                _add(sid, "whoosh", 0.0, "ПЕРЕХОД ")
+                _add(sid, _TRANS_SND.get(str(s.get("fx", "")).strip().lower(), "whoosh"), 0.0, "ПЕРЕХОД ")
             for e in (s.get("sloy") or []):
                 snd = _SLOY_SND.get(str(e.get("vid", "")))
                 if snd:

@@ -143,6 +143,7 @@ template/fx_subscribe.py
 template/fx_subscribe2.py
 template/fx_trans.py
 template/fx_trans5.py
+template/fx_trans6.py
 template/geo_links.py
 template/geo_opyt.py
 template/grab_stream_frame.py
