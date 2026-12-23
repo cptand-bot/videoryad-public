@@ -70,7 +70,15 @@ def _has_image(images_dir, sid):
     return any(not _is_stub(f) for f in found)
 
 
-def needs_web_fetch(scene, images_dir):
+def needs_web_fetch(scene, images_dir, exempt=()):
+    # needs_upload.json ИСКЛЮЧЕНИЯ (21.12.2026, улов usuario-a4): движковые
+    # сцены (первая минута, source=direct_url на dossier-файл) НЕ фетчатся
+    # облаком вообще — dossier/ на раннер не едет, шард тратится впустую и
+    # падает «упавший шард, 0 файлов». needs_upload.json уже знает, какие id
+    # не нуждаются в images/ — тот же список, которым теперь руководствуется
+    # и `ship.sh` (см. project_shipsh_needs_upload_exemption).
+    if str(scene.get("id")) in exempt:
+        return False
     src = str(scene.get("source") or "")
     if src == "local_library":
         return False
@@ -105,7 +113,15 @@ def main():
 
     data = json.load(open(scenes_path, encoding="utf-8"))
     meta = {x: data[x] for x in data if x != "scenes"}
-    todo = [s for s in data["scenes"] if needs_web_fetch(s, images_dir)]
+    _needs_upload_path = os.path.join(
+        os.path.dirname(os.path.abspath(scenes_path)), "needs_upload.json")
+    exempt = set()
+    if os.path.exists(_needs_upload_path):
+        try:
+            exempt = set(json.load(open(_needs_upload_path, encoding="utf-8")).keys())
+        except Exception:
+            pass
+    todo = [s for s in data["scenes"] if needs_web_fetch(s, images_dir, exempt)]
 
     # fold pop-up photo searches into the same shards (own IP per runner)
     n_ov = 0

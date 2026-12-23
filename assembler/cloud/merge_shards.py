@@ -22,6 +22,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -210,7 +211,7 @@ def _collect_overlays(images_dir, proj):
           + (f", убрал без фото: {dropped}" if dropped else ""), flush=True)
 
 
-def _sweep_banned(proj, images_dir):
+def _sweep_banned(proj, images_dir, scenes=None):
     """Выбросить забаненные кадры ПРЯМО В ОБЛАКЕ, сразу после матрицы.
 
     Зачем, хотя фетчер баны и так чтит (2026-10-17): за один день дважды
@@ -249,10 +250,25 @@ def _sweep_banned(proj, images_dir):
         PH = None
     if not ban and not ban_ph:
         return
+    # CARD:* — РИСУЕМ САМИ, НЕ ФЕТЧИМ: СИТО ИХ НЕ КАСАЕТСЯ (21.12.2026, улов
+    # usuario-a4). phash_ban ловит РЕАЛЬНЫЙ кадр, вернувшийся другим файлом
+    # (его слово 13.11) — у card:-сцен нет "другого файла" с этим же
+    # реальным снимком, их рисует шаблон локально. На простых layout'ах
+    # (плашка+текст) при тысячах накопленных отпечатков порог ≤6
+    # статистически иногда совпадает с чужим забаненным кадром случайно —
+    # живой случай: card:shtamp_lestnica и card:sortirovka, md5 чист,
+    # отпечаток «совпал». Удаление card:-файла вдобавок бессмысленно —
+    # "сцена доберётся локально" для card:-источника невозможно, фетчить
+    # нечем, см. needs_web_fetch() в shard_scenes.py (тот же паттерн).
+    _card_ids = {str(s.get("id")) for s in (scenes or [])
+                 if str(s.get("source") or "").startswith("card")}
     hit, seen = [], 0
     for d in (images_dir, os.path.join(proj, "overlays")):
         for f in sorted(glob.glob(os.path.join(d, "scene_*.*"))):
             if f.endswith((".json", ".ovthumb.jpg", ".revframe.jpg")):
+                continue
+            _m = re.match(r"scene_0*(\d+)\.", os.path.basename(f))
+            if _m and _m.group(1) in _card_ids:
                 continue
             try:
                 h = hashlib.md5(open(f, "rb").read()).hexdigest()
@@ -319,7 +335,7 @@ def main():
     # overlays.json entries the matrix couldn't find (no yellow card for a
     # missing pop-up; the user re-adds on the dashboard if he wants one).
     _collect_overlays(images_dir, proj)
-    _sweep_banned(proj, images_dir)
+    _sweep_banned(proj, images_dir, scenes)
 
     shard_manifests = sorted(glob.glob(os.path.join(images_dir, "manifest.shard*.json")))
     print(f"[merge] {len(shard_manifests)} shard-манифестов, "

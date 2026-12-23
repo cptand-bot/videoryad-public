@@ -998,6 +998,14 @@ jobs:
             exit 1
           fi
 
+      # СЛОЙ ПОВЕРХ ЖИВОГО КАДРА (22.12.2026, его слово «годится, вшивай»): карта/число/цитата/имя по полю "sloy" из scenes.json,
+      # под всплывашками и субтитрами. Папки sloy/ нет — шаг молча пропускается; ошибка слоя — клип остаётся как был.
+      - name: Слой поверх живого кадра
+        if: hashFiles('sloy/sloy_apply.py') != ''
+        run: |
+          python3 -m pip install --quiet pillow numpy 2>/dev/null || true
+          python3 sloy/sloy_apply.py "queue/${{ needs.setup.outputs.name }}" ${{ matrix.shard }} 12 || echo "::warning::слой: шаг упал, клипы без слоя"
+
       - name: Stage this worker's clips
         id: stage
         run: |

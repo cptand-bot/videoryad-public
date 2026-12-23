@@ -84,6 +84,12 @@ def _say(*a):
 
 
 def _run(cmd, timeout=600):
+    # КУКИ YOUTUBE ИЗ СЕКРЕТА (23.12.2026, решение вкладки «Примаков»/usuario-8a, его слово «глянь»): раннер GitHub без кук
+    # получает «Sign in to confirm you're not a bot»; с файлом Netscape-кук залогиненного аккаунта — качает. Файл пишет workflow
+    # из секрета YT_COOKIES во временную папку и стирает после шага; путь — в YT_COOKIES_FILE. Нет переменной/файла — как раньше.
+    _ck = os.environ.get("YT_COOKIES_FILE", "")
+    if cmd and cmd[0] == "yt-dlp" and _ck and os.path.isfile(_ck) and "--cookies" not in cmd:
+        cmd = [cmd[0], "--cookies", _ck] + list(cmd[1:])
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except Exception as e:

@@ -77,12 +77,31 @@ jobs:
           ffmpeg -version >/dev/null 2>&1 || { echo "::error::ffmpeg не запускается"; exit 1; }
           tesseract --version >/dev/null 2>&1 || { echo "::error::tesseract не запускается — клейма не отсеять"; exit 1; }
           yt-dlp --version
+      # КУКИ YOUTUBE (23.12.2026, решение вкладки «Примаков»): секрет YT_COOKIES (Netscape cookies.txt, только строки .youtube.com)
+      # → временный файл → yt-dlp --cookies; после шага файл стирается. Секрета нет — шаг пропускается, сбор идёт как раньше.
+      - name: Куки YouTube из секрета
+        id: cookies
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then
+            printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/yt_cookies.txt"
+            echo "file=$RUNNER_TEMP/yt_cookies.txt" >> "$GITHUB_OUTPUT"
+            echo "куки: есть ($(wc -l < "$RUNNER_TEMP/yt_cookies.txt") строк)"
+          else
+            echo "куки: секрета YT_COOKIES нет — YouTube может ответить «не бот»"
+          fi
       - name: Сбор клипов
+        env:
+          YT_COOKIES_FILE: ${{ steps.cookies.outputs.file }}
         run: |
           python3 assembler/cloud/base_video.py \
             "${{ needs.plan.outputs.dir }}/plan.json" out \
             --shard ${{ matrix.shard }}/${{ needs.plan.outputs.total }} \
             --deadline 2400
+      - name: Куки стереть
+        if: always()
+        run: rm -f "$RUNNER_TEMP/yt_cookies.txt"
       - name: Что добыто
         run: |
           echo "клипов: $(find out/frames -name '*.mp4' | wc -l), листов: $(ls out/sheets/*.jpg 2>/dev/null | wc -l)"

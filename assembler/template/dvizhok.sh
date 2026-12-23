@@ -182,8 +182,11 @@ PY
       case "$S" in completed*) break;; esac; sleep 60
     done
     echo "ПРОГОН $RUN: $S"
+    # упавший прогон — ОТКАЗ, а не старый фильм (22.12.2026, mv-2312-1: падение прогона → «ФИЛЬМ: …» показал файл от 13:18, вкладка чуть не склеила старое)
+    case "$S" in *success*) ;; *) echo "ОТКАЗ: прогон $RUN завершился «$S» — нового вступления НЕТ; причину смотри в логе прогона (через mehanika)"; exit 1;; esac
     bash "$VA" "$ACC" gh release download "dvizhok-$RUN" -R "$REPO" -D "$OUT" --clobber 2>&1 | tail -1
-    F="$(ls -t "$OUT"/dvizhok-film-*.mp4 2>/dev/null | head -1)"
+    F="$OUT/dvizhok-film-$RUN.mp4"   # именно ЭТОГО прогона, не «самый свежий в папке»
+    [ -f "$F" ] || F="$(ls -t "$OUT"/dvizhok-film-*"$RUN"*.mp4 2>/dev/null | head -1)"
     [ -f "$F" ] || { echo "ОТКАЗ: фильма в релизе dvizhok-$RUN нет — смотри задания прогона: gh run view $RUN --log-failed"; exit 1; }
     echo "ФИЛЬМ: $F ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F" | cut -c1-6) с) · листы проверки: $OUT/list_*.jpg"
     echo "ДАЛЬШЕ: посмотреть листы и файл глазами рядом с образцом; на D: класть только после просмотра";;

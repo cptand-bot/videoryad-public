@@ -1132,6 +1132,24 @@ def do_sfx(scenes_path, ov_path, sfx_dir, in_mp4, out_mp4, factor=1.0, ffmpeg="f
             _TXT_CYCLE = ("pop", "mashinka", "pshik", "zatvor", "whoosh")
             _add(sid, ts.get("sound") or _TXT_CYCLE[sid % len(_TXT_CYCLE)],
                  ts.get("at", LEAD), "ТЕКСТ ")
+    # ЗВУК НА СЛОЙ И НА ПЕРЕХОДЫ (его слово 22.12.2026: «пускай будет всё со звуками»). Слой — поле "sloy" сцены
+    # (konveyer/sloy_put.py): имя — pshik, карта — ding, число — mashinka, цитата — pop, в момент появления (t_in).
+    # Переход (fx из списка) — whoosh на старте сцены. Любая ошибка здесь — просто без этих звуков, микс не ломаем.
+    try:
+        _SLOY_SND = {"tret": "pshik", "karta": "ding", "chislo": "mashinka", "citata": "pop"}
+        _TRANS_FX = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "player", "curl", "slides", "stamps", "torn", "filmwin")
+        for s in scenes:
+            sid = s.get("id")
+            if sid not in starts:
+                continue
+            if str(s.get("fx", "")).strip().lower() in _TRANS_FX:
+                _add(sid, "whoosh", 0.0, "ПЕРЕХОД ")
+            for e in (s.get("sloy") or []):
+                snd = _SLOY_SND.get(str(e.get("vid", "")))
+                if snd:
+                    _add(sid, snd, float(e.get("t_in", 0.5)), "СЛОЙ ")
+    except Exception as _e:
+        print("звук слоя/переходов: пропущен (%s)" % _e)
     if not mixn:
         print("ни озвучки, ни звуков — просто копирую видео")
         subprocess.run([ffmpeg, "-y", "-i", in_mp4, "-c", "copy", out_mp4], capture_output=True)

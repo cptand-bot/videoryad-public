@@ -173,6 +173,8 @@ CARDS_CLOUD = os.path.join(SKILL, "fullcycle", "cards_cloud.py")
     "vyrezka":       ("photo", "author"),
     "vyrezka_kontur": ("photo", "author"),
     "kollazh":       ("lica",),
+    "kto_est_kto":   ("lica", "kto"),   # «кто есть кто» (23.12): портреты + имена, как у коллажа
+    "neon_foto":     ("photo",),        # неон поверх фото (23.12): настоящий кадр из досье
     "oskolki":       ("kadry",),
     "pritsel":       ("lica", "kadry"),
     "split":         ("photo",),

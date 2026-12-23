@@ -1955,7 +1955,7 @@ def _melkiy_ne_ispolzovan(scenes_path):
     # ушёл в video_okno_dannye, и валил бы ролик зря.
     _сколько = len([s for s in (_scenes or [])
                     if isinstance(s, dict)
-                    and str(s.get("source", "")) in ("card:video_okno", "card:video_okno_dannye")])
+                    and str(s.get("source", "")) in ("card:video_okno", "card:video_okno_dannye", "card:tv_v_komnate")])   # телевизор — тот же контейнер материала (22.12)
     if _сколько >= _нужно:
         return []
     # ПРОПУСК ЧЕРЕЗ propuski.json — ЭТОТ ГЕЙТ ЕГО НЕ ПОДДЕРЖИВАЛ ВООБЩЕ
