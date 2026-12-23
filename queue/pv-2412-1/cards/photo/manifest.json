@@ -1,0 +1,52 @@
+[
+  {
+    "id": 33,
+    "file": "scene_033.jpg",
+    "source": "web_search",
+    "status": "ok",
+    "url": ""
+  },
+  {
+    "id": 29,
+    "file": "scene_029.jpg",
+    "source": "web_search",
+    "status": "ok",
+    "url": ""
+  },
+  {
+    "id": 40,
+    "file": "scene_040.jpg",
+    "source": "web_search",
+    "status": "ok",
+    "url": ""
+  },
+  {
+    "id": 12,
+    "file": "scene_012.jpg",
+    "source": "web_search",
+    "status": "ok",
+    "url": ""
+  },
+  {
+    "id": 25,
+    "file": "scene_025.jpg",
+    "source": "web_search",
+    "status": "ok",
+    "url": ""
+  },
+  {
+    "id": 31,
+    "file": "scene_031.jpg",
+    "source": "web_search",
+    "status": "ok",
+    "url": ""
+  },
+  {
+    "id": 42,
+    "file": null,
+    "source": "press_photo",
+    "status": "FAILED",
+    "url": "",
+    "reason": "водопад press/web не дал годного кадра (сита: клейма, тяжёлый текст, размер, собственный дубль)"
+  }
+]

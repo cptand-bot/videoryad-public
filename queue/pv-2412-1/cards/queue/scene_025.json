@@ -1,0 +1,23 @@
+{
+ "scene": 25,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 10.7,
+ "anim": 10.7,
+ "tail_zoom": 0.045,
+ "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО",
+ "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+ "kwargs": {
+  "photo": "cards/photo/card_025.jpg",
+  "rows": [
+   "рычаги на армию и мобилизацию",
+   "обвинения в теневых схемах"
+  ],
+  "caption": "Идёт борьба за аппаратный вес",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 10.7,
+  "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО"
+ }
+}

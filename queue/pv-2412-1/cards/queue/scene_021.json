@@ -1,0 +1,16 @@
+{
+ "scene": 21,
+ "view": "tv_v_komnate",
+ "card_view": "tv_v_komnate",
+ "dur": 9.5,
+ "anim": 9.5,
+ "tail_zoom": 0.045,
+ "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО",
+ "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+ "kwargs": {
+  "title": "Киев и переговоры",
+  "video": "cards/photo/card_021.mp4",
+  "caption": "Залужному Зеленский ничего не запрещал",
+  "watermark": "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО"
+ }
+}
