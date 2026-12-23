@@ -58,6 +58,23 @@ def _warp(img, dst, shade=1.0):
             Image.new("L", (W, H), 255).transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR))
 
 
+def _warp_part(img, box, dst, shade=1.0):
+    """КУСОК кадра (box) → четырёхугольник dst. Кусок сначала вырезается: гомография целого кадра «протекала» бы за свой
+    четырёхугольник (точки вне dst отображаются в соседние части кадра, а не в пустоту) — так домино рисовалось одной панелью."""
+    from PIL import Image, ImageEnhance
+    part = img.crop(box)
+    pw, ph = part.size
+    if pw < 2 or ph < 2:
+        return None, None
+    co = _persp_coeffs(dst, [(0, 0), (pw, 0), (pw, ph), (0, ph)])
+    if not co:
+        return None, None
+    if shade != 1.0:
+        part = ImageEnhance.Brightness(part).enhance(shade)
+    return (part.transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR),
+            Image.new("L", (pw, ph), 255).transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR))
+
+
 # ------------------------------------------------------------------ штамп
 def _shtamp_frame(p, st):
     from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
@@ -74,8 +91,11 @@ def _shtamp_frame(p, st):
                                       W * (0.5 + 0.5 * (1 - m * 0.6)), H * (0.5 + 0.5 * (1 - m * 0.6))), fill=int(160 * q))
         out.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), sh.filter(ImageFilter.GaussianBlur(60)))
         card = B.resize((int(W * s), int(H * s)), Image.BILINEAR).rotate(rot, Image.BILINEAR, expand=True)
-        mask = Image.new("L", card.size, 255)
-        out.paste(card, ((W - card.width) // 2, (H - card.height) // 2), mask.rotate(0))
+        blur = 18 * (1 - q)
+        if blur > 0.5:
+            card = card.filter(ImageFilter.GaussianBlur(blur))
+        mask = Image.new("L", card.size, int(255 * (0.15 + 0.85 * q ** 0.7)))
+        out.paste(card, ((W - card.width) // 2, (H - card.height) // 2), mask)
         return out
     q = _seg(p, hit, 1.0)
     # удар: короткий отскок масштаба, кольцо, встряска
@@ -168,14 +188,9 @@ def _domino_frame(p, st):
         # плитка падает вперёд: верхняя кромка едет вниз к нижней и сужается, низ на месте
         top = H * k * 0.96; inset = w * 0.5 * k
         dst = [(x0 + inset, top), (x1 - inset, top), (x1, H), (x0, H)]
-        src = [(x0, 0), (x1, 0), (x1, H), (x0, H)]
-        co = _persp_coeffs(dst, src)
-        if not co:
-            continue
-        from PIL import ImageEnhance
-        strip = ImageEnhance.Brightness(A).enhance(1.0 - 0.6 * k).transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR)
-        sm = Image.new("L", (W, H), 255).transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR)
-        out.paste(strip, (0, 0), sm)
+        strip, sm = _warp_part(A, (int(x0), 0, int(x1), H), dst, 1.0 - 0.6 * k)
+        if strip is not None:
+            out.paste(strip, (0, 0), sm)
     return out
 
 
@@ -204,13 +219,9 @@ def _komok_frame(p, st):
             rx = ux * math.cos(rot) - uy * math.sin(rot); ry = ux * math.sin(rot) + uy * math.cos(rot)
             return (cx + rx, cy + ry)
         dst = [tr(x0, y0, -1, -1), tr(x1, y0, 1, -1), tr(x1, y1, 1, 1), tr(x0, y1, -1, 1)]
-        src = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-        co = _persp_coeffs(dst, src)
-        if not co:
-            continue
-        cell = ImageEnhance.Brightness(A).enhance(1.0 - (1 - bright) * bend).transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR)
-        cm = Image.new("L", (W, H), 255).transform((W, H), Image.PERSPECTIVE, co, Image.BILINEAR)
-        out.paste(cell, (0, 0), cm)
+        cell, cm = _warp_part(A, (int(x0), int(y0), int(x1), int(y1)), dst, 1.0 - (1 - bright) * bend)
+        if cell is not None:
+            out.paste(cell, (0, 0), cm)
     return out
 
 
