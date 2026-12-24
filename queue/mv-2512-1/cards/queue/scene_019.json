@@ -1,0 +1,27 @@
+{
+ "scene": 19,
+ "view": "sceny.prolog",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 9.68,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "view": "prolog",
+  "seconds": 9.68,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Адмирал, ну как же так?",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.68
+  }
+ },
+ "kwargs": {
+  "text": "Адмирал, ну как же так?",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "dur": 9.68
+ }
+}
