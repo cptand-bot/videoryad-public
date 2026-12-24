@@ -471,7 +471,16 @@ def note_typed(out=None, t=None, text="", author="", kick="", channel="",
                watermark="", photo="", video="", dur=4.0, **_):
     """D16-Ш10. Рукописная записка на листке, печатается по буквам.
     --text — строки через «|», --author — подпись в углу. --photo/--video
-    (необязательно) — фото-отпечаток слева, тот же приём, что в video_card."""
+    (необязательно) — фото-отпечаток слева, тот же приём, что в video_card.
+
+    ТЕКСТ ПЕЧАТАЕТСЯ ПО ВСЕЙ СЦЕНЕ, НЕ ФИКСИРОВАННЫМ ОКНОМ (24.12.2026, тот
+    же класс мины, что `pismo` поймала 18.12: окно печати было отвязано от
+    `dur`, и на длинной сцене фраза обрывалась на полуслове, а остаток
+    сцены держал тот же кадр). Скорость = все знаки записки, делённые на
+    `max(1,5 с, dur − 1,5 с)` — текст дописан минимум за 1,5 с до конца
+    сцены, одинаково с остальными печатающими видами (`pismo`, `qa_scene`).
+    Подпись `--author» приходит, только когда записка дописана."""
+    real_t = t if t is not None else max(0.0, dur - 0.3)
     img = _bg(41)
     insert = _foto_otpechatok(photo, video)
     if insert is not None:
@@ -504,11 +513,20 @@ def note_typed(out=None, t=None, text="", author="", kick="", channel="",
     lines = []
     for raw in (text or "через два года будут|большие события, перемены").split("|"):
         lines.extend(_перенос(raw))
-    y = 90
+    total_chars = sum(len(ln) for ln in lines) or 1
+    speed = total_chars / max(1.5, dur - 1.5)
+    budget = int(min(total_chars, max(0.0, real_t) * speed))
+    y, допечатано = 90, True
     for ln in lines:
-        d.text((70, y), ln, font=_f_note, fill=(54, 48, 44))
+        n = min(len(ln), budget)
+        budget -= n
+        if n > 0:
+            d.text((70, y), ln[:n], font=_f_note, fill=(54, 48, 44))
         y += 70
-    if author:
+        if n < len(ln):
+            допечатано = False
+            break
+    if author and допечатано:
         d.text((w - 70, h - 90), author, font=C.font("serif_i", 50), fill=(54, 48, 44), anchor="ra")
     card_im = card.convert("RGBA")
     shadow, sx, sy = fx.shadow_of(card_im.size, W / 2, -260.0, cx, cy, blur=20, a=140)

@@ -24,6 +24,7 @@
 """
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -43,6 +44,20 @@ F_HEAD_R = os.path.join(FONTS, "Oswald-Regular.ttf") if os.path.exists(
 
 WHITE = (235, 236, 240)
 GREY = (150, 152, 158)
+
+# СЛУЖЕБНЫЕ ПОМЕТКИ ИСТОЧНИКА НЕ ИДУТ В КАДР (24.12.2026, его прямое слово
+# по готовым роликам 24.12: «зачем служебные метки тащить в кадр, кто
+# знает, что такое георадар»). `card_put.py` уже отказывает такому
+# значению на входе — здесь ПОСЛЕДНЕЕ СИТО на случай прямого вызова мимо
+# двери. Подписи по смыслу (имя, место, число) не трогаем.
+_SLUZH_RE = re.compile(r"(?i)геораз\w*|георадар\w*|georadar|https?://|www\.|t\.me/|\bt\.me\b")
+
+
+def _bez_sluzhebnogo(text):
+    if text and _SLUZH_RE.search(str(text)):
+        return ""
+    return text
+
 
 _fc = {}
 
@@ -185,6 +200,8 @@ def tv_v_komnate(out=None, t=None, video="", photo="", kick="", title="",
     """D1. --video путь.mp4 ИЛИ --photo путь.jpg (ровно один, обязательно)
     — материал георадара на экране телевизора. --kick/--title — надпись в
     поле кадра, --caption — подпись под комнатой."""
+    kick = _bez_sluzhebnogo(kick); title = _bez_sluzhebnogo(title)
+    caption = _bez_sluzhebnogo(caption)
     real_t = dur * 0.6 if t is None else float(t)
     k = smoother(seg(real_t, 0.15, 1.0))
 

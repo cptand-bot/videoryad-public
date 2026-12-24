@@ -790,6 +790,14 @@ def _auto(a, data, scenes):
     # раздача делит слоты поровну: сколько бы их ни было, виды идут подряд.
     _kinds = [k for k in _auto_kinds if need.count(k)]
     rnd.shuffle(_kinds)
+    # ПРИОРИТЕТ АВТОРА (24.12, его слово «чтобы они вошли сейчас и входили дальше»): переходы, принятые им недавно
+    # (konveyer/PRIORITET-VIDY.txt, льгота 14 дней), раздаются ПЕРВЫМИ — иначе при 28 видах и ~10 местах новинка не попадает.
+    try:
+        sys.path.insert(0, os.path.expanduser("~/.claude/skills/konveyer")); import prioritet as _pr
+        _pr_fx = _pr.vidy()[1]
+        _kinds.sort(key=lambda k: k not in _pr_fx)
+    except Exception:
+        pass
     _order = [k for _r in range(FX_MAX) for k in _kinds]
     for i, sid in enumerate(picked):
         by_id[sid]["fx"] = _order[i % len(_order)]

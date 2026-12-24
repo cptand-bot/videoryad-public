@@ -277,3 +277,4 @@ template/dvizhok.sh
 template/dvizhok_sklejka.sh
 template/pervaya_minuta_kartochki.sh
 template/truba_ochistka.sh
+cloud/codex_cloud.sh

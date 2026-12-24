@@ -234,11 +234,13 @@ if [ -z "${CODEX_ACCOUNT:-}" ] && [ -f "$HOME/.codex-eva/auth.json" ]; then
         echo "агент: основной ЗАНЯТ вызовом — беру РЕЗЕРВНЫЙ (eva), в очередь не встаю" >&2
       elif _zanyat_acc eva && ! _zanyat_acc osnovnoy; then
         echo "агент: резервный ЗАНЯТ вызовом — беру ОСНОВНОЙ, в очередь не встаю" >&2
-      elif [ "$_n_eva" -le "$_n_main" ]; then
+      # ПЕРЕВЕС НА РЕЗЕРВНЫЙ (его слово 24.12 через рабочую вкладку конвейера): когда оба
+      # свободны, доля eva в окне держится у CODEX_EVA_DOLYA % (по умолчанию 70), не 50/50.
+      elif [ $(( _n_eva * 100 )) -le $(( (_n_main + _n_eva) * ${CODEX_EVA_DOLYA:-70} )) ]; then
         export CODEX_ACCOUNT=eva
-        echo "агент: в окне основной $_n_main / eva $_n_eva — беру РЕЗЕРВНЫЙ (eva)" >&2
+        echo "агент: в окне основной $_n_main / eva $_n_eva (цель eva ${CODEX_EVA_DOLYA:-70}%) — беру РЕЗЕРВНЫЙ (eva)" >&2
       else
-        echo "агент: в окне основной $_n_main / eva $_n_eva — беру ОСНОВНОЙ" >&2
+        echo "агент: в окне основной $_n_main / eva $_n_eva (цель eva ${CODEX_EVA_DOLYA:-70}%) — беру ОСНОВНОЙ" >&2
       fi ;;
   esac
 fi
@@ -536,6 +538,7 @@ for src in ${attach[@]+"${attach[@]}"}; do
   echo "  приложен: $(basename "$_dst")"
 done
 out="${brief%.txt}.ОТВЕТ.txt"
+_task="${out}.zadanie.txt"   # полное задание файлом: его читает и облако, и локальный codex
 {
   cat "$brief"
   echo
@@ -550,7 +553,18 @@ out="${brief%.txt}.ОТВЕТ.txt"
   echo "Путей вида D:\\... здесь НЕ СУЩЕСТВУЕТ. Все нужные файлы лежат в ТЕКУЩЕЙ"
   echo "папке, обращайся к ним по именам без пути. Ничего никуда не записывай:"
   echo "результат верни текстом в ответе."
-} 7>&- | (
+} > "$_task"
+# ─── CODEX В ОБЛАКЕ (24.12.2026, его решение: «перенести целиком в GitHub Actions, ПК не трогать») ─────────────
+# CODEX_CLOUD=1 (умолчание): задание уезжает в GitHub Actions через cloud/codex_cloud.sh, ответ ложится в ${out}.raw,
+# дальше разбор общий. Локальный codex exec — только при CODEX_CLOUD=0 (отказ облака).
+if [ "${CODEX_CLOUD:-1}" = "1" ]; then
+  _acc_cloud="main"; case "${CODEX_ACCOUNT:-}" in eva) _acc_cloud="eva" ;; esac
+  _img_args=(); for _f in ${imgs[@]+"${imgs[@]}"}; do [ "$_f" = "-i" ] && continue; _img_args+=(--img "$_f"); done
+  _att_args=(); for _f in ${_mine[@]+"${_mine[@]}"}; do _att_args+=(--attach "$_f"); done
+  bash "${CODEX_ASK_HOME:-$HOME/.claude/skills/news-video/template}/../cloud/codex_cloud.sh" "$workdir" "$_task" "$_acc_cloud" "${out}.raw" \
+       ${_img_args[@]+"${_img_args[@]}"} ${_att_args[@]+"${_att_args[@]}"} 2>&1 | tee -a "${out}.cloud.log" >&2 || _agent_rc=${PIPESTATUS[0]}
+else
+cat "$_task" | (
   # ЗАМОК ВЗЯТ ВЫШЕ, ДО ЭТОГО ПАЙПЛАЙНА, И ЭТО ПРИНЦИПИАЛЬНО. Весь вывод
   # подсобшелла уходит в `2>&1 | tee ... >/dev/null`, то есть в никуда:
   # сообщения «агент занят, стою в очереди» никто бы не увидел, вкладка
@@ -602,6 +616,7 @@ out="${brief%.txt}.ОТВЕТ.txt"
   cd "$workdir" && timeout "${CODEX_TIMEOUT:-900}" codex exec --skip-git-repo-check ${imgs[@]+"${imgs[@]}"} -
 ) 7>&- \
   2>&1 | tee "${out}.raw" 7>&- >/dev/null || _agent_rc=$?
+fi
 # `|| _agent_rc=$?` — НЕ КОСМЕТИКА, ЭТО И БЫЛ БАГ (09.11, живой случай).
 # Под `set -e` с `pipefail` НЕНУЛЕВОЙ код агента убивал скрипт ЗДЕСЬ, на
 # самом пайплайне: до разбора, до сверки, до любого объяснения. Снаружи это
