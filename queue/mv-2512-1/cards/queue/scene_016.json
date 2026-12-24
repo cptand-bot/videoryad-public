@@ -1,0 +1,27 @@
+{
+ "scene": 16,
+ "view": "charts.waterfall",
+ "card_view": "waterfall",
+ "dur": 10.43,
+ "anim": 10.43,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "start": {
+   "label": "Россия набрала опыт войны",
+   "value": 1.0
+  },
+  "steps": [
+   {
+    "label": "Альянс отстаёт в практике",
+    "value": 1.0
+   }
+  ],
+  "end": {
+   "label": "ИТОГ"
+  },
+  "sobytiya": true,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

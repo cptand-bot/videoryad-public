@@ -1,0 +1,42 @@
+[
+ {
+  "at": 0.05,
+  "role": "label"
+ },
+ {
+  "at": 0.15,
+  "role": "label"
+ },
+ {
+  "at": 0.25,
+  "role": "label"
+ },
+ {
+  "at": 0.0,
+  "role": "impact"
+ },
+ {
+  "at": 0.42,
+  "role": "impact"
+ },
+ {
+  "at": 0.8,
+  "role": "impact"
+ },
+ {
+  "at": 1.18,
+  "role": "impact"
+ },
+ {
+  "at": 1.56,
+  "role": "impact"
+ },
+ {
+  "at": 1.94,
+  "role": "impact"
+ },
+ {
+  "at": 0.6,
+  "role": "accent"
+ }
+]

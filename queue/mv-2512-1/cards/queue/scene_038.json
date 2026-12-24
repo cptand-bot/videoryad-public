@@ -1,0 +1,18 @@
+{
+ "scene": 38,
+ "view": "zal_shkala",
+ "card_view": "zal_shkala",
+ "dur": 11.36,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 11.36,
+  "sheets": [],
+  "text": "Москве приходится учитывать угрозу",
+  "value": "СВОЕЙ ТЕРРИТОРИИ",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

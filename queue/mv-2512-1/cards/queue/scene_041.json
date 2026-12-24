@@ -1,0 +1,29 @@
+{
+ "scene": 41,
+ "view": "sceny.globus_map",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 12.29,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "view": "globus",
+  "seconds": 12.29,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "АРКТИЧЕСКИЙ ПУТЬ РАСТЁТ",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 12.29,
+   "region": "Россия"
+  }
+ },
+ "kwargs": {
+  "text": "АРКТИЧЕСКИЙ ПУТЬ РАСТЁТ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "dur": 12.29,
+  "region": "Россия"
+ }
+}

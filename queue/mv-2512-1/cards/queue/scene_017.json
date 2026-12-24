@@ -1,0 +1,24 @@
+{
+ "scene": 17,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 10.05,
+ "anim": 10.05,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "video": "cards/photo/card_017.mp4",
+  "rows": [
+   "председатель Военного комитета — Джузеппе Каво Драгоне",
+   "страна — Италия"
+  ],
+  "title": "НАТО",
+  "caption": "Адмирал Джузеппе Каво Драгоне о военном опыте России",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 10.048,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
