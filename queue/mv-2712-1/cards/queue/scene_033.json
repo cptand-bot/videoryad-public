@@ -1,0 +1,26 @@
+{
+ "scene": 33,
+ "view": "film.film_strip",
+ "card_view": "film",
+ "dur": 11.84,
+ "anim": 11.84,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "shots": [
+   "cards/photo/card_033.jpg",
+   "cards/photo/card_033_2.jpg",
+   "cards/photo/card_033_3.jpg",
+   "cards/photo/card_033_4.jpg"
+  ],
+  "title": "РУКОВОДСТВА",
+  "captions": [
+   "Дизельный-Генерато",
+   "Дизельный-Генерато",
+   "Дизельный-Генерато",
+   "Дизельный-Генерато"
+  ],
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
