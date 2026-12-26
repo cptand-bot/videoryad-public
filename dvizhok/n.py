@@ -391,6 +391,32 @@ def epoha_card(name, kk, t, cx=W * 0.80, cy=H * 0.50, w=560, rot=0.0, rise=60.0)
     return k.foto_card(name, kk, t, cx=cx, cy=cy, w=w, cap="%s · %s" % (what, who), bw=False, rot=rot, rise=rise)
 
 
+def vinetka(k, a=0.62):
+    """затемнение по краям под слово-удар (26.12.2026, прототип udar_zhivoy принят автором): центр светлее, края темнее"""
+    if k <= 0:
+        return None
+    kk = C.out_cubic(C.clamp(k))
+    v = Image.new("L", (W, H), int(255 * a * kk))
+    ImageDraw.Draw(v).ellipse([W * 0.2, H * 0.15, W * 0.8, H * 0.85], fill=int(255 * 0.28 * kk))
+    v = v.filter(ImageFilter.GaussianBlur(160))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    lay.putalpha(v)
+    return lay
+
+
+def slam_zhivoy(text, k, y, px=120, color=C.WHITE, x=W / 2, track=0.08):
+    """слово-удар НА ЖИВОМ КАДРЕ: сначала виньетка (края темнеют), поверх — slam. 26.12.2026, прототип udar_zhivoy принят автором."""
+    v = vinetka(C.clamp(k * 1.3))
+    s_ = slam(text, k, y, px, color, x=x, track=track)
+    if v is None:
+        return s_
+    if s_ is None:
+        return v
+    if s_.size != v.size:
+        return s_
+    return Image.alpha_composite(v, s_.convert("RGBA"))
+
+
 def slam(text, k, y, px=120, color=C.WHITE, x=W / 2, track=0.08):
     """слово-удар: прилетает крупнее и садится в кегль (вместо подъёма)"""
     if k <= 0:

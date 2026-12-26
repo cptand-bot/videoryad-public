@@ -779,7 +779,7 @@ def sloi_repliki(r):
         # краем текста прямо в полосу субтитров канала (~935-1005). На
         # 0.76*H=821 нижний край остаётся на ~896 — выше субтитра с запасом.
         y = H * 0.5 if u.get("mesto", "center") == "center" else (H * 0.14 if u["mesto"] == "top" else H * 0.76)
-        lays.append((t0, (lambda tt, _txt=txt, _px=px, _y=y, _c=col: n.slam(_txt, C.seg(tt, 0.0, 0.3), _y, _px, _c)), "impact" if col == C.WHITE else "thud"))
+        lays.append((t0, (lambda tt, _txt=txt, _px=px, _y=y, _c=col: n.slam_zhivoy(_txt, C.seg(tt, 0.0, 0.3), _y, _px, _c)), "impact" if col == C.WHITE else "thud"))   # 26.12: удар с виньеткой (udar_zhivoy)
     chisla = [s for s in tipy(a) if s.get("tip") == "number"]
     if not chisla and a is None:
         chisla = [{"tekst": c} for c in chisla_v_tekste(text)]
