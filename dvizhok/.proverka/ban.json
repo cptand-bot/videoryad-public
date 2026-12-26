@@ -1,16 +1,32 @@
 {
  "отпечатки": {
-  "foto/persony/СЫРСКИЙ/01_5100x3402.jpg": "bd9782c7c3fc8f9f8e3020cd0a4a2408",
-  "foto/persony/ЗЕЛЕНСКИЙ/01_500x700.jpg": "06e4682c07f9a667db125d5304123fa1",
-  "kartochki/scene_013.mp4": "e50e593eb95bdc90c2e4e9562b678aef",
-  "kartochki/scene_007.mp4": "bc16bf1ff92d6591f3e1212d4a3a9709"
+  "foto/persony/МЕРЦ/08_5808x3872.jpg": "bf75b60daceb408374fdd44c67316ed1",
+  "foto/persony/ФОН-ДЕР-ЛЯЙЕН/02_3000x1875__svet.jpg": "3c72a57facab5c0b81d1cb6ec15bf109",
+  "kartochki/scene_019.mp4": "f7fd7740ff068e15dcd5e9318dc981c3",
+  "kartochki/scene_006.mp4": "367a17b8c73a79766151c2029ef369b7",
+  "kartochki/scene_020.mp4": "e6dede73cc5a9c4222a1ed76b0590a27",
+  "kartochki/scene_024.mp4": "7dba84a01de13e78bd181e1a12b2e60c",
+  "kartochki/scene_025.mp4": "9aa026fd8df69bc46a4d9c2cf92ac543",
+  "kadry/r_009.jpg": "30e4bffe8220cfe9b881b0409f6e634e",
+  "kartochki/scene_026.mp4": "16b5dac4bd0feab4f23d70b42eee70cd",
+  "kartochki/scene_029.mp4": "36af143ae034db17952fdf4287f1f89e",
+  "kadry/r_008.mp4": "e41f7d7d52b5ede5636ead77f99bf97b",
+  "kartochki/scene_031.mp4": "a3f20ced9c1ca5a2f7332e345609d1b9"
  },
  "files": [
-  "foto/persony/СЫРСКИЙ/01_5100x3402.jpg",
-  "foto/persony/ЗЕЛЕНСКИЙ/01_500x700.jpg",
-  "kartochki/scene_013.mp4",
-  "kartochki/scene_007.mp4"
+  "foto/persony/МЕРЦ/08_5808x3872.jpg",
+  "foto/persony/ФОН-ДЕР-ЛЯЙЕН/02_3000x1875__svet.jpg",
+  "kartochki/scene_019.mp4",
+  "kartochki/scene_006.mp4",
+  "kartochki/scene_020.mp4",
+  "kartochki/scene_024.mp4",
+  "kartochki/scene_025.mp4",
+  "kadry/r_009.jpg",
+  "kartochki/scene_026.mp4",
+  "kartochki/scene_029.mp4",
+  "kadry/r_008.mp4",
+  "kartochki/scene_031.mp4"
  ],
  "ban": [],
- "ts": "2026-12-24 14:08"
+ "ts": "2026-12-26 12:39"
 }
