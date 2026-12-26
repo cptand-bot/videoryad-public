@@ -1,0 +1,93 @@
+{
+ "anchor": "top",
+ "4": {
+  "text": {
+   "words": "ГОТОВЯТСЯ К ВОЙНЕ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "9": {
+  "text": {
+   "words": "ВОЕННАЯ НАГРУЗКА",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "13": {
+  "text": {
+   "words": "КТО ПЛАТИТ?",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "17": {
+  "text": {
+   "words": "МЕТРО КАК УБЕЖИЩЕ",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "27": {
+  "text": {
+   "words": "230 ТЫСЯЧ ШТЫКОВ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "34": {
+  "text": {
+   "words": "ЗАПРЕТИТЬ ПАРТИЮ?",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "38": {
+  "text": {
+   "words": "ЗА НИХ ГОЛОСУЮТ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "43": {
+  "text": {
+   "words": "КТО ЗАЩИТНИК?",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "49": {
+  "text": {
+   "words": "ДОВЕРИЕ НЕ ВЕРНУТЬ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "56": {
+  "text": {
+   "words": "ЧТО ДАЛЬШЕ?",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ }
+}
