@@ -68,6 +68,8 @@ jobs:
         run: |
           cd dvizhok
           time python3 shard.py "${{ matrix.scene }}" "$GITHUB_WORKSPACE/plan_${{ matrix.scene }}.mp4" --workers ${{ github.event.inputs.workers }}
+          # 26.12 его слово «надписи вылазят за экран — намертво»: готовый план проверяется по кадру; штрихи у края > 1 % — план не сдаётся
+          python3 kray_check.py "$GITHUB_WORKSPACE/plan_${{ matrix.scene }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: dvizhok-${{ matrix.scene }}

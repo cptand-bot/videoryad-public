@@ -31,6 +31,7 @@ GREY2 = (96, 96, 100)
 GREY3 = (62, 62, 66)
 RED = (204, 34, 30)          # линия и числа — больше ничего
 RED2 = (150, 26, 24)
+SIDE2 = (72, 118, 176)       # вторая сторона/страна на карте — не красная (его слово 26.12 15:42)
 
 FONTS = os.path.join(HERE, "fonts")
 ARCHIV = os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv"))

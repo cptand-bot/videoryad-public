@@ -219,6 +219,9 @@ def plan_video(fname, cap, src=0.0, dark=1.0, grade=0.6, hand=1.5, push=0.04, zo
     def _f(tt, d):
         return m.hron("v_" + os.path.basename(fname), fname, tt, src=src, cap=cap, push=push, hand=hand, k_grade=grade,
                       dark=dark, zoom=zoom, cx=cx, cy=cy)
+    # НАСТОЯЩЕЕ ВИДЕО — У КАДРА ЕСТЬ ПОЛЕ ПОД ЗУМ, АВТО-СКАЧОК БЕЗОПАСЕН
+    # (18.12.2026, см. ban_zoom_na_tekste в razbit_dlinnye).
+    _f.zoom_punch_ok = True
     return _f
 
 
@@ -226,6 +229,9 @@ def plan_clip(fname):
     """готовый клип (наша карточка из конвейера): как есть, без строя и руки"""
     def _f(tt, d):
         return m.hron("c_" + os.path.basename(fname), fname, tt, src=0.0, cap=None, push=0.0, hand=0.0, k_grade=0.0, dark=1.0)
+    # КАРТОЧКА КОНВЕЙЕРА — ЭТО ГРАФИКА/ТЕКСТ БЕЗ ПОЛЯ, ЗУМ-СКАЧОК ЗАПРЕЩЁН
+    # (18.12.2026, его прямое слово: слова не должны улетать за экран).
+    _f.zoom_punch_ok = False
     return _f
 
 
@@ -239,6 +245,7 @@ def plan_foto(fname, cap, zoom=0.14, cx=0.5, cy=0.45, dark=0.0, step_at=None):
         else:
             img = m.foto_kb(fname, tt, d if step_at is None else step_at, cap=cap, zoom=zoom, cx=cx, cy=cy, k_grade=0.5)
         return C.fade(img, 1 - dark) if dark > 0 else img
+    _f.zoom_punch_ok = True
     return _f
 
 
@@ -281,7 +288,8 @@ def plan_karta(strany, goroda, yarlyk=None, liniya=False, zona=None):
         img = p.karta(ok, hot, tt, d, key, zoom=0.08, cx=0.5, cy=0.5)
         lays = []
         for i, e in enumerate(en):
-            lays.append(k.country_layer(ok, [e], C.seg(tt, 0.05 + i * 0.17, 0.3 + i * 0.17), key=("st", key, e)))
+            lays.append(k.country_layer(ok, [e], C.seg(tt, 0.05 + i * 0.17, 0.3 + i * 0.17), key=("st", key, e),
+                                        color=C.RED if i == 0 else C.SIDE2))   # вторая сторона НЕ красная (его слово 26.12 15:42)
         if goroda:
             lays.append(K.city_layer([g for g in goroda if g in K.CITIES], C.seg(tt, 0.5, 1.0), okno=ok, px=28, side=side))
             g0 = goroda[0]
@@ -698,7 +706,18 @@ def _beat(fn, off, z):
 
 def razbit_dlinnye(out, dur, intro):
     """БЕШЕНАЯ ДИНАМИКА держится кодом, не анкетой (его слово 15.12.2026): во вступлении план длиннее 2,6 с
-    режется на два — на 58 % длины монтажный скачок ближе (×1,22) с ударом и звуком; в теле — план длиннее 7 с, скачок ×1,12."""
+    режется на два — на 58 % длины монтажный скачок ближе (×1,22) с ударом и звуком; в теле — план длиннее 7 с, скачок ×1,12.
+
+    ЗАПРЕТ ЗУМ-СКАЧКА НА ГРАФИКЕ/ТЕКСТЕ (18.12.2026, его прямое злое слово: «слова не
+    должны улетать за экран, никогда»). `_beat` зумит кадр В ФИКСИРОВАННУЮ ТОЧКУ
+    (W*0.5, H*0.62) — у настоящего видео/фото там есть поле (Ken Burns их для этого и
+    снимал), а у карточки/списка/вердикта/карты текст стоит ПРИЖАТЫМ к своим полям
+    (SAFE_X, заголовок сверху) без запаса: тот же зум утаскивает буквы за кадр.
+    Авто-скачок разрешён ТОЛЬКО когда план сам пометил себя `fn.zoom_punch_ok = True`
+    (см. `plan_video`/`plan_foto`) — все рисованные типы (spisok/verdict/doc/karta/
+    stena/shkala/portrety/наши карточки конвейера и т.д.) этот флаг не ставят и
+    остаются одним кадром на всю длину, без скачка: их собственная анимация
+    (печать по буквам, вылет, типографика) уже даёт движение без риска обрезать текст."""
     # скачок был ×1,22 (вступление) / ×1,12 (тело): срезал до 18% кадра, и буквы надписей/карточек уходили за экран —
     # его слово 22.12.2026 («буквы надписи выходят за экран, не читаются, я бы не хотел, чтобы так было»). Теперь мягкий
     # толчок ×1,06 / ×1,05: монтажный шов читается по звуку и смене масштаба, текст остаётся в кадре.
@@ -711,7 +730,7 @@ def razbit_dlinnye(out, dur, intro):
         t1 = out[i + 1][0] if i + 1 < len(out) else dur
         res.append([t0, fn, snd])
         L = t1 - t0
-        if L > lim:
+        if L > lim and getattr(fn, "zoom_punch_ok", False):
             ts = t0 + L * 0.58
             res.append([ts, _beat(fn, L * 0.58, z), beat_snd()])
             if intro and L > 5.2:

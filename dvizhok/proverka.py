@@ -227,6 +227,43 @@ def main():
                 warn(rid, "слово-удар длинное («%s»)" % u["tekst"], "1–3 слова: удар, а не фраза")
             if u.get("vid") == "shtamp" and not any(s.get("tip") in ("doc", "media") for s in a["sushchestvitelnye"]):
                 err(rid, "штамп без документа/публикации в той же реплике", "добавь тип doc или media, либо смени vid на slam_red")
+            # ── 26.12.2026, его слово по «Сибиге» 0:20–0:23 («надписи перекрывают надписи, каша»): УДАР НЕ ПОВЕРХ ТЕКСТА
+            if u.get("tekst"):
+                _ut = " ".join(str(u["tekst"]).split()).upper()
+                _sl = list(a["sushchestvitelnye"])
+                for s in _sl:
+                    for key in ("tekst", "title", "nazvanie"):
+                        if s.get(key) and " ".join(str(s[key]).split()).upper() == _ut:
+                            err(rid, "удар «%s» повторяет текст плана %s той же реплики — два слоя одним словом в одном месте («Сибига» 0:20)" % (u["tekst"], s.get("tip")),
+                                "смени текст удара на другое слово из реплики или убери удар/план с этим текстом")
+                _txt = (r.get("text") or "").lower()
+                def _pos(w):
+                    if not w: return None
+                    i = _txt.find(str(w).lower().split()[0]); return i if i >= 0 else None
+                _up = _pos(u.get("slovo")); _akt = None
+                for s in _sl:
+                    _p = _pos(s.get("slovo"))
+                    if _p is not None and (_up is None or _p <= _up): _akt = s
+                if _akt is None and _sl: _akt = _sl[-1]
+                _tt = (_akt or {}).get("tip"); _tf = str((_akt or {}).get("file") or "")
+                try:
+                    _ix = json.load(open(os.path.join(HERE, "archiv", "kartochki", "index.json"), encoding="utf-8"))
+                except Exception:
+                    _ix = {}
+                _is_text = _tt in ("verdict", "spisok", "question", "doc", "number", "time", "media") or (_tt == "object" and _tf.startswith("kartochki/"))
+                if _is_text:
+                    err(rid, "удар «%s» ляжет поверх текстового плана (%s%s) — надпись на надпись («Сибига» 0:22)" % (u["tekst"], _tt, (" " + os.path.basename(_tf)) if _tf else ""),
+                        "slovo удара — на слове живого кадра/карты/персон этой реплики (person/persony/place/object из kadry|dossier), или убери удар")
+            # ── 26.12.2026, «Сибига» 0:16–0:18: бегущие подписи карточек уходят за край — такие карточки объектами во вступление не брать
+            try:
+                _ix2 = json.load(open(os.path.join(HERE, "archiv", "kartochki", "index.json"), encoding="utf-8"))
+            except Exception:
+                _ix2 = {}
+            for s in a["sushchestvitelnye"]:
+                _f = str(s.get("file") or "")
+                if s.get("tip") == "object" and _f.startswith("kartochki/") and _ix2.get(os.path.basename(_f), "") in ("kto_est_kto", "tv_v_komnate", "lenta_foto"):
+                    err(rid, "object «%s» — карточка %s с бегущей подписью: во вступлении текст уходит за край кадра" % (os.path.basename(_f), _ix2.get(os.path.basename(_f))),
+                        "возьми другую карточку из archiv/kartochki (index.json) или живой кадр kadry/dossier")
 
     # ── 1.5. ОДИН ФАЙЛ — ОДИН РАЗ НА РОЛИК (16.12.2026, его прямое слово
     # «у нас есть правило не более одного кадра/видео на видеоряд, значит оно
@@ -456,6 +493,28 @@ def main():
         print(w)
     for e in ERR:
         print(e)
+    # ── 26.12.2026, его слово 15:40 и 20:00 («первая карточка вступления всегда одинаковая — persony»): первый план канала — не чаще раза на 3 ролика
+    try:
+        _jp = os.path.expanduser("~/.cache/konveyer/vstup_pervyy.json")
+        _kanal = os.environ.get("KONVEYER_KANAL") or str(proekt.get("channel") or "?")
+        _slug = str(proekt.get("name") or os.path.basename(os.path.dirname(HERE)))
+        try: _jr = json.load(open(_jp, encoding="utf-8"))
+        except Exception: _jr = {}
+        _lst = [x for x in _jr.get(_kanal, []) if x.get("slug") != _slug]
+        _first = None
+        for r in sorted(repl, key=lambda x: float(x.get("start_sec", 0))):
+            if float(r["start_sec"]) < gran and anketa.get(int(r["id"])) and anketa[int(r["id"])].get("sushchestvitelnye"):
+                _first = anketa[int(r["id"])]["sushchestvitelnye"][0].get("tip"); break
+        _prev = [x.get("tip") for x in _lst[-2:]]
+        if _first == "persony" and "persony" in _prev:
+            err("вступление", "первый план — persony (портреты + силуэт «?»), как и в предыдущих роликах канала %s — шаблон, его запрет 26.12" % _prev,
+                "первым планом — place (карта), object (карточка из archiv/kartochki или кадр досье), doc/media, живое видео; persony — не первым")
+        if not ERR:
+            _lst.append({"slug": _slug, "tip": _first, "t": __import__("time").strftime("%Y-%m-%d %H:%M")})
+            _jr[_kanal] = _lst[-12:]
+            os.makedirs(os.path.dirname(_jp), exist_ok=True); json.dump(_jr, open(_jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as _e:
+        warn("вступление", "журнал первого плана не отработал: %s" % _e, "")
     print("ИТОГ: ошибок %d · предупреждений %d · %s" % (len(ERR), len(WARN), "РЕНДЕР РАЗРЕШЁН" if not ERR else "РЕНДЕР ЗАКРЫТ — чини анкету"))
     sys.exit(1 if ERR else 0)
 
