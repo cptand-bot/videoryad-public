@@ -1,0 +1,23 @@
+{
+ "scene": 2,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 9.6,
+ "anim": 9.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_002.jpg",
+  "rows": [
+   "Перехваты идут не первый год"
+  ],
+  "title": "ПРИВЫЧНАЯ РАБОТА",
+  "caption": "Годами сопровождают друг друга без заявлений",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 9.6,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

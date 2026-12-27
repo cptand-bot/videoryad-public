@@ -1,0 +1,22 @@
+{
+ "scene": 3,
+ "view": "oskolki.oskolki",
+ "card_view": "oskolki",
+ "dur": 13.21,
+ "anim": 13.21,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "kadry": [
+   "cards/photo/card_003.jpg",
+   "cards/photo/card_003_2.jpg",
+   "cards/photo/card_003_3.jpg",
+   "cards/photo/card_003_4.jpg",
+   "cards/photo/card_003_5.jpg",
+   "cards/photo/card_003_6.jpg"
+  ],
+  "text": "правилами. Одним достаточно над морем пролететь, чтобы министры заговорили. А другим уже и до чужих берегов рукой подать. И попробуйте у этих других спросить, кто им вообще такое разрешил. А дальше вы сами посмотрите,",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
