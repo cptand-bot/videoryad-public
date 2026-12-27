@@ -671,7 +671,7 @@ _KICK_USED = set()   # кикеры, уже выданные в этом про�
 
 
 # ВИДЫ ПОД МАТЕРИАЛ, которые Codex не берёт «потому что нечего положить» (КАРТОЧКИ-ПЛАН-2412 §2.7): dest → откуда (konveyer/material.py)
-МАТЕРИАЛ_ВИДЫ = {"kto_est_kto": "lica", "oskolki": "kadry", "stena_ulik": "items", "dok_mosaic": "okna"}
+МАТЕРИАЛ_ВИДЫ = {"kto_est_kto": "lica", "oskolki": "kadry", "stena_ulik": "items", "dok_mosaic": "okna", "wall": "shot"}  # wall: 25.12
 
 
 def _material():
@@ -918,7 +918,21 @@ def main():
     print("В ЗАДАНИИ КАРТОЧЕК: %d" % len(записи))
 
     план, самоотводы, уже = [], [], []
+    # 25.12 17:25 (mv-2612-1, ds-2612-2): --stavit применял ВСЕ задания codex.cards.json и card_put переписывал source живой сцены
+    # обратно на card:<вид> — «откат правок». Задание ставится только если сцена сейчас карточка того же вида или ещё без решения.
+    try:
+        _d = json.load(open(a.scenes, encoding="utf-8")); _sc = _d.get("scenes", _d) if isinstance(_d, dict) else _d
+        _src = {int(x.get("id")): str(x.get("source", "")) for x in _sc}
+    except Exception:
+        _src = {}
     for ном, вид, ключи in записи:
+        _cur = _src.get(int(ном), "")
+        if _cur and not _cur.startswith("card") and not a.force:
+            print("  [ПРОПУСК] сцена %-3d %-16s сцена уже живая (%s) — задание не ставлю" % (ном, вид, _cur[:40]))
+            continue
+        if _cur.startswith("card:") and _cur.split(":", 1)[1].split()[0] != вид and not a.force:
+            print("  [ПРОПУСК] сцена %-3d %-16s вид сцены сменён на %s — задание не ставлю" % (ном, вид, _cur[:40]))
+            continue
         if виды and вид not in виды and not _dver(вид):   # вид ничей
             самоотводы.append((ном, вид, "такого вида нет ни у одной двери"))
             continue

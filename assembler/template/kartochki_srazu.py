@@ -223,6 +223,25 @@ CARDS_CLOUD = os.path.join(SKILL, "fullcycle", "cards_cloud.py")
     # O18/O24 (03.12.2026, его вопрос) — та же причина, тот же класс.
     "hronologiya":     ("items",),
     "tezisy_nomer":    ("items",),
+    # ВОСЕМЬ ВИДОВ 26.12.2026 (его слово по витрине: «все отличные, забираем»). Точки/страны/пары ставит вкладка или Codex по тексту.
+    "karta_rasstoyanie": ("title",),
+    "odna_doroga":     ("title",),
+    "granica_es":      ("title",),
+    "dolya":           ("value",),
+    "dve_mery":        ("title",),
+    "protiv":          ("title",),
+    "publikaciya":     ("say", "author"),
+    "kto_podpishet":   ("title",),
+    "perevod_termina": ("say",),
+    "hronika_lenta":   ("title",),
+    "schetchik_dney":  ("value",),
+    "karta_udar":      ("title",),
+    "tsitata_slova":   ("say", "author"),
+    "vesy":            ("title",),
+    "dva_chisla":      ("title",),
+    "marshrut_stolic": ("title",),
+    "dosye_shtamp":    ("title",),
+    "tablo_golosov":   ("title",),
 }
 
 # Служебные слова в кадр не ставим: «ПОТОМУ», «КОТОРЫЙ» объёмной строкой на
@@ -876,11 +895,20 @@ def _foto_persony(текст):
     if not os.path.isdir(корень):
         return "", ""
     папки = {п.upper(): п for п in os.listdir(корень)}
+    # 26.12.2026 (его скрин: «Германия» сц. 26 — фото БОРИС-ДЖОНСОН-БЫВШИЙ под «Борис Писториус»): сверка шла по первым
+    # 5 буквам ИМЕНИ ПАПКИ, то есть по имени «Борис». Сверяем ТОЛЬКО по фамилии — последнему значащему слову папки.
+    _РОЛИ = ("БЫВШИЙ", "ПРЕЗИДЕНТ", "ПРЕМЬЕР", "МИНИСТР", "КАНЦЛЕР", "ГЛАВА", "ДЕПУТАТ", "СЕНАТОР", "ГЕНЕРАЛ", "СПИКЕР", "ВИЦЕ", "ПРЕДСТАВИТЕЛЬ", "СЕКРЕТАРЬ", "ПОСОЛ")
+    def _фамилия(ключ):
+        части = [т for т in ключ.replace("_", "-").split("-") if len(т) >= 4 and т not in _РОЛИ]
+        return части[-1] if части else ключ
+    def _подпись(п):   # «Борис Джонсон», без «-Бывший»
+        return " ".join(т.title() for т in п.replace("_", "-").split("-") if т.upper() not in _РОЛИ)
     for сл in _ИМЯ.findall(str(текст or "")):
         верх = сл.upper()
         for ключ, п in папки.items():
-            # «Рябкова», «Каллас» — сверяем по корню фамилии
-            if верх[:5] == ключ[:5] or ключ[:5] in верх:
+            фам = _фамилия(ключ)
+            # «Рябкова», «Каллас» — сверяем по корню ФАМИЛИИ
+            if верх[:5] == фам[:5] or фам[:5] in верх:
                 d = os.path.join(корень, п)
                 кадры = sorted(f for f in os.listdir(d)
                                if f.lower().endswith((".jpg", ".jpeg", ".png")))
@@ -892,9 +920,9 @@ def _foto_persony(текст):
                     _п = os.path.join(d, к)
                     if _п not in _ВЗЯТЫЕ_КАДРЫ:
                         _ВЗЯТЫЕ_КАДРЫ.add(_п)
-                        return _п, п.title()
+                        return _п, _подпись(п)
                 if кадры:
-                    return os.path.join(d, кадры[0]), п.title()
+                    return os.path.join(d, кадры[0]), _подпись(п)
     return "", ""
 
 
@@ -1069,7 +1097,7 @@ def _klyuchi_drugoy_dveri(вид, фраза, текст):
 
 
 МАТЕРИАЛ_ВИДЫ = {"kto_est_kto": ("lica", "--lica"), "oskolki": ("kadry", "--kadry"),
-                 "stena_ulik": ("items", "--item"), "dok_mosaic": ("okna", "--okno")}
+                 "stena_ulik": ("items", "--item"), "dok_mosaic": ("okna", "--okno"), "wall": ("shot", "--shot")}   # wall: 25.12
 
 
 def _klyuchi(вид, фраза, текст, card_args=None):
@@ -1729,6 +1757,14 @@ def main():
                     _навсегда = set(_ob.ИСКЛЮЧЕНЫ_НАВСЕГДА)
                 except Exception:
                     _навсегда = set()
+                # 25.12 12:25 (mv-2612-1): подбор предлагал doc/pull/quote/tape из ротации ne_brat и получал отказ двери — шум и лишние заходы.
+                try:
+                    _fp_r = os.path.join(os.path.dirname(os.path.abspath(a.scenes)), ".konveyer", "format.json")
+                    _ne_brat = set(json.load(open(_fp_r, encoding="utf-8")).get("ne_brat") or []) if os.path.exists(_fp_r) else set()
+                except Exception:
+                    _ne_brat = set()
+                _навсегда |= _ne_brat
+                _пул_вкус = tuple(v for v in _пул_вкус if v not in _навсегда)
                 _пул = _пул_вкус + tuple(
                     v for v in sorted(_card_put_views())
                     if v not in _пул_вкус and v not in _навсегда)

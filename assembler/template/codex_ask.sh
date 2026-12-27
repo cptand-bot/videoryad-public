@@ -90,6 +90,7 @@ fi
 json_out=""
 from_raw=""
 attach=()
+_cloud_att=()   # вложения, уже лежащие рядом с заданием: локально не копируем, в облако шлём (25.12)
 while : ; do
   case "${1:-}" in
     --json)
@@ -511,6 +512,7 @@ for src in ${attach[@]+"${attach[@]}"}; do
   # умирал с пустым результатом и кодом 0 — опять «успех при нулевой работе».
   if [ "$(readlink -f "$src")" = "$(readlink -f "$workdir/$base")" ]; then
     echo "  уже на месте: $base"
+    _cloud_att+=("$src")   # 25.12: облаку файл всё равно нужен — на runner'е рядом с заданием ничего нет (ds-2612-1: «нет файла .srt»)
     continue
   fi
   # НИКОГДА НЕ ПЕРЕТИРАЕМ ЧУЖОЙ ФАЙЛ С ТЕМ ЖЕ ИМЕНЕМ (04.11, улов
@@ -560,7 +562,7 @@ _task="${out}.zadanie.txt"   # полное задание файлом: его 
 if [ "${CODEX_CLOUD:-1}" = "1" ]; then
   _acc_cloud="main"; case "${CODEX_ACCOUNT:-}" in eva) _acc_cloud="eva" ;; esac
   _img_args=(); for _f in ${imgs[@]+"${imgs[@]}"}; do [ "$_f" = "-i" ] && continue; _img_args+=(--img "$_f"); done
-  _att_args=(); for _f in ${_mine[@]+"${_mine[@]}"}; do _att_args+=(--attach "$_f"); done
+  _att_args=(); for _f in ${_mine[@]+"${_mine[@]}"} ${_cloud_att[@]+"${_cloud_att[@]}"}; do _att_args+=(--attach "$_f"); done
   bash "${CODEX_ASK_HOME:-$HOME/.claude/skills/news-video/template}/../cloud/codex_cloud.sh" "$workdir" "$_task" "$_acc_cloud" "${out}.raw" \
        ${_img_args[@]+"${_img_args[@]}"} ${_att_args[@]+"${_att_args[@]}"} 2>&1 | tee -a "${out}.cloud.log" >&2 || _agent_rc=${PIPESTATUS[0]}
 else

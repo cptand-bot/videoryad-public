@@ -167,11 +167,20 @@ PY
     bash "$SK/cloud/install_hook.sh" "$CLONE"
     bash "$VA" "$ACC" git push -q origin HEAD:main || { echo "ОТКАЗ: пуш не прошёл (возможно, хук нашёл учётные данные — смотри вывод выше)"; exit 1; }
     TAG="dvizhok-media-$NAME"
-    if ! bash "$VA" "$ACC" gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
-      bash "$VA" "$ACC" gh release create "$TAG" "$DV/media.tgz" -R "$REPO" -t "$TAG" -n "медиа движка: $NAME" || exit 1
-    else
-      bash "$VA" "$ACC" gh release upload "$TAG" "$DV/media.tgz" -R "$REPO" --clobber || exit 1
-    fi
+    # 25.12 (ds-2612-1, media.tgz 382 МБ): «http2: request body larger than specified content length» — сбой gh на больших
+    # загрузках; повторяем до 3 раз, со второй попытки без http2 (GODEBUG=http2client=0).
+    _up_ok=0
+    for _try in 1 2 3; do
+      [ "$_try" -ge 2 ] && export GODEBUG=http2client=0
+      if ! bash "$VA" "$ACC" gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+        bash "$VA" "$ACC" gh release create "$TAG" "$DV/media.tgz" -R "$REPO" -t "$TAG" -n "медиа движка: $NAME" && { _up_ok=1; break; }
+      else
+        bash "$VA" "$ACC" gh release upload "$TAG" "$DV/media.tgz" -R "$REPO" --clobber && { _up_ok=1; break; }
+      fi
+      echo "медиа в релиз: попытка $_try не прошла — повторяю"; sleep 10
+    done
+    unset GODEBUG
+    [ "$_up_ok" = 1 ] || { echo "ОТКАЗ: media.tgz не загрузился в релиз за 3 попытки"; exit 1; }
     OTRF=""; [ "$OTR" != all ] && OTRF="$OTR"
     bash "$VA" "$ACC" gh workflow run dvizhok.yml -R "$REPO" -f scenes="$SCENES" -f otrezok="$OTRF" -f media="$TAG" -f sborka=self -f ass=1 -f workers=4 || exit 1
     sleep 25

@@ -1104,6 +1104,11 @@ else:
         has_txt = bool(tb and str(tb.get("words") or tb.get("text") or "").strip())
         if not ph and has_txt:
             continue                       # чисто текст-всплывашка — фото не нужно
+        if not ph:
+            # 25.12 (ds-2612-1 сц. 6): запись без текста и без фото ({"sound","at"} — текст снят build_overlays при смене сцены на карточку)
+            # → glob(".*") находил папку .konveyer и open() падал IsADirectoryError, дашборд не поднимался без списка причин.
+            FAIL.append(f"всплывашка {k}: ни текста, ни фото — пустая запись, убери её из overlays.json")
+            continue
         if not os.path.exists(ph):
             # ФАЙЛ МОЖЕТ ЛЕЖАТЬ С ДРУГИМ РАСШИРЕНИЕМ (2026-10-22, улов
             # `usuario-92`): карта из медиатеки приезжает .png, а в
