@@ -1,0 +1,20 @@
+{
+ "scene": 7,
+ "view": "charts.cartogram",
+ "card_view": "map",
+ "dur": 10.0,
+ "anim": 10.0,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "data": [
+   "Россия"
+  ],
+  "title": "В считаных километрах от границ",
+  "accent": [
+   "Россия"
+  ],
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
