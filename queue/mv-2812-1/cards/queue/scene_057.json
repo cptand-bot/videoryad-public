@@ -1,0 +1,18 @@
+{
+ "scene": 57,
+ "view": "tri_zuma",
+ "card_view": "tri_zuma",
+ "dur": 12.43,
+ "anim": 12.43,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "accent": "Куба",
+  "tochki": [
+   "Гавана=23.1,-82.4"
+  ],
+  "seconds": 12.43,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

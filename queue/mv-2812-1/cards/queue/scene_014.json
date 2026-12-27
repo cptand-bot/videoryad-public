@@ -1,0 +1,16 @@
+{
+ "scene": 14,
+ "view": "tsitata_slova",
+ "card_view": "tsitata_slova",
+ "dur": 13.9,
+ "anim": 13.9,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Все эти угрозы равносильны угрозам самому существованию России",
+  "author": "Дмитрий Полянский",
+  "seconds": 13.9,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
