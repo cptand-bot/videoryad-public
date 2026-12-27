@@ -1,0 +1,23 @@
+{
+ "scene": 21,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 10.11,
+ "anim": 10.11,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "video": "cards/photo/card_021.mp4",
+  "rows": [
+   "Расстояние преодолевается за минуты"
+  ],
+  "title": "ДАЛЬНОСТЬ",
+  "caption": "Ударная авиация и крылатые ракеты",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 10.114,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

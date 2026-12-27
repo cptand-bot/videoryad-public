@@ -1,0 +1,20 @@
+{
+ "scene": 40,
+ "view": "siluety_i_vopros",
+ "card_view": "siluety_i_vopros",
+ "dur": 12.17,
+ "anim": 12.17,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Чем обосновать военную операцию",
+  "rows": [
+   "ВАШИНГТОН",
+   "КУБА",
+   "РОССИЯ И ИРАН"
+  ],
+  "seconds": 12.17,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
