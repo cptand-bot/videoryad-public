@@ -104,6 +104,52 @@ class _SafeDraw:
             pass
         return self._d.text(xy, s, fill=fill, font=font, anchor=anchor, *a, **kw)
 
+    # 27.12 ПОДЛОЖКА-ФОТО (fon_karty): виды, которые заливают весь кадр или его половины сплошным цветом
+    # (dva_ekrana, zal_*, бланки), закрывали бы фото целиком. Большая сплошная заливка (≥ 30 % кадра) при
+    # активной подложке рисуется ПОЛУПРОЗРАЧНОЙ — графика остаётся, фото просвечивает.
+    def _bolshoy(self, xy):
+        try:
+            (x0, y0), (x1, y1) = (xy[0], xy[1]) if isinstance(xy[0], (list, tuple)) else ((xy[0], xy[1]), (xy[2], xy[3]))
+            return abs((x1 - x0) * (y1 - y0)) >= 0.30 * self._W * self._H
+        except Exception:
+            return False
+
+    def _poluprozrachno(self, metod, xy, fill, kw):
+        try:
+            import fon_karty as _fk
+            if getattr(_fk, "_FON", None) is None or fill is None:
+                return False
+            im = getattr(self._d, "_image", None)
+            if im is None or im.mode not in ("RGB", "RGBA"):
+                return False
+            if isinstance(fill, (list, tuple)) and len(fill) >= 4 and fill[3] < 255:
+                return False                      # уже полупрозрачно — вид знает, что делает
+            col = tuple(fill[:3]) if isinstance(fill, (list, tuple)) else fill
+            lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            dl = _orig_Draw(lay)
+            getattr(dl, metod)(xy, fill=col + (178,) if isinstance(col, tuple) else col, **kw)
+            if im.mode == "RGBA":
+                im.alpha_composite(lay)
+            else:
+                im.paste(Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB"))
+            return True
+        except Exception:
+            return False
+
+    def rectangle(self, xy, fill=None, outline=None, width=1, *a, **kw):
+        if fill is not None and self._bolshoy(xy) and self._poluprozrachno("rectangle", xy, fill, {}):
+            if outline is not None:
+                self._d.rectangle(xy, fill=None, outline=outline, width=width)
+            return None
+        return self._d.rectangle(xy, fill=fill, outline=outline, width=width, *a, **kw)
+
+    def rounded_rectangle(self, xy, radius=0, fill=None, outline=None, width=1, *a, **kw):
+        if fill is not None and self._bolshoy(xy) and self._poluprozrachno("rounded_rectangle", xy, fill, {"radius": radius}):
+            if outline is not None:
+                self._d.rounded_rectangle(xy, radius=radius, fill=None, outline=outline, width=width)
+            return None
+        return self._d.rounded_rectangle(xy, radius=radius, fill=fill, outline=outline, width=width, *a, **kw)
+
     def multiline_text(self, xy, text, fill=None, font=None, anchor=None, *a, **kw):
         try:
             xy = self._lift(xy, anchor, font)
