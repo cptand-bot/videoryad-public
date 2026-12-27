@@ -1,0 +1,23 @@
+{
+ "scene": 27,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 10.64,
+ "anim": 10.64,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "video": "cards/photo/card_027.mp4",
+  "rows": [
+   "Корабли, вертолёты, заправщики, разведка"
+  ],
+  "title": "ЧТО СТЯНУЛИ",
+  "caption": "Американская авиация и корабли у берегов Кубы",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 10.641,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
