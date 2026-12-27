@@ -12,8 +12,71 @@ from novye_2612 import (W, H, MX, MY, BG, INK, GREY, RED, GOLD, BLUE, TEAL, _fon
 PAPER = (232, 228, 216); INKD = (40, 38, 36)
 def _num(s, default=0.0):
     m = re.search(r"-?\d+(?:[.,]\d+)?", str(s or "")); return float(m.group(0).replace(",", ".")) if m else default
+class _SafeDraw:
+    """27.12 ЕГО СЛОВО по сданному ролику: «все фразы вылетают за экран, нечитаемы».
+    Причина: 76 мест в модуле рисуют текст напрямую d.text(), без ограничения ширины —
+    длинная строка уезжает за правый край («500 ЗАДЕРЖ» вместо «500 ЗАДЕРЖАНИЙ»).
+    Обёртка ловит это на ВСЕХ видах сразу: если надпись не влезает в поле (MX слева и справа),
+    шрифт ужимается до 55 % кегля, а если и этого мало — строка подрезается по месту с многоточием.
+    Остальные вызовы (ellipse, line, rectangle) идут в настоящий Draw без изменений."""
+    __slots__ = ("_d",)
+    def __init__(self, d): object.__setattr__(self, "_d", d)
+    def __getattr__(self, n): return getattr(self._d, n)
+    # 27.12 ЕГО СЛОВО (повторяющаяся беда): «надписи карточек прячутся под субтитрами».
+    # Субтитры канала: кегль 52, отступ снизу 75 → полоса примерно от 0.86*H до низа кадра
+    # (две строки + подложка). Всё, что рисуется ниже SUB_Y, поднимается над полосой.
+    SUB_Y = H * 0.84
+
+    def text(self, xy, s, font=None, fill=None, anchor=None, **kw):
+        d = self._d; s = "" if s is None else str(s)
+        try:
+            if float(xy[1]) > _SafeDraw.SUB_Y:
+                a2 = (anchor or "la")
+                lift = _SafeDraw.SUB_Y
+                if len(a2) > 1 and a2[1] in ("d", "s", "b"):   # якорь по низу — поднимаем выше
+                    lift = _SafeDraw.SUB_Y
+                xy = (xy[0], lift)
+        except Exception:
+            pass
+        if not s or font is None:
+            return d.text(xy, s, font=font, fill=fill, anchor=anchor, **kw)
+        try:
+            x, y = float(xy[0]), float(xy[1])
+            a = (anchor or "la")
+            def _w(f):
+                try: return d.textlength(s, font=f)
+                except Exception: return 0.0
+            # сколько места есть вправо/влево от точки с учётом поля MX
+            if a[0] == "r":   room = x - MX
+            elif a[0] in "mc": room = 2 * min(x - MX, W - MX - x)
+            else:              room = W - MX - x
+            room = max(room, 120.0)
+            f = font; w = _w(f)
+            if w > room:
+                size = getattr(font, "size", 0) or 0
+                path = getattr(font, "path", "") or ""
+                k = 1.0
+                while size and path and w > room and k > 0.55:
+                    k -= 0.07
+                    try: f = ImageFont.truetype(path, max(10, int(size * k)))
+                    except Exception: break
+                    w = _w(f)
+                if w > room and s:
+                    lo, hi = 1, len(s)
+                    while lo < hi:
+                        mid = (lo + hi + 1) // 2
+                        if _w(ImageFont.truetype(path, max(10, int(size * k))) if False else f) and d.textlength(s[:mid] + "…", font=f) <= room:
+                            lo = mid
+                        else:
+                            hi = mid - 1
+                    s = (s[:lo] + "…") if lo >= 1 else s
+            return d.text((x, y), s, font=f, fill=fill, anchor=anchor, **kw)
+        except Exception:
+            return d.text(xy, s, font=font, fill=fill, anchor=anchor, **kw)
+
+
 def _canvas(title=""):
-    im = Image.new("RGBA", (W, H), BG + (255,)); d = ImageDraw.Draw(im); _title(d, title); return im, d
+    im = Image.new("RGBA", (W, H), BG + (255,)); d = _SafeDraw(ImageDraw.Draw(im)); _title(d, title); return im, d
 def _base_map(ok, hot="Ukraine", extra=()):
     im = Image.new("RGBA", (W, H), BG + (255,)); lay = rgba()
     for a in ("Ukraine", "Russia", "Belarus", "Poland", "Moldova", "Romania", "Hungary", "Slovakia", "Turkey", "Bulgaria", "Georgia", "Lithuania", "Latvia", "Finland", "Germany") + tuple(extra): draw_country(lay, ok, a, (30, 32, 38, 255), (50, 52, 60, 255), 1)
@@ -873,7 +936,7 @@ def _h_monety_padayut(t, T, value="", text="", title="", **_):
     """--value сумма, --text единица и подпись (через |)"""
     im, d = _canvas(title); x = W * 0.30; base = H * 0.84; k = ease_io(seg(t, 0.3, 4.0)); v = _num(value, 20); n = int(min(26, max(4, v)) * k); d.rounded_rectangle([x - 240, base - 40, x + 240, base + 60], radius=20, fill=(50, 52, 60))
     for i in range(n): p = clamp(k * 22 - i); y = base - 40 - i * 18 - (1 - p) * 500; d.ellipse([x - 150, y - 16, x + 150, y + 16], fill=GOLD, outline=(160, 120, 20), width=3)
-    parts = str(text or "").split("|"); d.text((W * 0.60, H * 0.45), ("%d " % int(v * k) + (parts[0].strip() if parts else "")).upper(), font=_font(HEAD, 160), fill=INK)
+    parts = str(text or "").split("|"); text_fit(d, (W * 0.60, H * 0.45), ("%d " % int(v * k) + (parts[0].strip() if parts else "")).upper(), HEAD, 92, W * 0.36, INK)   # 27.12: было d.text без ограничения ширины — «500 ЗАДЕРЖ» уезжало за правый край
     if len(parts) > 1: text_fit(d, (W * 0.60, H * 0.64), parts[1].strip().upper(), HEAD, 36, W * 0.35, GREY)
     return im
 
