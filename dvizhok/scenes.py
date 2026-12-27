@@ -306,7 +306,7 @@ def plan_karta(strany, goroda, yarlyk=None, liniya=False, zona=None):
             if 0 < x < W and 0 < y < H:
                 lays.append(n.country_label(s, C.seg(tt, 0.2 + i * 0.17, 0.5 + i * 0.17), x, y + 40, px=34))
         if yarlyk:
-            lays.append(label(yarlyk.upper(), C.seg(tt, 0.4, 0.9), H * 0.9, 32, C.GREY_L, track=0.4))
+            lays.append(label(yarlyk.upper(), C.seg(tt, 0.4, 0.9), H * 0.74, 32, C.GREY_L, track=0.4))
         lays.append(n.karta_uslovna(1.0))
         return hits(lo(img, lays), tt, [(0.05 + i * 0.17, 0.22) for i in range(len(en))])
     return _f
@@ -504,7 +504,7 @@ def plan_flip(values, yarlyk=None, slovo=None):
             lays.append(label(yarlyk.upper(), C.seg(tt, 0.0, 0.3), H * 0.26, 40, C.GREY_L, track=0.5))
         lays.append(fx.flip_number([str(v) for v in values], C.seg(tt, 0.1, 1.5), W / 2, H * 0.50, px=220 if max(len(str(v)) for v in values) <= 3 else 130))
         if slovo:
-            lays.append(n.slam(slovo.upper(), C.seg(tt, 0.55, 0.85), H * 0.82, 100, C.RED))
+            lays.append(n.slam(slovo.upper(), C.seg(tt, 0.55, 0.85), H * 0.70, 100, C.RED))
         return lo(img, lays)
     return _f
 

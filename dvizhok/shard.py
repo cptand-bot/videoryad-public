@@ -21,6 +21,11 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+# 27.12 его слово: «надписи вступления внахлёст и за краем, прячутся под субтитрами» — одна защита текста на весь рендер
+try:
+    import bezopasny_tekst as _bt; _bt.vklyuchit()  # noqa: E402
+except Exception as _e:
+    print("bezopasny_tekst не включился: %s" % _e)
 import core as C  # noqa: E402
 
 
