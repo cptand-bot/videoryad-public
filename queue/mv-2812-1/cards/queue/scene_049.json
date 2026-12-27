@@ -1,0 +1,20 @@
+{
+ "scene": 49,
+ "view": "siluet_rol_svyazi",
+ "card_view": "siluet_rol_svyazi",
+ "dur": 12.8,
+ "anim": 12.8,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "author": "Хавьер Милей",
+  "role": "президент Аргентины",
+  "rows": [
+   "Трамп",
+   "Марко Рубио"
+  ],
+  "seconds": 12.8,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
