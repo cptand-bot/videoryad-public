@@ -1,0 +1,22 @@
+{
+ "scene": 32,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 11.24,
+ "anim": 11.24,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "video": "cards/photo/card_032.mp4",
+  "rows": [
+   "Куба — третья страна в регионе за сезон"
+  ],
+  "caption": "Вертолётоносец ВМС США замечен в территориальных водах Кубы",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "left",
+  "map_span": 14.0,
+  "dur": 11.241,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
