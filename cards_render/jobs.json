@@ -1,0 +1,200 @@
+[
+ {
+  "scene": 8,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 10.0,
+   "sheets": [
+    "При хорошей погоде таких встреч с",
+    "случается по несколько за день"
+   ],
+   "text": "И продолжается эта история лет тридцать",
+   "na_polu": "ВЛАДИСЛАВ",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "tsitata_slova",
+  "card_view": "tsitata_slova",
+  "dur": 13.9,
+  "anim": 13.9,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Все эти угрозы равносильны угрозам самому существованию России",
+   "author": "Дмитрий Полянский",
+   "seconds": 13.9,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.45,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 11.45,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Прямо образцовая страна",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "dur": 11.45
+   }
+  },
+  "kwargs": {
+   "text": "Прямо образцовая страна",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 11.45
+  }
+ },
+ {
+  "scene": 31,
+  "view": "protiv",
+  "card_view": "protiv",
+  "dur": 11.49,
+  "anim": 11.49,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "title": "Вы там определитесь",
+   "seconds": 11.49,
+   "top": {
+    "text": "Военные подходят к кубинскому побережью",
+    "source": ""
+   },
+   "bottom": {
+    "text": "Беспокоятся, что кубинское оружие опасно для США",
+    "source": ""
+   },
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "beydzh",
+  "card_view": "beydzh",
+  "dur": 9.52,
+  "anim": 9.52,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "считает, что здесь можно найти решение, подобное тому, которое было найдено Китаем и Гонконгом",
+   "seconds": 9.52,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "pesochnye_chasy",
+  "card_view": "pesochnye_chasy",
+  "dur": 9.79,
+  "anim": 9.79,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "rows": [
+    "Договориться|без войны",
+    "Собрать вещи|без срока"
+   ],
+   "seconds": 9.79,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 10.36,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 10.36,
+   "items": [
+    "Срок: не определён",
+    "Согласие Лондона: под вопросом"
+   ],
+   "itog": "Мирного решения пока нет",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "siluet_rol_svyazi",
+  "card_view": "siluet_rol_svyazi",
+  "dur": 12.8,
+  "anim": 12.8,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "author": "Хавьер Милей",
+   "role": "президент Аргентины",
+   "rows": [
+    "Трамп",
+    "Марко Рубио"
+   ],
+   "seconds": 12.8,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "barrel_cena",
+  "card_view": "barrel_cena",
+  "dur": 12.88,
+  "anim": 12.88,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "В одном случае американская политика, по расчётам президента Аргентины, открывает ему новые возможности",
+   "rows": [
+    "которые происходят при Трампе и Рубио",
+    "открывает ему новые возможности",
+    "В другом сама"
+   ],
+   "seconds": 12.88,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "tri_zuma",
+  "card_view": "tri_zuma",
+  "dur": 12.43,
+  "anim": 12.43,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "accent": "Куба",
+   "tochki": [
+    "Гавана=23.1,-82.4"
+   ],
+   "seconds": 12.43,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ }
+]
