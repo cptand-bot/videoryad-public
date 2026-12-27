@@ -128,7 +128,8 @@ FX_TRANS_SEC = {"mosaic": 1.6, "panels": 1.3, "wipe": 0.7,
                 # шесть новых переходов конвейера, 23.12.2026 — числа как в `fx_trans6.TRANS_SEC`
                 "marker": 1.5, "tablo": 1.6, "kub": 1.4, "zum": 1.2, "lupa": 1.6, "razrez": 1.3,
                 # вторая волна 24.12.2026 — как в `fx_trans7.TRANS_SEC`
-                "shtamp": 1.2, "ciferblat": 1.3, "prozhektor": 1.5, "domino": 1.5, "komok": 1.4, "steklo": 1.4, "marshrut": 1.5}
+                "shtamp": 1.2, "ciferblat": 1.3, "prozhektor": 1.5, "domino": 1.5, "komok": 1.4, "steklo": 1.4, "marshrut": 1.5,
+                "shtorka_karta": 1.5, "vspyshka": 1.2, "razrez_diagonal": 1.3, "sboy_pomekhi": 1.0, "list_perevorot": 1.4, "fokus_ramka": 1.5, "strelka_ukazatel": 1.4, "shtorka_vertik": 1.4, "volna": 1.3, "krug_iz_tochki": 1.3}
 FX_MIN_AT = {}             # sid -> не раньше этой секунды; заполняется в do_overlay
 
 

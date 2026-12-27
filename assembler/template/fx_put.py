@@ -73,6 +73,7 @@ FIVE = ("player", "curl", "slides", "stamps", "torn", "filmwin")
 SIX = ("marker", "tablo", "kub", "zum", "lupa", "razrez")
 # ВТОРАЯ ВОЛНА 24.12.2026 («сделай это, я хочу посмотреть») — `fx_trans7.py`
 SEVEN = ("shtamp", "ciferblat", "prozhektor", "domino", "komok", "steklo", "marshrut")
+EIGHT = ("shtorka_karta", "vspyshka", "razrez_diagonal", "sboy_pomekhi", "list_perevorot", "fokus_ramka", "strelka_ukazatel", "shtorka_vertik", "volna", "krug_iz_tochki")   # fx_trans8.py, 27.12.2026 — третья волна (ночная сотня, принята им)
 # НАКЛЕЙКА `sticker` — ОСТАТОК ОТВЕРГНУТОГО ЗАХОДА (11.11, вечер).
 # Утром приём G13 внедрили ею: две наклейки поверх обычного кадра новости.
 # Он отверг это дословно — «там целая панорама, там внутри комната… а не вот
@@ -83,9 +84,9 @@ SEVEN = ("shtamp", "ciferblat", "prozhektor", "domino", "komok", "steklo", "mars
 # набор он не входит.
 KINDS = ("mosaic", "panels", "wipe", "depth", "tear", "flash",
          "sticker", "subscribe", "subscribe2",
-         "proyavka", "raspad", "vydelenie") + FIVE + SIX + SEVEN
+         "proyavka", "raspad", "vydelenie") + FIVE + SIX + SEVEN + EIGHT
 TRANS = ("mosaic", "panels", "wipe", "depth", "tear", "flash",
-         "sticker", "proyavka", "raspad", "vydelenie") + FIVE + SIX + SEVEN
+         "sticker", "proyavka", "raspad", "vydelenie") + FIVE + SIX + SEVEN + EIGHT
 # Наклейке кадр прошлой сцены НЕ НУЖЕН: она ложится поверх своего кадра, а
 # не уезжает с чужого. Поэтому её можно ставить и на первую сцену ролика.
 NO_PREV = ("sticker",)
@@ -116,7 +117,8 @@ AUTO_FIVE = FIVE
 # ОДИН и тот же набор на обоих каналах вместо раздельных AUTO_TRANS/AUTO_FIVE.
 AUTO_SIX = SIX          # принято им — см. СКЕЛЕТ.md; до «да» список держать пустым: AUTO_SIX = ()
 AUTO_SEVEN = SEVEN      # до его «да» по показу — обнулить, если отвергнет
-AUTO_ALL = AUTO_TRANS + AUTO_FIVE + AUTO_SIX + AUTO_SEVEN
+AUTO_EIGHT = EIGHT      # принято им 27.12 («беру все»)
+AUTO_ALL = AUTO_TRANS + AUTO_FIVE + AUTO_SIX + AUTO_SEVEN + AUTO_EIGHT
 # ПОТОЛОК ОДИН — НА КАЖДЫЙ ВИД (22.11.2026, отменяет норму «3» от 04.11).
 # Его прямое слово 22.11: «один вид, не больше одного раза на ролик, жёстко,
 # без исключений» — тот же гейт, что обязательные card:<вид> держит
@@ -138,7 +140,7 @@ FX_MAX = 1          # на каждый ВИД
 # Переходы по-прежнему живут по своим замкам, это только про кнопку.
 # МАТРИЦА ВЛАСТИ — те же шесть приёмов (его слово 22.12.2026: «снимай замок… пускай будет всё со звуками»).
 # ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО — на конвейере с 23.12 (его слово), те же приёмы, что у ДС/МВ
-CHANNEL_FX = dict({k: ("5 МИНУТ", "ПЛАНЕТА", "ДИПЛОМАТИЯ СИЛЫ", "МАТРИЦА ВЛАСТИ", "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО") for k in FIVE + SIX + SEVEN}, **{
+CHANNEL_FX = dict({k: ("5 МИНУТ", "ПЛАНЕТА", "ДИПЛОМАТИЯ СИЛЫ", "МАТРИЦА ВЛАСТИ", "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО") for k in FIVE + SIX + SEVEN + EIGHT}, **{
               "subscribe2": ("5 МИНУТ",),
               "subscribe": ("ПЛАНЕТА", "ОЛЬКА", "ДИПЛОМАТИЯ СИЛЫ",
                             "ПЕРЕВОД С ДИПЛОМАТИЧЕСКОГО", "РЕЗЕРВ"),
