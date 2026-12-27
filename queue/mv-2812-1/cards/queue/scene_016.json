@@ -1,0 +1,23 @@
+{
+ "scene": 16,
+ "view": "dva_slova_razlom",
+ "card_view": "dva_slova_razlom",
+ "dur": 10.0,
+ "anim": 10.0,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Любое обострение затронет Россию непосредственно",
+  "seconds": 10.0,
+  "top": {
+   "text": "КАЛИНИНГРАД",
+   "source": ""
+  },
+  "bottom": {
+   "text": "ОБОСТРЕНИЕ",
+   "source": ""
+  },
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

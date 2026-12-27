@@ -1,0 +1,15 @@
+{
+ "scene": 10,
+ "view": "kontrast_shrift",
+ "card_view": "kontrast_shrift",
+ "dur": 9.44,
+ "anim": 9.44,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Полёт над морем — и министры заговорили",
+  "seconds": 9.44,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
