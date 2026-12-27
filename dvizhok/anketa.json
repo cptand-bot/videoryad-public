@@ -9,8 +9,9 @@
    "sushchestvitelnye": [
     {
      "slovo": "Ну",
-     "tip": "persony",
-     "kto": "Косиняк-Камыш"
+     "tip": "person",
+     "kto": "Владислав Косиняк-Камыш",
+     "file": "kadry/r_033.jpg"
     },
     {
      "slovo": "обороны",
@@ -121,7 +122,7 @@
      "tip": "object",
      "chto": "близость к берегу",
      "gde": "чужие берега",
-     "file": "kadry/r_017.jpg"
+     "file": "kadry/r_025.mp4"
     },
     {
      "slovo": "этих",

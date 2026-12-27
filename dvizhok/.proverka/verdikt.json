@@ -1,11 +1,6 @@
 {
  "отпечатки": {
-  "foto/persony/АЛЕКСАНДР-СТУББ-ПРЕЗИДЕНТ/10_2592x1458.jpg": "5cf05e849adac2a49f35aee3147c6343",
-  "foto/persony/БОРИС-ДЖОНСОН-БЫВШИЙ/07_2800x1575.jpg": "1bec954aebbde2844953d77c390db461",
-  "foto/persony/РЯБКОВ/12_4528x2547.jpg": "dd5abcf343c16c5adca21af8209e9986",
-  "foto/persony/МАКРОН/16_2738x1825.jpg": "b71eee8abcda4a41fcbf134052f78d4b",
-  "foto/persony/СЫРСКИЙ/01_5100x3402.jpg": "bd9782c7c3fc8f9f8e3020cd0a4a2408",
-  "foto/persony/КУШНЕР/05_3936x2632.jpg": "3c6b2ab2b85fb32842c52cfcf35f7db9",
+  "kadry/r_033.jpg": "e18ee7544195261f351aa272fbae1047",
   "kartochki/scene_011.mp4": "99ed964705d7006500b593a1bde9e9ae",
   "kadry/r_005.jpg": "3dae4b53ffc4d854cdd4c0e964e84d23",
   "kadry/r_004.jpg": "6bf6d5e71fa85b82cb2c0bf21976eff8",
@@ -16,10 +11,10 @@
   "kadry/r_015.mp4": "368ffef1ce2ab2531a0c87b76e9379d1",
   "kartochki/scene_008.mp4": "64ee843e0b8219f08e4c5b1f01148c29",
   "kadry/r_016.jpg": "5b6a1f0626c6910ae034b7fc96ff3da3",
-  "kadry/r_017.jpg": "6dbc188eb7087e907037b9fb9d7f77dd",
+  "kadry/r_025.mp4": "71b1603342304084d74e9760f6dd5d79",
   "kadry/r_019.jpg": "7056152434edc53f91dae2551bdddd2c",
   "kadry/r_027.jpg": "e9c6fc2a333e454eb4288c8bd4426a0e"
  },
  "bad": [],
- "ts": "2026-12-27 12:26"
+ "ts": "2026-12-27 12:58"
 }

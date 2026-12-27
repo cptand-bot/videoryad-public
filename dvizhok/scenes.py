@@ -204,9 +204,12 @@ def persony():
 
 def persona_file(kto):
     """по имени из анкеты («Зеленский», «Владимир Зеленский») — папка персоны"""
-    if not kto:
+    if not kto or not str(kto).strip():
         return None, None
-    key = kto.upper().replace("Ё", "Е").split()[-1]
+    _ch = str(kto).upper().replace("Ё", "Е").split()
+    if not _ch:            # 27.12: анкета с kto из одних пробелов/знаков роняла material.py verdikt (IndexError)
+        return None, None
+    key = _ch[-1]
     for d, v in persony().items():
         dd = d.upper().replace("Ё", "Е").replace("-БЫВШИЙ", "")
         if key in dd or dd in key:
