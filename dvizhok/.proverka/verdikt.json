@@ -15,6 +15,9 @@
   "kadry/r_019.jpg": "7056152434edc53f91dae2551bdddd2c",
   "kadry/r_027.jpg": "e9c6fc2a333e454eb4288c8bd4426a0e"
  },
- "bad": [],
- "ts": "2026-12-27 12:58"
+ "bad": [
+  "kadry/r_017.jpg",
+  "kadry/r_021.jpg"
+ ],
+ "ts": "2026-12-27 13:02"
 }
