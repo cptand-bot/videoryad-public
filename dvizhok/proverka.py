@@ -211,6 +211,16 @@ def main():
                 err(rid, "verdict без tekst", "tekst: 1–3 слова вердикта из реплики («ОТСТРАНЁН»)")
             if tip == "object" and not (S.est(s.get("file") or r.get("file")) or s.get("chto")):
                 err(rid, "object без file/chto", "file: кадр объекта из kadry/ или dossier/, chto: «здание суда», gde: «Киев»")
+            # 27.12 ЕГО ПРАВИЛО (вечер): «на первой реплике и вообще с самого начала должно быть фото или
+            # видеоматериалы, а не надписи». В реплике 1 карточки (kartochki/*) и голые текстовые планы — ошибка.
+            if str(rid) == "1":
+                _f1 = str(s.get("file") or "")
+                if _f1.startswith("kartochki/"):
+                    err(rid, "реплика 1: план-карточка «%s» — в начале ролика только фото/видео (его слово 27.12)" % _f1,
+                        "замени на kadry/* или dossier/* или foto/persony/*; карточки — со второй реплики")
+                elif tip in ("spisok", "verdict", "doc", "question", "time", "number") and not _f1:
+                    err(rid, "реплика 1: голый текстовый план «%s» — в начале ролика только фото/видео (его слово 27.12)" % tip,
+                        "дай плану file с фото/видео или перенеси этот тип в реплику 2+")
             for key in ("file",):
                 if s.get(key) and not S.est(s[key]):
                     err(rid, "файл «%s» не найден в archiv/" % s[key], "путь относительно archiv/: kadry/r_012.jpg, dossier/x.mp4, foto/persony/ПУТИН/…")
