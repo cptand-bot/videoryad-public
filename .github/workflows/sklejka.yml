@@ -26,11 +26,14 @@ jobs:
           mv "${{ inputs.body_asset }}" body.mp4
       - name: Хвост тела — звук под формат вступления, видео без перекодирования
         run: |
-          ffmpeg -y -ss "${{ inputs.granica }}" -i body.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 body_tail.mp4
-      - name: Склейка — stream copy (форматы совпали)
+          ffmpeg -y -ss "${{ inputs.granica }}" -i body.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 -avoid_negative_ts make_zero body_tail.mp4
+      - name: Ремукс в mpegts (29.12.2026 — устраняет "non monotonically increasing dts" на стыке; -f concat склеивал по длительности из метаданных контейнера и не сводил dts на шве, TS-конкатенация пересчитывает dts из потока)
         run: |
-          printf "file 'intro.mp4'\nfile 'body_tail.mp4'\n" > list.txt
-          ffmpeg -y -f concat -safe 0 -i list.txt -c copy final.mp4
+          ffmpeg -y -fflags +genpts -i intro.mp4 -c copy -avoid_negative_ts make_zero -bsf:v h264_mp4toannexb -f mpegts intro.ts
+          ffmpeg -y -fflags +genpts -i body_tail.mp4 -c copy -avoid_negative_ts make_zero -bsf:v h264_mp4toannexb -f mpegts body_tail.ts
+      - name: Склейка — TS-конкатенация (монотонные dts на стыке)
+        run: |
+          ffmpeg -y -fflags +genpts -i "concat:intro.ts|body_tail.ts" -c copy -bsf:a aac_adtstoasc -movflags +faststart final.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
       - uses: actions/upload-artifact@v4
         with: {name: sklejka-final, path: final.mp4, retention-days: 3}
