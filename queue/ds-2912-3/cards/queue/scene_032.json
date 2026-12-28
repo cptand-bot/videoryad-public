@@ -1,0 +1,19 @@
+{
+ "scene": 32,
+ "view": "hronika_lenta",
+ "card_view": "hronika_lenta",
+ "dur": 7.12,
+ "anim": 7.12,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "title": "Цена решений",
+  "rows": [
+   "ДЕКАБРЬ|решение принято|1|!"
+  ],
+  "seconds": 7.12,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_032.jpg"
+ }
+}
