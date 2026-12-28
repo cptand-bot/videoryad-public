@@ -1,0 +1,16 @@
+{
+ "scene": 33,
+ "view": "badge",
+ "card_view": "badge",
+ "dur": 7.04,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 7.04,
+  "accent": "УКРАИНСКОЕ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
