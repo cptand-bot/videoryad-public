@@ -1,0 +1,64 @@
+[
+ {
+  "scene": 38,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 8.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Выдал публичную оценку изделиям Fire Point",
+   "kick": "УКРАИНА · МАЙ 2026",
+   "title": "Бывший командир дронов",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_038.jpg"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "bylo_stalo",
+  "card_view": "bylo_stalo",
+  "dur": 8.32,
+  "anim": 8.32,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "seconds": 8.32,
+   "top": {
+    "text": "Подразделение беспилотников",
+    "source": "весной 2026"
+   },
+   "bottom": {
+    "text": "Расформировано, бойцы — в пехоте",
+    "source": "после показаний против Миндича"
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_044.jpg"
+  }
+ },
+ {
+  "scene": 72,
+  "view": "stol_predmeta",
+  "card_view": "stol_predmeta",
+  "dur": 7.76,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.76,
+   "sobytiya": [
+    "Кинжал",
+    "Электродеталь",
+    "Искандер"
+   ],
+   "kick": "КАРАЧЕВ, БРЯНСКАЯ ОБЛАСТЬ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_072.jpg"
+  }
+ }
+]
