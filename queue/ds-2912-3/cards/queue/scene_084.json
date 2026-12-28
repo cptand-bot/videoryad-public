@@ -1,0 +1,19 @@
+{
+ "scene": 84,
+ "view": "schetchik_let",
+ "card_view": "schetchik_let",
+ "dur": 8.64,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 8.64,
+  "value": "5",
+  "accent": "ЛЕТ",
+  "kick": "Запас готовят ещё на пять лет",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_084.jpg"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "scene": 17,
+ "view": "dva_ekrana",
+ "card_view": "dva_ekrana",
+ "dur": 6.88,
+ "anim": 6.88,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "rows": [
+   "Один берег|родители",
+   "Другой берег|дети"
+  ],
+  "seconds": 6.88,
+  "top": {
+   "text": "",
+   "source": ""
+  },
+  "bottom": {
+   "text": "",
+   "source": ""
+  },
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_017.jpg"
+ }
+}

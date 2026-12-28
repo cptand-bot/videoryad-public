@@ -1,0 +1,17 @@
+{
+ "scene": 8,
+ "view": "golos_iz_trubki",
+ "card_view": "golos_iz_trubki",
+ "dur": 7.76,
+ "anim": 7.76,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "Отдельную администрацию для левобережной части",
+  "author": "Андрей Витренко",
+  "seconds": 7.76,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_008.jpg"
+ }
+}

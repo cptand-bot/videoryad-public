@@ -1,0 +1,20 @@
+{
+ "scene": 18,
+ "view": "zona_svechenie",
+ "card_view": "zona_svechenie",
+ "dur": 8.0,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "accent": "Украина",
+  "kick": "Слова с трибуны",
+  "title": "Восстановление территориальной целостности",
+  "lon_c": 31.17,
+  "lat_c": 48.38,
+  "country": "Украина",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_018.jpg"
+ }
+}
