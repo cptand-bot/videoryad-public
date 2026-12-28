@@ -1,0 +1,84 @@
+{
+ "anchor": "top",
+ "1": {
+  "text": {
+   "words": "ДОПРЫГАЛИСЬ",
+   "at": 1.5,
+   "color": "white",
+   "pos": "tc",
+   "sound": "whoosh"
+  }
+ },
+ "12": {
+  "text": {
+   "words": "ЗАКРЫТИЕ МОСТОВ",
+   "at": 1.5,
+   "color": "red",
+   "pos": "mc",
+   "sound": "whoosh"
+  }
+ },
+ "39": {
+  "text": {
+   "words": "ТРИ ТЫСЯЧИ ПУСКОВ",
+   "at": 1.5,
+   "color": "green",
+   "pos": "tr",
+   "sound": "whoosh"
+  }
+ },
+ "75": {
+  "text": {
+   "words": "КАРАЧЕВ",
+   "at": 1.5,
+   "color": "red",
+   "pos": "tl",
+   "sound": "whoosh"
+  }
+ },
+ "79": {
+  "text": {
+   "words": "ДВЕ ЗАДАЧИ",
+   "at": 1.5,
+   "color": "green",
+   "pos": "mc",
+   "sound": "whoosh"
+  }
+ },
+ "7": {
+  "text": {
+   "words": "ЗАПОРОЖЬЕ",
+   "at": 1.5,
+   "color": "yellow",
+   "pos": "tl",
+   "sound": "whoosh"
+  }
+ },
+ "46": {
+  "text": {
+   "words": "60 ПРОЦЕНТОВ",
+   "at": 1.5,
+   "color": "orange",
+   "pos": "ml",
+   "sound": "whoosh"
+  }
+ },
+ "53": {
+  "text": {
+   "words": "ЗЕЛЕНСКИЙ",
+   "at": 1.5,
+   "color": "white",
+   "pos": "mr",
+   "sound": "whoosh"
+  }
+ },
+ "73": {
+  "text": {
+   "words": "МАТЬ ЖДЁТ СЫНА",
+   "at": 1.5,
+   "color": "yellow",
+   "pos": "tc",
+   "sound": "whoosh"
+  }
+ }
+}
