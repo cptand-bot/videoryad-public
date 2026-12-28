@@ -1,0 +1,549 @@
+[
+ {
+  "scene": 5,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.04,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 7.04,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Казалось бы, чего там изучать",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 7.04,
+    "sobytiya": [
+     "что в столице изучают",
+     "чего там изучать",
+     "А изучать есть что в"
+    ],
+    "рол_номер": 1,
+    "fon": "fon_005.jpg"
+   }
+  },
+  "kwargs": {
+   "text": "Казалось бы, чего там изучать",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.04,
+   "sobytiya": [
+    "что в столице изучают",
+    "чего там изучать",
+    "А изучать есть что в"
+   ],
+   "рол_номер": 1,
+   "fon": "fon_005.jpg"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "citata_na_blanke",
+  "card_view": "citata_na_blanke",
+  "dur": 8.64,
+  "anim": 8.64,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "СООБЩЕНИЯ МЕЖДУ БЕРЕГАМИ НЕТ ВООБЩЕ НИКАКОГО",
+   "seconds": 8.64,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 6.56,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 6.56,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Раскол столицы уже не исключают",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 6.56
+   }
+  },
+  "kwargs": {
+   "text": "Раскол столицы уже не исключают",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 6.56
+  }
+ },
+ {
+  "scene": 16,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 6.8,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Беда только в том, что при нынешней скорости приближения к ней таких",
+   "accent": "приближения",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_016.jpg"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "zona_svechenie",
+  "card_view": "zona_svechenie",
+  "dur": 8.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "accent": "Украина",
+   "kick": "Слова с трибуны",
+   "title": "Восстановление территориальной целостности",
+   "lon_c": 31.17,
+   "lat_c": 48.38,
+   "country": "Украина",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_018.jpg"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "paper_hand",
+  "card_view": "paper_hand",
+  "dur": 8.08,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "На картинках, правда, речь про делёж земли между государствами",
+   "accent": "государствами",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_021.jpg"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 8.88,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.88,
+   "items": [
+    "Разорванное сообщение между берегами",
+    "Чиновники обсуждают жизнь в этих условиях"
+   ],
+   "kick": "Киевский городской совет",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_022.jpg"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 9.36,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "С ЧЕГО ЭТО БУЛКА ОПЯТЬ ПОДОРОЖАЛА",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "marker_slovo",
+  "card_view": "marker_slovo",
+  "dur": 8.4,
+  "anim": 8.4,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "ЦЕНА ОДНОГО МОСТА",
+   "seconds": 8.4,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "paper_typed",
+  "card_view": "paper_typed",
+  "dur": 7.04,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "на внешних деньгах, а при таком развитии событий внешних денег потребуется заметно больше",
+   "accent": "развитии",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_031.jpg"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "badge",
+  "card_view": "badge",
+  "dur": 7.04,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.04,
+   "accent": "УКРАИНСКОЕ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "pustaya_ramka",
+  "card_view": "pustaya_ramka",
+  "dur": 7.92,
+  "anim": 7.92,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "которые хотели бы, чтобы вся эта свистопляска закончилась и люди перестали гибнуть, выдохнули бы с облегчением хоть прямо сейчас",
+   "seconds": 7.92,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 8.61,
+  "anim": 8.61,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "card_037.mp4",
+   "rows": [
+    "Операции в России"
+   ],
+   "caption": "Украинский майор Касьянов показывает видеозапись беспилотников",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 8.609,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "coin_layer",
+  "card_view": "coin_layer",
+  "dur": 8.56,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.56,
+   "accent": "Бюджетные деньги",
+   "title": "Украина",
+   "kick": "Сравнение с магазином",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_041.jpg"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 7.12,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "работает какая то совсем другая арифметика",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "Ссора Касьянова с компанией",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "kontrast_shrift",
+  "card_view": "kontrast_shrift",
+  "dur": 8.08,
+  "anim": 8.08,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Претензии предъявляли к дронам, а род войск в итоге поменяли тем, кто с этими дронами работал",
+   "seconds": 8.08,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "sto_chelovek",
+  "card_view": "sto_chelovek",
+  "dur": 9.28,
+  "anim": 9.28,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "В отдельных подразделениях доработки требовала половина дронов",
+   "value": "50",
+   "seconds": 9.28,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_049.jpg"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 8.32,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 8.32,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "В долларах это около двадцати",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 8.32
+   }
+  },
+  "kwargs": {
+   "text": "В долларах это около двадцати",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.32
+  }
+ },
+ {
+  "scene": 55,
+  "view": "liniya_do_daty",
+  "card_view": "liniya_do_daty",
+  "dur": 7.68,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.68,
+   "value": "2027",
+   "accent": "Ответ на баллистические угрозы",
+   "kick": "Обещан Украине и Европе",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_055.jpg"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "beydzh",
+  "card_view": "beydzh",
+  "dur": 6.64,
+  "anim": 6.64,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "дольше тянется противостояние, тем жирнее становятся оборонные заказы",
+   "seconds": 6.64,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "dosye_shtamp",
+  "card_view": "dosye_shtamp",
+  "dur": 7.84,
+  "anim": 7.84,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "kick": "Президент Украины",
+   "title": "Покровительство",
+   "stamp": "ПОД ПОКРОВИТЕЛЬСТВОМ",
+   "rows": [
+    "ПОДДЕРЖКА|Инициативу лично двигает президент Украины",
+    "РЕЗУЛЬТАТ|С таким покровительством расширять бизнес одно удовольствие"
+   ],
+   "seconds": 7.84,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_058.jpg"
+  }
+ },
+ {
+  "scene": 67,
+  "view": "obeshchali_sdelali",
+  "card_view": "obeshchali_sdelali",
+  "dur": 8.24,
+  "anim": 8.24,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "выгодно каждой из этих компаний, потому что позволяет богатеть дальше",
+   "rows": [
+    "выгодно каждой из этих компаний",
+    "Два конкурента не поделили один государственный заказ",
+    "Окончание"
+   ],
+   "seconds": 8.24,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 70,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 8.88,
+  "anim": 8.88,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "card_070.jpg",
+   "rows": [
+    "Беспилотные системы"
+   ],
+   "caption": "Удар украинской армии по цели в России",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 8.88,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 84,
+  "view": "schetchik_let",
+  "card_view": "schetchik_let",
+  "dur": 8.64,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.64,
+   "value": "5",
+   "accent": "ЛЕТ",
+   "kick": "Запас готовят ещё на пять лет",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_084.jpg"
+  }
+ },
+ {
+  "scene": 85,
+  "view": "lestnica_etapov",
+  "card_view": "lestnica_etapov",
+  "dur": 8.8,
+  "anim": 8.8,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "rows": [
+    "Дети заканчивают учебные классы",
+    "Фире Поинт ждёт новых заказов",
+    "Когда вернутся домой те, кто ушёл воевать?"
+   ],
+   "seconds": 8.8,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_085.jpg"
+  }
+ },
+ {
+  "scene": 87,
+  "view": "kavychki_krupno",
+  "card_view": "kavychki_krupno",
+  "dur": 8.0,
+  "anim": 8.0,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Я совершенно не против того, чтобы украинцы наконец зажили спокойно, растили детей и ходили на нормальную работу",
+   "seconds": 8.0,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 88,
+  "view": "vopros_tri_podzagolovka",
+  "card_view": "vopros_tri_podzagolovka",
+  "dur": 9.4,
+  "anim": 9.4,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "title": "О чём люди спросят власть?",
+   "rows": [
+    "Планы власти",
+    "Путь к победе",
+    "Вопросы людей"
+   ],
+   "seconds": 9.4,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_088.jpg"
+  }
+ },
+ {
+  "scene": 90,
+  "view": "dokument_podsvetka",
+  "card_view": "dokument_podsvetka",
+  "dur": 8.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.0,
+   "text": "Напишите в комментариях, сколько ещё, по вашему мнению, украинцам придётся ждать обещанного конца войны",
+   "accent": "комментариях",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
