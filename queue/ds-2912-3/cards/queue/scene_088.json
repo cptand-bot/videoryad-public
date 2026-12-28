@@ -1,0 +1,21 @@
+{
+ "scene": 88,
+ "view": "vopros_tri_podzagolovka",
+ "card_view": "vopros_tri_podzagolovka",
+ "dur": 9.4,
+ "anim": 9.4,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "title": "О чём люди спросят власть?",
+  "rows": [
+   "Планы власти",
+   "Путь к победе",
+   "Вопросы людей"
+  ],
+  "seconds": 9.4,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_088.jpg"
+ }
+}
