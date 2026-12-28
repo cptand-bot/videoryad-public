@@ -1,0 +1,458 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 7.64,
+   "film_start": 0.0,
+   "film_end": 7.64,
+   "dur": 7.64,
+   "first": "Ну что, допрыгались, мужики. Д",
+   "repliki": [
+    1
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 7.64,
+   "voice_end": 16.12,
+   "film_start": 7.64,
+   "film_end": 16.12,
+   "dur": 8.48,
+   "first": "расписании. Хотя чего спрашива",
+   "repliki": [
+    2
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 16.12,
+   "voice_end": 24.76,
+   "film_start": 16.12,
+   "film_end": 24.76,
+   "dur": 8.64,
+   "first": "одно на уме. Вопрос только в т",
+   "repliki": [
+    3
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 24.76,
+   "voice_end": 32.68,
+   "film_start": 24.76,
+   "film_end": 32.68,
+   "dur": 7.92,
+   "first": "до чего дело дошло в Киеве, ни",
+   "repliki": [
+    4
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 32.68,
+   "voice_end": 63.88,
+   "film_start": 32.68,
+   "film_end": 63.88,
+   "dur": 31.2,
+   "first": "сообщил, что в столице изучают",
+   "repliki": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 63.88,
+   "voice_end": 94.96,
+   "film_start": 63.88,
+   "film_end": 94.96,
+   "dur": 31.08,
+   "first": "создавать не придётся. Районов",
+   "repliki": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 94.96,
+   "voice_end": 125.2,
+   "film_start": 94.96,
+   "film_end": 125.2,
+   "dur": 30.24,
+   "first": "встал в пробках, хотя объездны",
+   "repliki": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 125.2,
+   "voice_end": 154.45,
+   "film_start": 125.2,
+   "film_end": 154.45,
+   "dur": 29.25,
+   "first": "раздельных администраций придё",
+   "repliki": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 154.45,
+   "voice_end": 188.69,
+   "film_start": 154.45,
+   "film_end": 188.69,
+   "dur": 34.24,
+   "first": "с вариантами, кому и какой кус",
+   "repliki": [
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 188.69,
+   "voice_end": 222.156,
+   "film_start": 188.69,
+   "film_end": 222.156,
+   "dur": 33.466,
+   "first": "фактического разрезания страны",
+   "repliki": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 222.16,
+   "voice_end": 253.68,
+   "film_start": 222.16,
+   "film_end": 253.68,
+   "dur": 31.52,
+   "first": "Дальше по списку идут остановл",
+   "repliki": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 253.68,
+   "voice_end": 282.8,
+   "film_start": 253.68,
+   "film_end": 282.8,
+   "dur": 29.12,
+   "first": "чтобы не пропустить следующий ",
+   "repliki": [
+    33,
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 282.8,
+   "voice_end": 316.61,
+   "film_start": 282.8,
+   "film_end": 316.61,
+   "dur": 33.81,
+   "first": "что именно эти люди получают с",
+   "repliki": [
+    37,
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 316.61,
+   "voice_end": 349.25,
+   "film_start": 316.61,
+   "film_end": 349.25,
+   "dur": 32.64,
+   "first": "электрических чайников, обнару",
+   "repliki": [
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 349.25,
+   "voice_end": 381.03,
+   "film_start": 349.25,
+   "film_end": 381.03,
+   "dur": 31.78,
+   "first": "я понимаю, работа над качество",
+   "repliki": [
+    45,
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 381.03,
+   "voice_end": 414.15,
+   "film_start": 381.03,
+   "film_end": 414.15,
+   "dur": 33.12,
+   "first": "в отдельных подразделениях дор",
+   "repliki": [
+    49,
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 414.15,
+   "voice_end": 447.07,
+   "film_start": 414.15,
+   "film_end": 447.07,
+   "dur": 32.92,
+   "first": "как через месяц доберётся до р",
+   "repliki": [
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 447.07,
+   "voice_end": 476.99,
+   "film_start": 447.07,
+   "film_end": 476.99,
+   "dur": 29.92,
+   "first": "дольше тянется противостояние,",
+   "repliki": [
+    57,
+    58,
+    59,
+    60
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 476.99,
+   "voice_end": 511.35,
+   "film_start": 476.99,
+   "film_end": 511.35,
+   "dur": 34.36,
+   "first": "что на странное стечение обсто",
+   "repliki": [
+    61,
+    62,
+    63,
+    64
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 511.35,
+   "voice_end": 542.15,
+   "film_start": 511.35,
+   "film_end": 542.15,
+   "dur": 30.8,
+   "first": "\"Династия\", \"Монако\", \"Карфаге",
+   "repliki": [
+    65,
+    66,
+    67,
+    68
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 542.15,
+   "voice_end": 573.95,
+   "film_start": 542.15,
+   "film_end": 573.95,
+   "dur": 31.8,
+   "first": "чем для матери, которая ждёт с",
+   "repliki": [
+    69,
+    70,
+    71,
+    72
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 573.95,
+   "voice_end": 608.75,
+   "film_start": 573.95,
+   "film_end": 608.75,
+   "dur": 34.8,
+   "first": "а также баллистические \"Сапсан",
+   "repliki": [
+    73,
+    74,
+    75,
+    76
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 608.75,
+   "voice_end": 639.84,
+   "film_start": 608.75,
+   "film_end": 639.84,
+   "dur": 31.09,
+   "first": "По одной из оценок, до предпри",
+   "repliki": [
+    77,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 639.84,
+   "voice_end": 672.96,
+   "film_start": 639.84,
+   "film_end": 672.96,
+   "dur": 33.12,
+   "first": "посмотрите, какие сроки теперь",
+   "repliki": [
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 672.96,
+   "voice_end": 707.48,
+   "film_start": 672.96,
+   "film_end": 707.48,
+   "dur": 34.52,
+   "first": "сколько учебных классов они ус",
+   "repliki": [
+    85,
+    86,
+    87,
+    88
+   ]
+  },
+  {
+   "id": "26",
+   "part": "01",
+   "para": 25,
+   "insert": 0.0,
+   "voice_start": 707.48,
+   "voice_end": 723.72,
+   "film_start": 707.48,
+   "film_end": 723.72,
+   "dur": 16.24,
+   "first": "до чего ещё им предстоит довое",
+   "repliki": [
+    89,
+    90
+   ]
+  }
+ ]
+}
