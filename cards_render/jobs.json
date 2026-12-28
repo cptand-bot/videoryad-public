@@ -1,0 +1,93 @@
+[
+ {
+  "scene": 21,
+  "view": "paper_hand",
+  "card_view": "paper_hand",
+  "dur": 8.08,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "На картинках, правда, речь про делёж земли между государствами",
+   "accent": "государствами",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_021.jpg"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 7.28,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.28,
+   "accent": "Цена войны",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 8.32,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 8.32,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "В долларах это около двадцати",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 8.32
+   }
+  },
+  "kwargs": {
+   "text": "В долларах это около двадцати",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.32
+  }
+ },
+ {
+  "scene": 68,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 6.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 6.72,
+   "accent": "Удар по Карачеву",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 82,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 7.52,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.52,
+   "accent": "Сроки войны",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
