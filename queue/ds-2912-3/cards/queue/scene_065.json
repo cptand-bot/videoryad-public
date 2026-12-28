@@ -1,0 +1,24 @@
+{
+ "scene": 65,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 7.84,
+ "anim": 7.84,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "photo": "cards/photo/card_065.jpg",
+  "rows": [
+   "Борислав Береза о группах влияния"
+  ],
+  "title": "Группы влияния",
+  "caption": "Династия, Монако, Карфаген — группы влияния",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 7.84,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_065.jpg"
+ }
+}
