@@ -1,0 +1,18 @@
+{
+ "scene": 19,
+ "view": "karta_fon_vopros",
+ "card_view": "karta_fon_vopros",
+ "dur": 7.01,
+ "anim": 7.01,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "rows": [
+   "Вдоль Днепра|вся страна"
+  ],
+  "seconds": 7.01,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_019.jpg"
+ }
+}
