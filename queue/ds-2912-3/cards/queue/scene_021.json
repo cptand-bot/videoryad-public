@@ -1,0 +1,16 @@
+{
+ "scene": 21,
+ "view": "paper_hand",
+ "card_view": "paper_hand",
+ "dur": 8.08,
+ "anim": 2.8,
+ "tail_zoom": 0.04,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "На картинках, правда, речь про делёж земли между государствами",
+  "accent": "государствами",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_021.jpg"
+ }
+}

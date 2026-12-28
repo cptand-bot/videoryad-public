@@ -1,0 +1,16 @@
+{
+ "scene": 36,
+ "view": "otbivka",
+ "card_view": "otbivka",
+ "dur": 7.28,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 7.28,
+  "accent": "Цена войны",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
