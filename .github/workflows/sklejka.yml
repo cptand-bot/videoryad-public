@@ -35,6 +35,17 @@ jobs:
         run: |
           ffmpeg -y -fflags +genpts -i "concat:intro.ts|body_tail.ts" -c copy -bsf:a aac_adtstoasc -movflags +faststart final.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
+      - name: Проверка декодером (28.12.2026 — шов мог быть "монотонный по метаданным", но реально рваться при декодировании)
+        run: |
+          ffmpeg -v error -i final.mp4 -f null - 2>&1 | tee decode.log || true
+          n=$(grep -c 'non monotonically' decode.log || true)
+          echo "non-monotonic DTS строк: $n"
+          other=$(grep -vc 'non monotonically' decode.log || true)
+          echo "прочих строк decode.log: $other"
+          if [ "$n" -gt 5 ] || [ "$other" -gt 0 ]; then
+            echo "!! декодер нашёл порчу шва — final.mp4 не публикуем как есть:"; cat decode.log
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with: {name: sklejka-final, path: final.mp4, retention-days: 3}
       - name: Релиз

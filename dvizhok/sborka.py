@@ -462,7 +462,11 @@ def main():
              "-maxrate", os.environ.get("KINO_MAXRATE", "6M"), "-bufsize", os.environ.get("KINO_BUFSIZE", "12M"),
              "-pix_fmt", "yuv420p", "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     else:
-        run([FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+        # -fflags +genpts (28.12.2026, живой случай «тело Залужного»: один повтор dts на
+        # стыке сцен concat-демукса без пережатия) — тот же приём, что в sklejka.yml для
+        # шва вступление+тело: пересчитывает PTS/DTS входа, а не берёт их как есть из
+        # метаданных отдельных клипов сцен.
+        run([FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-fflags", "+genpts",
              "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
              "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     print("готово:", out, os.path.getsize(out) // (1024 * 1024), "МБ")
