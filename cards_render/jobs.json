@@ -1,0 +1,324 @@
+[
+ {
+  "scene": 29,
+  "view": "dva_ekrana",
+  "card_view": "dva_ekrana",
+  "dur": 10.3,
+  "anim": 10.3,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Попробуйте теперь ответить Трампу теми же словами, какими отвечали Кремлю",
+   "rows": [
+    "L|Резкая отповедь",
+    "R|Тишина в ответ"
+   ],
+   "seconds": 10.3,
+   "top": {
+    "text": "Хлёсткий ответ наготове",
+    "source": ""
+   },
+   "bottom": {
+    "text": "Молчание, ни единого слова",
+    "source": ""
+   },
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_029.jpg"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 3.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.5,
+   "accent": "Право сильного",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_036.jpg"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "tri_fakta_kaskad",
+  "card_view": "tri_fakta_kaskad",
+  "dur": 8.3,
+  "anim": 8.3,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "rows": [
+    "8 кубинских фото-разработок",
+    "боевые беспилотники",
+    "отсутствие угрозы"
+   ],
+   "seconds": 8.3,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_042.jpg"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "poster.poster",
+  "dur": 5.9,
+  "anim": 5.9,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "title": "Глубина нависшей опасности",
+   "hero_photo": "card_044.jpg",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  },
+  "mode": "frame"
+ },
+ {
+  "scene": 51,
+  "view": "glitch",
+  "card_view": "glitch",
+  "dur": 3.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.5,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_051.jpg"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.8,
+   "text": "БЕЗ СРЕДСТВ",
+   "accent": "на оборону",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_054.jpg"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 3.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.5,
+   "accent": "База Гуантанамо",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_063.jpg"
+  }
+ },
+ {
+  "scene": 67,
+  "view": "shkala_vremeni",
+  "card_view": "shkala_vremeni",
+  "dur": 6.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "marks": [
+    "1900=Начало политики",
+    "1960=Холодная война",
+    "2000=После холодной войны"
+   ],
+   "spans": [
+    "1900=2000=100+ лет одной политики=broken"
+   ],
+   "thumbs": [],
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_067.jpg"
+  }
+ },
+ {
+  "scene": 72,
+  "view": "citata_na_blanke",
+  "card_view": "citata_na_blanke",
+  "dur": 5.3,
+  "anim": 5.3,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "С две тысячи четырнадцатого года и вплоть до две тысячи двадцать второго выделяли кредиты, обвиняли Запад и накручивали угрозы",
+   "seconds": 5.3,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_072.jpg"
+  }
+ },
+ {
+  "scene": 75,
+  "view": "qa_scene",
+  "card_view": "qa_scene",
+  "dur": 8.2,
+  "anim": 8.2,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.2,
+   "text": "Выделяли кредиты, обвиняли Запад в поддержке радикальных организаций",
+   "rows": [
+    "Объект обвинений?=Радикальные группировки",
+    "Источник угрозы?=Западный мир"
+   ],
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_075.jpg"
+  }
+ },
+ {
+  "scene": 76,
+  "view": "tsitata_slova",
+  "card_view": "tsitata_slova",
+  "dur": 10.2,
+  "anim": 10.2,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Вопрос собственной безопасности",
+   "title": "Доводы Москвы",
+   "author": "Россия",
+   "seconds": 10.2,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_076.jpg"
+  }
+ },
+ {
+  "scene": 80,
+  "view": "dva_slova_razlom",
+  "card_view": "dva_slova_razlom",
+  "dur": 6.3,
+  "anim": 6.3,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "В зависимости от флага над угрозой",
+   "seconds": 6.3,
+   "top": {
+    "text": "ПРИЧИНА",
+    "source": ""
+   },
+   "bottom": {
+    "text": "ПРОПАГАНДА",
+    "source": ""
+   },
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_080.jpg"
+  }
+ },
+ {
+  "scene": 84,
+  "view": "kontrast_shrift",
+  "card_view": "kontrast_shrift",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Держится независимость ровно до того, пока она не начинает мешать соседу посильнее",
+   "title": "Переустройство суверенитета",
+   "seconds": 9.7,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_084.jpg"
+  }
+ },
+ {
+  "scene": 86,
+  "view": "krupnoe_chislo",
+  "card_view": "krupnoe_chislo",
+  "dur": 4.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 4.0,
+   "value": "1",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_086.jpg"
+  }
+ },
+ {
+  "scene": 89,
+  "view": "schet_na_oplatu",
+  "card_view": "schet_na_oplatu",
+  "dur": 6.6,
+  "anim": 6.6,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "rows": [
+    "Позиция 1=Продовольствие",
+    "Позиция 2=Защита",
+    "Итого=Зависимость"
+   ],
+   "seconds": 6.6,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_089.jpg"
+  }
+ },
+ {
+  "scene": 92,
+  "view": "pismo",
+  "card_view": "pismo",
+  "dur": 14.3,
+  "anim": 14.3,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 14.3,
+   "text": "Просто перестали стесняться, произносить доводы о безопасности и делать, что угодно",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_092.jpg"
+  }
+ },
+ {
+  "scene": 93,
+  "view": "coin_layer",
+  "card_view": "coin_layer",
+  "dur": 8.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.4,
+   "accent": "ЦЕНА",
+   "title": "Вопрос для комментариев",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_093.jpg"
+  }
+ }
+]
