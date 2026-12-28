@@ -1,0 +1,37 @@
+{
+ "scene": 28,
+ "view": "sceny.mehanizm",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 8.43,
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "cfg": {
+  "view": "mehanizm",
+  "seconds": 8.43,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Лекарства ждут новый маршрут",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 8.43,
+   "pary": [
+    "Логистика>Аптека",
+    "Аптека>Больной"
+   ],
+   "fon": "cards/photo/fon_028.jpg"
+  }
+ },
+ "kwargs": {
+  "text": "Лекарства ждут новый маршрут",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 8.43,
+  "pary": [
+   "Логистика>Аптека",
+   "Аптека>Больной"
+  ],
+  "fon": "cards/photo/fon_028.jpg"
+ }
+}

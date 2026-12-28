@@ -1,0 +1,31 @@
+{
+ "scene": 20,
+ "view": "sceny.globus_map",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 7.36,
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "cfg": {
+  "view": "globus",
+  "seconds": 7.36,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Разрезание страны по логистике",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.36,
+   "region": "Украина",
+   "fon": "cards/photo/fon_020.jpg"
+  }
+ },
+ "kwargs": {
+  "text": "Разрезание страны по логистике",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 7.36,
+  "region": "Украина",
+  "fon": "cards/photo/fon_020.jpg"
+ }
+}

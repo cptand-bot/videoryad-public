@@ -1,0 +1,16 @@
+{
+ "scene": 31,
+ "view": "paper_typed",
+ "card_view": "paper_typed",
+ "dur": 7.04,
+ "anim": 2.8,
+ "tail_zoom": 0.04,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "на внешних деньгах, а при таком развитии событий внешних денег потребуется заметно больше",
+  "accent": "развитии",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_031.jpg"
+ }
+}

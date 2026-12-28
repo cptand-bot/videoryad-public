@@ -1,0 +1,14 @@
+[
+ {
+  "at": 0.25,
+  "role": "label"
+ },
+ {
+  "at": 0.9,
+  "role": "accent"
+ },
+ {
+  "at": 1.5,
+  "role": "label"
+ }
+]

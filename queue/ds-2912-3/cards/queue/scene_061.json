@@ -1,0 +1,17 @@
+{
+ "scene": 61,
+ "view": "pismo",
+ "card_view": "pismo",
+ "dur": 9.2,
+ "anim": 9.2,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 9.2,
+  "text": "После увольнения Фёдорова компания Fire Point снова пошла за бюджетом",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_061.jpg"
+ }
+}
