@@ -1,0 +1,19 @@
+{
+ "scene": 55,
+ "view": "liniya_do_daty",
+ "card_view": "liniya_do_daty",
+ "dur": 7.68,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 7.68,
+  "value": "2027",
+  "accent": "Ответ на баллистические угрозы",
+  "kick": "Обещан Украине и Европе",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_055.jpg"
+ }
+}
