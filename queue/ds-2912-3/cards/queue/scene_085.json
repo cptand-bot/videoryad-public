@@ -1,0 +1,20 @@
+{
+ "scene": 85,
+ "view": "lestnica_etapov",
+ "card_view": "lestnica_etapov",
+ "dur": 8.8,
+ "anim": 8.8,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "rows": [
+   "Дети заканчивают учебные классы",
+   "Фире Поинт ждёт новых заказов",
+   "Когда вернутся домой те, кто ушёл воевать?"
+  ],
+  "seconds": 8.8,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_085.jpg"
+ }
+}
