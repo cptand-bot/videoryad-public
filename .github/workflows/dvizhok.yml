@@ -155,7 +155,22 @@ jobs:
         run: |
           tag="dvizhok-${{ github.run_id }}"
           cp "$GITHUB_WORKSPACE/film.mp4" "dvizhok-film-${{ github.run_id }}.mp4"
-          gh release create "$tag" "dvizhok-film-${{ github.run_id }}.mp4" check/*.jpg check/probe.txt -R "${{ github.repository }}" -t "$tag" -n "Фильм движка + лист проверки." || gh release upload "$tag" "dvizhok-film-${{ github.run_id }}.mp4" check/*.jpg -R "${{ github.repository }}" --clobber
+          # ИДЕМПОТЕНТНО (28.12.2026, улов 52389686838): job sborka и job pack пишут В ОДИН И ТОТ ЖЕ
+          # тег dvizhok-<run_id> и стартуют одновременно (оба зависят только от clip) — `gh release create`
+          # от того, кто пришёл вторым, падал HTTP 422 «релиз уже существует», и job валился. Сначала
+          # смотрим, нет ли уже релиза (его мог создать сосед), create — тоже с повтором на случай гонки
+          # ровно в момент проверки; ассеты всегда грузим отдельным upload --clobber с повтором.
+          ok=0
+          for _try in 1 2 3; do
+            if gh release view "$tag" -R "${{ github.repository }}" >/dev/null 2>&1; then ok=1; break; fi
+            if gh release create "$tag" -R "${{ github.repository }}" -t "$tag" -n "Фильм движка + лист проверки."; then ok=1; break; fi
+            echo "::warning::release create не удался (возможно, гонка с job pack), попытка $_try из 3"; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "::error::релиз $tag так и не появился"; exit 1; }
+          for _try in 1 2 3; do
+            gh release upload "$tag" "dvizhok-film-${{ github.run_id }}.mp4" check/*.jpg check/probe.txt -R "${{ github.repository }}" --clobber && break
+            echo "::warning::upload ассетов не удался, попытка $_try из 3"; sleep 10
+          done
   pack:
     needs: [clip]
     if: ${{ always() && github.event.inputs.scenes != '[]' }}
@@ -167,4 +182,15 @@ jobs:
         run: |
           ls -la clips
           tag="dvizhok-${{ github.run_id }}"
-          gh release view "$tag" -R "${{ github.repository }}" >/dev/null 2>&1 && gh release upload "$tag" clips/plan_*.mp4 -R "${{ github.repository }}" --clobber || gh release create "$tag" clips/plan_*.mp4 -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен движка."
+          # ИДЕМПОТЕНТНО (28.12.2026, улов 52389686838): тот же тег, что и у job sborka — см. комментарий там.
+          ok=0
+          for _try in 1 2 3; do
+            if gh release view "$tag" -R "${{ github.repository }}" >/dev/null 2>&1; then ok=1; break; fi
+            if gh release create "$tag" -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен движка."; then ok=1; break; fi
+            echo "::warning::release create не удался (возможно, гонка с job sborka), попытка $_try из 3"; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "::error::релиз $tag так и не появился"; exit 1; }
+          for _try in 1 2 3; do
+            gh release upload "$tag" clips/plan_*.mp4 -R "${{ github.repository }}" --clobber && break
+            echo "::warning::upload клипов не удался, попытка $_try из 3"; sleep 10
+          done

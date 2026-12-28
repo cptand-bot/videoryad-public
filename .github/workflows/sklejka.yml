@@ -52,4 +52,17 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cp final.mp4 "final-${{ inputs.out_tag }}.mp4"
-          gh release create "${{ inputs.out_tag }}" "final-${{ inputs.out_tag }}.mp4" -R "${{ github.repository }}" -t "${{ inputs.out_tag }}" -n "Готовый ролик (вступление+тело)" || gh release upload "${{ inputs.out_tag }}" "final-${{ inputs.out_tag }}.mp4" -R "${{ github.repository }}" --clobber
+          tag="${{ inputs.out_tag }}"
+          # ИДЕМПОТЕНТНО (28.12.2026, тот же приём, что в dvizhok.yml job sborka/pack): сначала смотрим,
+          # нет ли уже релиза под этим тегом, create — с повтором на 422, ассет грузим отдельным upload --clobber.
+          ok=0
+          for _try in 1 2 3; do
+            if gh release view "$tag" -R "${{ github.repository }}" >/dev/null 2>&1; then ok=1; break; fi
+            if gh release create "$tag" -R "${{ github.repository }}" -t "$tag" -n "Готовый ролик (вступление+тело)"; then ok=1; break; fi
+            echo "::warning::release create не удался, попытка $_try из 3"; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "::error::релиз $tag так и не появился"; exit 1; }
+          for _try in 1 2 3; do
+            gh release upload "$tag" "final-${{ inputs.out_tag }}.mp4" -R "${{ github.repository }}" --clobber && break
+            echo "::warning::upload не удался, попытка $_try из 3"; sleep 10
+          done
