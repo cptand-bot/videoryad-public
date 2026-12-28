@@ -1,0 +1,54 @@
+[
+ {
+  "scene": 5,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.0,
+  "anim": 9.0,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "photo": "card_005.jpg",
+   "caption": "Политика США по отношению к Кубе",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "side": "right",
+   "map_lon": -77.0,
+   "map_lat": 21.5,
+   "map_span": 14.0,
+   "map_country": "Куба",
+   "dur": 9.0,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_005.jpg",
+   "map_point_lon": -82.3,
+   "map_point_lat": 23.1,
+   "map_kick": "Гавана"
+  }
+ },
+ {
+  "scene": 8,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 8.6,
+  "anim": 8.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "photo": "card_008.jpg",
+   "caption": "Беспилотники кубинской разработки",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "side": "right",
+   "map_lon": -77.0,
+   "map_lat": 21.5,
+   "map_span": 14.0,
+   "map_country": "Куба",
+   "dur": 8.6,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_008.jpg",
+   "map_point_lon": -82.3,
+   "map_point_lat": 23.1,
+   "map_kick": "Гавана"
+  }
+ }
+]
