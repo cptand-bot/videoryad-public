@@ -1,0 +1,27 @@
+{
+ "scene": 14,
+ "view": "sceny.prolog",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 6.56,
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "cfg": {
+  "view": "prolog",
+  "seconds": 6.56,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Раскол столицы уже не исключают",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 6.56
+  }
+ },
+ "kwargs": {
+  "text": "Раскол столицы уже не исключают",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 6.56
+ }
+}
