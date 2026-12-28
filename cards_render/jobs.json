@@ -1,0 +1,33 @@
+[
+ {
+  "scene": 82,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.52,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 7.52,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Коридор возможностей — до конца лета 2027",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 7.52,
+    "role": "депутат",
+    "fon": "fon_082.jpg"
+   }
+  },
+  "kwargs": {
+   "text": "Коридор возможностей — до конца лета 2027",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.52,
+   "role": "депутат",
+   "fon": "fon_082.jpg"
+  }
+ }
+]
