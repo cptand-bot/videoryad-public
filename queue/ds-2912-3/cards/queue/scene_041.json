@@ -1,0 +1,19 @@
+{
+ "scene": 41,
+ "view": "coin_layer",
+ "card_view": "coin_layer",
+ "dur": 8.56,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 8.56,
+  "accent": "Бюджетные деньги",
+  "title": "Украина",
+  "kick": "Сравнение с магазином",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_041.jpg"
+ }
+}
