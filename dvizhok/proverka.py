@@ -215,7 +215,10 @@ def main():
             # видеоматериалы, а не надписи». В реплике 1 карточки (kartochki/*) и голые текстовые планы — ошибка.
             if str(rid) == "1":
                 _f1 = str(s.get("file") or "")
-                if _f1.startswith("kartochki/"):
+                # Exemption for case when no dossier material (net_personazha_pervym flag)
+                if a.get("net_personazha_pervym") and tip in ("place", "object", "doc", "media"):
+                    pass  # Allow these types in first replica when no person material
+                elif _f1.startswith("kartochki/"):
                     err(rid, "реплика 1: план-карточка «%s» — в начале ролика только фото/видео (его слово 27.12)" % _f1,
                         "замени на kadry/* или dossier/* или foto/persony/*; карточки — со второй реплики")
                 elif tip in ("spisok", "verdict", "doc", "question", "time", "number") and not _f1:
@@ -430,7 +433,7 @@ def main():
                 udary += 1
         tips = [s.get("tip") for s in a.get("sushchestvitelnye", [])]
         if i == 0:
-            live_first = bool(tips) and tips[0] in ("person", "persony")
+            live_first = bool(tips) and (tips[0] in ("person", "persony") or (a.get("net_personazha_pervym") and tips[0] in ("place", "object", "doc", "media")))
         if not tips:
             f = r.get("file") or ""
             if f.lower().endswith((".jpg", ".jpeg", ".png")) and not (r.get("source") or "").startswith("card:"):
