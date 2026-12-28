@@ -1,0 +1,20 @@
+{
+ "scene": 66,
+ "view": "tri_fakta_kaskad",
+ "card_view": "tri_fakta_kaskad",
+ "dur": 8.0,
+ "anim": 8.0,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "rows": [
+   "1|Пресса",
+   "2|Интриги",
+   "3|Спецслужбы"
+  ],
+  "seconds": 8.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "fon": "cards/photo/fon_066.jpg"
+ }
+}
