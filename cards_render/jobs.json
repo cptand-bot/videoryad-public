@@ -1,0 +1,36 @@
+[
+ {
+  "scene": 62,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 14.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Это фактически подарки, которые никто не вернёт",
+   "kick": "БРАТИСЛАВА",
+   "title": "ФИЦО ОБЪЯСНИЛ, ПОЧЕМУ СЛОВАКИЯ НЕ УЧАСТВУЕТ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_062.jpg"
+  }
+ },
+ {
+  "scene": 78,
+  "view": "badge",
+  "card_view": "badge",
+  "dur": 9.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.0,
+   "accent": "БАШАРА",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_078.jpg"
+  }
+ }
+]
