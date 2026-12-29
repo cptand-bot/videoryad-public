@@ -1,0 +1,279 @@
+[
+ {
+  "scene": 4,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.3,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 7.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "На штабной карте всё",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 7.3,
+    "fon": "fon_004.jpg"
+   }
+  },
+  "kwargs": {
+   "text": "На штабной карте всё",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.3,
+   "fon": "fon_004.jpg"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "marker_slovo",
+  "card_view": "marker_slovo",
+  "dur": 7.3,
+  "anim": 7.3,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "средства радиоэлектронного противодействия, системы управления войсками, искусственный интеллект",
+   "seconds": 7.3,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_019.jpg"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 9.6,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "украинскую военную машину он советует европейцам засчитывать как вложения в собственную безопасность",
+   "accent": "безопасность",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_021.jpg"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "beydzh",
+  "card_view": "beydzh",
+  "dur": 7.7,
+  "anim": 7.7,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Чёрным и Адриатическим морями посол хочет выстроить единое пространство транспорт, торговля, энергетика, ресурсы",
+   "seconds": 7.7,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_024.jpg"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.4,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 7.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Вот она, посольская работа в Лондоне",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 7.4,
+    "sobytiya": [
+     "что выборы развернут курс",
+     "Добавьте близость к России",
+     "посольская работа в Лондоне"
+    ],
+    "рол_номер": 1,
+    "fon": "fon_030.jpg"
+   }
+  },
+  "kwargs": {
+   "text": "Вот она, посольская работа в Лондоне",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.4,
+   "sobytiya": [
+    "что выборы развернут курс",
+    "Добавьте близость к России",
+    "посольская работа в Лондоне"
+   ],
+   "рол_номер": 1,
+   "fon": "fon_030.jpg"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "dva_slova_razlom",
+  "card_view": "dva_slova_razlom",
+  "dur": 8.4,
+  "anim": 8.4,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Я никак не могу уложить в голове, каким именно способом собираются проворачивать замену Зеленского на Залужного",
+   "seconds": 8.4,
+   "top": {
+    "text": "",
+    "source": ""
+   },
+   "bottom": {
+    "text": "",
+    "source": ""
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_048.jpg"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 9.3,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "который предлагает Европе давить на Россию",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "С преемником толком ещё ничего не решено",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_055.jpg"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "gazeta_shapka",
+  "card_view": "gazeta_shapka",
+  "dur": 7.5,
+  "anim": 7.5,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Когда вся эта катавасия завершится, сколько людей захочет узнать",
+   "seconds": 7.5,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_063.jpg"
+  }
+ },
+ {
+  "scene": 65,
+  "view": "mashinka",
+  "card_view": "mashinka",
+  "dur": 7.6,
+  "anim": 7.6,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "А если европейские деньги на годы вперёд привязать к украинскому",
+   "seconds": 7.6,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_065.jpg"
+  }
+ },
+ {
+  "scene": 67,
+  "view": "golos_iz_trubki",
+  "card_view": "golos_iz_trubki",
+  "dur": 3.0,
+  "anim": 3.0,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "А дальше о том, куда Киев отправил своих военных задолго до всякой",
+   "seconds": 3.0,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_067.jpg"
+  }
+ },
+ {
+  "scene": 70,
+  "view": "kreslo_tablichka",
+  "card_view": "kreslo_tablichka",
+  "dur": 8.2,
+  "anim": 8.2,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Цель простая наносить России потери за пределами Украины и бить по источникам доходов",
+   "seconds": 8.2,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "fon": "fon_070.jpg"
+  }
+ },
+ {
+  "scene": 83,
+  "view": "granica_es",
+  "card_view": "granica_es",
+  "dur": 9.3,
+  "anim": 9.3,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "А дома кто работать будет?",
+   "title": "ПО ТЕКСТУ СЦЕНЫ",
+   "seconds": 9.3,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 84,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.4,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "globus",
+   "seconds": 7.4,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Для Москвы это означает простую",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 7.4,
+    "region": "Украина"
+   }
+  },
+  "kwargs": {
+   "text": "Для Москвы это означает простую",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 7.4,
+   "region": "Украина"
+  }
+ }
+]
