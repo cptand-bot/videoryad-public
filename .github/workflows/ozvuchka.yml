@@ -17,6 +17,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ozvuchka
       - name: распаковать текст
         run: |
           mkdir -p in out

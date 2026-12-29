@@ -38,7 +38,10 @@ jobs:
       dir:    ${{ steps.calc.outputs.dir }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            harvest
       - id: calc
         run: |
           # ПУСТОЙ ПРОГОН ЗАКРЫВАЕМ СРАЗУ: триггер `paths` срабатывает и на
@@ -78,7 +81,11 @@ jobs:
         shard: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            assembler
+            harvest
       - name: Сборщик на месте
         run: test -d assembler/template || { echo "::error::assembler/ не синхронизирован — cloud/sync_assembler.sh"; exit 1; }
       - uses: actions/setup-python@v5

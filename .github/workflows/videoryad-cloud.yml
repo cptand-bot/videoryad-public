@@ -78,7 +78,11 @@ jobs:
       has_overlays: ${{ steps.pick.outputs.has_overlays }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }   # HEAD tree ~0.5 MB; full history = 3.5 GB of old queue/ blobs, never needed on a runner
+        with:
+          fetch-depth: 1   # history = 11-20 GB of old queue/ blobs + other projects sharing this repo, never needed on a runner
+          sparse-checkout: |
+            assembler
+            queue
 
       - name: Respect the BUSY flag (session priority)
         id: busy
@@ -465,6 +469,11 @@ jobs:
         shard: ${{ fromJson(needs.setup.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            assembler
+            queue/${{ needs.setup.outputs.name }}
       - uses: actions/cache/restore@v4
         with:
           path: project-src.tgz
@@ -783,7 +792,12 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            assembler
+            sloy
+            queue/${{ needs.setup.outputs.name }}
       - uses: actions/cache/restore@v4
         with:
           path: project-src.tgz
@@ -1060,7 +1074,11 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            assembler
+            queue/${{ needs.setup.outputs.name }}
       - uses: actions/cache/restore@v4
         with:
           path: project-src.tgz
@@ -1293,7 +1311,11 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            assembler
+            queue/${{ needs.setup.outputs.name }}
       - uses: actions/cache/restore@v4
         with:
           path: project-src.tgz
@@ -1888,7 +1910,10 @@ jobs:
       # делает. `[skip ci]` в сообщении — чтобы коммит не родил лишний прогон.
       - uses: actions/checkout@v4
         if: needs.setup.outputs.name != ''
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            queue/${{ needs.setup.outputs.name }}
 
       - name: Снести папку очереди, даже если сборка не дошла до конца
         if: needs.setup.outputs.name != ''

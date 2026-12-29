@@ -28,7 +28,10 @@ jobs:
       dir:    ${{ steps.calc.outputs.dir }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            harvest-video
       - id: calc
         run: |
           d=$(ls -d harvest-video/*/ 2>/dev/null | sort | tail -1 | sed 's:/*$::')
@@ -63,7 +66,11 @@ jobs:
         shard: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            assembler
+            harvest-video
       - name: Сборщик на месте
         run: test -f assembler/cloud/base_video.py || { echo "::error::assembler/ не синхронизирован"; exit 1; }
       - uses: actions/setup-python@v5

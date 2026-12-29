@@ -23,6 +23,9 @@ jobs:
         scene: ${{ fromJSON(github.event.inputs.scenes || '["G13"]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            zalf
       - name: Библиотеки
         run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
       - name: Собрать клип

@@ -37,6 +37,9 @@ jobs:
       total: ${{ steps.calc.outputs.total }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            cards_render
       - id: calc
         run: |
           # ПУСТОЙ ПРОГОН ЗАКРЫВАЕМ СРАЗУ (23.10, находка вкладки-разработчика).
@@ -99,6 +102,9 @@ jobs:
         shard: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            cards_render
       - name: системные пакеты
         # 5 → 10 (23.10, тем же вечером). Пять минут оказались СЛИШКОМ
         # жёстки: на `planeta-merc` семь шардов из двадцати легли именно на
